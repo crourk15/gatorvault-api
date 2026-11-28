@@ -2,10 +2,11 @@
  * Desk Portal Buy score — Year-1 SEC starter Florida can actually sign.
  * Not HS Chase. Not "who might enter." NFL Day 1–2 are gated in the finder.
  *
- * Production has two paths (do not stack). PFF is a G5/FCS quality gate, not the rank:
+ * Production + PFF (stacked) on top of hole / frame / years:
  *   P4 starter snaps / starts / 500+ snaps → year1Starter
- *   FCS / G5 high snaps AND PFF ≥ 75 → nonPowerProduction (same volume bands, not the grade)
- * Missing PFF on a non-P4 body is not a buy. Elite PFF is a small tie-break, never the engine.
+ *   FCS / G5 high snaps AND PFF ≥ 75 → nonPowerProduction (volume)
+ *   Then PFF grade adds quality on that production. No snaps → no PFF points.
+ * Missing PFF on a non-P4 body is not a buy. Elite PFF without snaps is not a buy.
  * Frame fit is the hunt: length at OT, press at CB, two-gap mass at IDL, range body at S.
  */
 
@@ -243,7 +244,7 @@ function p4StarterPoints(player) {
 }
 
 /**
- * FCS / G5: high snaps AND PFF ≥ 75 (gate). Points are volume, not the grade.
+ * FCS / G5: high snaps AND PFF ≥ 75 (gate). Points are volume.
  * No PFF → 0. Elite PFF without volume → 0.
  */
 function nonPowerProductionPoints(player, tier) {
@@ -257,12 +258,19 @@ function nonPowerProductionPoints(player, tier) {
   return 0;
 }
 
-/** Tiny tie-break. Never bigger than a rotational-snap gap. */
-function pffQualityPoints(player) {
+/**
+ * PFF stacked on production. Grade without snaps scores 0.
+ * Smaller than starter-snap volume so a 91 cannot bury a P4 starter by itself.
+ * 90+ / 85 / 80 / 75 → 12 / 9 / 6 / 3.
+ */
+function pffQualityPoints(player, productionPts) {
+  if (!(productionPts > 0)) return 0;
   const grade = pffGrade(player);
   if (grade == null) return 0;
-  if (grade >= 85) return 3;
-  if (grade >= 80) return 1;
+  if (grade >= 90) return 12;
+  if (grade >= 85) return 9;
+  if (grade >= 80) return 6;
+  if (grade >= 75) return 3;
   return 0;
 }
 
@@ -328,7 +336,7 @@ function computePortalBuyScore(player = {}, opts = {}) {
     schemeFit: schemeFitPoints(player),
     floridaProcess: floridaProcessPoints(player),
     frameFit: frameFitPoints(player, room),
-    pffQuality: pffQualityPoints(player),
+    pffQuality: pffQualityPoints(player, productionPts),
     budgetTax: budgetTax(player, room),
     depthBody: depthBodyPenalty(productionPts, player, conf),
   };
@@ -368,4 +376,5 @@ module.exports = {
   heightInches,
   snapCount,
   volumeBand,
+  pffQualityPoints,
 };

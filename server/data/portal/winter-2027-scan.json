@@ -4,7 +4,7 @@
   "generatedAt": "2026-11-28T04:40:00Z",
   "season": 2026,
   "source": "pff",
-  "sourceNote": "PFF NCAA 2026 grades, Nov 27 2026 ET. Formula: hole, NFL Day 1-2 off, P4 starter snaps, G5/FCS high snaps with PFF only as a quality gate, hunt frame, years left. Mix 2 P4 per hunt room. PFF is not the rank. Not in the portal unless announcedPortal. Do not invent grades.",
+  "sourceNote": "PFF NCAA 2026 grades, Nov 27 2026 ET. Formula: hole, NFL Day 1-2 off, production (snaps/starts) PLUS PFF quality, hunt frame, years left. Mix 2 P4 per hunt room. G5/FCS still need PFF ≥ 75. Elite PFF without snaps is not a buy. Not in the portal unless announcedPortal. Do not invent grades.",
   "sourceUrls": {
     "OT": "https://www.pff.com/grades/ncaa/t",
     "S": "https://www.pff.com/grades/ncaa/s",
