@@ -162,7 +162,7 @@ Full Ops / Full QA iframes remain under Dashboard / QA as escape hatches.
 
 ### Winter 2027 portal research (desk names / fan prep)
 
-Jump-early board lives in `server/data/portal/winter-2027-research.json`. **`fanShip` stays false.** Fan Portal Room is **FutureCast → Portal Room** (`/vault/futurecast#portal`). Recruiting stays the class board. Incoming names stay off until a verified transfer fills a roster hole.
+Jump-early board lives in `server/data/portal/winter-2027-research.json`. **`fanShip` stays false.** Fan Portal Room is **FutureCast → Portal Room** (`/vault/futurecast/portal`). Recruiting stays the class board. Incoming names stay off until a verified transfer fills a roster hole.
 
 - NCAA football window is **January 4–13, 2027** (10 days, first business day after Jan 1). No December football window. No spring football window.
 - Sumrall / Caldwell want **10–12 difference makers**, not 30 practice bodies.

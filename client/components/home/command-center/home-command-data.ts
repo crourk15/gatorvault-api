@@ -7,6 +7,7 @@ import type {
 } from '@/lib/vault-home-api';
 import { computeMomentumPct, heatmapSparkPct } from '@/lib/vault-home-api';
 import { SITE_ROUTES } from '@/lib/site-routes';
+import { PORTAL_ROOM_HREF } from '@/lib/vault-route-map';
 import type { HomeMetricCard } from './types';
 
 const DEFAULT_SPARK = [42, 48, 44, 52, 55, 58, 61];
@@ -89,7 +90,7 @@ export function buildHomeMetricCards(input: {
       value: portalStable ? 'Stable' : `${snap?.portalActive ?? 0} active`,
       meta: 'Watchlist',
       tone: portalStable ? 'neutral' : 'hot',
-      href: `${SITE_ROUTES.futurecast}#portal`,
+      href: PORTAL_ROOM_HREF,
       sparkline: DEFAULT_SPARK,
     },
     {

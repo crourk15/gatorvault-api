@@ -51,9 +51,16 @@ describe('FutureCast Portal Room layout', () => {
   it('Portal Room tab owns the FutureCast lab instead of sitting under Chase', () => {
     const desktop = read('client/components/futurecast/lab/FutureCastLabPageDesktop.tsx');
     const mobile = read('client/components/futurecast/mobile/FutureCastLabPageMobile.tsx');
+    const page = read('client/app/vault/futurecast/portal/page.tsx');
+    const hash = read('client/components/futurecast/lab/useFutureCastLabHash.ts');
+    const home = read('client/components/futurecast/FutureCastEliteHomepage.tsx');
     assert.match(desktop, /portalFocus/);
     assert.match(desktop, /fc-lab-cc-page--portal/);
     assert.match(mobile, /portalFocus/);
+    assert.match(page, /PortalList/);
+    assert.match(hash, /Always start empty/);
+    assert.match(home, /portalFocus/);
+    assert.match(home, /PortalList/);
   });
 
   it('recruiting panel tabs no longer include Portal', () => {

@@ -215,7 +215,7 @@ export const LANDING_FEATURES = [
     icon: '🔄',
     title: 'Portal Radar',
     desc: 'Every Gator portal addition tracked — On3-sourced intel and full player pages.',
-    href: '/vault/portal',
+    href: '/vault/futurecast/portal',
   },
   {
     icon: '🎬',
