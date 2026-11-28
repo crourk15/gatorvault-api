@@ -30,9 +30,12 @@ describe('portal commits on recruiting class cards', () => {
 
   it('redirects /vault/portal and recruiting ?tab=portal to FutureCast', () => {
     const routes = read('client/lib/vault-route-map.ts');
-    assert.ok(routes.includes("portal: '/vault/futurecast#portal'"));
+    assert.ok(routes.includes("portal: '/vault/futurecast/portal'"));
     const page = read('client/app/vault/portal/page.tsx');
-    assert.ok(page.includes('futureCastLabHref(FUTURECAST_LAB_ANCHORS.portal)'));
+    assert.ok(page.includes('PortalList'));
+    const fcPage = read('client/app/vault/futurecast/portal/page.tsx');
+    assert.ok(fcPage.includes('PortalList'));
+    assert.ok(fcPage.includes('vault-futurecast-portal-page'));
     const hub = read(
       'client/components/recruiting-hub/command-center/RecruitingHubCommandCenterClient.tsx'
     );

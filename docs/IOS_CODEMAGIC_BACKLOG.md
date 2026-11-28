@@ -278,6 +278,7 @@ Add a row when a change is **bundled client UI/JS** that iOS will not see until 
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
+| 2026-11-28 | Portal Room is a real FutureCast page (`/vault/futurecast/portal`) so first paint is the war room, not a #portal hash swap under 2028 discovery. **Live Netlify hydrates after deploy.** | Portal route + nav href in the binary. 1.0.33 still uses `#portal`; that hash now paints PortalList after mount. | this PR |
 | 2026-11-27 | Portal Room is a full war room: 5 GatorVault calls on every room (Must buy + Hold), Must add OT · S · QB, leftover Hole/Scan/Class steps gone. Window January 4–13, 2027 counted in ET. **Live `/api/recruiting/portal` hydrates after Render.** | Call cards, header, and portal CSS in the binary. | this PR |
 | 2026-11-27 | Portal Room GatorVault call sheets (5+ PFF/production names per hole, school/snaps/grade on the card). **Live `/api/recruiting/portal` hydrates after Render.** | Call-card row in the binary. | this PR |
 | 2026-11-27 | Portal Room GatorVault scan chips (On3/beat names that fill a hole, Buy-scored). **Live `/api/recruiting/portal` hydrates after Render.** | Scan chip row in the binary. | this PR |

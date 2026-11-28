@@ -37,15 +37,11 @@ export function FutureCastLabPageDesktop({ lab, PanelSkeleton }: Props): React.R
     return (
       <div className="rh-cc-page fc-lab-cc-page fc-lab-cc-page--portal" data-testid="fc-lab-page-desktop">
         <section id={FUTURECAST_LAB_ANCHORS.portal} className="rh-frame" data-testid="fc-portal-room">
-          {pending ? (
-            <PanelSkeleton minHeight={320} />
-          ) : (
-            <FutureCastPortalCrossView
-              portalPlayers={data.home.portalWatchlist ?? []}
-              masterBoard={data.masterBoard}
-              portalSeason={data.home.portalSeason}
-            />
-          )}
+          <FutureCastPortalCrossView
+            portalPlayers={data.home.portalWatchlist ?? []}
+            masterBoard={data.masterBoard}
+            portalSeason={data.home.portalSeason}
+          />
         </section>
       </div>
     );

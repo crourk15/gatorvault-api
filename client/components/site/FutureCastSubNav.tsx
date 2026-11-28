@@ -45,6 +45,9 @@ function linkIsActive(
   current: FutureCastSegment,
   hash: string
 ): boolean {
+  const onPortal =
+    Boolean(pathname?.includes('/futurecast/portal')) || hash === FUTURECAST_LAB_ANCHORS.portal;
+  if (onPortal) return link.id === 'portal';
   if (link.id === 'discovery' || link.id === 'big-board') {
     return Boolean(pathname?.includes('/futurecast/big-board'));
   }
@@ -55,7 +58,7 @@ function linkIsActive(
     return hash === FUTURECAST_LAB_ANCHORS.positions;
   }
   if (link.id === 'portal') {
-    return hash === FUTURECAST_LAB_ANCHORS.portal;
+    return false;
   }
   if (link.id === 'movement') {
     return hash === FUTURECAST_LAB_ANCHORS.movement || current === 'movement';

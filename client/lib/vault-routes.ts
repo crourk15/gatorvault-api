@@ -72,7 +72,7 @@ export function isVaultPath(pathname?: string): boolean {
 }
 
 export function vaultPortalBackHref(pathname: string): string {
-  return '/vault/futurecast#portal';
+  return '/vault/futurecast/portal';
 }
 
 export function vaultPortalBackLabel(pathname: string): string {

@@ -26,7 +26,7 @@ const BENEFITS = [
     icon: '📊',
     title: 'NIL + Portal Tracker',
     description: 'Full portal movement, NIL intel, and staff interest levels in one hub.',
-    href: '/vault/portal',
+    href: '/vault/futurecast/portal',
   },
 ] as const;
 

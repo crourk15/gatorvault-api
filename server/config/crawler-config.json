@@ -44,6 +44,7 @@
         "board": "/vault/futurecast/board",
         "movement": "/vault/futurecast/movement",
         "staff": "/vault/futurecast/staff",
+        "portal": "/vault/futurecast/portal",
         "playerProfile": "/vault/futurecast/player/[slug]"
       }
     },

@@ -53,7 +53,7 @@ export const RECRUITING_TAB_PATHS: Record<RecruitingHubTab, string> = {
   'targets-2028': '/vault/recruiting/2028/targets',
   intel: '/vault/recruiting/?tab=intel',
   scouting: '/vault/recruiting/?tab=scouting',
-  portal: '/vault/futurecast#portal',
+  portal: '/vault/futurecast/portal',
   rankings: '/vault/recruiting/?tab=rankings',
 };
 
@@ -134,8 +134,12 @@ export const FUTURECAST_LAB_ANCHORS = {
 
 export type FutureCastLabAnchor = (typeof FUTURECAST_LAB_ANCHORS)[keyof typeof FUTURECAST_LAB_ANCHORS];
 
-/** Deep-link helper: `/vault/futurecast#<anchor>` */
+/** Canonical Portal Room path — a real page so first paint is the war room, not a hash swap. */
+export const PORTAL_ROOM_HREF = '/vault/futurecast/portal';
+
+/** Deep-link helper: `/vault/futurecast#<anchor>` (Portal Room is its own page). */
 export function futureCastLabHref(anchor: FutureCastLabAnchor): string {
+  if (anchor === FUTURECAST_LAB_ANCHORS.portal) return PORTAL_ROOM_HREF;
   return `/vault/futurecast#${anchor}`;
 }
 
@@ -235,13 +239,10 @@ export const LEGACY_ROUTE_REDIRECTS: { from: string; to: string }[] = [
   { from: '/recruiting-hub.html', to: '/recruiting-hub' },
   { from: '/film-room.html', to: '/vault/film-room' },
   { from: '/latest-updates.html', to: '/vault/live' },
-  { from: '/portal.html', to: '/vault/futurecast#portal' },
+  { from: '/portal.html', to: '/vault/futurecast/portal' },
   { from: '/vault/tickets', to: '/vault/schedule' },
   { from: '/vault/tickets/', to: '/vault/schedule' },
   { from: '/vault/tickets/*', to: '/vault/schedule' },
-  { from: '/vault/portal', to: '/vault/futurecast#portal' },
-  { from: '/vault/portal/', to: '/vault/futurecast#portal' },
-  { from: '/vault/portal/*', to: '/vault/futurecast#portal' },
   { from: '/vault/scouting', to: '/vault/recruiting/?tab=scouting' },
   { from: '/vault/scouting/', to: '/vault/recruiting/?tab=scouting' },
   { from: '/vault/scouting/*', to: '/vault/recruiting/?tab=scouting' },
@@ -341,6 +342,7 @@ export const REQUIRED_VAULT_EXPORTS = [
   'vault/index.html',
   'vault/recruiting/index.html',
   'vault/futurecast/index.html',
+  'vault/futurecast/portal/index.html',
   'vault/futurecast/player/index.html',
   'vault/recruiting/player/index.html',
   'vault/team/index.html',

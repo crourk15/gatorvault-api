@@ -24,7 +24,7 @@ describe('recruiting Who\u2019s Moving tab query', () => {
     assert.equal(recruitingTabFromQuery('heat'), 'intel');
     assert.equal(recruitingTabFromQuery('heat-check'), 'intel');
     assert.equal(recruitingTabFromQuery('portal'), 'portal');
-    assert.match(recruitingTabPath('portal'), /futurecast#portal/);
+    assert.match(recruitingTabPath('portal'), /futurecast\/portal/);
     assert.equal(recruitingTabFromQuery(''), null);
     assert.equal(recruitingTabFromQuery(null), null);
   });
