@@ -192,6 +192,8 @@
 
   /* Native card shell — full width, 16px padding, 12px radius */
   .fc-lab-target-card,
+  .gv-rh-portal-room,
+  .gv-rh-portal-room__call,
   .fc-lab-signal-card,
   .fc-lab-battle-row,
   .rh-cc-move-row,
@@ -1159,6 +1161,17 @@
   /* FC lab anchors — no 100vw clip */
   .fc-lab-anchors__sections {
     max-width: calc(100% - 2 * var(--mobile-gutter)) !important;
+  }
+
+  .fc-lab-cc-page--portal,
+  .fc-portal-room,
+  .gv-rh-portal-prep,
+  .gv-rh-portal-room,
+  .gv-rh-portal-room__call,
+  .gv-rh-portal-room__call-meta {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
   }
 
   /* Module titles scroll with the page — sticky heads pin "Who commits next?"
