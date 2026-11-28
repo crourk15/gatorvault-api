@@ -311,7 +311,7 @@ function getFanPortalPrep(at = new Date()) {
     fanShip: false,
     status: 'prep',
     namesLandWhen:
-      'Call sheets on every room. PFF scan until they enter. Stamp when On3 or the beat verifies.',
+      'Call sheets on every room. Stamp when On3 or the beat verifies they entered.',
     season,
     window: {
       opens: research.window.opens,

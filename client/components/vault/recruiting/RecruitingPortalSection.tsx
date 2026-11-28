@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { fetchRecruitingPortalPayload } from '@/lib/recruiting-api';
-import type { RecruitingBoardPlayer } from '@/lib/recruiting-board-api';
 import { playerProfilePath } from '@/lib/player-routes';
 import {
   PORTAL_PREP_SEED,
@@ -26,7 +25,6 @@ function chipHref(chip: FanPortalPrepChip): string {
 
 function chipLabel(chip: FanPortalPrepChip): string {
   const bits = [chip.name];
-  if (chip.natlRank) bits.push(`#${chip.natlRank}`);
   if (chip.committedTo) bits.push(chip.committedTo);
   return bits.join(' · ');
 }
@@ -52,7 +50,6 @@ function CallCards({ rows }: { rows: FanPortalPrepChip[] }): React.ReactElement 
             chip.conference,
             size,
             chip.snaps != null ? `${chip.snaps} snaps` : null,
-            chip.pffGrade != null ? `PFF ${Number(chip.pffGrade).toFixed(1)}` : null,
             chip.yearsLeft != null ? `${chip.yearsLeft} yr left` : null,
           ].filter(Boolean);
           return (
@@ -61,11 +58,7 @@ function CallCards({ rows }: { rows: FanPortalPrepChip[] }): React.ReactElement 
                 <span className="gv-rh-portal-room__call-name">{chip.name}</span>
                 {chip.announcedPortal ? (
                   <span className="gv-rh-portal-room__call-stamp">Entering portal</span>
-                ) : (
-                  <span className="gv-rh-portal-room__call-stamp gv-rh-portal-room__call-stamp--scan">
-                    PFF scan
-                  </span>
-                )}
+                ) : null}
               </div>
               {meta.length ? <p className="gv-rh-portal-room__call-meta">{meta.join(' · ')}</p> : null}
             </li>
@@ -133,7 +126,6 @@ function RoomCard({ room }: { room: FanPortalPrepRoom }): React.ReactElement {
 /** FutureCast Portal Room — ranked holes with GatorVault calls on every room. */
 export function PortalList(): React.ReactElement {
   const [prep, setPrep] = useState<FanPortalPrep>(PORTAL_PREP_SEED);
-  const [incoming, setIncoming] = useState<RecruitingBoardPlayer[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -143,11 +135,9 @@ export function PortalList(): React.ReactElement {
         if (data.prep && Array.isArray(data.prep.rooms) && data.prep.rooms.length > 0) {
           setPrep(data.prep);
         }
-        setIncoming(Array.isArray(data.incoming) ? data.incoming : []);
       })
       .catch(() => {
-        if (cancelled) return;
-        setIncoming([]);
+        /* keep seed */
       });
     return () => {
       cancelled = true;
@@ -161,10 +151,6 @@ export function PortalList(): React.ReactElement {
   const windowOpen = prep.season?.active === true;
   const huntRooms = (prep.rooms || []).filter((row) => isHuntRoom(row.tier));
   const holdRooms = (prep.rooms || []).filter((row) => !isHuntRoom(row.tier));
-  const gapCount = (prep.rooms || []).reduce(
-    (n, room) => n + ((room.gapFillers || []).length) + ((room.scanTargets || []).length),
-    0
-  );
 
   return (
     <section className="gv-rh-portal-prep fc-portal-room" data-testid="portal-prep">
@@ -182,17 +168,8 @@ export function PortalList(): React.ReactElement {
             Must add {prep.mustAdd.length ? prep.mustAdd.join(' · ') : '—'}
           </span>
           <span role="listitem">{prep.thesis.addCount.replace(/ difference makers$/i, '') || '10–12'}</span>
-          <span role="listitem">
-            {gapCount ? `${gapCount} GatorVault call${gapCount === 1 ? '' : 's'}` : 'Board warming'}
-          </span>
         </div>
       </header>
-
-      <p className="fc-portal-room__note" data-testid="portal-incoming-empty">
-        {incoming.length
-          ? 'Verified portal names sit on Recruiting with a transfer stamp. These call sheets are the hunt.'
-          : 'PFF scan is not a commit. Entering-portal stamp is On3 or the beat.'}
-      </p>
 
       <div className="gv-rh-portal-prep__board">
         <h3 className="gv-rh-portal-prep__section-title">Must buy</h3>

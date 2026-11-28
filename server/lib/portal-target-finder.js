@@ -1,5 +1,5 @@
 /**
- * GatorVault portal targets from our systems — PFF scan board, On3 watch,
+ * GatorVault portal targets from our systems — scan board, On3 watch,
  * beat portal intel, recruiting-store portal rows — then hole-fit + Buy score.
  * Never invent PFF. Never mark them Florida commits.
  */
