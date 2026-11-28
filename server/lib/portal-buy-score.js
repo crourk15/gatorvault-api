@@ -2,10 +2,10 @@
  * Desk Portal Buy score — Year-1 SEC starter Florida can actually sign.
  * Not HS Chase. Not "who might enter." NFL Day 1–2 are gated in the finder.
  *
- * Production has two paths (do not stack):
- *   P4 starter snaps → year1Starter
- *   FCS / G5 high production + good PFF → nonPowerProduction
- * Missing PFF on a non-P4 body is not a buy.
+ * Production has two paths (do not stack). PFF is a G5/FCS quality gate, not the rank:
+ *   P4 starter snaps / starts / 500+ snaps → year1Starter
+ *   FCS / G5 high snaps AND PFF ≥ 75 → nonPowerProduction (same volume bands, not the grade)
+ * Missing PFF on a non-P4 body is not a buy. Elite PFF is a small tie-break, never the engine.
  * Frame fit is the hunt: length at OT, press at CB, two-gap mass at IDL, range body at S.
  */
 
@@ -65,6 +65,11 @@ function snapPct(player) {
   const raw = num(player?.snapPct ?? player?.snap_pct ?? player?.snapShare);
   if (raw == null) return null;
   return raw > 1 ? raw / 100 : raw;
+}
+
+function snapCount(player) {
+  const n = num(player?.snaps ?? player?.offenseSnaps ?? player?.defenseSnaps);
+  return n != null && n >= 0 ? n : null;
 }
 
 function heightInches(player) {
@@ -199,39 +204,65 @@ function hasHighProduction(player) {
   if (snap != null && snap >= 0.7) return true;
   const startCount = starts(player);
   if (startCount != null && startCount >= 8) return true;
+  const snaps = snapCount(player);
+  if (snaps != null && snaps >= 500) return true;
   return false;
 }
 
-function p4StarterPoints(player) {
+/** Starter volume from snaps/starts — not from PFF. */
+function volumeBand(player) {
   const snap = snapPct(player);
   const startCount = starts(player);
+  const snaps = snapCount(player);
   const depth = num(player?.depthRank ?? player?.depth);
   if (
     depth === 1 ||
     (startCount != null && startCount >= 8) ||
     (snap != null && snap >= 0.7) ||
+    (snaps != null && snaps >= 500) ||
     hasHighProduction(player)
   ) {
-    return 25;
+    return 'starter';
   }
-  if (depth === 2 || (startCount != null && startCount >= 4) || (snap != null && snap >= 0.4)) {
-    return 12;
+  if (
+    depth === 2 ||
+    (startCount != null && startCount >= 4) ||
+    (snap != null && snap >= 0.4) ||
+    (snaps != null && snaps >= 350)
+  ) {
+    return 'rotational';
   }
+  return 'none';
+}
+
+function p4StarterPoints(player) {
+  const band = volumeBand(player);
+  if (band === 'starter') return 25;
+  if (band === 'rotational') return 12;
   return 0;
 }
 
 /**
- * FCS / G5: high production AND a good PFF grade.
- * No PFF → 0. Good PFF without volume → 0.
+ * FCS / G5: high snaps AND PFF ≥ 75 (gate). Points are volume, not the grade.
+ * No PFF → 0. Elite PFF without volume → 0.
  */
 function nonPowerProductionPoints(player, tier) {
   if (!isNonPower(tier)) return 0;
   if (!hasHighProduction(player)) return 0;
   const grade = pffGrade(player);
+  if (grade == null || grade < 75) return 0;
+  const band = volumeBand(player);
+  if (band === 'starter') return 20;
+  if (band === 'rotational') return 10;
+  return 0;
+}
+
+/** Tiny tie-break. Never bigger than a rotational-snap gap. */
+function pffQualityPoints(player) {
+  const grade = pffGrade(player);
   if (grade == null) return 0;
-  if (grade >= 85) return 24;
-  if (grade >= 80) return 20;
-  if (grade >= 75) return 14;
+  if (grade >= 85) return 3;
+  if (grade >= 80) return 1;
   return 0;
 }
 
@@ -297,6 +328,7 @@ function computePortalBuyScore(player = {}, opts = {}) {
     schemeFit: schemeFitPoints(player),
     floridaProcess: floridaProcessPoints(player),
     frameFit: frameFitPoints(player, room),
+    pffQuality: pffQualityPoints(player),
     budgetTax: budgetTax(player, room),
     depthBody: depthBodyPenalty(productionPts, player, conf),
   };
@@ -308,7 +340,8 @@ function computePortalBuyScore(player = {}, opts = {}) {
         pts.yearsLeft +
         pts.schemeFit +
         pts.floridaProcess +
-        pts.frameFit -
+        pts.frameFit +
+        pts.pffQuality -
         pts.budgetTax -
         pts.depthBody) *
         10
@@ -333,4 +366,6 @@ module.exports = {
   nonPowerProductionPoints,
   frameFitPoints,
   heightInches,
+  snapCount,
+  volumeBand,
 };

@@ -38,9 +38,10 @@ test('FCS high production with a good PFF grade scores real buy points', () => {
   assert.equal(row.conferenceTier, 'fcs');
   assert.equal(row.productionPath, 'fcs-g5-pff');
   assert.equal(row.pts.year1Starter, 0);
-  assert.equal(row.pts.nonPowerProduction, 24);
+  assert.equal(row.pts.nonPowerProduction, 20);
+  assert.equal(row.pts.pffQuality, 3);
   assert.equal(row.pts.depthBody, 0);
-  assert.ok(row.buyScore >= 32 + 24);
+  assert.ok(row.buyScore >= 32 + 20);
 });
 
 test('G5 high production with PFF 80+ also gets the non-power lane', () => {
@@ -88,7 +89,7 @@ test('good PFF without high production does not get the FCS lane', () => {
   assert.equal(row.pts.nonPowerProduction, 0);
 });
 
-test('PFF 75–79 is good, not elite, and still scores', () => {
+test('PFF 75 is a G5 gate, not extra ranking points', () => {
   const row = computePortalBuyScore(
     {
       conferenceTier: 'fcs',
@@ -97,7 +98,38 @@ test('PFF 75–79 is good, not elite, and still scores', () => {
     },
     { roomTier: 'high', room: 'CB' }
   );
-  assert.equal(row.pts.nonPowerProduction, 14);
+  assert.equal(row.pts.nonPowerProduction, 20);
+  assert.equal(row.pts.pffQuality, 0);
+});
+
+test('raw P4 snap counts score as starter volume without a PFF grade', () => {
+  const row = computePortalBuyScore(
+    {
+      conference: 'Big Ten',
+      snaps: 641,
+      ht: '6\'6"',
+      wt: 320,
+    },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  assert.equal(row.productionPath, 'p4-starter');
+  assert.equal(row.pts.year1Starter, 25);
+  assert.equal(row.pts.pffQuality, 0);
+});
+
+test('P4 starter snaps outrank a G5 with elite PFF when years and frame match', () => {
+  const p4 = computePortalBuyScore(
+    { conference: 'ACC', snaps: 600, yearsLeft: 2, ht: '6\'6"', wt: 315 },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  const g5 = computePortalBuyScore(
+    { conference: 'MAC', snaps: 600, pffGrade: 91, yearsLeft: 2, ht: '6\'6"', wt: 315 },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  assert.equal(p4.pts.year1Starter, 25);
+  assert.equal(g5.pts.nonPowerProduction, 20);
+  assert.ok(g5.pts.pffQuality <= 3);
+  assert.ok(p4.buyScore > g5.buyScore, `P4 ${p4.buyScore} should beat G5 PFF dump ${g5.buyScore}`);
 });
 
 test('FCS elite PFF can sit next to a P4 starter in the same hole', () => {
