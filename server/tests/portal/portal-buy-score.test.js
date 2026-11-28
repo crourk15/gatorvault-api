@@ -39,9 +39,9 @@ test('FCS high production with a good PFF grade scores real buy points', () => {
   assert.equal(row.productionPath, 'fcs-g5-pff');
   assert.equal(row.pts.year1Starter, 0);
   assert.equal(row.pts.nonPowerProduction, 20);
-  assert.equal(row.pts.pffQuality, 3);
+  assert.equal(row.pts.pffQuality, 9);
   assert.equal(row.pts.depthBody, 0);
-  assert.ok(row.buyScore >= 32 + 20);
+  assert.ok(row.buyScore >= 32 + 20 + 9);
 });
 
 test('G5 high production with PFF 80+ also gets the non-power lane', () => {
@@ -89,7 +89,7 @@ test('good PFF without high production does not get the FCS lane', () => {
   assert.equal(row.pts.nonPowerProduction, 0);
 });
 
-test('PFF 75 is a G5 gate, not extra ranking points', () => {
+test('PFF 75+ on production scores quality points, not just a gate', () => {
   const row = computePortalBuyScore(
     {
       conferenceTier: 'fcs',
@@ -99,7 +99,35 @@ test('PFF 75 is a G5 gate, not extra ranking points', () => {
     { roomTier: 'high', room: 'CB' }
   );
   assert.equal(row.pts.nonPowerProduction, 20);
+  assert.equal(row.pts.pffQuality, 3);
+});
+
+test('PFF without production still scores zero', () => {
+  const row = computePortalBuyScore(
+    {
+      conferenceTier: 'fcs',
+      snapPct: 0.2,
+      pffGrade: 92,
+    },
+    { roomTier: 'must-add', room: 'S' }
+  );
+  assert.equal(row.pts.nonPowerProduction, 0);
   assert.equal(row.pts.pffQuality, 0);
+});
+
+test('same snaps, better PFF outranks — production and grade both move the board', () => {
+  const high = computePortalBuyScore(
+    { conference: 'MAC', snaps: 700, pffGrade: 91, yearsLeft: 2, ht: '6\'6"', wt: 315 },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  const mid = computePortalBuyScore(
+    { conference: 'MAC', snaps: 700, pffGrade: 76, yearsLeft: 2, ht: '6\'6"', wt: 315 },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  assert.equal(high.pts.nonPowerProduction, mid.pts.nonPowerProduction);
+  assert.equal(high.pts.pffQuality, 12);
+  assert.equal(mid.pts.pffQuality, 3);
+  assert.ok(high.buyScore > mid.buyScore);
 });
 
 test('raw P4 snap counts score as starter volume without a PFF grade', () => {
@@ -117,19 +145,19 @@ test('raw P4 snap counts score as starter volume without a PFF grade', () => {
   assert.equal(row.pts.pffQuality, 0);
 });
 
-test('P4 starter snaps outrank a G5 with elite PFF when years and frame match', () => {
+test('when PFF matches, P4 starter volume still outranks G5 volume', () => {
   const p4 = computePortalBuyScore(
-    { conference: 'ACC', snaps: 600, yearsLeft: 2, ht: '6\'6"', wt: 315 },
+    { conference: 'ACC', snaps: 600, pffGrade: 82, yearsLeft: 2, ht: '6\'6"', wt: 315 },
     { roomTier: 'must-add', room: 'OT' }
   );
   const g5 = computePortalBuyScore(
-    { conference: 'MAC', snaps: 600, pffGrade: 91, yearsLeft: 2, ht: '6\'6"', wt: 315 },
+    { conference: 'MAC', snaps: 600, pffGrade: 82, yearsLeft: 2, ht: '6\'6"', wt: 315 },
     { roomTier: 'must-add', room: 'OT' }
   );
   assert.equal(p4.pts.year1Starter, 25);
   assert.equal(g5.pts.nonPowerProduction, 20);
-  assert.ok(g5.pts.pffQuality <= 3);
-  assert.ok(p4.buyScore > g5.buyScore, `P4 ${p4.buyScore} should beat G5 PFF dump ${g5.buyScore}`);
+  assert.equal(p4.pts.pffQuality, g5.pts.pffQuality);
+  assert.ok(p4.buyScore > g5.buyScore, `P4 ${p4.buyScore} should beat same-grade G5 ${g5.buyScore}`);
 });
 
 test('FCS elite PFF can sit next to a P4 starter in the same hole', () => {
@@ -141,9 +169,8 @@ test('FCS elite PFF can sit next to a P4 starter in the same hole', () => {
     { conferenceTier: 'fcs', starts: 12, pffGrade: 87, yearsLeft: 2 },
     { roomTier: 'must-add', room: 'OT' }
   );
-  const gap = p4.buyScore - fcs.buyScore;
-  assert.ok(gap >= 0, 'P4 starter keeps a slight edge');
-  assert.ok(gap <= 4, `FCS + PFF should be close, gap was ${gap}`);
+  const gap = Math.abs(p4.buyScore - fcs.buyScore);
+  assert.ok(gap <= 10, `production + PFF should sit in the same buy band, gap was ${gap}`);
 });
 
 test('must-add OT still beats a hold-room FCS star', () => {

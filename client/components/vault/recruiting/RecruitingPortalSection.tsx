@@ -50,6 +50,7 @@ function CallCards({ rows }: { rows: FanPortalPrepChip[] }): React.ReactElement 
             chip.conference,
             size,
             chip.snaps != null ? `${chip.snaps} snaps` : null,
+            chip.pffGrade != null ? `PFF ${Number(chip.pffGrade).toFixed(1)}` : null,
             chip.yearsLeft != null ? `${chip.yearsLeft} yr left` : null,
           ].filter(Boolean);
           return (
