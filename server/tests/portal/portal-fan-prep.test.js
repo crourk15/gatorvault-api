@@ -69,6 +69,13 @@ test('portal-prep first-paint seed matches live fan rooms', async () => {
     prep.rooms.map((row) => row.room)
   );
   assert.equal(seed.prep.window.opens, '2027-01-04');
+  for (const room of seed.prep.rooms) {
+    assert.equal(
+      (room.scanTargets || []).length,
+      0,
+      `${room.room} first-paint must not bake moving call names`
+    );
+  }
 });
 
 test('live portal rooms show HS signed context, not remaining HS targets', async () => {

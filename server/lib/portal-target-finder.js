@@ -8,6 +8,7 @@ const path = require('path');
 const { slugify } = require('./slug');
 const { computePortalBuyScore } = require('./portal-buy-score');
 const { portalRoomForPos, isUfPortalCommit, isFloridaSchoolName } = require('./portal-fan-prep');
+const { isLockedStay } = require('./portal-school-stay');
 
 const ROOM_CAP = {
   'must-add': 5,
@@ -74,6 +75,7 @@ function isPortalTargetCandidate(row, room) {
   if (String(row.category || '').toLowerCase() === 'recruit') return false;
   if (String(row.status || '').toLowerCase() === 'portal_out') return false;
   if (isNflBound(row)) return false;
+  if (isLockedStay(row)) return false;
   if (isUfPortalCommit(row)) return false;
   const from = fromSchoolOf(row);
   if (!from || isFloridaSchoolNameSafe(from)) return false;
