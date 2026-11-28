@@ -1160,7 +1160,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--th-accent, #fa4616);
+  color: var(--gv-orange, #fa4616);
 }
 
 .fc-portal-room__title {
@@ -1222,7 +1222,7 @@
   line-height: 1.45;
   color: rgba(226, 232, 240, 0.88);
   background: transparent;
-  border-left: 3px solid var(--th-accent, #fa4616);
+  border-left: 3px solid var(--gv-orange, #fa4616);
   border-radius: 0;
 }
 
@@ -1273,20 +1273,20 @@
   gap: 0.65rem 0.85rem;
   margin: 0;
   padding: 0.85rem 0.95rem 0.95rem;
-  background: rgba(8, 18, 36, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-left: 3px solid rgba(148, 163, 184, 0.55);
-  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(0, 33, 165, 0.18), rgba(0, 26, 51, 0.55));
+  border: 1px solid rgba(0, 33, 165, 0.28);
+  border-left: 4px solid var(--gv-blue, #0021a5);
+  border-radius: 14px;
   box-shadow: none;
 }
 
 .gv-rh-portal-room--must-add {
-  border-left-color: var(--th-accent, #fa4616);
-  background: rgba(250, 70, 22, 0.08);
+  border-left-color: var(--gv-orange, #fa4616);
+  background: linear-gradient(120deg, rgba(250, 70, 22, 0.14), rgba(0, 26, 51, 0.55));
 }
 
 .gv-rh-portal-room--high {
-  border-left-color: #93c5fd;
+  border-left-color: var(--gv-blue, #0021a5);
 }
 
 .gv-rh-portal-room--conditional,
@@ -1300,7 +1300,7 @@
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--th-accent, #fa4616);
+  color: var(--gv-orange, #fa4616);
   padding-top: 0.1rem;
 }
 
@@ -1338,8 +1338,8 @@
 }
 
 .gv-rh-portal-room--must-add .gv-rh-portal-room__tier {
-  background: rgba(250, 70, 22, 0.18);
-  color: #ffd4c4;
+  background: var(--gv-orange, #fa4616);
+  color: #fff;
 }
 
 .gv-rh-portal-room__dek,
@@ -1394,13 +1394,13 @@
 
 .gv-rh-portal-room__chips--recruiting .gv-rh-portal-room__signed li,
 .gv-rh-portal-room__chips--gap .gv-rh-portal-room__signed li {
-  background: rgba(250, 70, 22, 0.16);
-  color: #ffd4c4;
+  background: rgba(250, 70, 22, 0.18);
+  color: #fff;
 }
 
 .gv-rh-portal-room__chips--scan .gv-rh-portal-room__signed li {
-  background: rgba(250, 204, 21, 0.14);
-  color: #fde68a;
+  background: rgba(0, 33, 165, 0.28);
+  color: #fff;
 }
 
 .gv-rh-portal-room__calls {
@@ -1413,9 +1413,10 @@
 }
 
 .gv-rh-portal-room__call {
-  border: 1px solid rgba(250, 204, 21, 0.22);
-  background: rgba(250, 204, 21, 0.06);
-  border-radius: 10px;
+  border: 1px solid rgba(0, 33, 165, 0.22);
+  border-left: 3px solid var(--gv-orange, #fa4616);
+  background: rgba(0, 26, 51, 0.35);
+  border-radius: 12px;
   padding: 0.55rem 0.7rem;
 }
 
@@ -1430,7 +1431,7 @@
   font-size: 0.92rem;
   font-weight: 800;
   letter-spacing: 0.01em;
-  color: #fde68a;
+  color: #fff;
 }
 
 .gv-rh-portal-room__call-stamp {
@@ -1441,13 +1442,8 @@
   text-transform: uppercase;
   padding: 0.14rem 0.42rem;
   border-radius: 999px;
-  background: rgba(250, 70, 22, 0.22);
-  color: #ffd4c4;
-}
-
-.gv-rh-portal-room__call-stamp--scan {
-  background: rgba(250, 204, 21, 0.16);
-  color: #fde68a;
+  background: var(--gv-orange, #fa4616);
+  color: #fff;
 }
 
 .gv-rh-portal-room__call-meta {

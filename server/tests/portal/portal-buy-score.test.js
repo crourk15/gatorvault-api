@@ -192,6 +192,36 @@ test('conferenceTier maps Notre Dame to P4 and CAA-style FCS flags', () => {
   assert.equal(conferenceTier({ conference: 'MAC' }), 'g5');
 });
 
+test('Wake Forest AP #8 stay tax knocks a looking-good QB behind a real buy', () => {
+  const wake = computePortalBuyScore(
+    {
+      conference: 'ACC',
+      fromSchool: 'Wake Forest',
+      snaps: 616,
+      pffGrade: 92,
+      yearsLeft: 2,
+      ht: '6\'0"',
+      wt: 220,
+    },
+    { roomTier: 'must-add', room: 'QB' }
+  );
+  const nw = computePortalBuyScore(
+    {
+      conference: 'Big Ten',
+      fromSchool: 'Northwestern',
+      snaps: 512,
+      pffGrade: 87,
+      yearsLeft: 2,
+      ht: '6\'4"',
+      wt: 220,
+    },
+    { roomTier: 'must-add', room: 'QB' }
+  );
+  assert.equal(wake.pts.stayTax, 24);
+  assert.equal(nw.pts.stayTax, 0);
+  assert.ok(nw.buyScore > wake.buyScore, `NW ${nw.buyScore} should beat Wake stay ${wake.buyScore}`);
+});
+
 test('hunt frame scores length at OT and two-gap mass at IDL', () => {
   assert.equal(frameFitPoints({ ht: '6\'6"', wt: 320 }, 'OT'), 8);
   assert.equal(frameFitPoints({ ht: '6\'5"', wt: 288 }, 'OT'), 4);

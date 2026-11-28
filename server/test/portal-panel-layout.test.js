@@ -51,6 +51,15 @@ describe('FutureCast Portal Room layout', () => {
     assert.doesNotMatch(src, /portal-class-list/);
   });
 
+  it('Portal Room uses FutureCast orange/navy, not a gold scan dump', () => {
+    const css = read('client/lib/vault-recruiting-hub.css');
+    assert.match(css, /--gv-orange/);
+    assert.match(css, /--gv-blue/);
+    assert.doesNotMatch(css, /#fde68a/);
+    assert.doesNotMatch(css, /250, 204, 21/);
+    assert.doesNotMatch(css, /#93c5fd/);
+  });
+
   it('Portal Room tab owns the FutureCast lab instead of sitting under Chase', () => {
     const desktop = read('client/components/futurecast/lab/FutureCastLabPageDesktop.tsx');
     const mobile = read('client/components/futurecast/mobile/FutureCastLabPageMobile.tsx');

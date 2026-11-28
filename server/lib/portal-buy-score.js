@@ -7,8 +7,11 @@
  *   FCS / G5 high snaps AND PFF ≥ 75 → nonPowerProduction (volume)
  *   Then PFF grade adds quality on that production. No snaps → no PFF points.
  * Missing PFF on a non-P4 body is not a buy. Elite PFF without snaps is not a buy.
+ * Stay tax: AP top-25 looking-good schools. Top 10 unannounced are gated in the finder.
  * Frame fit is the hunt: length at OT, press at CB, two-gap mass at IDL, range body at S.
  */
+
+const { stayTax } = require('./portal-school-stay');
 
 const ROOM_WEIGHT = {
   'must-add': 32,
@@ -338,6 +341,7 @@ function computePortalBuyScore(player = {}, opts = {}) {
     frameFit: frameFitPoints(player, room),
     pffQuality: pffQualityPoints(player, productionPts),
     budgetTax: budgetTax(player, room),
+    stayTax: stayTax(player),
     depthBody: depthBodyPenalty(productionPts, player, conf),
   };
 
@@ -351,6 +355,7 @@ function computePortalBuyScore(player = {}, opts = {}) {
         pts.frameFit +
         pts.pffQuality -
         pts.budgetTax -
+        pts.stayTax -
         pts.depthBody) *
         10
     ) / 10;
