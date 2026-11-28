@@ -1141,10 +1141,15 @@
   letter-spacing: 0.02em;
 }
 
-.gv-rh-portal-prep {
+.gv-rh-portal-prep,
+.fc-portal-room {
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .fc-portal-room__head {
@@ -1152,6 +1157,8 @@
   flex-direction: column;
   gap: 0.45rem;
   padding: 0.15rem 0 0.35rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .fc-portal-room__kicker {
@@ -1172,14 +1179,15 @@
   line-height: 1.05;
   text-transform: uppercase;
   color: #fff;
+  overflow-wrap: anywhere;
 }
 
 .fc-portal-room__dek {
   margin: 0;
-  max-width: 40rem;
+  max-width: min(40rem, 100%);
   font-size: 0.98rem;
   line-height: 1.5;
-  color: #cbd5e1;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .fc-portal-room__pills {
@@ -1187,6 +1195,7 @@
   flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0.35rem 0 0;
+  max-width: 100%;
 }
 
 .fc-portal-room__pills span {
@@ -1196,20 +1205,34 @@
   text-transform: uppercase;
   padding: 0.28rem 0.6rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #e2e8f0;
+  background: rgba(250, 70, 22, 0.16);
+  border: 1px solid rgba(250, 70, 22, 0.35);
+  color: #fff;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .fc-portal-room__note {
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: #94a3b8;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .fc-lab-cc-page--portal {
   padding-top: 0.35rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.fc-lab-cc-page--portal > .rh-frame,
+.fc-lab-cc-page--portal [data-testid='fc-portal-room'] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 
@@ -1234,6 +1257,13 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #fff;
+}
+
+.gv-rh-portal-prep__board,
+.gv-rh-portal-prep__rooms,
+.gv-rh-portal-room__main {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .gv-rh-portal-prep__empty {
@@ -1269,20 +1299,26 @@
 
 .gv-rh-portal-room {
   display: grid;
-  grid-template-columns: 2.6rem minmax(0, 1fr);
-  gap: 0.65rem 0.85rem;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px 12px;
   margin: 0;
-  padding: 0.85rem 0.95rem 0.95rem;
-  background: linear-gradient(120deg, rgba(0, 33, 165, 0.18), rgba(0, 26, 51, 0.55));
-  border: 1px solid rgba(0, 33, 165, 0.28);
+  padding: 14px 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--fc-ink, #001a33);
+  border: 1px solid rgba(0, 33, 165, 0.12);
   border-left: 4px solid var(--gv-blue, #0021a5);
   border-radius: 14px;
-  box-shadow: none;
+  background: linear-gradient(120deg, rgba(0, 33, 165, 0.04), #fff 42%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .gv-rh-portal-room--must-add {
   border-left-color: var(--gv-orange, #fa4616);
-  background: linear-gradient(120deg, rgba(250, 70, 22, 0.14), rgba(0, 26, 51, 0.55));
+  background: linear-gradient(120deg, rgba(250, 70, 22, 0.1), #fff 46%);
+  box-shadow: 0 8px 22px rgba(250, 70, 22, 0.08);
 }
 
 .gv-rh-portal-room--high {
@@ -1291,17 +1327,21 @@
 
 .gv-rh-portal-room--conditional,
 .gv-rh-portal-room--watch,
-.gv-rh-portal-room--stable {
-  border-left-color: rgba(148, 163, 184, 0.45);
+.gv-rh-portal-room--stable,
+.gv-rh-portal-room--hold {
+  border-left-color: var(--gv-blue, #0021a5);
 }
 
 .gv-rh-portal-room__rank {
-  font-family: var(--font-display, Oswald, sans-serif);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  color: #94a3b8;
+  padding-top: 2px;
+}
+
+.gv-rh-portal-room--must-add .gv-rh-portal-room__rank {
   color: var(--gv-orange, #fa4616);
-  padding-top: 0.1rem;
 }
 
 .gv-rh-portal-room__main {
@@ -1313,28 +1353,31 @@
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .gv-rh-portal-room__pos {
   margin: 0;
-  font-family: var(--font-display, Oswald, sans-serif);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #fff;
+  font-family: var(--font-body, inherit);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fc-ink, #001a33);
+  line-height: 1.2;
 }
 
 .gv-rh-portal-room__tier {
   margin-left: auto;
-  font-size: 0.625rem;
+  flex-shrink: 0;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  padding: 0.18rem 0.5rem;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+  background: rgba(0, 33, 165, 0.1);
+  color: var(--gv-blue, #0021a5);
 }
 
 .gv-rh-portal-room--must-add .gv-rh-portal-room__tier {
@@ -1347,11 +1390,12 @@
   margin: 0.4rem 0 0;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: #cbd5e1;
+  color: var(--fc-ink-body, #334155);
+  overflow-wrap: anywhere;
 }
 
 .gv-rh-portal-room__dek {
-  color: #94a3b8;
+  color: var(--fc-ink-muted, #5b6b7c);
   font-size: 0.8125rem;
 }
 
@@ -1370,11 +1414,11 @@
 
 .gv-rh-portal-room__chip-label {
   margin: 0 0 0.3rem;
-  font-size: 0.625rem;
+  font-size: 0.66rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .gv-rh-portal-room__signed li {
@@ -1383,8 +1427,10 @@
   letter-spacing: 0.02em;
   padding: 0.18rem 0.5rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+  background: rgba(0, 33, 165, 0.1);
+  color: var(--gv-blue, #0021a5);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .gv-rh-portal-room__signed a {
@@ -1394,13 +1440,13 @@
 
 .gv-rh-portal-room__chips--recruiting .gv-rh-portal-room__signed li,
 .gv-rh-portal-room__chips--gap .gv-rh-portal-room__signed li {
-  background: rgba(250, 70, 22, 0.18);
-  color: #fff;
+  background: rgba(250, 70, 22, 0.12);
+  color: var(--gv-orange, #fa4616);
 }
 
 .gv-rh-portal-room__chips--scan .gv-rh-portal-room__signed li {
-  background: rgba(0, 33, 165, 0.28);
-  color: #fff;
+  background: rgba(0, 33, 165, 0.1);
+  color: var(--gv-blue, #0021a5);
 }
 
 .gv-rh-portal-room__calls {
@@ -1413,11 +1459,15 @@
 }
 
 .gv-rh-portal-room__call {
-  border: 1px solid rgba(0, 33, 165, 0.22);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 33, 165, 0.12);
   border-left: 3px solid var(--gv-orange, #fa4616);
-  background: rgba(0, 26, 51, 0.35);
+  background: linear-gradient(120deg, rgba(0, 33, 165, 0.04), #fff 42%);
   border-radius: 12px;
-  padding: 0.55rem 0.7rem;
+  padding: 10px 12px;
 }
 
 .gv-rh-portal-room__call-head {
@@ -1425,13 +1475,16 @@
   align-items: center;
   gap: 0.45rem;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .gv-rh-portal-room__call-name {
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 800;
-  letter-spacing: 0.01em;
-  color: #fff;
+  letter-spacing: 0;
+  color: var(--fc-ink, #001a33);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .gv-rh-portal-room__call-stamp {
@@ -1448,23 +1501,25 @@
 
 .gv-rh-portal-room__call-meta {
   margin: 0.28rem 0 0;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   line-height: 1.4;
-  color: #e2e8f0;
+  color: var(--fc-ink-muted, #5b6b7c);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .gv-rh-portal-room__call-note {
   margin: 0.22rem 0 0;
   font-size: 0.72rem;
   line-height: 1.4;
-  color: #94a3b8;
+  color: var(--fc-ink-muted, #5b6b7c);
 }
 
 .gv-rh-portal-room__empty-gap {
   margin: 0.45rem 0 0;
   font-size: 0.75rem;
   line-height: 1.4;
-  color: #94a3b8;
+  color: var(--fc-ink-muted, #5b6b7c);
 }
 
 .gv-rh-portal-prep__class {
@@ -1506,6 +1561,37 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .fc-lab-cc-page--portal,
+  .fc-portal-room,
+  .gv-rh-portal-prep,
+  .gv-rh-portal-room,
+  .gv-rh-portal-room__call {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .gv-rh-portal-room {
+    grid-template-columns: 28px minmax(0, 1fr);
+    padding: 14px 14px 16px;
+    gap: 8px 10px;
+  }
+
+  .fc-portal-room__title {
+    font-size: 1.7rem;
+  }
+
+  .gv-rh-portal-room__head {
+    gap: 0.35rem;
+  }
+
+  .gv-rh-portal-room__tier {
+    margin-left: 0;
+  }
 }
 
 /* ── Rankings table ── */

@@ -278,6 +278,7 @@ Add a row when a change is **bundled client UI/JS** that iOS will not see until 
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
+| 2026-11-28 | Portal Room uses FutureCast chase-card surfaces (white + navy ink + orange rail). Width clipped so it does not bleed past the vault column on web or iOS. **Live Netlify hydrates after deploy.** | Card + overflow CSS in the binary. | this PR |
 | 2026-11-28 | Portal Room uses FutureCast orange/navy. Call names hydrate live — not baked. AP top-10 stay-put (Wake #8) off the hunt. **Live `/api/recruiting/portal` hydrates after Render.** | Color tokens in the binary. | this PR |
 | 2026-11-28 | Portal Buy stacks production (snaps) **plus** PFF quality on hole / frame / years. Call cards show snaps and PFF. No “PFF scan” stamp. **Live `/api/recruiting/portal` hydrates rank after Render.** | Grade on the call-card line is in the binary. | this PR |
 | 2026-11-28 | Portal Room drops PFF-scan stamps, On3 ranks on HS chips, and the desk note. Call cards show school / snaps / years. Buy rank is snaps + frame + years; PFF is a G5 gate. **Live `/api/recruiting/portal` hydrates names after Render.** | Stamp/pill/copy in the binary. | this PR |

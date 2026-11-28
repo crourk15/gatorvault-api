@@ -60,6 +60,17 @@ describe('FutureCast Portal Room layout', () => {
     assert.doesNotMatch(css, /#93c5fd/);
   });
 
+  it('Portal Room cards match FutureCast chase cards and do not bleed', () => {
+    const css = read('client/lib/vault-recruiting-hub.css');
+    const mobile = read('client/lib/mobile-native-framework.css');
+    assert.match(css, /--fc-ink, #001a33/);
+    assert.match(css, /linear-gradient\(120deg, rgba\(0, 33, 165, 0\.04\), #fff 42%\)/);
+    assert.match(css, /overflow-wrap: anywhere/);
+    assert.match(css, /minmax\(0, 1fr\)/);
+    assert.match(mobile, /\.gv-rh-portal-room,/);
+    assert.match(mobile, /\.gv-rh-portal-room__call,/);
+  });
+
   it('Portal Room tab owns the FutureCast lab instead of sitting under Chase', () => {
     const desktop = read('client/components/futurecast/lab/FutureCastLabPageDesktop.tsx');
     const mobile = read('client/components/futurecast/mobile/FutureCastLabPageMobile.tsx');
