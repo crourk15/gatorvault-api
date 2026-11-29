@@ -6,9 +6,10 @@ import { playerProfilePath } from '@/lib/player-routes';
 import {
   PORTAL_PREP_SEED,
   daysUntilPortalOpen,
-  overlayPortalScanLastGood,
+  fallbackPortalPrep,
+  namelessPortalPrep,
   portalChip,
-  prepHasScanTargets,
+  writePortalLastLive,
   type FanPortalPrep,
   type FanPortalPrepChip,
   type FanPortalPrepRoom,
@@ -128,7 +129,7 @@ function RoomCard({ room }: { room: FanPortalPrepRoom }): React.ReactElement {
 
 /** FutureCast Portal Room — ranked holes with GatorVault calls on every room. */
 export function PortalList(): React.ReactElement {
-  const [prep, setPrep] = useState<FanPortalPrep>(() => overlayPortalScanLastGood(PORTAL_PREP_SEED));
+  const [prep, setPrep] = useState<FanPortalPrep>(() => namelessPortalPrep(PORTAL_PREP_SEED));
 
   useEffect(() => {
     let cancelled = false;
@@ -136,11 +137,15 @@ export function PortalList(): React.ReactElement {
       .then((data) => {
         if (cancelled) return;
         if (data.prep && Array.isArray(data.prep.rooms) && data.prep.rooms.length > 0) {
-          setPrep(prepHasScanTargets(data.prep) ? data.prep : overlayPortalScanLastGood(data.prep));
+          writePortalLastLive(data.prep);
+          setPrep(data.prep);
+          return;
         }
+        setPrep(fallbackPortalPrep());
       })
       .catch(() => {
-        /* keep last-good overlay */
+        if (cancelled) return;
+        setPrep(fallbackPortalPrep());
       });
     return () => {
       cancelled = true;
