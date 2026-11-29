@@ -75,9 +75,6 @@ type ScanLastGoodFile = {
 
 export const PORTAL_SCAN_LAST_GOOD = lastGoodJson as ScanLastGoodFile;
 
-/** Last successful live Portal Room payload. Used only when `/api/recruiting/portal` fails. */
-export const PORTAL_LAST_LIVE_KEY = 'gv-portal-prep-last-live';
-
 export function prepHasScanTargets(prep: FanPortalPrep | null | undefined): boolean {
   return Boolean(prep?.rooms?.some((room) => (room.scanTargets || []).length > 0));
 }
@@ -101,30 +98,7 @@ export function namelessPortalPrep(prep: FanPortalPrep): FanPortalPrep {
   };
 }
 
-export function readPortalLastLive(): FanPortalPrep | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    const raw = window.localStorage.getItem(PORTAL_LAST_LIVE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as FanPortalPrep;
-    if (!parsed?.rooms?.length || !parsed.window?.opens) return null;
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-export function writePortalLastLive(prep: FanPortalPrep): void {
-  if (typeof window === 'undefined') return;
-  if (!prep?.rooms?.length) return;
-  try {
-    window.localStorage.setItem(PORTAL_LAST_LIVE_KEY, JSON.stringify(prep));
-  } catch {
-    /* private mode / quota */
-  }
-}
-
-/** Last-good GatorVault calls when Render is down. Never first-paint these names. */
+/** Kept for tests. The Portal Room page never paints these names. */
 export function overlayPortalScanLastGood(
   prep: FanPortalPrep,
   lastGood: ScanLastGoodFile = PORTAL_SCAN_LAST_GOOD
@@ -139,11 +113,6 @@ export function overlayPortalScanLastGood(
       return { ...room, scanTargets: fallback };
     }),
   };
-}
-
-/** 502 / empty live only. Last session live first, then the baked call sheets. */
-export function fallbackPortalPrep(seed: FanPortalPrep = PORTAL_PREP_SEED): FanPortalPrep {
-  return readPortalLastLive() || overlayPortalScanLastGood(seed);
 }
 
 export function daysUntilPortalOpen(opens: string, at: Date = new Date()): number {

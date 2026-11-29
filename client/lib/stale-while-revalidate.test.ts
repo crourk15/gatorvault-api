@@ -23,4 +23,8 @@ describe('shouldSkipSwrCache', () => {
     assert.equal(shouldSkipSwrCache('/api/gnl/feed?limit=40'), true);
     assert.equal(shouldSkipSwrCache('/api/recruiting/intel/beat?limit=8'), true);
   });
+
+  it('skips Portal Room so a last-good top five cannot keep a player who already entered', () => {
+    assert.equal(shouldSkipSwrCache('/api/recruiting/portal'), true);
+  });
 });

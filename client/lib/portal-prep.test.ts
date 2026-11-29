@@ -22,7 +22,7 @@ test('first-paint seed has rooms but no player names', () => {
   assert.equal(prepHasScanTargets(nameless), false);
 });
 
-test('baked last-good names stay off first paint and only overlay on 502', () => {
+test('baked last-good names never appear on the nameless first paint', () => {
   const hofer = (PORTAL_SCAN_LAST_GOOD.rooms?.OT || []).some((row) => row.name === 'Matt Hofer');
   assert.equal(hofer, true);
   const firstPaint = namelessPortalPrep(PORTAL_PREP_SEED);
@@ -34,9 +34,9 @@ test('baked last-good names stay off first paint and only overlay on 502', () =>
   assert.equal(names.includes('Matt Hofer'), false);
   assert.equal(names.includes('Elijah Hutcheson'), false);
 
-  const fallback = overlayPortalScanLastGood(PORTAL_PREP_SEED);
-  assert.equal(prepHasScanTargets(fallback), true);
-  const ot = (fallback.rooms.find((room) => room.room === 'OT')?.scanTargets || []).map((row) =>
+  const leftover = overlayPortalScanLastGood(PORTAL_PREP_SEED);
+  assert.equal(prepHasScanTargets(leftover), true);
+  const ot = (leftover.rooms.find((room) => room.room === 'OT')?.scanTargets || []).map((row) =>
     typeof row === 'string' ? row : row.name
   );
   assert.equal(ot.includes('Matt Hofer'), true);

@@ -6,14 +6,15 @@ import { playerProfilePath } from '@/lib/player-routes';
 import {
   PORTAL_PREP_SEED,
   daysUntilPortalOpen,
-  fallbackPortalPrep,
   namelessPortalPrep,
   portalChip,
-  writePortalLastLive,
   type FanPortalPrep,
   type FanPortalPrepChip,
   type FanPortalPrepRoom,
 } from '@/lib/portal-prep';
+
+/** Same cadence as Gator Nation Live — names follow the live API, not a baked top five. */
+const PORTAL_ROOM_REFRESH_MS = 20_000;
 
 function chipHref(chip: FanPortalPrepChip): string {
   const portal = chip.status === 'gap' || chip.status === 'scan';
@@ -133,22 +134,34 @@ export function PortalList(): React.ReactElement {
 
   useEffect(() => {
     let cancelled = false;
-    void fetchRecruitingPortalPayload()
-      .then((data) => {
-        if (cancelled) return;
-        if (data.prep && Array.isArray(data.prep.rooms) && data.prep.rooms.length > 0) {
-          writePortalLastLive(data.prep);
-          setPrep(data.prep);
-          return;
-        }
-        setPrep(fallbackPortalPrep());
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setPrep(fallbackPortalPrep());
-      });
+
+    function applyLive(data: { prep?: FanPortalPrep | null }): void {
+      if (cancelled) return;
+      if (data.prep && Array.isArray(data.prep.rooms) && data.prep.rooms.length > 0) {
+        setPrep(data.prep);
+      }
+    }
+
+    function load(): void {
+      void fetchRecruitingPortalPayload()
+        .then(applyLive)
+        .catch(() => {
+          /* keep current — nameless on first fail, this session's live on a poll miss */
+        });
+    }
+
+    load();
+    const timer = window.setInterval(load, PORTAL_ROOM_REFRESH_MS);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') load();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('pageshow', onVisible);
     return () => {
       cancelled = true;
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('pageshow', onVisible);
     };
   }, []);
 
