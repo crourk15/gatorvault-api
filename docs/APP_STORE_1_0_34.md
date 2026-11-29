@@ -2,7 +2,7 @@
 
 **Why:** **1.0.33** is the approved App Store build. TestFlight showed the right recruiting hero. After the App Store install, the old class line can paint back over it. Do not upload another 1.0.33.
 
-Do **not** start Codemagic until this bump is on `main`. Xcode 27.2 also needs the Podfile iOS 15 pod bump on `main` or archive fails with exit 65.
+Do **not** start Codemagic until this bump is on `main`. Pin **Xcode 26.2** — `latest` is 27.2 and those IPAs crash on install until Capacitor 8.5 / UIScene. The Podfile iOS 15 bump stays for when we move to 27.
 
 ## iOS
 
@@ -22,7 +22,7 @@ I will not start Codemagic.
 ## Ships in this bake
 
 - Recruiting hero does not paint the old class line (rank #8, 26 commits, average 89.9) over the live class.
-- The app clears its saved URLCache on open so that old hero response is not reused. The member stays signed in. WK HTTP cache waits until after first paint — wiping `WKWebsiteDataStore` during launch crashed TestFlight 1.0.34 on install.
+- Recruiting hero stays on the live class via hub boot + cache-bust headers. Do not wipe `WKWebsiteDataStore` on launch. Codemagic stays on **Xcode 26.2** so TestFlight actually opens (Xcode 27.2 needs UIScene / Capacitor 8.5).
 - Recruiting Portal tab is the January 4–13, 2027 war room (10–12 difference makers, ranked rooms). Names stay off until verified. Approved 1.0.33 still first-paints lock-icon “Portal Closed” until this bake. Live `/api/recruiting/portal` hydrates the prep payload after Render.
 - Who’s Moving stays on board intel. Approved 1.0.33 still writes `?tab=movement` and can dump onto the 2028 class war-room until this bake. Live Netlify hydrates `?tab=intel` after deploy.
 - Recruiting panel tabs share one command header. Portal no longer stacks under the class-hub hero titles. Live Netlify hydrates after deploy.
