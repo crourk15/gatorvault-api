@@ -73,11 +73,24 @@ describe('FutureCast Portal Room layout', () => {
     assert.match(mobile, /\.gv-rh-portal-room__call,/);
   });
 
-  it('last-good GatorVault calls overlay when live portal API is empty', () => {
+  it('Portal Room first-paints nameless rooms and polls live like GNL', () => {
     const src = read('client/components/vault/recruiting/RecruitingPortalSection.tsx');
+    const prep = read('client/lib/portal-prep.ts');
+    const swr = read('client/lib/stale-while-revalidate.ts');
+    const seed = JSON.parse(read('client/lib/portal-prep-seed.json'));
     const lastGood = JSON.parse(read('client/lib/portal-scan-last-good.json'));
-    assert.match(src, /overlayPortalScanLastGood/);
-    assert.match(src, /prepHasScanTargets/);
+    assert.match(src, /namelessPortalPrep\(PORTAL_PREP_SEED\)/);
+    assert.match(src, /setPrep\(data\.prep\)/);
+    assert.match(src, /PORTAL_ROOM_REFRESH_MS = 20_000/);
+    assert.match(src, /pageshow/);
+    assert.match(src, /visibilitychange/);
+    assert.doesNotMatch(src, /overlayPortalScanLastGood/);
+    assert.doesNotMatch(src, /fallbackPortalPrep/);
+    assert.doesNotMatch(src, /writePortalLastLive/);
+    assert.match(prep, /Live `\/api\/recruiting\/portal` owns the names/);
+    assert.match(swr, /\/api\/recruiting\/portal/);
+    const signed = (seed.prep.rooms || []).flatMap((room) => room.alreadySigned || []);
+    assert.ok(signed.some((row) => row.name === 'Elijah Hutcheson'));
     assert.ok((lastGood.rooms.OT || []).length >= 3);
     assert.ok((lastGood.rooms.OT || []).some((row) => row.name === 'Matt Hofer'));
     assert.ok((lastGood.rooms.S || []).length >= 3);

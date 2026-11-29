@@ -79,7 +79,26 @@ export function prepHasScanTargets(prep: FanPortalPrep | null | undefined): bool
   return Boolean(prep?.rooms?.some((room) => (room.scanTargets || []).length > 0));
 }
 
-/** Last-good GatorVault calls when Render is down. First-paint seed stays nameless. */
+function chipList(rows: Array<string | FanPortalPrepChip> | undefined): FanPortalPrepChip[] {
+  return (rows || []).map(portalChip).filter(Boolean) as FanPortalPrepChip[];
+}
+
+/** Rooms, window, thesis — no player names. Live `/api/recruiting/portal` owns the names. */
+export function namelessPortalPrep(prep: FanPortalPrep): FanPortalPrep {
+  return {
+    ...prep,
+    incomingCount: 0,
+    rooms: (prep.rooms || []).map((room) => ({
+      ...room,
+      alreadySigned: [],
+      stillRecruiting: [],
+      gapFillers: [],
+      scanTargets: [],
+    })),
+  };
+}
+
+/** Kept for tests. The Portal Room page never paints these names. */
 export function overlayPortalScanLastGood(
   prep: FanPortalPrep,
   lastGood: ScanLastGoodFile = PORTAL_SCAN_LAST_GOOD
@@ -88,9 +107,9 @@ export function overlayPortalScanLastGood(
   return {
     ...prep,
     rooms: (prep.rooms || []).map((room) => {
-      const existing = (room.scanTargets || []).map(portalChip).filter(Boolean) as FanPortalPrepChip[];
+      const existing = chipList(room.scanTargets);
       if (existing.length) return { ...room, scanTargets: existing };
-      const fallback = (roomsMap[room.room] || []).map(portalChip).filter(Boolean) as FanPortalPrepChip[];
+      const fallback = chipList(roomsMap[room.room]);
       return { ...room, scanTargets: fallback };
     }),
   };

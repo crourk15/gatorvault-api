@@ -51,6 +51,9 @@ const NO_CACHE_PREFIXES = [
   '/api/live/dashboard',
   '/api/gnl/feed',
   '/api/recruiting/intel/beat',
+  // Portal Room top-five — a cached last-good sheet can keep a player who already
+  // entered somewhere else. Same rule as GNL: always hit live.
+  '/api/recruiting/portal',
 ];
 
 type CacheEnvelope<T> = { at: number; data: T };
