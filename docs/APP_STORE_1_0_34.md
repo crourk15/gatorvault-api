@@ -2,7 +2,7 @@
 
 **Why:** **1.0.33** is the approved App Store build. TestFlight showed the right recruiting hero. After the App Store install, the old class line can paint back over it. Do not upload another 1.0.33.
 
-Do **not** start Codemagic until this bump is on `main`.
+Do **not** start Codemagic until this bump is on `main`. Xcode 27.2 also needs the Podfile iOS 15 pod bump on `main` or archive fails with exit 65.
 
 ## iOS
 
