@@ -224,11 +224,16 @@ function ensureIolRoom(rooms, iolChips) {
   return rooms.sort((a, b) => a.rank - b.rank);
 }
 
+let livePrepCache = { at: 0, prep: null };
+let livePrepInflight = null;
+const LIVE_PREP_TTL_MS = 20_000;
+
 async function overlayLiveHsClass(prep, opts = {}) {
   const elite = require('./recruiting-hub-elite');
   const store = require('./recruiting-store');
   const { scanTargetsForRoom, readLastReport } = require('./portal-target-sweep');
   const report = opts.report || readLastReport();
+  const withScans = attachScanTargets(prep, report);
   const { commits } = await elite.loadHubHsClassCommits(2027);
 
   const signedByRoom = new Map();
@@ -250,7 +255,7 @@ async function overlayLiveHsClass(prep, opts = {}) {
     console.warn('[portal-fan-prep] portal board read failed', err && err.message);
   }
 
-  const rooms = (prep.rooms || []).map((row) => {
+  const rooms = (withScans.rooms || []).map((row) => {
     const fillers = incoming
       .filter((player) => portalGapFitsNeed(player, row.room))
       .map((player) =>
@@ -267,7 +272,7 @@ async function overlayLiveHsClass(prep, opts = {}) {
         )
       )
       .filter(Boolean);
-    const scans = (scanTargetsForRoom(row.room, report) || []).filter((chip) => {
+    const scans = (scanTargetsForRoom(row.room, report) || row.scanTargets || []).filter((chip) => {
       const name = String(chip.name || '').trim().toLowerCase();
       const slug = String(chip.slug || '').trim().toLowerCase();
       return !fillers.some(
@@ -285,7 +290,7 @@ async function overlayLiveHsClass(prep, opts = {}) {
     };
   });
   ensureIolRoom(rooms, sortChips(signedByRoom.get('IOL') || []));
-  return { ...prep, rooms, classYear: 2027 };
+  return { ...withScans, rooms, classYear: 2027 };
 }
 
 function attachScanTargets(prep, report) {
@@ -299,20 +304,54 @@ function attachScanTargets(prep, report) {
   };
 }
 
+function withFreshWindow(prep, at) {
+  return {
+    ...prep,
+    window: {
+      ...prep.window,
+      daysUntilOpen: daysUntilYmd(prep.window && prep.window.opens, at),
+    },
+  };
+}
+
 async function getFanPortalPrepLive(at = new Date()) {
-  const prep = getFanPortalPrep(at);
-  try {
-    return await overlayLiveHsClass(prep);
-  } catch (err) {
-    console.warn('[portal-fan-prep] live HS overlay failed', err && err.message);
-    try {
-      const { readLastReport } = require('./portal-target-sweep');
-      return attachScanTargets(prep, readLastReport());
-    } catch (scanErr) {
-      console.warn('[portal-fan-prep] scan overlay failed', scanErr && scanErr.message);
-      return prep;
-    }
+  if (livePrepCache.prep && Date.now() - livePrepCache.at < LIVE_PREP_TTL_MS) {
+    return withFreshWindow(livePrepCache.prep, at);
   }
+  const prep = getFanPortalPrep(at);
+  const { readLastReport } = require('./portal-target-sweep');
+  let report = null;
+  try {
+    report = readLastReport();
+  } catch (err) {
+    console.warn('[portal-fan-prep] last-report read failed', err && err.message);
+  }
+  const withScans = report ? attachScanTargets(prep, report) : prep;
+
+  if (!livePrepInflight) {
+    livePrepInflight = new Promise((resolve, reject) => {
+      setImmediate(() => {
+        overlayLiveHsClass(prep, { report }).then(resolve, reject);
+      });
+    })
+      .then((live) => {
+        livePrepCache = { at: Date.now(), prep: live };
+        return live;
+      })
+      .catch((err) => {
+        console.warn('[portal-fan-prep] live HS overlay failed', err && err.message);
+        livePrepCache = { at: Date.now(), prep: withScans };
+        return withScans;
+      })
+      .finally(() => {
+        livePrepInflight = null;
+      });
+  }
+
+  if (livePrepCache.prep && Date.now() - livePrepCache.at < LIVE_PREP_TTL_MS) {
+    return withFreshWindow(livePrepCache.prep, at);
+  }
+  return withFreshWindow(withScans, at);
 }
 
 function getFanPortalPrep(at = new Date()) {
@@ -339,8 +378,8 @@ function getFanPortalPrep(at = new Date()) {
     },
     thesis: {
       addCount: '10–12 difference makers',
-      not: 'Not 30 practice bodies.',
-      line: 'NIL decides how many of those 10–12 Florida can actually buy.',
+      not: '',
+      line: 'Ranked holes for the January window. GatorVault calls on every room.',
     },
     rooms,
     mustAdd,

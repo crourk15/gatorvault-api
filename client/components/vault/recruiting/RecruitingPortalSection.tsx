@@ -106,7 +106,26 @@ function isHuntRoom(tier: string): boolean {
   return tier === 'must-add' || tier === 'high';
 }
 
-function RoomCard({ room }: { room: FanPortalPrepRoom }): React.ReactElement {
+function CallSkeleton(): React.ReactElement {
+  return (
+    <div className="gv-rh-portal-room__chips gv-rh-portal-room__chips--scan" aria-hidden="true">
+      <p className="gv-rh-portal-room__chip-label">GatorVault call</p>
+      <ul className="gv-rh-portal-room__calls">
+        {[0, 1, 2].map((i) => (
+          <li key={i} className="gv-rh-portal-room__call gv-rh-portal-room__call--skeleton" />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function RoomCard({
+  room,
+  loading,
+}: {
+  room: FanPortalPrepRoom;
+  loading?: boolean;
+}): React.ReactElement {
   const signed = (room.alreadySigned || []).map(portalChip).filter(Boolean) as FanPortalPrepChip[];
   const fillers = (room.gapFillers || []).map(portalChip).filter(Boolean) as FanPortalPrepChip[];
   const scans = (room.scanTargets || []).map(portalChip).filter(Boolean) as FanPortalPrepChip[];
@@ -121,7 +140,7 @@ function RoomCard({ room }: { room: FanPortalPrepRoom }): React.ReactElement {
         </div>
         {hunt ? <p className="gv-rh-portal-room__hunt">{hunt}</p> : null}
         <RoomChips label="On the 2027 board" rows={signed} kind="signed" />
-        <CallCards rows={scans} />
+        {loading && !scans.length ? <CallSkeleton /> : <CallCards rows={scans} />}
         <RoomChips label="Fits this hole" rows={fillers} kind="gap" />
       </div>
     </li>
@@ -131,29 +150,33 @@ function RoomCard({ room }: { room: FanPortalPrepRoom }): React.ReactElement {
 /** FutureCast Portal Room — ranked holes with GatorVault calls on every room. */
 export function PortalList(): React.ReactElement {
   const [prep, setPrep] = useState<FanPortalPrep>(() => namelessPortalPrep(PORTAL_PREP_SEED));
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
 
-    function applyLive(data: { prep?: FanPortalPrep | null }): void {
-      if (cancelled) return;
+    function applyLive(data: { prep?: FanPortalPrep | null }): boolean {
+      if (cancelled) return false;
       if (data.prep && Array.isArray(data.prep.rooms) && data.prep.rooms.length > 0) {
         setPrep(data.prep);
+        setLoading(false);
+        return true;
       }
+      return false;
     }
 
-    function load(): void {
+    function loadQuiet(): void {
       void fetchRecruitingPortalPayload()
         .then(applyLive)
         .catch(() => {
-          /* keep current — nameless on first fail, this session's live on a poll miss */
+          /* keep "Loading live GatorVault calls…" until a live payload lands */
         });
     }
 
-    load();
-    const timer = window.setInterval(load, PORTAL_ROOM_REFRESH_MS);
+    loadQuiet();
+    const timer = window.setInterval(loadQuiet, PORTAL_ROOM_REFRESH_MS);
     const onVisible = () => {
-      if (document.visibilityState === 'visible') load();
+      if (document.visibilityState === 'visible') loadQuiet();
     };
     document.addEventListener('visibilitychange', onVisible);
     window.addEventListener('pageshow', onVisible);
@@ -178,9 +201,12 @@ export function PortalList(): React.ReactElement {
       <header className="fc-portal-room__head">
         <p className="fc-portal-room__kicker">{prep.window.label}</p>
         <h2 className="fc-portal-room__title">Portal Room</h2>
-        <p className="fc-portal-room__dek">
-          {prep.thesis.addCount}. {prep.thesis.not} {prep.thesis.line}
-        </p>
+        <p className="fc-portal-room__dek">{prep.thesis.line}</p>
+        {loading ? (
+          <p className="fc-portal-room__loading" role="status" aria-live="polite" data-testid="portal-loading">
+            Loading live GatorVault calls…
+          </p>
+        ) : null}
         <div className="fc-portal-room__pills" role="list">
           <span role="listitem">
             {windowOpen ? 'Window open' : `Opens in ${daysLeft} day${daysLeft === 1 ? '' : 's'}`}
@@ -196,7 +222,7 @@ export function PortalList(): React.ReactElement {
         <h3 className="gv-rh-portal-prep__section-title">Must buy</h3>
         <ol className="gv-rh-portal-prep__rooms gv-rh-portal-prep__rooms--hunt" data-testid="portal-rooms">
           {huntRooms.map((room) => (
-            <RoomCard key={room.room} room={room} />
+            <RoomCard key={room.room} room={room} loading={loading} />
           ))}
         </ol>
       </div>
@@ -206,7 +232,7 @@ export function PortalList(): React.ReactElement {
           <h3 className="gv-rh-portal-prep__section-title">Hold the room</h3>
           <ol className="gv-rh-portal-prep__rooms gv-rh-portal-prep__rooms--hold" data-testid="portal-hold-rooms">
             {holdRooms.map((room) => (
-              <RoomCard key={room.room} room={room} />
+              <RoomCard key={room.room} room={room} loading={loading} />
             ))}
           </ol>
         </div>

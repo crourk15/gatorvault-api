@@ -94,7 +94,10 @@ function mountRecruitingRoutes(app) {
   app.get('/api/recruiting/portal', async (req, res) => {
     try {
       const gm2 = require('./gm2');
-      const portal = await store.getPortalBoard();
+      const [portal, prep] = await Promise.all([
+        store.getPortalBoard(),
+        getFanPortalPrepLive().catch(() => null),
+      ]);
       const on3Source =
         portal.incoming.find((p) => p.on3Source)?.on3Source ||
         'https://www.on3.com/college/florida-gators/football/2026/commits/';
@@ -104,12 +107,6 @@ function mountRecruitingRoutes(app) {
         starsDisplay: p.starsDisplay || '★'.repeat(Math.min(5, parseInt(p.stars, 10) || 0)),
         isHeadliner: portal.headlinerSlug === p.slug
       }));
-      let prep = null;
-      try {
-        prep = await getFanPortalPrepLive();
-      } catch (_err) {
-        prep = null;
-      }
       return res.json({
         ok: true,
         incoming,

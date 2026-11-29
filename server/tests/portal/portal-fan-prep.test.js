@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const {
   getFanPortalPrep,
   getFanPortalPrepLive,
+  overlayLiveHsClass,
   chipName,
   portalGapFitsNeed,
   daysUntilYmd,
@@ -34,7 +35,10 @@ test('fan portal prep is the January 2027 war room without named candidates', ()
   assert.equal(portalRoomForPos('G'), 'IOL');
   assert.equal(prep.season.phase, 'portal-prep');
   assert.equal(prep.thesis.addCount, '10–12 difference makers');
-  assert.match(prep.thesis.not, /Not 30/);
+  assert.equal(prep.thesis.not, '');
+  assert.match(prep.thesis.line, /Ranked holes/);
+  assert.doesNotMatch(prep.thesis.line, /practice bodies/);
+  assert.doesNotMatch(prep.thesis.line, /NIL decides/);
   assert.equal(prep.incomingCount, 0);
   assert.equal(prep.rooms[0].room, 'OT');
   assert.equal(prep.rooms[0].tier, 'must-add');
@@ -64,6 +68,9 @@ test('portal-prep first-paint seed matches live fan rooms', async () => {
   const seed = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
   const prep = await getFanPortalPrepLive(new Date('2026-11-25T18:00:00Z'));
   assert.equal(seed.prep.fanShip, false);
+  assert.equal(seed.prep.thesis.not, '');
+  assert.match(seed.prep.thesis.line, /Ranked holes/);
+  assert.doesNotMatch(seed.prep.thesis.line, /practice bodies/);
   assert.deepEqual(
     seed.prep.rooms.map((row) => row.room),
     prep.rooms.map((row) => row.room)
@@ -78,8 +85,17 @@ test('portal-prep first-paint seed matches live fan rooms', async () => {
   }
 });
 
-test('live portal rooms show HS signed context, not remaining HS targets', async () => {
+test('live prep returns GatorVault calls without waiting on HS overlay', async () => {
+  const started = Date.now();
   const prep = await getFanPortalPrepLive(new Date('2026-11-25T18:00:00Z'));
+  assert.ok(Date.now() - started < 1500, 'call names should not wait on the 2027 HS overlay');
+  const ot = prep.rooms.find((row) => row.room === 'OT');
+  assert.ok(ot);
+  assert.ok((ot.scanTargets || []).length >= 3, 'OT should carry last-good GatorVault calls');
+});
+
+test('live portal rooms show HS signed context, not remaining HS targets', async () => {
+  const prep = await overlayLiveHsClass(getFanPortalPrep(new Date('2026-11-25T18:00:00Z')));
   const byRoom = Object.fromEntries(prep.rooms.map((row) => [row.room, row]));
   const otNames = (byRoom.OT.alreadySigned || []).map(chipName);
   const iolNames = (byRoom.IOL.alreadySigned || []).map(chipName);

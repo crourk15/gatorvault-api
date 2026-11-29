@@ -84,6 +84,11 @@ describe('FutureCast Portal Room layout', () => {
     assert.match(src, /PORTAL_ROOM_REFRESH_MS = 20_000/);
     assert.match(src, /pageshow/);
     assert.match(src, /visibilitychange/);
+    assert.match(src, /Loading live GatorVault calls/);
+    assert.match(src, /portal-loading/);
+    assert.match(src, /CallSkeleton/);
+    assert.doesNotMatch(src, /practice bodies/);
+    assert.doesNotMatch(src, /NIL decides/);
     assert.doesNotMatch(src, /overlayPortalScanLastGood/);
     assert.doesNotMatch(src, /fallbackPortalPrep/);
     assert.doesNotMatch(src, /writePortalLastLive/);
