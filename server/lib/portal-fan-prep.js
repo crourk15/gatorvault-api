@@ -288,13 +288,30 @@ async function overlayLiveHsClass(prep, opts = {}) {
   return { ...prep, rooms, classYear: 2027 };
 }
 
+function attachScanTargets(prep, report) {
+  const { scanTargetsForRoom } = require('./portal-target-sweep');
+  return {
+    ...prep,
+    rooms: (prep.rooms || []).map((row) => ({
+      ...row,
+      scanTargets: scanTargetsForRoom(row.room, report) || [],
+    })),
+  };
+}
+
 async function getFanPortalPrepLive(at = new Date()) {
   const prep = getFanPortalPrep(at);
   try {
     return await overlayLiveHsClass(prep);
   } catch (err) {
     console.warn('[portal-fan-prep] live HS overlay failed', err && err.message);
-    return prep;
+    try {
+      const { readLastReport } = require('./portal-target-sweep');
+      return attachScanTargets(prep, readLastReport());
+    } catch (scanErr) {
+      console.warn('[portal-fan-prep] scan overlay failed', scanErr && scanErr.message);
+      return prep;
+    }
   }
 }
 

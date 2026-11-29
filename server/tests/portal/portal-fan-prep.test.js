@@ -94,6 +94,9 @@ test('live portal rooms show HS signed context, not remaining HS targets', async
   assert.equal(rbRecruiting.includes('Tranard Roberts'), false);
   assert.equal(rbGaps.includes('Tranard Roberts'), false);
   assert.equal((byRoom.OT.gapFillers || []).length, 0);
+  assert.ok((byRoom.OT.scanTargets || []).length >= 3, 'OT should carry last-good GatorVault calls');
+  assert.ok((byRoom.S.scanTargets || []).length >= 3, 'S should carry last-good GatorVault calls');
+  assert.ok((byRoom.QB.scanTargets || []).length >= 3, 'QB should carry last-good GatorVault calls');
   assert.equal(prep.incomingCount, 0);
   const blob = JSON.stringify(prep);
   for (const name of OUTGOING_DESK_NAMES) {

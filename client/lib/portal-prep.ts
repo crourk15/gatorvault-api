@@ -1,4 +1,5 @@
 import seedJson from './portal-prep-seed.json';
+import lastGoodJson from './portal-scan-last-good.json';
 import type { PortalSeasonState } from './recruiting-cycle';
 
 export type FanPortalPrepChip = {
@@ -65,6 +66,35 @@ type SeedFile = {
 };
 
 export const PORTAL_PREP_SEED = (seedJson as SeedFile).prep;
+
+type ScanLastGoodFile = {
+  generatedAt?: string;
+  source?: string;
+  rooms?: Record<string, FanPortalPrepChip[]>;
+};
+
+export const PORTAL_SCAN_LAST_GOOD = lastGoodJson as ScanLastGoodFile;
+
+export function prepHasScanTargets(prep: FanPortalPrep | null | undefined): boolean {
+  return Boolean(prep?.rooms?.some((room) => (room.scanTargets || []).length > 0));
+}
+
+/** Last-good GatorVault calls when Render is down. First-paint seed stays nameless. */
+export function overlayPortalScanLastGood(
+  prep: FanPortalPrep,
+  lastGood: ScanLastGoodFile = PORTAL_SCAN_LAST_GOOD
+): FanPortalPrep {
+  const roomsMap = lastGood?.rooms || {};
+  return {
+    ...prep,
+    rooms: (prep.rooms || []).map((room) => {
+      const existing = (room.scanTargets || []).map(portalChip).filter(Boolean) as FanPortalPrepChip[];
+      if (existing.length) return { ...room, scanTargets: existing };
+      const fallback = (roomsMap[room.room] || []).map(portalChip).filter(Boolean) as FanPortalPrepChip[];
+      return { ...room, scanTargets: fallback };
+    }),
+  };
+}
 
 export function daysUntilPortalOpen(opens: string, at: Date = new Date()): number {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(at);
