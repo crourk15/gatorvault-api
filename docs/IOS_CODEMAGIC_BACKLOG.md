@@ -278,7 +278,7 @@ Add a row when a change is **bundled client UI/JS** that iOS will not see until 
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
-| 2026-11-29 | Do not wipe `WKWebsiteDataStore` during `didFinishLaunching` — TestFlight 1.0.34 crashed on install. URLCache still clears on launch; WK HTTP cache waits until after first paint. | `AppDelegate.swift` in the binary. | this PR |
+| 2026-11-29 | Pin Codemagic to **Xcode 26.2**. `latest` became 27.2 on Nov 29 and TestFlight 1.0.34 died on install (`UIScene life cycle is required`). Capacitor 7 is AppDelegate-only. | `codemagic.yaml` + AppDelegate launch path. | this PR |
 | 2026-11-28 | Portal Room cards are opaque FutureCast chase chrome (no gray wash on navy). GatorVault calls still paint from last-good when Render `/api/recruiting/portal` is 502. **Live Netlify hydrates after deploy.** | Card CSS + last-good overlay in the binary. | this PR |
 | 2026-11-28 | Portal Room uses FutureCast chase-card surfaces (white + navy ink + orange rail). Width clipped so it does not bleed past the vault column on web or iOS. **Live Netlify hydrates after deploy.** | Card + overflow CSS in the binary. | this PR |
 | 2026-11-28 | Portal Room uses FutureCast orange/navy. Call names hydrate live — not baked. AP top-10 stay-put (Wake #8) off the hunt. **Live `/api/recruiting/portal` hydrates after Render.** | Color tokens in the binary. | this PR |

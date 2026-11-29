@@ -1,41 +1,39 @@
 'use strict';
 
 /**
- * TestFlight 1.0.34 crashed on install: WKWebsiteDataStore.removeData in
- * didFinishLaunching races WebKit's first content process.
+ * TestFlight 1.0.34 died on install after Codemagic switched latest to Xcode 27.2.
+ * Keep the 1.0.33 AppDelegate launch path (no WKWebsiteDataStore) until UIScene.
  */
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const { describe, it } = require('node:test');
 
-const APP_DELEGATE = path.join(
-  __dirname,
-  '../../client/ios/App/App/AppDelegate.swift'
-);
+const ROOT = path.join(__dirname, '../..');
+const APP_DELEGATE = path.join(ROOT, 'client/ios/App/App/AppDelegate.swift');
+const CODEMAGIC = path.join(ROOT, 'codemagic.yaml');
 
-describe('iOS AppDelegate launch (no WK wipe on install)', () => {
+describe('iOS AppDelegate launch (1.0.33 path)', () => {
   const src = fs.readFileSync(APP_DELEGATE, 'utf8');
-  const launchStart = src.indexOf('didFinishLaunchingWithOptions');
-  const launchEnd = src.indexOf('func applicationWillResignActive');
-  assert.ok(launchStart >= 0 && launchEnd > launchStart);
-  const launch = src.slice(launchStart, launchEnd);
 
-  it('does not call WKWebsiteDataStore.removeData during didFinishLaunching', () => {
-    assert.doesNotMatch(launch, /WKWebsiteDataStore\.default\(\)/);
-    assert.doesNotMatch(launch, /\.removeData\(/);
+  it('does not import WebKit or wipe WKWebsiteDataStore', () => {
+    assert.doesNotMatch(src, /import WebKit/);
+    assert.doesNotMatch(src, /WKWebsiteDataStore/);
+    assert.doesNotMatch(src, /removeAllCachedResponses/);
   });
 
-  it('still clears URLCache on launch without touching local storage', () => {
-    assert.match(launch, /URLCache\.shared\.removeAllCachedResponses/);
-    assert.doesNotMatch(src, /WKWebsiteDataTypeLocalStorage/);
-    assert.doesNotMatch(src, /WKWebsiteDataTypeCookies/);
+  it('still initializes Meta App Events on launch', () => {
+    assert.match(src, /import FBSDKCoreKit/);
+    assert.match(src, /ApplicationDelegate\.shared\.application/);
+    assert.match(src, /AppEvents\.shared\.activateApp/);
   });
+});
 
-  it('defers WK HTTP cache bust until after first paint', () => {
-    assert.match(src, /bustStaleWebCacheAfterFirstPaint/);
-    assert.match(src, /asyncAfter\(deadline: \.now\(\) \+ 3\.0\)/);
-    assert.match(src, /WKWebsiteDataTypeDiskCache/);
-    assert.match(src, /WKWebsiteDataTypeMemoryCache/);
+describe('Codemagic Xcode pin (not 27.2 latest)', () => {
+  const yaml = fs.readFileSync(CODEMAGIC, 'utf8');
+
+  it('pins Xcode 26.2 so iOS 27 SDK cannot kill AppDelegate-only apps', () => {
+    assert.match(yaml, /xcode: 26\.2/);
+    assert.doesNotMatch(yaml, /xcode: latest/);
   });
 });
