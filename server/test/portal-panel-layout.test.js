@@ -63,12 +63,25 @@ describe('FutureCast Portal Room layout', () => {
   it('Portal Room cards match FutureCast chase cards and do not bleed', () => {
     const css = read('client/lib/vault-recruiting-hub.css');
     const mobile = read('client/lib/mobile-native-framework.css');
-    assert.match(css, /--fc-ink, #001a33/);
-    assert.match(css, /linear-gradient\(120deg, rgba\(0, 33, 165, 0\.04\), #fff 42%\)/);
+    assert.match(css, /#e8ecf8/);
+    assert.match(css, /linear-gradient\(120deg, #e8ecf8 0%, #ffffff 38%, #ffffff 100%\)/);
+    assert.doesNotMatch(css, /rgba\(0, 33, 165, 0\.04\), #fff 42%/);
+    assert.doesNotMatch(css, /rgba\(250, 70, 22, 0\.1\), #fff 46%/);
     assert.match(css, /overflow-wrap: anywhere/);
     assert.match(css, /minmax\(0, 1fr\)/);
     assert.match(mobile, /\.gv-rh-portal-room,/);
     assert.match(mobile, /\.gv-rh-portal-room__call,/);
+  });
+
+  it('last-good GatorVault calls overlay when live portal API is empty', () => {
+    const src = read('client/components/vault/recruiting/RecruitingPortalSection.tsx');
+    const lastGood = JSON.parse(read('client/lib/portal-scan-last-good.json'));
+    assert.match(src, /overlayPortalScanLastGood/);
+    assert.match(src, /prepHasScanTargets/);
+    assert.ok((lastGood.rooms.OT || []).length >= 3);
+    assert.ok((lastGood.rooms.OT || []).some((row) => row.name === 'Matt Hofer'));
+    assert.ok((lastGood.rooms.S || []).length >= 3);
+    assert.ok((lastGood.rooms.QB || []).length >= 3);
   });
 
   it('Portal Room tab owns the FutureCast lab instead of sitting under Chase', () => {

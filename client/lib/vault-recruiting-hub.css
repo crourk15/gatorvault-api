@@ -1298,6 +1298,8 @@
 }
 
 .gv-rh-portal-room {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   gap: 10px 12px;
@@ -1307,18 +1309,25 @@
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  color: var(--fc-ink, #001a33);
-  border: 1px solid rgba(0, 33, 165, 0.12);
+  color: #101828;
+  border: 1px solid rgba(0, 33, 165, 0.1);
   border-left: 4px solid var(--gv-blue, #0021a5);
-  border-radius: 14px;
-  background: linear-gradient(120deg, rgba(0, 33, 165, 0.04), #fff 42%);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  background: linear-gradient(120deg, #e8ecf8 0%, #ffffff 38%, #ffffff 100%);
+  box-shadow: 0 8px 22px rgba(0, 33, 165, 0.11);
+}
+
+.gv-rh-portal-room::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #fa4616 0%, #0021a5 72%, transparent 100%);
+  pointer-events: none;
 }
 
 .gv-rh-portal-room--must-add {
   border-left-color: var(--gv-orange, #fa4616);
-  background: linear-gradient(120deg, rgba(250, 70, 22, 0.1), #fff 46%);
-  box-shadow: 0 8px 22px rgba(250, 70, 22, 0.08);
 }
 
 .gv-rh-portal-room--high {
@@ -1463,9 +1472,9 @@
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid rgba(0, 33, 165, 0.12);
+  border: 1px solid rgba(0, 33, 165, 0.1);
   border-left: 3px solid var(--gv-orange, #fa4616);
-  background: linear-gradient(120deg, rgba(0, 33, 165, 0.04), #fff 42%);
+  background: #ffffff;
   border-radius: 12px;
   padding: 10px 12px;
 }
