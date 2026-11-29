@@ -17,13 +17,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         )
         Settings.shared.isAutoLogAppEventsEnabled = true
         Settings.shared.isAdvertiserIDCollectionEnabled = true
-        // Drop a cached recruiting page or hero JSON left by the previous install.
-        // Do not touch local storage — that is the member session.
+        // URLCache is process-local and safe here. Do not touch WKWebsiteDataStore
+        // during launch — WebKit is still spawning the content process and
+        // removeData on the default store crashes TestFlight first-open
+        // (1.0.34 / Xcode 27.2). Cookies + localStorage stay (member session).
         URLCache.shared.removeAllCachedResponses()
-        WKWebsiteDataStore.default().removeData(
-            ofTypes: [WKWebsiteDataTypeDiskCache, WKWebsiteDataTypeMemoryCache],
-            modifiedSince: Date(timeIntervalSince1970: 0)
-        ) { }
         return true
     }
 
@@ -45,6 +43,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Activate Meta App Events for install / session measurement.
         AppEvents.shared.activateApp()
         requestTrackingAuthorizationIfNeeded()
+        bustStaleWebCacheAfterFirstPaint()
     }
 
     func applicationWillTerminate(_ application: UIApplication) {
@@ -71,6 +70,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
         NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+    }
+
+    private let webCacheBustKey = "gv.webCacheBust.v103"
+
+    /// Drop a WKWebView HTTP cache left by a previous install. Must run after
+    /// Capacitor has a live WebView — not in didFinishLaunching.
+    private func bustStaleWebCacheAfterFirstPaint() {
+        guard !UserDefaults.standard.bool(forKey: webCacheBustKey) else { return }
+        UserDefaults.standard.set(true, forKey: webCacheBustKey)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+            let types: Set<String> = [
+                WKWebsiteDataTypeDiskCache,
+                WKWebsiteDataTypeMemoryCache,
+            ]
+            WKWebsiteDataStore.default().removeData(
+                ofTypes: types,
+                modifiedSince: Date.distantPast
+            ) { }
+        }
     }
 
     private func requestTrackingAuthorizationIfNeeded() {
