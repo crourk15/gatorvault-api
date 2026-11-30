@@ -31,6 +31,15 @@ function stripPath(pathname: string): string {
   return normalizeNativeRoutePath(pathname);
 }
 
+/** Catch-all matchers are pathname-only. `?from=portal` must not hide the shell. */
+function hrefPathname(href: string): string {
+  try {
+    return new URL(href, 'https://gatorvaultinsider.com').pathname;
+  } catch {
+    return String(href || '').split('?')[0].split('#')[0] || '/';
+  }
+}
+
 /** Map public `/articles/{id}` into the vault catch-all reader. */
 export function resolveNativeSpaHref(href: string): string {
   try {
@@ -49,7 +58,7 @@ export function resolveNativeSpaHref(href: string): string {
 }
 
 export function nativeCatchAllShellPath(pathname: string): string | null {
-  const path = stripPath(pathname);
+  const path = stripPath(hrefPathname(pathname));
   const art = path.match(/^\/articles\/([^/]+)$/);
   if (art?.[1] && art[1] !== 'detail') return '/vault/articles/';
 

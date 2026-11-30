@@ -24,6 +24,18 @@ export const NATIVE_BOOT_SCRIPT = `(function(){
       return p || '/';
     }
 
+    function pathOnly(href) {
+      try { return new URL(href, SITE).pathname; }
+      catch (ePath) {
+        var s = String(href || '');
+        var q = s.indexOf('?');
+        if (q >= 0) s = s.slice(0, q);
+        var h = s.indexOf('#');
+        if (h >= 0) s = s.slice(0, h);
+        return s || '/';
+      }
+    }
+
     function staticFilePath(pathname) {
       var p = pathname || '/';
       if (p.charAt(0) !== '/') p = '/' + p;
@@ -124,7 +136,7 @@ export const NATIVE_BOOT_SCRIPT = `(function(){
 
     /** Catch-all shells — only one index.html exists; deep slugs must not hard-nav to missing files. */
     function catchAllShell(pathname) {
-      var p = routePath(pathname);
+      var p = routePath(pathOnly(pathname));
       var art = p.match(/^\\/articles\\/([^/]+)$/);
       if (art && art[1] && art[1] !== 'detail') return '/vault/articles/';
       var rules = [
@@ -163,7 +175,7 @@ export const NATIVE_BOOT_SCRIPT = `(function(){
     function isCatchAllDynamic(pathname) {
       var shell = catchAllShell(pathname);
       if (!shell) return false;
-      return routePath(pathname) !== routePath(shell);
+      return routePath(pathOnly(pathname)) !== routePath(shell);
     }
 
     function navigateCatchAll(href) {
