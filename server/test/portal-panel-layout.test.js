@@ -89,6 +89,9 @@ describe('FutureCast Portal Room layout', () => {
     assert.match(src, /portal-loading/);
     assert.match(src, /CallSkeleton/);
     assert.match(src, /from=portal/);
+    assert.match(src, /PlayerNavLink/);
+    assert.match(src, /gv-rh-portal-room__call-link/);
+    assert.doesNotMatch(src, /chip\.slug \? \(/);
     assert.match(api, /\/api\/recruiting\/portal-prep/);
     assert.doesNotMatch(src, /practice bodies/);
     assert.doesNotMatch(src, /NIL decides/);
