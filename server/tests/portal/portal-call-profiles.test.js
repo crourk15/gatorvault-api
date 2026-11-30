@@ -109,6 +109,42 @@ test('sat portal calls show the film Pearl; Hofer stays production-pending', () 
   assert.equal(hofer.comparison, null);
 });
 
+test('portal film Pearls stay in GV fan voice — no sit shop-talk or named college receivers', () => {
+  const { getVaultScoutingForSlug } = require('../../lib/recruiting-hub-elite');
+  const shop =
+    /sophomore sit|this sit|the sit|\bHudl\b|tape is thin|this reel|this clip|highlight package|all-22|drop the shot|Marsh and Kelly|\bMesser\b|\bTreadwell\b|\bAltmyer\b|\bHelms\b|\bPanetti\b|\bKody Jackson\b|\bGabe Powers\b|\bPayton Taylor\b/i;
+  const slugs = [
+    'aidan-chiles',
+    'aiden-flora',
+    'reed-harris',
+    'josiah-freeman',
+    'eli-finley',
+    'jelani-thurman',
+    'willie-rodriguez',
+    'luke-reynolds',
+    'michael-hawkins-jr',
+    'nate-sheppard',
+    'caden-veltkamp',
+    'kalieb-osborne',
+    'cole-tabb',
+    'jahiem-white',
+    'collin-dixon',
+    'logan-bartley',
+  ];
+  for (const slug of slugs) {
+    const card = getVaultScoutingForSlug(slug);
+    assert.ok(card, slug + ' Pearl must show');
+    const blob = [card.evaluation, card.comparison, card.projection, card.schemeFit]
+      .concat(card.strengths || [])
+      .join(' ');
+    assert.ok(!shop.test(blob), slug + ' fan shop-talk: ' + blob.slice(0, 220));
+  }
+  const chiles = getVaultScoutingForSlug('aidan-chiles');
+  assert.match(chiles.evaluation, /Chiles is a 6-4 \/ 220 Big Ten quarterback who/);
+  assert.match(chiles.evaluation, /put the ball in the end zone/);
+  assert.doesNotMatch(chiles.evaluation, /Marsh|Kelly|drop the shot/i);
+});
+
 test('full-profile builder falls back to portal-call Vault Scouting', () => {
   const src = fs.readFileSync(
     path.join(__dirname, '../../api/player/build-full-profile.ts'),
