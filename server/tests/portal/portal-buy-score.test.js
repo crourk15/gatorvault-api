@@ -4,6 +4,7 @@ const {
   computePortalBuyScore,
   conferenceTier,
   frameFitPoints,
+  fitsHuntFrame,
 } = require('../../lib/portal-buy-score');
 
 test('P4 starter snaps score as year-1 starter, not the FCS lane', () => {
@@ -257,4 +258,13 @@ test('hunt frame scores length at OT and two-gap mass at IDL', () => {
   assert.equal(frameFitPoints({ ht: '6\'2"', wt: 195 }, 'CB'), 8);
   assert.equal(frameFitPoints({ ht: '6\'4"', wt: 218 }, 'QB'), 8);
   assert.equal(frameFitPoints({ ht: '5\'10"', wt: 210 }, 'QB'), 0);
+});
+
+test('Must add and High rooms require hunt frame; Hold rooms do not', () => {
+  const smallS = { ht: '5\'10"', wt: 190 };
+  const massIdl = { ht: '6\'1"', wt: 304 };
+  assert.equal(fitsHuntFrame(smallS, 'S', 'must-add'), false);
+  assert.equal(fitsHuntFrame(smallS, 'S', 'watch'), true);
+  assert.equal(fitsHuntFrame(massIdl, 'IDL', 'high'), true);
+  assert.equal(fitsHuntFrame({ ht: '6\'3"', wt: 255 }, 'IDL', 'high'), false);
 });

@@ -153,6 +153,8 @@ test('On3 / beat college transfers that fill a hole rank by Buy score', () => {
         starts: 12,
         pffGrade: 82,
         yearsLeft: 2,
+        ht: '6\'6"',
+        wt: 315,
         source: 'on3',
       },
     ],
@@ -166,6 +168,8 @@ test('On3 / beat college transfers that fill a hole rank by Buy score', () => {
         starts: 11,
         pffGrade: 86,
         yearsLeft: 2,
+        ht: '6\'2"',
+        wt: 210,
         triggerType: 'portal_elite',
         eventType: 'portal_in',
       },
@@ -179,6 +183,76 @@ test('On3 / beat college transfers that fill a hole rank by Buy score', () => {
   assert.equal(ranked.get('S')[0].name, 'Range Safety');
   assert.ok(ranked.get('S')[0].buyScore >= 32 + 24);
   assert.equal((ranked.get('WR') || []).length, 0);
+});
+
+test('must-add rooms drop names that miss the hunt frame', () => {
+  const ranked = rankPortalTargets(
+    collectPortalTargetCandidates({
+      on3: [
+        {
+          name: 'Short Safety',
+          position: 'S',
+          fromSchool: 'Houston Christian',
+          conference: 'Southland',
+          conferenceTier: 'fcs',
+          pffGrade: 87.8,
+          snaps: 600,
+          ht: '5\'10"',
+          wt: 190,
+          yearsLeft: 1,
+          source: 'on3',
+        },
+        {
+          name: 'Range Safety',
+          position: 'S',
+          fromSchool: 'Kansas State',
+          conference: 'Big 12',
+          pffGrade: 83.1,
+          snaps: 624,
+          ht: '6\'2"',
+          wt: 213,
+          yearsLeft: 2,
+          source: 'on3',
+        },
+        {
+          name: 'Light Nose',
+          position: 'IDL',
+          fromSchool: 'Georgia Southern',
+          conference: 'Sun Belt',
+          pffGrade: 85.1,
+          snaps: 467,
+          ht: '6\'3"',
+          wt: 255,
+          yearsLeft: 2,
+          source: 'on3',
+        },
+        {
+          name: 'Two Gap',
+          position: 'IDL',
+          fromSchool: 'Duke',
+          conference: 'ACC',
+          pffGrade: 81,
+          snaps: 414,
+          ht: '6\'1"',
+          wt: 300,
+          yearsLeft: 2,
+          source: 'on3',
+        },
+      ],
+    }),
+    [
+      { room: 'S', tier: 'must-add' },
+      { room: 'IDL', tier: 'high' },
+    ]
+  );
+  assert.deepEqual(
+    (ranked.get('S') || []).map((row) => row.name),
+    ['Range Safety']
+  );
+  assert.deepEqual(
+    (ranked.get('IDL') || []).map((row) => row.name),
+    ['Two Gap']
+  );
 });
 
 test('hold-room names need production, not a random WR body', () => {
@@ -245,11 +319,10 @@ test('PFF scan board puts at least 5 Buy-scored calls on each hunt room', async 
   assert.equal(qb.includes('Darian Mensah'), false);
   assert.equal(qb.includes('CJ Carr'), false);
   assert.equal(qb.includes('Trinidad Chambliss'), false);
-  const safeties = report.rooms.S;
-  const bejarano = safeties.find((r) => r.name === 'Javon Bejarano');
-  assert.ok(bejarano);
-  assert.equal(bejarano.announcedPortal, true);
-  assert.equal(bejarano.school, 'Houston Christian');
+  const safeties = report.rooms.S.map((r) => r.name);
+  assert.equal(safeties.includes('Javon Bejarano'), false);
+  const idl = report.rooms.IDL.map((r) => r.name);
+  assert.equal(idl.includes('Anthony Bynum'), false);
   for (const room of ['OT', 'S', 'QB', 'CB', 'IDL', 'LB', 'EDGE', 'WR', 'RB', 'TE', 'IOL']) {
     const p4 = (report.rooms[room] || []).filter((row) => row.productionPath === 'p4-starter');
     const floor = room === 'S' ? 1 : 2;
