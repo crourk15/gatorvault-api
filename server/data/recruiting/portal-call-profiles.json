@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T16:32:23.374Z",
+  "generatedAt": "2026-11-30T17:30:00.000Z",
   "playerCount": 57,
   "players": [
     {
@@ -23,7 +23,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IDL"
+      "room": "IDL",
+      "beatTake": "Clark has 41 tackles, 4 tackles for loss, 2 sacks, 1 interception, and 2 fumble recoveries in 11 games for App State.",
+      "lastGame": "41 tackles · 2 sacks · 1 INT in 11 games",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "ahmad-carwise",
@@ -46,7 +49,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IOL"
+      "room": "IOL",
+      "beatTake": "Carwise started on Toledo's offensive line in the 34-31 win at Ohio that punched the MAC title game in Detroit.",
+      "lastGame": "Started OL in 34-31 win at Ohio (MAC title berth)",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "aidan-chiles",
@@ -115,7 +121,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IDL"
+      "room": "IDL",
+      "beatTake": "Glenn made PFF's national Team of the Week at interior in Week 7. Season: 22 tackles, 2 sacks, a forced fumble, and a recovery in 12 games for Ball State.",
+      "lastGame": "PFF Team of the Week · Week 7",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "anthony-boswell",
@@ -138,7 +147,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IOL"
+      "room": "IOL",
+      "beatTake": "Boswell was PFF's only interior lineman in the nation's top 10 through Week 8 — 85.5 run-block grade, first among qualifying centers, and three pressures allowed with no sacks on 279 pass-block snaps. He is on the Rimington Trophy watchlist.",
+      "lastGame": "PFF top-10 OL through Week 8",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "anthony-bynum",
@@ -156,12 +168,15 @@
       "pffGrade": 85.1,
       "snaps": 467,
       "yearsLeft": null,
-      "skinny": "Sun Belt interior. PFF 85.1 on 467 snaps. 6'3 255 — more 3-tech than two-gap nose. Not in the portal yet.",
-      "profileNote": "Sun Belt interior. PFF 85.1 on 467 snaps. 6'3 255 — more 3-tech than two-gap nose. Not in the portal yet.",
+      "skinny": "Bynum has 7 sacks in 12 games for Georgia Southern and made PFF's national Team of the Week at interior in Week 7.",
+      "profileNote": "Bynum has 7 sacks in 12 games for Georgia Southern and made PFF's national Team of the Week at interior in Week 7.",
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IDL"
+      "room": "IDL",
+      "beatTake": "Bynum has 7 sacks in 12 games for Georgia Southern and made PFF's national Team of the Week at interior in Week 7.",
+      "lastGame": "7 sacks · PFF Team of the Week Week 7",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "avery-demery",
@@ -184,7 +199,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "CB"
+      "room": "CB",
+      "beatTake": "Demery started all 12 at corner for Louisiana. Season: 27 tackles, 2 interceptions, 1 sack, 1 forced fumble.",
+      "lastGame": "Started all 12 · 2 interceptions",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "blake-herold",
@@ -207,7 +225,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IDL"
+      "room": "IDL",
+      "beatTake": "Herold started all 12 games for Kansas. Season: 33 tackles, 1 sack, 2 forced fumbles.",
+      "lastGame": "Started all 12 · 2 forced fumbles",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "brent-gordon-jr",
@@ -230,7 +251,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "CB"
+      "room": "CB",
+      "beatTake": "Gordon is a Thorpe Award semifinalist and won Thorpe National Defensive Back of the Week after Charlotte: 7 tackles, 2 tackles for loss, an interception, 2 breakups, 2 forced fumbles, and a recovery. Last game at Georgia State: 6 tackles in a 40-38 win. Season: 62 tackles, 2 interceptions, 16 pass breakups.",
+      "lastGame": "Thorpe semifinalist · 6 tackles at Georgia State",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "bryce-davis",
@@ -253,7 +277,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "EDGE"
+      "room": "EDGE",
+      "beatTake": "Davis had a career day at No. 8 Wake Forest: 7 tackles, 2.5 sacks, 2 hurries, and a forced fumble. Duke's notes. Season: 5.5 sacks.",
+      "lastGame": "2.5 sacks vs No. 8 Wake Forest",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "caden-veltkamp",
@@ -322,7 +349,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "S"
+      "room": "S",
+      "beatTake": "Nix has 80 tackles in 12 games for Jacksonville State and a 75-yard punt return that ranks 18th nationally.",
+      "lastGame": "80 tackles · 75-yard punt return",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "chase-sowell",
@@ -437,7 +467,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "LB"
+      "room": "LB",
+      "beatTake": "Catalano was a Bednarik Award semifinalist. Wisconsin said he led the Big Ten in tackles when that list dropped, and PFF had him 1-2 in rush defense among Big Ten defenders with Posa. After the 28-5 win over Minnesota he said he plans to stay in Madison.",
+      "lastGame": "Bednarik semifinalist · said he plans to stay",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "david-santiago",
@@ -460,7 +493,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "EDGE"
+      "room": "EDGE",
+      "beatTake": "Santiago started all 12 at Kansas. Season: 55 tackles, 12.5 tackles for loss, 4 sacks, 4 fumble recoveries, 3 forced fumbles. Last game at Oklahoma State: 4 tackles. The week before versus BYU: 7 tackles, 2 tackles for loss, a sack, and a forced fumble.",
+      "lastGame": "Started all 12 · 12.5 TFL, 4 sacks",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "delvon-gulley",
@@ -483,7 +519,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "CB"
+      "room": "CB",
+      "beatTake": "Gulley started all 12 at corner for UAB. Season: 20 tackles, 2 interceptions, 1 sack.",
+      "lastGame": "Started all 12 · 2 interceptions",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "devon-manuel",
@@ -506,7 +545,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "OT"
+      "room": "OT",
+      "beatTake": "Manuel is a 6-7 App State tackle, Florida and Arkansas before that. He played seven games this season. That is the production — not a full-year starter.",
+      "lastGame": "Seven games this season at App State",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "eli-finley",
@@ -575,7 +617,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "LB"
+      "room": "LB",
+      "beatTake": "Forrest led Old Dominion's defense in the home finale against Southern Miss: 8 tackles, 5 solo, 1.5 tackles for loss, half a sack. He and Struck finished the year tied at 81 tackles.",
+      "lastGame": "8 tackles in home finale · 81 on the year",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "jahiem-white",
@@ -616,12 +661,15 @@
       "pffGrade": 87.8,
       "snaps": null,
       "yearsLeft": 1,
-      "skinny": "Entering the January portal as a grad transfer (On3 Wiltfong / Nakos; player post Nov 22). 63 tackles, 3 pick-sixes, 4 FF. PFF 87.8. One year left.",
-      "profileNote": "Entering the January portal as a grad transfer (On3 Wiltfong / Nakos; player post Nov 22). 63 tackles, 3 pick-sixes, 4 FF. PFF 87.8. One year left.",
+      "skinny": "Bejarano is entering the January portal as a grad transfer (On3 Wiltfong / Nakos; player post Nov 22). The call has 63 tackles, 3 pick-sixes, and 4 forced fumbles. One year left.",
+      "profileNote": "Bejarano is entering the January portal as a grad transfer (On3 Wiltfong / Nakos; player post Nov 22). The call has 63 tackles, 3 pick-sixes, and 4 forced fumbles. One year left.",
       "announcedPortal": true,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "S"
+      "room": "S",
+      "beatTake": "Bejarano is entering the January portal as a grad transfer (On3 Wiltfong / Nakos; player post Nov 22). The call has 63 tackles, 3 pick-sixes, and 4 forced fumbles. One year left.",
+      "lastGame": "Entering the portal · 3 pick-sixes on the call",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "jelani-thurman",
@@ -667,7 +715,10 @@
       "profileNote": "AAC safety. 6'2 210. PFF 84.4 on 674 snaps. Size for SS / STAR. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "beatTake": "Pierce is second in the country in tackles: 113 in 12 games for UAB, 77 of them solo.",
+      "lastGame": "113 tackles · 2nd in the country",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "joker-johnson",
@@ -690,7 +741,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "CB"
+      "room": "CB",
+      "beatTake": "Johnson has 3 interceptions for Arkansas, two of them scores, 93 return yards. Season: 59 tackles, 4 pass breakups, 1 forced fumble.",
+      "lastGame": "3 interceptions · 2 pick-sixes",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "josiah-freeman",
@@ -782,7 +836,10 @@
       "profileNote": "FCS interior (NDSU). 6'1 290. PFF 82.0 on 473 snaps. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "beatTake": "Wilson started all 12 for North Dakota State. Season: 43 tackles, 6.5 tackles for loss, 2 sacks, 4 hurries.",
+      "lastGame": "Started all 12 · 43 tackles, 2 sacks",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "koron-hayward",
@@ -805,7 +862,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "EDGE"
+      "room": "EDGE",
+      "beatTake": "Hayward has 8 sacks in 12 games for TCU and made PFF's Big 12 Team of the Week at edge in Week 7.",
+      "lastGame": "8 sacks · PFF Big 12 Team of the Week Week 7",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "leroy-harris-iii",
@@ -874,7 +934,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "S"
+      "room": "S",
+      "beatTake": "Struck tied Forrest for the Old Dominion lead at 81 tackles. He started all 12.",
+      "lastGame": "81 tackles · tied for the team lead",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "luke-reynolds",
@@ -920,7 +983,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IOL"
+      "room": "IOL",
+      "beatTake": "Thomas made his first Virginia start at right guard in the opener against NC State. Virginia says PFF had him at an 88.2 offensive grade in the 59-3 win over Norfolk State. He is on The Athletic Top 100 Freaks list.",
+      "lastGame": "First UVA start at RG vs NC State",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "mason-posa",
@@ -943,7 +1009,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "LB"
+      "room": "LB",
+      "beatTake": "Posa is a Butkus Award finalist and a Bednarik semifinalist. Wisconsin said he led the Big Ten in solo tackles (51) and led the country in PFF stops (54). After Minnesota he said Madison is home and he plans to stay.",
+      "lastGame": "Butkus finalist · said he plans to stay",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "matt-hofer",
@@ -966,7 +1035,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "OT"
+      "room": "OT",
+      "beatTake": "Hofer started at right tackle in Toledo's 34-31 win at Ohio that punched the MAC title game in Detroit. Toledo says PFF has him as the nation's No. 5 run-blocking tackle among tackles with 200-plus snaps, and he is a Wuerffel Trophy finalist.",
+      "lastGame": "Started RT in 34-31 win at Ohio (MAC title berth)",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "matthew-stenbroten",
@@ -989,7 +1061,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "EDGE"
+      "room": "EDGE",
+      "beatTake": "Stenbroten started all 12 for North Dakota State. Season: 39 tackles, 9.5 tackles for loss, 5.5 sacks, 11 hurries, 3 forced fumbles, and a blocked kick.",
+      "lastGame": "Started all 12 · 5.5 sacks, 3 forced fumbles",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "michael-hawkins-jr",
@@ -1035,7 +1110,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "OT"
+      "room": "OT",
+      "beatTake": "Giwa started the first 11 games at right tackle for Rutgers. Rutgers says he was part of the unit that scored 15 in the fourth to win at Penn State, and a 534-yard night with no sacks allowed against Howard.",
+      "lastGame": "Started first 11 at RT",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "nate-sheppard",
@@ -1104,7 +1182,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "OT"
+      "room": "OT",
+      "beatTake": "Prongos missed the first three games, then started the last nine at left tackle. Stanford says he allowed one sack, was penalized twice, and is the third-highest-rated tackle in the ACC per PFF (77.3). He won Stanford's Tommy Vardell Award at the regular-season banquet.",
+      "lastGame": "Started the last nine at LT · 1 sack allowed",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "preston-watson",
@@ -1127,7 +1208,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IDL"
+      "room": "IDL",
+      "beatTake": "Watson is on Duke's season sack sheet with 2 sacks through 11 games at interior.",
+      "lastGame": "2 sacks on Duke's season sack sheet",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "reed-harris",
@@ -1173,7 +1257,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "TE"
+      "room": "TE",
+      "beatTake": "Kessel has 27 catches for 345 yards and 4 scores in 11 games for North Dakota State, with 8 starts.",
+      "lastGame": "27 catches · 345 yards · 4 scores",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "timmy-hinspeter",
@@ -1196,7 +1283,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "LB"
+      "room": "LB",
+      "beatTake": "Hinspeter started 11 of 12 for UMass. Season: 83 tackles, 3 sacks, 1 interception. UMass named him the Michael Boland Inspirational Award winner.",
+      "lastGame": "83 tackles · 3 sacks · Boland Award",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "trent-fraley",
@@ -1219,7 +1309,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IOL"
+      "room": "IOL",
+      "beatTake": "Fraley is a Michigan State captain and a Rimington Trophy midseason watchlist add. PFF had him among the top centers in pass-block grade through Week 8.",
+      "lastGame": "MSU captain · Rimington midseason watch",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "vernon-glover-jr",
@@ -1242,7 +1335,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "CB"
+      "room": "CB",
+      "beatTake": "Glover started all 12 at corner for TCU. Season: 37 tackles, 1 interception, 1 forced fumble, 1 recovery.",
+      "lastGame": "Started all 12 · 1 interception",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "william-boone",
@@ -1265,7 +1361,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "OT"
+      "room": "OT",
+      "beatTake": "Boone has 867 snaps at right tackle for Texas State this season and one sack allowed on the independent OL impact board.",
+      "lastGame": "867 snaps at RT · 1 sack allowed",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "willie-rodriguez",
@@ -1311,7 +1410,10 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "room": "IOL"
+      "room": "IOL",
+      "beatTake": "Lozowicki has 774 snaps at right guard for Cincinnati this season. Independent OL impact board has him allowing two sacks.",
+      "lastGame": "774 snaps at RG · 2 sacks allowed",
+      "beatTakeAt": "2026-11-30"
     }
   ]
 }

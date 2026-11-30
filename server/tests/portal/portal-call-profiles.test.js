@@ -36,7 +36,7 @@ test('portal call chips become PORTAL profiles without hitting the incoming boar
 
 test('provisioned call profiles resolve by slug and stay off incoming', async () => {
   const report = readLastReport();
-  const result = provisionCallProfilesFromReport(report, { writeBundle: true });
+  const result = provisionCallProfilesFromReport(report, { dryRun: true });
   assert.ok(result.playerCount >= 10, 'should provision GatorVault call names');
   const hofer = getPortalCallProfileBySlug('matt-hofer');
   assert.ok(hofer);
@@ -119,6 +119,39 @@ test('sat portal calls show the film Pearl; Hofer stays production-pending', () 
   assert.equal(hofer.tapeVerified, false);
   assert.equal(hofer.source, 'production');
   assert.equal(hofer.comparison, null);
+});
+
+test('pending portal calls lead with last-game beat take and still hide comps', () => {
+  const { buildPortalCallVaultScouting, getPortalCallProfileBySlug } = require('../../lib/portal-call-profiles');
+  const hoferRow = getPortalCallProfileBySlug('matt-hofer');
+  assert.match(String(hoferRow.beatTake), /MAC title/);
+  const hofer = buildPortalCallVaultScouting(hoferRow);
+  assert.equal(hofer.source, 'production');
+  assert.equal(hofer.tapeVerified, false);
+  assert.equal(hofer.comparison, null);
+  assert.match(String(hofer.evaluation), /MAC title/);
+  assert.equal(
+    (hofer.strengths || []).some((row) => /MAC title berth/.test(row)),
+    true
+  );
+  const davis = buildPortalCallVaultScouting(getPortalCallProfileBySlug('bryce-davis'));
+  assert.equal(davis.source, 'production');
+  assert.equal(davis.comparison, null);
+  assert.match(String(davis.evaluation), /Wake Forest/);
+  const posa = buildPortalCallVaultScouting(getPortalCallProfileBySlug('mason-posa'));
+  assert.match(String(posa.evaluation), /Butkus/);
+  assert.doesNotMatch(JSON.stringify([hofer, davis, posa]), /Lloyd|Pacheco|Tebow|Emmanuel/i);
+});
+
+test('portal sweep keeps hand-authored beatTake on pending calls', () => {
+  const { provisionCallProfilesFromReport, getPortalCallProfileBySlug } = require('../../lib/portal-call-profiles');
+  const { readLastReport } = require('../../lib/portal-target-sweep');
+  const before = String(getPortalCallProfileBySlug('matt-hofer').beatTake || '');
+  assert.match(before, /MAC title/);
+  provisionCallProfilesFromReport(readLastReport(), { dryRun: true });
+  const after = getPortalCallProfileBySlug('matt-hofer');
+  assert.equal(after.beatTake, before);
+  assert.equal(after.lastGame, 'Started RT in 34-31 win at Ohio (MAC title berth)');
 });
 
 test('portal film Pearls stay in GV fan voice — no sit shop-talk or named college receivers', () => {
