@@ -166,6 +166,18 @@ export function avatarInitials(name: string): string {
 
 export function buildGameDayView(now = new Date(), games?: ScheduleGame[]): HomeGameDayView {
   const game = nextHomeGame(now, games);
+  if (!game) {
+    return {
+      gameId: '',
+      opponent: '',
+      opponentShort: '',
+      dateLabel: '',
+      venue: '',
+      kickoffIso: '',
+      isRival: false,
+      pendingBowl: false,
+    };
+  }
   const pendingBowl = isBowlPending(game);
   return {
     gameId: game.id,
