@@ -178,7 +178,8 @@ function opponentFromBettingGame(game: BettingGame): string {
 
 /** Schedule board only. Betting lines must not hold the news bundle. */
 export function gameDayFromSchedule(): GnlGameDay | null {
-  const seed = getFeaturedUfGame() || SCHEDULE_GAMES.find((g) => g.kind !== 'bye') || SCHEDULE_GAMES[0];
+  const seed =
+    getFeaturedUfGame() || [...SCHEDULE_GAMES].reverse().find((g) => g.kind !== 'bye') || SCHEDULE_GAMES[0];
   if (!seed) return null;
   return {
     opponent: seed.opp,

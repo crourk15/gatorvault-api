@@ -114,6 +114,19 @@ export function lockBroadcastWindow(tv?: string | null): string {
     .trim();
 }
 
+/** Bowl row with no official opponent yet — keep it on Home until assignment lands. */
+export function isBowlPending(game: {
+  id?: string;
+  opp?: string;
+  finalUF?: number;
+  finalOpp?: number;
+} | null | undefined): boolean {
+  if (!game || String(game.id || '') !== 'bowl') return false;
+  if (Number.isFinite(Number(game.finalUF)) && Number.isFinite(Number(game.finalOpp))) return false;
+  const opp = String(game.opp || '').trim();
+  return !opp || /^(tbd|—|-)$/i.test(opp);
+}
+
 export const SCHEDULE_GAMES: ScheduleGame[] = [
   {
     id: "fau",
@@ -1002,6 +1015,30 @@ export const SCHEDULE_GAMES: ScheduleGame[] = [
       pants: "White",
       label: "Blue / White / White",
       source: "GatorsFB 2026 lineup https://x.com/GatorsFB/status/2089490556275552318",
+    },
+    finalUF: 26,
+    finalOpp: 10,
+    finalSource: "official",
+    boxScoreUrl: "https://floridagators.com/game-center/27914",
+  },
+  {
+    id: "bowl",
+    label: "Bowl",
+    opp: "TBD",
+    date: "December 6, 2026 · Assignment",
+    venue: "TBD",
+    ufPct: 0,
+    tv: "TBD",
+    keys: [],
+    swing: [],
+    film: "Bowl assignment is Sunday, December 6. Opponent, site, and kickoff are not official yet.",
+    pred: "",
+    predUF: 0,
+    predOpp: 0,
+    predPending: true,
+    filmWatched: false,
+    tickets: {
+      official: "https://floridagators.com/sports/2026/11/21/football-bowl-tickets",
     },
   },
 ];

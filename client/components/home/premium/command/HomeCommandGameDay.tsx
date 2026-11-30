@@ -60,8 +60,14 @@ export function HomeCommandGameDay({ game }: Props): React.ReactElement {
         data-testid="home-gameday-countdown"
       >
         <div className="home-wow-gameday-elite__top">
-          <p className="home-wow-gameday-elite__kicker">{inSeason ? 'Next kickoff' : 'Countdown'}</p>
-          {badge ? <span className="home-wow-gameday-elite__badge">{badge}</span> : null}
+          <p className="home-wow-gameday-elite__kicker">
+            {game.pendingBowl ? 'Bowl next' : inSeason ? 'Next kickoff' : 'Countdown'}
+          </p>
+          {game.pendingBowl ? (
+            <span className="home-wow-gameday-elite__badge">BOWL</span>
+          ) : badge ? (
+            <span className="home-wow-gameday-elite__badge">{badge}</span>
+          ) : null}
         </div>
 
         <div className="home-wow-gameday-elite__matchup">
@@ -80,14 +86,20 @@ export function HomeCommandGameDay({ game }: Props): React.ReactElement {
             VS
           </span>
           <div className="home-wow-gameday-elite__team">
-            <img
-              className="home-wow-gameday-elite__logo"
-              src={oppLogo}
-              alt={game.opponent}
-              width={52}
-              height={52}
-              loading="lazy"
-            />
+            {game.pendingBowl ? (
+              <span className="home-wow-gameday-elite__tbd" aria-hidden="true">
+                TBD
+              </span>
+            ) : (
+              <img
+                className="home-wow-gameday-elite__logo"
+                src={oppLogo}
+                alt={game.opponent}
+                width={52}
+                height={52}
+                loading="lazy"
+              />
+            )}
             <span className="home-wow-gameday-elite__team-name">{game.opponent}</span>
           </div>
         </div>
@@ -97,7 +109,9 @@ export function HomeCommandGameDay({ game }: Props): React.ReactElement {
           {game.venue ? ` · ${game.venue}` : ''}
         </p>
 
-        {clock.isLive ? (
+        {game.pendingBowl && clock.isLive ? (
+          <p className="home-wow-gameday-elite__live">Waiting on assignment</p>
+        ) : clock.isLive ? (
           <p className="home-wow-gameday-elite__live">{clock.countdown}</p>
         ) : (
           <div className="home-wow-gameday-elite__clock" aria-label={clock.countdown}>
@@ -124,8 +138,11 @@ export function HomeCommandGameDay({ game }: Props): React.ReactElement {
           <div className="home-wow-gameday-elite__bar-fill" style={{ width: `${clock.progressPct}%` }} />
         </div>
 
-        <a className="home-wow-gameday-elite__cta" href="/vault/game-week/">
-          Open Game Week
+        <a
+          className="home-wow-gameday-elite__cta"
+          href={game.pendingBowl ? '/vault/schedule/' : '/vault/game-week/'}
+        >
+          {game.pendingBowl ? 'Open Schedule' : 'Open Game Week'}
         </a>
       </section>
     </>

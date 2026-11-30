@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const {
   buildHomeNowGameStory,
+  isBowlPending,
   pickCurrentNowGame,
   parseScheduleKickoffMs,
 } = require('./elite-home-now');
@@ -220,7 +221,13 @@ function buildWeeklyHomeNowCategories(now = new Date(), games, opts = {}) {
       items: [stripPillarPrefix(gameLine)],
     });
   }
-  if (breakIn && breakIn.text) {
+  if (isBowlPending(picked?.game)) {
+    categories.push({
+      key: 'news',
+      label: 'News',
+      items: [String(week?.news || '').trim() || 'Florida 26, FSU 10'],
+    });
+  } else if (breakIn && breakIn.text) {
     categories.push({
       key: 'news',
       label: 'News',

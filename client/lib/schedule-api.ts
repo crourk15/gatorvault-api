@@ -58,7 +58,7 @@ function seedBoard(): ScheduleBoardLive {
   return {
     games: SCHEDULE_GAMES.slice(),
     predThrough: SCHEDULE_SEED_PRED_THROUGH,
-    currentGameId: 'fsu',
+    currentGameId: 'bowl',
   };
 }
 

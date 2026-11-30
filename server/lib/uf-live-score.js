@@ -210,12 +210,14 @@ function featuredUfGame(now = new Date()) {
       next = { ...g, kickoffIso: kick.toISOString() };
     }
   }
-  return current || next || { ...UF_2026_GAMES[0], kickoffIso: null };
+  return current || next || null;
 }
 
 function isUfGameLiveWindow(now = new Date()) {
   const t = now.getTime();
   for (const g of scheduleKickoffGames()) {
+    const opp = String(g.opp || '').trim();
+    if (String(g.id || '') === 'bowl' && (!opp || /^(tbd|—|-)$/i.test(opp))) continue;
     const kick = parseEasternKickoff(g.date);
     if (!kick) continue;
     const start = kick.getTime() - PREGAME_HOURS * 3600_000;

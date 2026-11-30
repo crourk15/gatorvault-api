@@ -500,6 +500,21 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
+.home-wow-gameday-elite__tbd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
 .home-wow-gameday-elite__team-name {
   font-size: 0.8125rem;
   font-weight: 800;

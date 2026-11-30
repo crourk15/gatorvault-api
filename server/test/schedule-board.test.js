@@ -27,9 +27,13 @@ describe('schedule-board', () => {
     assert.equal(payload.count, payload.games.length);
     assert.ok(payload.updatedAt);
     assert.equal(payload.predThrough, '2026-W11');
-    assert.equal(payload.currentGameId, 'fsu');
+    assert.equal(payload.currentGameId, 'bowl');
     const fsu = payload.games.find((g) => g.id === 'fsu');
     assert.equal(fsu.opp, 'FSU');
+    assert.equal(fsu.finalUF, 26);
+    assert.equal(fsu.finalOpp, 10);
+    const bowl = payload.games.find((g) => g.id === 'bowl');
+    assert.equal(bowl.opp, 'TBD');
     const campbell = payload.games.find((g) => g.id === 'campbell');
     assert.equal(campbell.finalUF, 52);
     assert.equal(campbell.finalOpp, 3);
@@ -80,7 +84,7 @@ describe('schedule-board', () => {
   it('game-week meta games also hide desk scout', () => {
     const feed = require('../lib/game-week-feed');
     const payload = feed.buildGameWeekPayload();
-    assert.equal(payload.currentGameId, 'fsu');
+    assert.equal(payload.currentGameId, 'bowl');
     const campbell = payload.games.find((g) => g.id === 'campbell');
     assert.deepEqual(campbell.offenseScout, []);
     assert.equal(campbell.scoutingReport, undefined);
@@ -104,7 +108,7 @@ describe('schedule-board', () => {
     assert.match(bye.date, /OFF/i);
     // SEC Championship is not a Florida scheduled game
     assert.ok(!board.games.some((g) => /championship/i.test(g.opp || '')));
-    assert.equal(board.games.filter((g) => g.kind !== 'bye').length, 12);
+    assert.equal(board.games.filter((g) => g.kind !== 'bye').length, 13);
   });
 
   it('FAU Film Notes are fan-facing and raw scout stays on file', () => {
