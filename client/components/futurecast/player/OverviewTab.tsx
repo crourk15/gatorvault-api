@@ -90,7 +90,7 @@ export function OverviewTab({
     metrics,
     competingSchools,
     futurecastSummary,
-    staffNote: notes.recruitingNotes || portalProfile?.likelihoodReason,
+    staffNote: notes.recruitingNotes || portalProfile?.likelihoodReason || null,
     evaluationNote: notes.evaluationNotes,
   });
   const context = buildRecruitingContext({
