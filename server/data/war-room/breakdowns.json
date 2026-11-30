@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-17T17:50:27.607Z",
+  "updatedAt": "2026-11-30T03:47:54.462Z",
   "breakdowns": {
     "elias-pearl": {
       "playerSlug": "elias-pearl",
@@ -18880,6 +18880,565 @@
       "nflProjection": null,
       "featured": false,
       "updatedAt": "2026-11-17T17:50:27.597Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "aidan-chiles": {
+      "playerSlug": "aidan-chiles",
+      "playerName": "Aidan Chiles",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=4nttVFxglIE",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Chiles takes the shot toward the end zone and drops it on Marsh when the route wins.",
+        "Chiles stays on his feet through contact on the designed keep and still crawls up the middle for the score.",
+        "Chiles rolls, throws down the field, and drops it in for Kelly on the sideline.",
+        "Chiles feels the free rusher, avoids the pressure, and still hits Kelly across the middle."
+      ],
+      "weaknesses": [
+        "Chiles' sit is a designed-run and shot package — the reel does not show him winning a long, clean-pocket progression down when the first two answers are covered."
+      ],
+      "comparison": "Chiles comps to Jordan Love — 6-4 / 219 pocket size who can throw on the move and still take the designed keep.",
+      "schemeFit": "Chiles fits a play-action / designed-keep offense that still lets him throw the shot when the route wins.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Aidan Chiles Michigan State Transfer QB 2025 Highlights (YouTube 4nttVFxglIE, Ball Game Productions). College package from the Michigan State stop — not Hudl all-22. Comp height-matched at 6-4 — not a Florida-alum default.",
+      "projection": "Chiles projects as a Year 1 compete for the Florida job, then a Year 2 starter if the answers hold, with starter upside from the designed-run game he already wins with.",
+      "insiderNotes": "Chiles is a 6-4 / 220 Big Ten quarterback who wins the designed keep through contact and still has the arm to drop the shot on Marsh and Kelly. He feels the free rusher and gets the ball out. The sit is a highlight package, not a full clean-pocket down.",
+      "recruitingStory": "Aidan Chiles is a Northwestern QB · listed 6-4 / 220 · Big Ten starter · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:53.740Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "aiden-flora": {
+      "playerSlug": "aiden-flora",
+      "playerName": "Aiden Flora",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=rVgIDN8Jt_Q",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Flora takes the lateral on the double pass and hits Kody Jackson for the 46-yard score.",
+        "Flora tosses the second passing touchdown of the day to Vince Panetti alone in the end zone.",
+        "Flora gets skinny through the right side, uses the lead blocker, and finishes the short-yardage score.",
+        "Flora hits the toss weak, takes the block, and disappears for the 63-yard house call."
+      ],
+      "weaknesses": [
+        "Flora's fifth-touchdown sit is a Big 12 explosion package — it does not show him as a every-down pass protector or in a packed box with no lead blocker."
+      ],
+      "comparison": "Flora comps to James Cook — 5-11 / 190 back who wins the toss, the burst, and the gadget throw without needing a 230-pound frame.",
+      "schemeFit": "Flora fits a toss / split-back offense that will also let him throw the gadget and return punts.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Aiden Flora Puts Up FIVE TOUCHDOWNS vs. West Virginia (YouTube rVgIDN8Jt_Q, Big 12). College game package — not Hudl all-22. Comp height-matched — not a Florida-alum default.",
+      "projection": "Flora projects as a Year 1 change-of-pace / return piece, then a Year 2 rotation back, with Year 3 starter upside if the inside-run answers hold.",
+      "insiderNotes": "Flora is a 6-0 / 195 Iowa State back who scored five times against West Virginia — two throws, the skinny inside finish, and the 63-yard toss. He presses the hole and takes the block. The sit does not show him as a packed-box every-down protector.",
+      "recruitingStory": "Aiden Flora is an Iowa State RB · listed 6-0 / 195 · Big 12 · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:53.800Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "reed-harris": {
+      "playerSlug": "reed-harris",
+      "playerName": "Reed Harris",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=UyZN6wNrOsQ",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Harris high-points the throw versus pressure and wins it up the ladder.",
+        "Harris tracks the over-the-shoulder shot and finishes the catch in stride.",
+        "Harris wins the go route one-on-one, uses the 6-5 frame through contact, and scores.",
+        "Harris catches in traffic, breaks the first tackle, and finishes the catch-and-run touchdown."
+      ],
+      "weaknesses": [
+        "Harris will work back to the quarterback and win with size — the package does not show him consistently stacking a true burner on the slot fade."
+      ],
+      "comparison": "Harris comps to Tee Higgins — 6-4 / 219 boundary receiver who high-points, wins the go through contact, and still runs after the catch.",
+      "schemeFit": "Harris fits a boundary X who can win the go and still work the dagger / sit for the young quarterback.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Reed Harris 2025 Regular Season Highlights | Boston College WR (YouTube UyZN6wNrOsQ, ACC Digital Network). College package from the BC stop, now Arizona State. Comp height-matched at 6-4/6-5 — not a Florida-alum default.",
+      "projection": "Harris projects as a Year 1 boundary rotation, then a Year 2 starter if he keeps winning the go, with WR1 upside in an offense that will throw him the shot.",
+      "insiderNotes": "Harris is a 6-5 / 220 boundary receiver who high-points versus pressure, tracks the over-the-shoulder shot, and wins the go through contact. He still runs after the catch. The sit is a BC regular-season package, not a burner-on-burner slot reel.",
+      "recruitingStory": "Reed Harris is an Arizona State WR · listed 6-5 / 220 · Big 12 · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:53.853Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "josiah-freeman": {
+      "playerSlug": "josiah-freeman",
+      "playerName": "Josiah Freeman",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=JCGpDENtCf8",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Freeman catches the fire over the middle and finishes through the missed tackle.",
+        "Freeman takes the tunnel screen, uses the edge block, and accelerates.",
+        "Freeman paces the route, snatches the ball, and scores the 37-yard touchdown.",
+        "Freeman takes the pitch, gets the block, and finishes to the end zone."
+      ],
+      "weaknesses": [
+        "Freeman dropped a pass in the back of the end zone on this sit — the hands have to stay clean when the ball is late."
+      ],
+      "comparison": "Freeman comps to Courtland Sutton — 6-4 / 216 receiver who wins the middle of the field, the tunnel, and still has the juice to finish the screen.",
+      "schemeFit": "Freeman fits an offense that will throw him the fire over the middle and still get him the ball on the tunnel and the pitch.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Josiah Freeman - Fresno St | 2025 Highlights (YouTube JCGpDENtCf8). College package. Comp height-matched at 6-4 — not a Florida-alum default.",
+      "projection": "Freeman projects as a Year 1 rotation receiver, then a Year 2 starter if the end-zone hands stay clean, with WR1 upside from the YAC and the 37-yard score.",
+      "insiderNotes": "Freeman is a 6-4 / 200 Fresno receiver who wins the fire over the middle, the tunnel screen, and the 37-yard paced route. He can take the pitch and finish. He dropped one in the back of the end zone on this sit — the hands have to stay clean.",
+      "recruitingStory": "Josiah Freeman is a Fresno State WR · listed 6-4 / 200 · Mountain West · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:53.900Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "eli-finley": {
+      "playerSlug": "eli-finley",
+      "playerName": "Eli Finley",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=zv8NCBrTRg8",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Finley catches underneath, stiff-arms the first man, and turns it into a chunk.",
+        "Finley takes the scramble throw, turns up the field, and gets it to the 1.",
+        "Finley wins the foot race after the play-fake and is dragged down at the 1.",
+        "Finley high-points a contested throw and comes down with it anyway."
+      ],
+      "weaknesses": [
+        "Finley's sit is a pass-game tight end reel — it does not show him as an in-line bookend versus a Power-4 edge on early downs."
+      ],
+      "comparison": "Finley comps to Kyle Pitts — 6-6 / 250 move tight end who wins the seam, the contested catch, and the race after the catch.",
+      "schemeFit": "Finley fits a 12-personnel / move-TE offense that will throw him the seam and the checkdown and let him run after it.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Eli Finley 2025 Highlights (YouTube zv8NCBrTRg8). Louisiana Tech college package. Comp height-matched at 6-6 — not a Florida-alum default.",
+      "projection": "Finley projects as a Year 1 pass-game tight end, then a Year 2 starter if the in-line block answers, with starter upside from the seam and the contested catch.",
+      "insiderNotes": "Finley is a 6-6 / 246 Louisiana Tech tight end who stiff-arms the first man, wins the scramble throw to the 1, and high-points the contested ball. The sit is a pass-game package, not an in-line bookend reel.",
+      "recruitingStory": "Eli Finley is a Louisiana Tech TE · listed 6-6 / 246 · C-USA · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:53.942Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "jelani-thurman": {
+      "playerSlug": "jelani-thurman",
+      "playerName": "Jelani Thurman",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=p4Kzv5J2uKU",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Thurman wins down the middle and moves the chains inside the 30.",
+        "Thurman converts fourth-and-two on play action in the middle of the field and scores.",
+        "Thurman pulls in the tip after the trajectory changes and still finishes the catch.",
+        "Thurman works across the middle again and picks up another first down."
+      ],
+      "weaknesses": [
+        "Thurman's Ohio State package is middle-of-the-field conversion tape — it does not show him winning the rim as an in-line blocker on the edge."
+      ],
+      "comparison": "Thurman comps to Dallas Goedert — 6-5 / 256 tight end who wins the middle of the field, the play-action conversion, and the contested ball.",
+      "schemeFit": "Thurman fits a play-action tight end who can win the middle of the field on third and fourth down.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Jelani Thurman 2025 highlights! Ohio State Transfer TE (YouTube p4Kzv5J2uKU). College package from the Ohio State stop, now North Carolina. Comp height-matched — not a Florida-alum default.",
+      "projection": "Thurman projects as a Year 1 move tight end, then a Year 2 starter if the in-line block answers, with starter upside from the fourth-down conversion tape.",
+      "insiderNotes": "Thurman is a 6-6 / 245 tight end who wins down the middle, converts fourth-and-two on play action, and still comes down with the tip. The sit is Ohio State pass-game tape, not an edge-block reel.",
+      "recruitingStory": "Jelani Thurman is a North Carolina TE · listed 6-6 / 245 · ACC · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:53.993Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "willie-rodriguez": {
+      "playerSlug": "willie-rodriguez",
+      "playerName": "Willie Rodriguez",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=ICr2e9s2pIU",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Rodriguez sells the block, leaks, and rumbles 54 yards after the extra linemen freeze the linebacker.",
+        "Rodriguez wins the seam in the middle of the hoop and moves the chains.",
+        "Rodriguez is wide open in the end zone and finishes the touchdown.",
+        "Rodriguez catches in rush-hour traffic and still comes down with it."
+      ],
+      "weaknesses": [
+        "Rodriguez's Kentucky sit is leak / seam / checkdown tape — it does not show him as a true in-line bookend versus a Power-4 edge for four quarters."
+      ],
+      "comparison": "Rodriguez comps to Dalton Schultz — 6-5 / 244 tight end who wins the seam, the leak after the sell-block, and the contested ball in traffic.",
+      "schemeFit": "Rodriguez fits 12-personnel play-action that will sell the run, leak him, and still throw him the seam.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Willie Rodriguez 2025 Kentucky Highlights (YouTube ICr2e9s2pIU). SEC college package. Comp height-matched — not a Florida-alum default.",
+      "projection": "Rodriguez projects as a Year 1 pass-game tight end, then a Year 2 starter if the in-line block answers, with starter upside from the 54-yard leak and the end-zone sit.",
+      "insiderNotes": "Rodriguez is a 6-4 / 249 Kentucky tight end who sells the block and rumbles 54, wins the seam, and finishes in the end zone. He still catches in traffic. The sit is pass-game / leak tape, not a four-quarter in-line bookend.",
+      "recruitingStory": "Willie Rodriguez is a Kentucky TE · listed 6-4 / 249 · SEC · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.047Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "luke-reynolds": {
+      "playerSlug": "luke-reynolds",
+      "playerName": "Luke Reynolds",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=S3hEtm2FTT8",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Reynolds finishes the wheel for the touchdown.",
+        "Reynolds high-points the third-down throw and brings it down.",
+        "Reynolds works the middle of the field and moves the chains.",
+        "Reynolds takes the underneath throw versus the blitz and converts."
+      ],
+      "weaknesses": [
+        "Reynolds' freshman Penn State package is a thin conversion reel — it does not show him as a finished in-line blocker or a full 2026 Virginia Tech sit."
+      ],
+      "comparison": "Reynolds comps to Cole Kmet — 6-4 / 257 tight end who can win the wheel, the high-point, and the underneath conversion versus the blitz.",
+      "schemeFit": "Reynolds fits a tight-end-heavy offense that will throw him the wheel and still use him underneath versus the blitz.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from LUKE REYNOLDS - Freshman Highlights 2024 (YouTube S3hEtm2FTT8). Penn State freshman college package — he is now at Virginia Tech. Comp height-matched at 6-4 — not a Florida-alum default.",
+      "projection": "Reynolds projects as a Year 1 rotation tight end, then a Year 2 compete for the job, with starter upside if the Virginia Tech production holds.",
+      "insiderNotes": "Reynolds is a 6-4 / 250 tight end who finished the wheel for a score, high-pointed third down, and converted underneath versus the blitz as a Penn State freshman. The sit is not a 2026 Virginia Tech all-22.",
+      "recruitingStory": "Luke Reynolds is a Virginia Tech TE · listed 6-4 / 250 · ACC · former Penn State · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.100Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "michael-hawkins-jr": {
+      "playerSlug": "michael-hawkins-jr",
+      "playerName": "Michael Hawkins Jr.",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=PolNibZH2WE",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Hawkins throws the touchdown with a rusher hanging on his back.",
+        "Hawkins scrambles for 27 and gets out of bounds inside the 30.",
+        "Hawkins drops the ball in the back of the end zone to Kaden Helms.",
+        "Hawkins finishes the designed keep for the seven-yard score behind the lead block."
+      ],
+      "weaknesses": [
+        "Hawkins' Oklahoma package is off-script and red-zone tape — it does not show him as a full-field progression passer sitting in a clean pocket for four quarters."
+      ],
+      "comparison": "Hawkins comps to Jalen Hurts — 6-1 / 223 dual-threat who can throw with a man on him, finish the keep, and still drop the ball in the back of the end zone.",
+      "schemeFit": "Hawkins fits an offense that will let him throw on the move, keep it in the red zone, and still take the shot when the pocket collapses.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Michael Hawkins Jr. Oklahoma highlight package (YouTube PolNibZH2WE). College tape from the Oklahoma stop — he is now at West Virginia. Comp height-matched at 6-1 — not a Florida-alum default.",
+      "projection": "Hawkins projects as a Year 1 compete for the Florida job, then a Year 2 starter if the clean-pocket answers hold, with starter upside from the dual-threat volume.",
+      "insiderNotes": "Hawkins is a 6-1 / 205 dual-threat who threw the score with a rusher on his back, scrambled for 27, and finished the keep. The sit is Oklahoma off-script / red-zone tape, not a clean-pocket four-quarter down.",
+      "recruitingStory": "Michael Hawkins Jr. is a West Virginia QB · listed 6-1 / 205 · Big 12 starter · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.142Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "nate-sheppard": {
+      "playerSlug": "nate-sheppard",
+      "playerName": "Nate Sheppard",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=GYP9x_gzuw8",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Sheppard takes the toss, finds the crease, and gets to the sticks.",
+        "Sheppard catches the checkdown, gets the block, and lowers the shoulder into contact.",
+        "Sheppard stiff-arms, keeps rolling, and converts the first down.",
+        "Sheppard cuts it up on second-and-goal and strolls in for the lead."
+      ],
+      "weaknesses": [
+        "Sheppard's Duke sit is toss / checkdown / short-yardage tape — it does not show him consistently winning a 1-on-1 in the open field for 60."
+      ],
+      "comparison": "Sheppard comps to Aaron Jones — 5-9 / 208 compact back who wins the toss, the checkdown, and the shoulder at the sticks.",
+      "schemeFit": "Sheppard fits a toss / checkdown backfield that will also feed him at the goal line.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Nate Sheppard Duke college package (YouTube GYP9x_gzuw8). Comp height-matched — not a Florida-alum default.",
+      "projection": "Sheppard projects as a Year 1 rotation back, then a Year 2 starter if the explosive answers show, with starter upside from the contact balance.",
+      "insiderNotes": "Sheppard is a 5-10 / 205 Duke back who finds the crease on the toss, lowers the shoulder on the checkdown, stiff-arms for the first, and cuts it up to score. The sit is not a 60-yard open-field reel.",
+      "recruitingStory": "Nate Sheppard is a Duke RB · listed 5-10 / 205 · ACC · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.190Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "caden-veltkamp": {
+      "playerSlug": "caden-veltkamp",
+      "playerName": "Caden Veltkamp",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=RGrPE1HMr7w",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Veltkamp keeps it alive on third-and-eight, throws on the run, and hits Messer for the first down.",
+        "Veltkamp pulls the bootleg and dives in for the score.",
+        "Veltkamp drops the home-run ball on Messer in the red zone.",
+        "Veltkamp finds a lane and picks up 20 with his legs when Memphis is not respecting the run."
+      ],
+      "weaknesses": [
+        "Veltkamp reached for the pylon and was short — the 6-5 frame does not always finish the sneak — and the North Texas sit also has a back-shoulder ball Payton Taylor took the other way."
+      ],
+      "comparison": "Veltkamp comps to Joe Flacco — 6-6 / 245 pocket size who can still throw on the run and take the bootleg without being a 4.4 runner.",
+      "schemeFit": "Veltkamp fits an air-raid / play-action offense that will let him throw the shot to Messer-type receivers and still pull the bootleg.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from FAU-Memphis ESPN package (YouTube RGrPE1HMr7w) plus FAU-North Texas (Tx2lnHb2XUQ) for the back-shoulder and the interception. College starts — not the South Warren high-school reel. Comp height-matched at 6-5/6-6 — not a Florida-alum default.",
+      "projection": "Veltkamp projects as a Year 1 compete for the Florida job, then a Year 2 starter if the interceptions stay down, with starter upside from the volume and the 6-5 frame.",
+      "insiderNotes": "Veltkamp is a 6-5 / 245 FAU quarterback who keeps third-and-eight alive, hits the home-run ball, and still scores on the bootleg. He was short on the pylon reach and Taylor took a back-shoulder the other way. The sit is college, not high school.",
+      "recruitingStory": "Caden Veltkamp is a Florida Atlantic QB · listed 6-5 / 245 · AAC starter · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.235Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "kalieb-osborne": {
+      "playerSlug": "kalieb-osborne",
+      "playerName": "Kalieb Osborne",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=uh4PgjvFPGw",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Osborne escapes the collapse, drifts, and still hits Treadwell for the first down.",
+        "Osborne steps up in the pocket and delivers the touchdown.",
+        "Osborne tucks it, takes the green grass, and finishes with a blow on the perimeter.",
+        "Osborne throws across the middle to Treadwell with headway into the end zone."
+      ],
+      "weaknesses": [
+        "Osborne's North Carolina sit opens with a deflection pick-six and later a deep ball Jaylen Thompson reads all the way — the shot has to come down."
+      ],
+      "comparison": "Osborne comps to Justin Fields — 6-3 / 228 quarterback who can escape, step up, and still run the perimeter without being a 6-6 statue.",
+      "schemeFit": "Osborne fits an offense that will let him escape, step up, and still throw the intermediate when the pocket holds.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from UConn-North Carolina package (YouTube uh4PgjvFPGw). College start. Comp height-matched — not a Florida-alum default.",
+      "projection": "Osborne projects as a Year 1 compete for the Florida job, then a Year 2 starter if the deep-ball decisions clean up, with starter upside from the escape and the 6-4 frame.",
+      "insiderNotes": "Osborne is a 6-4 / 218 UConn quarterback who escapes the collapse, steps up for the score, and still runs the perimeter. The same sit has a deflection pick-six and a deep ball Thompson took the other way.",
+      "recruitingStory": "Kalieb Osborne is a UConn QB · listed 6-4 / 218 · Independent starter · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.280Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "cole-tabb": {
+      "playerSlug": "cole-tabb",
+      "playerName": "Cole Tabb",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=aAaXvOty1rU",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Tabb breaks one back across midfield and stiff-arms to the 39.",
+        "Tabb scoots into the end zone after the turnover, shifty through the hole.",
+        "Tabb converts third-and-four and scores again.",
+        "Tabb hits the later touchdown like a punt return — zig, then gone."
+      ],
+      "weaknesses": [
+        "Tabb will get met in the hole (Gabe Powers) and bottled up when the first crease is gone — the 5-8 frame has to keep winning with the miss, not the slam."
+      ],
+      "comparison": "Tabb comps to Devin Singletary — 5-7 / 203 compact back who wins with the stiff-arm, the cut, and the third-down finish rather than a 220-pound slam.",
+      "schemeFit": "Tabb fits a zone / toss backfield that will let him stiff-arm the first man and still handle third down.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Cincinnati-Kansas State ESPN package (YouTube aAaXvOty1rU). College snaps at Cincinnati after Stanford. Comp height-matched at 5-7/5-8 — not a Florida-alum default.",
+      "projection": "Tabb projects as a Year 1 change-of-pace / third-down back, then a Year 2 rotation, with starter upside if the crease-creating offensive line is there.",
+      "insiderNotes": "Tabb is a 5-8 / 200 Cincinnati back who stiff-arms across midfield, scoots in after the turnover, and scores on third-and-four. Powers will meet him in the hole. The sit is a Big 12 game package, not all-22.",
+      "recruitingStory": "Cole Tabb is a Cincinnati RB · listed 5-8 / 200 · Big 12 · former Stanford · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.325Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "jahiem-white": {
+      "playerSlug": "jahiem-white",
+      "playerName": "Jahiem White",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=Tx2lnHb2XUQ",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "White waits on the tackle-pull, then goes untouched for the score.",
+        "White takes it up the middle for 20 and is marked at the 1.",
+        "White finishes the next snap up the gut for the touchdown.",
+        "White is the back defenses load for — Jackson keeps it and walks into the space White occupied."
+      ],
+      "weaknesses": [
+        "White tries to hurdle before the half, the ball pops out, and FAU recovers — he also coughed it up again in the red zone before a holding flag saved him."
+      ],
+      "comparison": "White comps to Devin Singletary — 5-7 / 203 patient back who waits on the pull, then hits it, rather than a 220-pound downhill slam.",
+      "schemeFit": "White fits a gap / pull scheme that will let him wait on the tackle and still handle the inside finish.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Florida Atlantic vs North Texas ESPN package (YouTube Tx2lnHb2XUQ). College snaps. Comp height-matched at 5-7 — not a Florida-alum default. Broadcast used a Le'Veon Bell patience comp; GatorVault size-matches Singletary instead.",
+      "projection": "White projects as a Year 1 rotation back, then a Year 2 starter if the ball stays in, with starter upside from the patience and the inside finish.",
+      "insiderNotes": "White is a 5-7 / 190 North Texas back who waits on the pull and scores untouched, then finishes inside. He tried to hurdle before the half and lost it, and he coughed it up again in the red zone. The sit is a full-game ESPN package, not a clean highlight reel.",
+      "recruitingStory": "Jahiem White is a North Texas RB · listed 5-7 / 190 · AAC · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.368Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "collin-dixon": {
+      "playerSlug": "collin-dixon",
+      "playerName": "Collin Dixon",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=xg4QJjmILf4",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Dixon is wide open over the middle and is gone for the 59-yard touchdown.",
+        "Dixon runs right by the safety who stops, and Altmyer finds him.",
+        "Dixon wins after the protection picks up the blitz — he is the answer when the first look is covered."
+      ],
+      "weaknesses": [
+        "Dixon's Illinois-Indiana sit is one explosive plus a blowout — it does not show him winning a contested boundary go for four quarters."
+      ],
+      "comparison": "Dixon comps to Chris Godwin — 6-1 / 209 slot-to-boundary receiver who wins over the middle and finishes the explosive after the safety stops.",
+      "schemeFit": "Dixon fits a play-action / over-the-middle offense that will take the shot when the safety sits.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Illinois vs Indiana NBC package (YouTube xg4QJjmILf4). College snaps. Comp height-matched at 6-1 — not a Florida-alum default.",
+      "projection": "Dixon projects as a Year 1 rotation receiver, then a Year 2 starter if the contested-boundary answers show, with starter upside from the 59-yard over-the-middle score.",
+      "insiderNotes": "Dixon is a 6-1 / 215 Illinois receiver who ran by the safety for a 59-yard score. The sit is one explosive in a blowout, not a four-quarter contested-boundary reel.",
+      "recruitingStory": "Collin Dixon is an Illinois WR · listed 6-1 / 215 · Big Ten · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.412Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "logan-bartley": {
+      "playerSlug": "logan-bartley",
+      "playerName": "Logan Bartley",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=aAaXvOty1rU",
+          "publishedAt": "2026-11-29"
+        }
+      ],
+      "strengths": [
+        "Bartley closes the quarterback keep in space and trips French.",
+        "Bartley comes down in the box to show pressure.",
+        "Bartley is over Waters on the sideline throw and makes the stop.",
+        "Bartley stays in the run fit when Cincinnati tries to bounce it."
+      ],
+      "weaknesses": [
+        "Bartley's sit is a Kansas State-Cincinnati ESPN package calling his name in the box — it is not a deep-middle range reel or a man-coverage all-22."
+      ],
+      "comparison": "Bartley comps to Kam Curl — 6-2 / 198 box safety who closes the keep, shows in the box, and still makes the sideline stop.",
+      "schemeFit": "Bartley fits a box safety who can come down versus 12-personnel and still close the quarterback keep.",
+      "staffNotes": "Vault film desk sit 2026-11-29 from Cincinnati-Kansas State ESPN package (YouTube aAaXvOty1rU) — Bartley is the Kansas State safety the booth kept calling. College snaps. Comp height-matched at 6-2 — not a Florida-alum default.",
+      "projection": "Bartley projects as a Year 1 special-teams / box safety, then a Year 2 rotation, with starter upside if the range answers show.",
+      "insiderNotes": "Bartley is a 6-2 / 213 Kansas State safety who closes the keep, shows in the box, and is over Waters on the sideline. The sit is box/run-fit tape from one Big 12 game, not a deep-middle range reel.",
+      "recruitingStory": "Logan Bartley is a Kansas State S · listed 6-2 / 213 · Naples FL · Big 12 · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T03:47:54.453Z",
       "filmWatched": true,
       "provisional": false
     }

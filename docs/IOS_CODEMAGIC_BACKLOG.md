@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Portal Room skill-call profiles that have a GatorVault film sit now paint the HS Vault Scouting Pearl (On tape / Comp / Projection) from War Room. Sixteen sits in this drop (Chiles, Flora, Harris, Freeman, Finley, Thurman, Rodriguez, Reynolds, Hawkins, Sheppard, Veltkamp, Osborne, Tabb, White, Dixon, Bartley). OL / IDL / EDGE without a player package stay production-pending — no invented comps. Live `/api/player/full-profile/:slug` after Render — no Codemagic. Reopen a sat Portal call once.
 - [x] Film Room Monday presser: Sumrall FSU-week `Florida Football Press Conference | Coach Sumrall 11-23-26` (`3BPiF6o7kQI`). Repo cache unions into stale durable so the 3-hour YouTube cron miss cannot keep the 11-21 postgame on top. API after Render — no Codemagic. Reopen Film Room Press once.
 - [x] Game Week Matchup Edge legend is **UF / FSU**. Live `/api/schedule` stamps FSU `opp` to `FSU` so the installed 1.0.33 first-word split cannot paint Florida. Edge one-shot busts `gv-now-bust=fsu-legend`. API + Netlify after deploy — no Codemagic. Force-quit and reopen Game Week once.
 - [x] FutureCast Best scheme matches drops visit-change leftover **change of**. Live HP / scheme-match filter after Render — no Codemagic. Reopen FutureCast once. Installed first-paint seed is the bake row if it still has the junk name.
