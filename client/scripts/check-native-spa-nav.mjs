@@ -1,6 +1,14 @@
 /** Quick sanity checks for Capacitor catch-all shell mapping. */
+function pathOnly(href) {
+  try {
+    return new URL(href, 'https://gatorvaultinsider.com').pathname;
+  } catch {
+    return String(href || '').split('?')[0].split('#')[0] || '/';
+  }
+}
+
 function normalize(pathname) {
-  let p = pathname.replace(/\/$/, '') || '/';
+  let p = pathOnly(pathname).replace(/\/$/, '') || '/';
   if (p.endsWith('/index.html')) p = p.slice(0, -'/index.html'.length) || '/';
   return p || '/';
 }
@@ -38,6 +46,9 @@ const cases = [
   ['/vault/articles/abc', true, '/vault/articles/'],
   ['/vault/articles/', false, '/vault/articles/'],
   ['/articles/abc', true, '/vault/articles/'],
+  ['/vault/futurecast/player/aidan-chiles/?from=portal', true, '/vault/futurecast/player/'],
+  ['/vault/futurecast/player/aidan-chiles/', true, '/vault/futurecast/player/'],
+  ['/vault/futurecast/portal', false, null],
 ];
 
 let failed = 0;

@@ -89,8 +89,11 @@ describe('FutureCast Portal Room layout', () => {
     assert.match(src, /portal-loading/);
     assert.match(src, /CallSkeleton/);
     assert.match(src, /from=portal/);
-    assert.match(src, /PlayerNavLink/);
+    assert.match(src, /navigateVaultHref/);
+    assert.match(src, /type="button"/);
+    assert.match(src, /portal-call-open/);
     assert.match(src, /gv-rh-portal-room__call-link/);
+    assert.doesNotMatch(src, /PlayerNavLink/);
     assert.doesNotMatch(src, /chip\.slug \? \(/);
     assert.match(api, /\/api\/recruiting\/portal-prep/);
     assert.doesNotMatch(src, /practice bodies/);
@@ -157,5 +160,22 @@ describe('FutureCast Portal Room layout', () => {
     assert.match(builder, /buildPortalCallVaultScouting/);
     assert.match(builder, /tapeVerified: false/);
     assert.doesNotMatch(builder, /comparison: .*Lloyd|Pacheco/);
+  });
+
+  it('iOS catch-all maps Portal ?from=portal onto the FutureCast player shell', () => {
+    const href = '/vault/futurecast/player/aidan-chiles/?from=portal';
+    const re = /^(\/vault\/futurecast\/player)(?:\/[^/]+)?$/;
+    assert.equal(
+      re.test(href.replace(/\/$/, '')),
+      false,
+      'matching the raw href including ?from=portal used to hide the shell'
+    );
+    const path = new URL(href, 'https://gatorvaultinsider.com').pathname.replace(/\/$/, '') || '/';
+    const match = path.match(re);
+    assert.ok(match?.[1]);
+    assert.equal(`${match[1]}/`, '/vault/futurecast/player/');
+    assert.match(read('client/lib/native-spa-nav.ts'), /hrefPathname/);
+    assert.match(read('client/lib/native-boot-script.ts'), /function pathOnly/);
+    assert.match(read('client/lib/vault-route-map.ts'), /vault\/futurecast\/player\/index.html/);
   });
 });
