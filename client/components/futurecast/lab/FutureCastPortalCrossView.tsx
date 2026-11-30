@@ -36,8 +36,7 @@ export function PortalSeasonDormantCard({
     <div className={className} data-testid={testId} data-portal-phase={state.phase}>
       <p className="fc-portal-dormant__title">Football portal opens January 4, 2027</p>
       <p className="fc-portal-dormant__text">
-        {portalDormantMessage(state)}. 10–12 difference makers — not 30 practice bodies. Names
-        land when they fill a roster hole.
+        {portalDormantMessage(state)}. Ranked holes. Names land when they fill a roster hole.
       </p>
       {state.nextWindowStart ? (
         <p className="fc-portal-dormant__meta">Window {state.nextWindowStart} through January 13.</p>

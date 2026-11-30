@@ -1190,6 +1190,15 @@
   color: rgba(255, 255, 255, 0.78);
 }
 
+.fc-portal-room__loading {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gv-orange, #fa4616);
+}
+
 .fc-portal-room__pills {
   display: flex;
   flex-wrap: wrap;
@@ -1506,6 +1515,29 @@
   border-radius: 999px;
   background: var(--gv-orange, #fa4616);
   color: #fff;
+}
+
+.gv-rh-portal-room__call--skeleton {
+  min-height: 3.1rem;
+  border-left-color: rgba(250, 70, 22, 0.35);
+  background: linear-gradient(90deg, #e8ecf8 0%, #f7f8fc 45%, #e8ecf8 100%);
+  background-size: 200% 100%;
+  animation: gv-portal-call-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes gv-portal-call-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-rh-portal-room__call--skeleton {
+    animation: none;
+  }
 }
 
 .gv-rh-portal-room__call-meta {

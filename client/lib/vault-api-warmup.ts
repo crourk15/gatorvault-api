@@ -52,6 +52,11 @@ export function warmVaultApi(): void {
     .then((m) => m.prefetchScheduleBoard(2026))
     .catch(() => {});
 
+  // Portal Room names come from this payload — start it before /api/ping returns.
+  if (path.startsWith('/vault/futurecast')) {
+    void ping('/api/recruiting/portal');
+  }
+
   // Ping first so Render wakes before the heavier hub bundle.
   void ping('/api/ping').then(() => {
     void ping(`/api/recruiting/hub/bundle?year=${hubYear}`);
@@ -69,6 +74,7 @@ export function warmVaultApi(): void {
     if (path.startsWith('/vault/futurecast')) {
       void ping('/api/futurecast/home');
       void ping('/api/futurecast/high-priority?year=2028');
+      void ping('/api/recruiting/portal');
     }
     if (path.startsWith('/vault/community')) {
       void ping('/api/community/page?sort=recent&limit=40');
