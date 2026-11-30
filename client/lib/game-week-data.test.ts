@@ -338,7 +338,9 @@ describe('Game Week Film Notes', () => {
     assert.equal(fsu.pred, 'UF 27 · FSU 23');
     assert.equal(fsu.ufPct, 58);
     assert.equal(fsu.predSat, true);
-    assert.equal(fsu.finalUF, undefined);
+    assert.equal(fsu.finalUF, 26);
+    assert.equal(fsu.finalOpp, 10);
+    assert.equal(fsu.finalSource, 'official');
     assert.equal(SCHEDULE_GAMES.find((g) => g.id === 'vandy')?.finalUF, 34);
     assert.equal(SCHEDULE_GAMES.find((g) => g.id === 'vandy')?.finalOpp, 27);
   });
@@ -396,6 +398,12 @@ describe('Game Week Film Notes', () => {
       'fsu',
     );
     assert.equal(defaultGameWeekId(SCHEDULE_GAMES, new Date('2026-11-21T16:45:00-05:00')), 'fsu');
+    assert.equal(defaultGameWeekId(SCHEDULE_GAMES, new Date('2026-11-30T16:00:00-05:00')), 'bowl');
+    assert.equal(
+      resolveGameWeekId(SCHEDULE_GAMES, new Date('2026-11-30T16:00:00-05:00'), 'fsu'),
+      'bowl',
+    );
+    assert.equal(getFeaturedUfGame(new Date('2026-11-30T16:00:00-05:00'))?.id, 'bowl');
     assert.equal(getFeaturedUfGame(new Date('2026-09-04T18:00:00-04:00'))?.id, 'fau');
     assert.equal(getFeaturedUfGame(new Date('2026-09-06T12:00:00-04:00'))?.id, 'campbell');
     assert.equal(getFeaturedUfGame(new Date('2026-09-13T12:00:00-04:00'))?.id, 'auburn');

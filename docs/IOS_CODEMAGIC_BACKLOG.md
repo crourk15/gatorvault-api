@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Home NOW is bowl week: Game **Bowl — assignment Sunday, Dec 6**, News **Florida 26, FSU 10**, Season **8-4 heading into the bowl**. Official FSU final is 26-10. Bowl opponent is not official until Dec 6 — do not invent SMU/Clemson/Gator Bowl. Edge pins `/api/recruiting/hub/ticker` and `/api/schedule` (`currentGameId` bowl, FSU final, TBD bowl row) and one-shot busts `gv-now-bust=bowl-assign-dec6`. API + Netlify after deploy — no Codemagic. Force-quit and reopen Home once. Saved FSU Doak / 7-4 / Grant last-good is the bake row.
 - [x] Portal Room one-year starters stay on the board when they have hunt frame, starter snaps, and PFF 75+. Two years is preferred, not a cutoff. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Portal Room film Pearls rewritten to GV fan voice: last name, tape traits, a real next step. No “drop the shot on Marsh and Kelly,” no sit/package/Hudl shop-talk, no named college receivers fans do not know. Live `/api/player/full-profile/:slug` after Render — no Codemagic. Reopen Chiles once.
 - [x] Portal Room skill-call profiles that have a GatorVault film sit now paint the HS Vault Scouting Pearl (On tape / Comp / Projection) from War Room. Sixteen sits in this drop (Chiles, Flora, Harris, Freeman, Finley, Thurman, Rodriguez, Reynolds, Hawkins, Sheppard, Veltkamp, Osborne, Tabb, White, Dixon, Bartley). OL / IDL / EDGE without a player package stay production-pending — no invented comps. Live `/api/player/full-profile/:slug` after Render — no Codemagic. Reopen a sat Portal call once.
@@ -283,6 +284,7 @@ Add a row when a change is **bundled client UI/JS** that iOS will not see until 
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
+| 2026-11-30 | Home Game Week card is bowl pending (TBD opponent, assignment Sunday Dec 6, Open Schedule) instead of leftover FAU / Kickoff — Go Gators. Live `/api/schedule` already hydrates the next game. Installed 1.0.34 still first-paints FAU if last-good is empty. | `HomeCommandGameDay` pending-bowl chrome in the binary. | this PR |
 | 2026-11-30 | Portal Room names open on iOS with a **button** + `navigateVaultHref`. Catch-all shell match strips `?from=portal` so Capacitor loads `vault/futurecast/player/index.html` then restores the slug. TestFlight 1.0.34 / 137–138 still swallow the tap. | Call-card button + query-safe shell match in the binary. | this PR |
 | 2026-11-30 | Portal Room GatorVault call cards open the player profile on tap (full-card `PlayerNavLink`, same catch-all path as HS cards). Installed 1.0.34 / build 137 still uses a raw `<a>` on the name only — TestFlight tap does nothing. | Call-card `PlayerNavLink` in the binary. | this PR |
 | 2026-11-29 | Portal call profiles use the HS Vault Scouting shell (call / tape / comp / projection). Production stays on the card until a film sit; comps are not invented. **Live API hydrates the payload after Render.** Installed 1.0.34 still labels production as “On tape” until this bake. | Pending-tape lede + Comp/Projection empty slots in the binary. | this PR |

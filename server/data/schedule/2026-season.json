@@ -1229,7 +1229,32 @@
         { "label": "Secondary", "uf": 56, "opp": 52 },
         { "label": "Special Teams", "uf": 55, "opp": 55 },
         { "label": "Coaching Edge", "uf": 54, "opp": 58 }
-      ]
+      ],
+      "finalUF": 26,
+      "finalOpp": 10,
+      "finalSource": "official",
+      "boxScoreUrl": "https://floridagators.com/game-center/27914"
+    },
+    {
+      "id": "bowl",
+      "kind": "game",
+      "label": "Bowl",
+      "opp": "TBD",
+      "date": "December 6, 2026 · Assignment",
+      "venue": "TBD",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "Bowl assignment is Sunday, December 6. Opponent, site, and kickoff are not official yet.",
+      "filmWatched": false,
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://floridagators.com/sports/2026/11/21/football-bowl-tickets"
+      }
     }
   ],
   "predModel": "uf-form-v1"

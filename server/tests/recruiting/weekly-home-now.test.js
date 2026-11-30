@@ -433,3 +433,16 @@ test('after the Vanderbilt final NOW points at FSU on the road', () => {
   assert.ok(!cats.some((c) => c.label === 'Visitors'));
   assert.ok(!lines.some((s) => /Win field position|Avoid penalties|Win turnover margin/i.test(s)));
 });
+
+test('after the FSU final NOW points at bowl assignment', () => {
+  const now = new Date('2026-11-30T16:00:00.000Z');
+  const lines = buildWeeklyHomeNowLines(now, undefined, { breakInRows: [] });
+  assert.match(lines[0], /^Game — Bowl — assignment Sunday, Dec 6$/);
+  const rec = seasonRecord(now, getScheduleBoard(2026).games);
+  assert.deepEqual(rec, { wins: 8, losses: 4 });
+  assert.ok(lines.some((s) => /^Season — 8-4 heading into the bowl$/.test(s)));
+  const cats = buildWeeklyHomeNowCategories(now, undefined, { breakInRows: [] });
+  assert.equal(cats[1].label, 'News');
+  assert.match(String(cats[1].items[0] || ''), /Florida 26, FSU 10/);
+  assert.ok(!cats.some((c) => c.label === 'Road' || c.label === 'Visitors'));
+});

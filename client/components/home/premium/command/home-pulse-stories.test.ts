@@ -421,15 +421,27 @@ describe('resolveHomeNowWeekPillars', () => {
 });
 
 describe('usableHomeNowWeek drops the retired App Store tick', () => {
+  it('rewrites leftover FSU Doak last-good to bowl week', () => {
+    const rows = usableHomeNowWeek([
+      { key: 'game', label: 'Game', items: ['Florida State at Doak Campbell Stadium — 3:30 PM · ABC'] },
+      { key: 'news', label: 'News', items: ['Terrance Grant flips to Florida'] },
+      { key: 'season', label: 'Season', items: ['7-4 heading into Friday'] },
+    ]);
+    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
+    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[2].items[0], '8-4 heading into the bowl');
+    assert.ok(!rows.some((row) => row.items.some((s) => /doak|7-4 heading|terrance grant/i.test(s))));
+  });
+
   it('rewrites LIVE Vanderbilt last-good to FSU week', () => {
     const rows = usableHomeNowWeek([
       { key: 'game', label: 'Game', items: ['LIVE — Florida vs Vanderbilt'] },
       { key: 'news', label: 'News', items: ['Terrance Grant flips to Florida'] },
       { key: 'season', label: 'Season', items: ['6-4 heading into Saturday'] },
     ]);
-    assert.equal(rows[0].items[0], 'Florida State at Doak Campbell Stadium — 3:30 PM · ABC');
-    assert.equal(rows[1].items[0], 'Terrance Grant flips to Florida');
-    assert.equal(rows[2].items[0], '7-4 heading into Friday');
+    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
+    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[2].items[0], '8-4 heading into the bowl');
     assert.ok(!rows.some((row) => row.items.some((s) => /vanderbilt|6-4 heading/i.test(s))));
   });
 
@@ -438,10 +450,10 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'game', label: 'Game', items: ['Missouri at Faurot Field — 3:30 PM · ESPN'] },
       { key: 'season', label: 'Season', items: ['4-0 heading into Saturday'] },
     ]);
-    assert.equal(rows[0].items[0], 'Florida State at Doak Campbell Stadium — 3:30 PM · ABC');
+    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(rows[1].label, 'News');
-    assert.equal(rows[1].items[0], 'Terrance Grant flips to Florida');
-    assert.equal(rows[2].items[0], '7-4 heading into Friday');
+    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[2].items[0], '8-4 heading into the bowl');
     assert.ok(!rows.some((row) => row.items.some((s) => /missouri|faurot|4-0 heading/i.test(s))));
   });
 
@@ -451,9 +463,9 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'news', label: 'News', items: ['Easton Royal flips to Florida · No. 5'] },
       { key: 'season', label: 'Season', items: ['4-2 heading into Saturday'] },
     ]);
-    assert.equal(rows[0].items[0], 'Florida State at Doak Campbell Stadium — 3:30 PM · ABC');
-    assert.equal(rows[1].items[0], 'Terrance Grant flips to Florida');
-    assert.equal(rows[2].items[0], '7-4 heading into Friday');
+    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
+    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[2].items[0], '8-4 heading into the bowl');
     assert.ok(!rows.some((row) => row.items.some((s) => /ABC or ESPN|dkr|4-2 heading/i.test(s))));
   });
 
@@ -463,10 +475,10 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'news', label: 'News', items: ['Samuel Bailey commits to Florida · No. 36'] },
       { key: 'season', label: 'Season', items: ['4-1 · SEC home Saturday'] },
     ]);
-    assert.equal(rows[0].items[0], 'Florida State at Doak Campbell Stadium — 3:30 PM · ABC');
+    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(rows[1].label, 'News');
-    assert.equal(rows[1].items[0], 'Terrance Grant flips to Florida');
-    assert.equal(rows[2].items[0], '7-4 heading into Friday');
+    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[2].items[0], '8-4 heading into the bowl');
     assert.ok(!rows.some((row) => row.items.some((s) => /bailey|abc or sec network|south carolina|4-1/i.test(s))));
   });
 
@@ -477,9 +489,9 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'season', label: 'Season', items: ['4-0 heading into Saturday'] },
     ]);
     assert.equal(rows.length, 3);
-    assert.equal(rows[0].items[0], 'Florida State at Doak Campbell Stadium — 3:30 PM · ABC');
+    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(rows[1].label, 'News');
-    assert.equal(rows[1].items[0], 'Terrance Grant flips to Florida');
+    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
     assert.ok(!rows.some((row) => row.items.some((s) => /cyion|bailey/i.test(s))));
   });
 
@@ -490,7 +502,7 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'season', label: 'Season', items: ['4-0 heading into Saturday'] },
     ]);
     assert.equal(rows[1].label, 'News');
-    assert.equal(rows[1].items[0], 'Terrance Grant flips to Florida');
+    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
     assert.ok(!rows.some((row) => row.items.some((s) => /mcmullen|bailey/i.test(s))));
   });
 
@@ -547,10 +559,10 @@ describe('applyHomeNowWeekPack', () => {
       []
     );
     const remount = applyHomeNowWeekPack([], []);
-    assert.equal(remount[0].items[0], 'Florida State at Doak Campbell Stadium — 3:30 PM · ABC');
+    assert.equal(remount[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(remount[1].label, 'News');
-    assert.equal(remount[1].items[0], 'Terrance Grant flips to Florida');
-    assert.equal(remount[2].items[0], '7-4 heading into Friday');
+    assert.equal(remount[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(remount[2].items[0], '8-4 heading into the bowl');
     assert.ok(!remount.some((row) => row.items.some((s) => /bailey/i.test(s))));
   });
 });
@@ -578,9 +590,9 @@ describe('applyHomeNowTickerPack', () => {
       ],
       []
     );
-    assert.ok(next.some((line) => /News — Terrance Grant flips to Florida/i.test(line)));
+    assert.ok(next.some((line) => /News — Florida 26, FSU 10/i.test(line)));
     assert.ok(!next.some((line) => /mcmullen|bailey/i.test(line)));
-    assert.ok(next.some((line) => /Florida State at Doak Campbell Stadium — 3:30 PM · ABC/i.test(line)));
+    assert.ok(next.some((line) => /Bowl — assignment Sunday, Dec 6/i.test(line)));
     assert.ok(!next.some((line) => /missouri|faurot|4-0 heading|abc or sec network/i.test(line)));
   });
 });

@@ -9,14 +9,21 @@ import type { FlipWatchRow, MovementNarrativeRow, VisitRecapRow } from '@/lib/fu
 import type { MovementIntelResponse } from '@/lib/movement-intel-types';
 import { movementDelta7d } from '@/lib/movement-intel-types';
 import { getFeaturedUfGame, parseScheduleKickoff } from '@/lib/gators-live';
-import { lockBroadcastWindow, SCHEDULE_GAMES, type ScheduleGame } from '@/lib/schedule-data';
+import { isBowlPending, lockBroadcastWindow, SCHEDULE_GAMES, type ScheduleGame } from '@/lib/schedule-data';
 
 /** Same as the schedule board — Cocktail Party + Doak. Not every SEC road game. */
 const RIVAL_OPPONENT_IDS = new Set(['fsu', 'uga']);
 
+function lastScheduleGame(pool: ScheduleGame[]): ScheduleGame | undefined {
+  for (let i = pool.length - 1; i >= 0; i -= 1) {
+    if (pool[i]?.kind !== 'bye') return pool[i];
+  }
+  return pool[0];
+}
+
 function nextHomeGame(now = new Date(), games?: ScheduleGame[]) {
   const pool = games?.length ? games : SCHEDULE_GAMES;
-  return getFeaturedUfGame(now, pool) || pool.find((g) => g.kind !== 'bye') || pool[0];
+  return getFeaturedUfGame(now, pool) || lastScheduleGame(pool);
 }
 
 function kickoffIsoForGame(dateStr: string): string {
@@ -51,6 +58,7 @@ export type HomeGameDayView = {
   venue: string;
   kickoffIso: string;
   isRival: boolean;
+  pendingBowl?: boolean;
 };
 
 export type HomeRecruitingMetricsView = {
@@ -158,14 +166,16 @@ export function avatarInitials(name: string): string {
 
 export function buildGameDayView(now = new Date(), games?: ScheduleGame[]): HomeGameDayView {
   const game = nextHomeGame(now, games);
+  const pendingBowl = isBowlPending(game);
   return {
     gameId: game.id,
-    opponent: game.opp,
-    opponentShort: opponentInitials(game.opp),
-    dateLabel: game.date,
-    venue: game.venue,
+    opponent: pendingBowl ? 'TBD' : game.opp,
+    opponentShort: pendingBowl ? 'TBD' : opponentInitials(game.opp),
+    dateLabel: pendingBowl ? 'Assignment Sunday, December 6' : game.date,
+    venue: pendingBowl ? '' : game.venue,
     kickoffIso: kickoffIsoForGame(game.date),
     isRival: RIVAL_OPPONENT_IDS.has(game.id),
+    pendingBowl,
   };
 }
 
@@ -222,7 +232,7 @@ function isGameWeekPulse(text: string): boolean {
 }
 
 function shortenOpponentName(opp: string): string {
-  return String(opp || '')
+  const name = String(opp || '')
     .replace(/\s+Rebels$/i, '')
     .replace(/\s+Tigers$/i, '')
     .replace(/\s+Bulldogs$/i, '')
@@ -237,6 +247,8 @@ function shortenOpponentName(opp: string): string {
     .replace(/\s+Owls$/i, '')
     .replace(/\s+Camels$/i, '')
     .trim();
+  if (/^fsu$/i.test(name)) return 'Florida State';
+  return name;
 }
 
 export type HomeNowWeekPillar = {
@@ -390,7 +402,13 @@ export function buildLocalWeeklyNowWeek(now = new Date()): HomeNowWeekPillar[] {
   ];
   const home = isWeeklyNowHomeGame(game);
   const names = WEEKLY_NOW_VISITORS_BY_GAME[String(game.id || '')] || [];
-  if (isWeeklyNowNeutral(game)) {
+  if (isBowlPending(game)) {
+    pillars.push({
+      key: 'news',
+      label: 'News',
+      items: ['Florida 26, FSU 10'],
+    });
+  } else if (isWeeklyNowNeutral(game)) {
     const place = String(game.venue || 'Atlanta').split(',')[0].trim() || 'Atlanta';
     pillars.push({
       key: 'road',
@@ -411,11 +429,13 @@ export function buildLocalWeeklyNowWeek(now = new Date()): HomeNowWeekPillar[] {
     });
   }
   const { wins, losses } = weeklyNowSeasonRecord(now);
-  const standing = weeklyNowFirstSecHome(now, game)
-    ? `${wins}-${losses} first SEC home ${weekday}`
-    : isWeeklyNowSecOpponent(game) && home
-      ? `${wins}-${losses} SEC home ${weekday}`
-      : `${wins}-${losses} heading into ${weekday}`;
+  const standing = isBowlPending(game)
+    ? `${wins}-${losses} heading into the bowl`
+    : weeklyNowFirstSecHome(now, game)
+      ? `${wins}-${losses} first SEC home ${weekday}`
+      : isWeeklyNowSecOpponent(game) && home
+        ? `${wins}-${losses} SEC home ${weekday}`
+        : `${wins}-${losses} heading into ${weekday}`;
   pillars.push({ key: 'season', label: 'Season', items: [standing] });
   return pillars.filter((row) => row.label && row.items.length).slice(0, 3);
 }
@@ -439,7 +459,7 @@ const LAST_GOOD_NOW_WEEK_KEY = 'gv-home-now-week-last-good';
 const RETIRED_NOW_TICK_RE = /1\.0\.29|update in the App Store/i;
 /** Last-week pledge / false commits cannot own this week's NOW News. */
 const STALE_NOW_NEWS_RE =
-  /cyion\s+smith|lorenzo\s+mcmullen|samuel\s+bailey|florida 7,\s*oklahoma 23|moreno\s+fisher|florida 21,\s*kentucky 14|florida 34,\s*vanderbilt 27/i;
+  /cyion\s+smith|lorenzo\s+mcmullen|samuel\s+bailey|florida 7,\s*oklahoma 23|moreno\s+fisher|florida 21,\s*kentucky 14|florida 34,\s*vanderbilt 27|terrance\s+grant/i;
 const MISSOURI_ESPN_NOW_RE = /missouri[\s\S]{0,80}espn|espn[\s\S]{0,80}missouri|faurot[\s\S]{0,40}espn/i;
 /** Posted South Carolina final — last-good Swamp / 4-1 must not beat this week. */
 const LEFTOVER_MISSOURI_NOW_RE =
@@ -458,9 +478,11 @@ const LEFTOVER_KENTUCKY_NOW_RE =
   /kentucky at kroger|kroger field|6:15 pm · espn|5-4 heading into saturday|florida 7,\s*oklahoma 23|moreno fisher/i;
 const LEFTOVER_VANDERBILT_NOW_RE =
   /vanderbilt|live — florida vs|6-4 heading|6-4\s*·\s*sec home saturday|florida 21,\s*kentucky 14/i;
-const FSU_NOW_GAME = 'Florida State at Doak Campbell Stadium — 3:30 PM · ABC';
-const FSU_NOW_SEASON = '7-4 heading into Friday';
-const FSU_NOW_NEWS = 'Terrance Grant flips to Florida';
+const LEFTOVER_FSU_NOW_RE =
+  /florida state at doak|doak campbell|7-4 heading into friday/i;
+const BOWL_NOW_GAME = 'Bowl — assignment Sunday, Dec 6';
+const BOWL_NOW_SEASON = '8-4 heading into the bowl';
+const BOWL_NOW_NEWS = 'Florida 26, FSU 10';
 
 function pinMissouriAbcTick(text: string): string {
   const t = lockBroadcastWindow(text);
@@ -482,29 +504,30 @@ function isLeftoverNowBlob(blob: string): boolean {
     LEFTOVER_GEORGIA_NOW_RE.test(blob) ||
     LEFTOVER_OKLAHOMA_NOW_RE.test(blob) ||
     LEFTOVER_KENTUCKY_NOW_RE.test(blob) ||
-    LEFTOVER_VANDERBILT_NOW_RE.test(blob)
+    LEFTOVER_VANDERBILT_NOW_RE.test(blob) ||
+    LEFTOVER_FSU_NOW_RE.test(blob)
   );
 }
 
-function fsuNowWeek(): HomeNowWeekPillar[] {
+function bowlNowWeek(): HomeNowWeekPillar[] {
   return [
-    { key: 'game', label: 'Game', items: [FSU_NOW_GAME] },
-    { key: 'news', label: 'News', items: [FSU_NOW_NEWS] },
-    { key: 'season', label: 'Season', items: [FSU_NOW_SEASON] },
+    { key: 'game', label: 'Game', items: [BOWL_NOW_GAME] },
+    { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] },
+    { key: 'season', label: 'Season', items: [BOWL_NOW_SEASON] },
   ];
 }
 
 function pinLeftoverMissouriNowWeek(rows: HomeNowWeekPillar[]): HomeNowWeekPillar[] {
   const blob = nowWeekBlob(rows);
   if (!rows.length || !isLeftoverNowBlob(blob)) return rows;
-  return fsuNowWeek();
+  return bowlNowWeek();
 }
 
 function pinLeftoverMissouriTickerLines(lines: string[]): string[] {
   const next = (Array.isArray(lines) ? lines : []).map((s) => String(s || '').trim()).filter(Boolean);
   const text = next.join(' ');
   if (!next.length || !isLeftoverNowBlob(text)) return next;
-  return [`Game — ${FSU_NOW_GAME}`, `News — ${FSU_NOW_NEWS}`, `Season — ${FSU_NOW_SEASON}`];
+  return [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, `Season — ${BOWL_NOW_SEASON}`];
 }
 
 let lastGoodNowWeekMemory: HomeNowWeekPillar[] | null = null;
@@ -517,7 +540,7 @@ export function isRetiredHomeNowTick(text: string): boolean {
 
 function pinBaileyNowNewsItems(items: string[]): string[] {
   const next = items.map((s) => String(s || '').trim()).filter(Boolean);
-  if (next.some((s) => STALE_NOW_NEWS_RE.test(s))) return [FSU_NOW_NEWS];
+  if (next.some((s) => STALE_NOW_NEWS_RE.test(s))) return [BOWL_NOW_NEWS];
   return next.filter((s) => !isRetiredHomeNowTick(s));
 }
 
@@ -525,7 +548,7 @@ function pinBaileyNowNewsLines(lines: string[]): string[] {
   return lines.map((line) => {
     const text = String(line || '');
     if (/^News — /i.test(text) && STALE_NOW_NEWS_RE.test(text)) {
-      return `News — ${FSU_NOW_NEWS}`;
+      return `News — ${BOWL_NOW_NEWS}`;
     }
     return text;
   });
@@ -541,7 +564,7 @@ export function usableHomeNowWeek(nowWeek?: HomeNowWeekPillar[] | null): HomeNow
       const rawItems = (row?.items || []).map((s) => String(s || '').trim()).filter(Boolean);
       const isNews = key === 'news' || label === 'News';
       if (isNews && rawItems.some((s) => STALE_NOW_NEWS_RE.test(s))) {
-        return { key: 'news', label: 'News', items: [FSU_NOW_NEWS] };
+        return { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] };
       }
       return {
         key,
@@ -650,6 +673,9 @@ export function __resetLastGoodNowWeekForTest(): void {
 export function buildHomeNowGameStory(now = new Date()): string | null {
   const game = nextHomeGame(now);
   if (!game || game.kind === 'bye' || String(game.id || '').startsWith('bye')) return null;
+  if (isBowlPending(game)) {
+    return 'Bowl — assignment Sunday, Dec 6';
+  }
   const kick = parseScheduleKickoff(game.date);
   if (!kick) return null;
   const nowMs = now.getTime();

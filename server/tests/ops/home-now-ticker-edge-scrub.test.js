@@ -13,7 +13,9 @@ const src = fs.readFileSync(
 test('ticker edge strips the 1.0.29 App Store line and falls back when origin 502s', () => {
   assert.match(src, /APP_STORE_UPDATE_RE/);
   assert.match(src, /now-edge-fallback/);
-  assert.match(src, /7-4 heading into Friday/);
+  assert.match(src, /8-4 heading into the bowl/);
+  assert.match(src, /Bowl — assignment Sunday, Dec 6/);
+  assert.match(src, /Florida 26, FSU 10/);
   assert.match(src, /Florida State at Doak Campbell Stadium — 3:30 PM · ABC/);
   assert.match(src, /Vanderbilt in the Swamp — 12:00 PM/);
   assert.match(src, /Terrance Grant flips to Florida/);
@@ -52,7 +54,7 @@ test('ticker edge one-shot busts iOS URLCache and pins the Vanderbilt week pack'
   assert.match(src, /pinVanderbiltWeek/);
   assert.match(src, /applyNowCacheBust/);
   assert.match(src, /NOW_BUST_COOKIE = 'gv-now-bust'/);
-  assert.match(src, /NOW_BUST_VALUE = 'fsu-legend'/);
+  assert.match(src, /NOW_BUST_VALUE = 'bowl-assign-dec6'/);
   assert.match(src, /lockScheduleBroadcast/);
   assert.match(src, /pinTexasJonesCard/);
   assert.match(src, /Tramell Jones starts/);
@@ -74,8 +76,8 @@ test('ticker edge rewrites leftover Cyion / Bailey NOW News to the Texas road li
   assert.match(src, /lorenzo\\s\+mcmullen/);
   assert.match(src, /samuel\\s\+bailey/);
   assert.match(src, /florida 7,\\s\*oklahoma 23/);
-  assert.match(src, /News — \$\{FSU_NOW_NEWS\}/);
-  assert.match(src, /NOW_BUST_VALUE = 'fsu-legend'/);
+  assert.match(src, /News — \$\{BOWL_NOW_NEWS\}/);
+  assert.match(src, /NOW_BUST_VALUE = 'bowl-assign-dec6'/);
   assert.match(src, /lockScheduleBroadcast/);
   assert.match(src, /lockAbcOnlyString/);
   assert.match(src, /pinEastonRoyalHub/);
@@ -93,7 +95,7 @@ test('iOS launch edge does not clear the cache while the vault page opens', () =
     path.join(__dirname, '../../../netlify/edge-functions/now-ios-bust.js'),
     'utf8'
   );
-  assert.match(bust, /NOW_BUST_VALUE = 'fsu-legend'/);
+  assert.match(bust, /NOW_BUST_VALUE = 'bowl-assign-dec6'/);
   assert.match(bust, /context\.next\(\)/);
   assert.match(bust, /headers\.delete\('clear-site-data'\)/);
   assert.doesNotMatch(bust, /headers\.set\('clear-site-data'/);
@@ -192,7 +194,7 @@ test('2027 hub edge drops Van Norden and stamps Grant-week 28 / 61% to 27 / 63%'
   assert.equal(pinned.data.classOverviewAll[2027].commits, '27');
 });
 
-test('schedule edge pins FSU week over an empty iOS last-good board', () => {
+test('schedule edge pins bowl week over an empty iOS last-good board', () => {
   const start = src.indexOf('const TEXAS_BOX');
   const end = src.indexOf('const HUB_BUST_COOKIE');
   assert.ok(start > 0 && end > start);
@@ -235,7 +237,7 @@ test('schedule edge pins FSU week over an empty iOS last-good board', () => {
   };
   const pinned = pinVanderbiltWeek(empty);
   assert.equal(pinned.changed, true);
-  assert.equal(pinned.data.currentGameId, 'fsu');
+  assert.equal(pinned.data.currentGameId, 'bowl');
   const ou = pinned.data.games[0];
   const ky = pinned.data.games[1];
   const vu = pinned.data.games[2];
@@ -341,10 +343,17 @@ test('schedule edge pins FSU week over an empty iOS last-good board', () => {
   assert.equal(fsu.radar[2].uf, 68);
   assert.equal(fsu.radar[5].opp, 58);
   assert.equal(fsu.opp, 'FSU');
+  assert.equal(fsu.finalUF, 26);
+  assert.equal(fsu.finalOpp, 10);
+  assert.equal(fsu.finalSource, 'official');
+  const bowl = pinned.data.games.find((g) => g.id === 'bowl');
+  assert.ok(bowl);
+  assert.equal(bowl.opp, 'TBD');
+  assert.equal(bowl.date, 'December 6, 2026 · Assignment');
 
   const live = pinVanderbiltWeek({
-    currentGameId: 'fsu',
-    games: [{ ...ou }, { ...ky }, { ...vu }, { ...fsu }],
+    currentGameId: 'bowl',
+    games: [{ ...ou }, { ...ky }, { ...vu }, { ...fsu }, { ...bowl }],
   });
   assert.equal(live.changed, false);
 
@@ -354,6 +363,7 @@ test('schedule edge pins FSU week over an empty iOS last-good board', () => {
   });
   assert.equal(leftoverFlorida.changed, true);
   assert.equal(leftoverFlorida.data.games[0].opp, 'FSU');
+  assert.equal(leftoverFlorida.data.currentGameId, 'bowl');
 });
 
 test('vault hydration boot script parses', () => {
