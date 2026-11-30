@@ -63,7 +63,7 @@ export function playerProfilePath(
     if (kind === 'portal') {
       return playerProfileRoute(resolved, 'recruiting');
     }
-    return playerProfileRoute(resolved, kind === 'roster' ? 'roster' : 'futurecast');
+    return playerProfileRoute(resolved, 'futurecast');
   }
 
   if (kind === 'portal') return playerProfileRoute(resolved, 'recruiting');
