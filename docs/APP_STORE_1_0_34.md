@@ -35,5 +35,5 @@ I will not start Codemagic.
 ## Whats New (paste)
 
 ```
-Portal Room: tap a GatorVault call and open the profile. January 4–13 board with ranked holes and live names. The 2027 recruiting class chart stays on the current class.
+Portal Room is live for January: ranked holes, GatorVault calls on every room, tap a name for the profile. Names land faster and keep updating while you stay on the page. Who’s Moving stays on the board. Gator Nation Live refreshes quicker. Recruiting keeps the live 2027 class chart.
 ```
