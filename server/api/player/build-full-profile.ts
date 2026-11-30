@@ -125,13 +125,31 @@ export interface FullProfileResponse {
     projection: string | null;
     strengths: string[];
     schemeFit: string | null;
+    tapeVerified?: boolean;
+    source?: 'film' | 'production';
   } | null;
 }
 
 function vaultScoutingFromWarRoom(slug: string): FullProfileResponse['vaultScouting'] {
   try {
     const elite = require('../../lib/recruiting-hub-elite');
-    return elite.getVaultScoutingForSlug(slug) as FullProfileResponse['vaultScouting'];
+    const film = elite.getVaultScoutingForSlug(slug) as FullProfileResponse['vaultScouting'];
+    if (!film) return null;
+    return { ...film, tapeVerified: true, source: 'film' };
+  } catch {
+    return null;
+  }
+}
+
+function portalCallVaultScouting(recruiting: unknown): FullProfileResponse['vaultScouting'] {
+  if (!recruiting || typeof recruiting !== 'object') return null;
+  const row = recruiting as Record<string, unknown>;
+  const category = String(row.category || '').toLowerCase();
+  const lifecycle = String(row.lifecycle || '').toUpperCase();
+  if (category !== 'portal_scan' && lifecycle !== 'PORTAL') return null;
+  try {
+    const { buildPortalCallVaultScouting } = require('../../lib/portal-call-profiles');
+    return buildPortalCallVaultScouting(row) as FullProfileResponse['vaultScouting'];
   } catch {
     return null;
   }
@@ -249,7 +267,8 @@ async function finalizeProfileResponse(
     }
   }
 
-  const vaultScouting = profile.vaultScouting ?? vaultScoutingFromWarRoom(slug);
+  const vaultScouting =
+    profile.vaultScouting ?? vaultScoutingFromWarRoom(slug) ?? portalCallVaultScouting(recruiting);
 
   return {
     ...profile,

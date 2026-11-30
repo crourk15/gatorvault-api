@@ -17,6 +17,7 @@ test('portal call chips become PORTAL profiles without hitting the incoming boar
     name: 'Matt Hofer',
     slug: 'matt-hofer',
     position: 'OT',
+    room: 'OT',
     school: 'Toledo',
     conference: 'MAC',
     pffGrade: 87.9,
@@ -30,6 +31,7 @@ test('portal call chips become PORTAL profiles without hitting the incoming boar
   assert.equal(player.committedTo, null);
   assert.equal(player.lifecycle, 'PORTAL');
   assert.equal(player.status, 'portal_watch');
+  assert.equal(player.room, 'OT');
 });
 
 test('provisioned call profiles resolve by slug and stay off incoming', async () => {
@@ -40,6 +42,7 @@ test('provisioned call profiles resolve by slug and stay off incoming', async ()
   assert.ok(hofer);
   assert.equal(hofer.name, 'Matt Hofer');
   assert.equal(hofer.category, 'portal_scan');
+  assert.equal(hofer.room, 'OT');
   const board = await getPortalBoard();
   assert.equal(
     board.incoming.some((row) => String(row.slug || '').toLowerCase() === 'matt-hofer'),
@@ -55,4 +58,44 @@ test('full-profile fallback looks up portal call profiles', () => {
   assert.match(src, /getPortalCallProfileBySlug/);
   assert.match(src, /portal_scan/);
   assert.match(src, /collegeProfile/);
+});
+
+test('portal call Vault Scouting is HS-shaped without invented comps', () => {
+  const { buildPortalCallVaultScouting, chipToPlayer } = require('../../lib/portal-call-profiles');
+  const player = chipToPlayer({
+    name: 'Matt Hofer',
+    slug: 'test-hofer-scouting',
+    position: 'OT',
+    room: 'OT',
+    school: 'Toledo',
+    conference: 'MAC',
+    pffGrade: 87.9,
+    snaps: 840,
+    ht: '6\'5"',
+    wt: 288,
+    note: 'MAC tackle. PFF 87.9 on 840 snaps.',
+    announcedPortal: false,
+  });
+  const scouting = buildPortalCallVaultScouting(player);
+  assert.ok(scouting);
+  assert.equal(scouting.tapeVerified, false);
+  assert.equal(scouting.source, 'production');
+  assert.equal(scouting.comparison, null);
+  assert.match(String(scouting.evaluation), /MAC tackle/);
+  assert.match(String(scouting.projection), /Hofer/);
+  assert.match(String(scouting.projection), /tackle|OT|January/i);
+  assert.equal(
+    (scouting.strengths || []).some((row) => /PFF 87\.9 on 840 snaps/.test(row)),
+    true
+  );
+  assert.doesNotMatch(JSON.stringify(scouting), /Lloyd|Pacheco|Tebow|Emmanuel/i);
+});
+
+test('full-profile builder falls back to portal-call Vault Scouting', () => {
+  const src = fs.readFileSync(
+    path.join(__dirname, '../../api/player/build-full-profile.ts'),
+    'utf8'
+  );
+  assert.match(src, /portalCallVaultScouting/);
+  assert.match(src, /buildPortalCallVaultScouting/);
 });

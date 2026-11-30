@@ -56,6 +56,115 @@ function loadIndex() {
   return mem.bySlug;
 }
 
+function lastName(name) {
+  const parts = String(name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  return parts[parts.length - 1] || name || 'This player';
+}
+
+function roomLabel(room) {
+  const key = String(room || '')
+    .trim()
+    .toUpperCase();
+  const map = {
+    OT: 'offensive tackle',
+    IOL: 'interior line',
+    IDL: 'interior defensive line',
+    EDGE: 'edge',
+    DE: 'edge',
+    QB: 'quarterback',
+    RB: 'running back',
+    WR: 'wide receiver',
+    TE: 'tight end',
+    CB: 'corner',
+    S: 'safety',
+    LB: 'linebacker',
+    ATH: 'athlete',
+  };
+  return map[key] || (key ? key.toLowerCase() : 'portal');
+}
+
+function roomForPlayer(player) {
+  if (player && player.room) return player.room;
+  const slug = String((player && player.slug) || '')
+    .trim()
+    .toLowerCase();
+  if (!slug) return (player && (player.position || player.pos)) || null;
+  try {
+    const { readLastReport } = require('./portal-target-sweep');
+    const report = readLastReport();
+    const rooms = (report && report.rooms) || {};
+    for (const [room, rows] of Object.entries(rooms)) {
+      if (!Array.isArray(rows)) continue;
+      if (rows.some((row) => String(row.slug || '').trim().toLowerCase() === slug)) {
+        return room;
+      }
+    }
+  } catch {
+    /* last-report optional */
+  }
+  return (player && (player.position || player.pos)) || null;
+}
+
+function productionStrengths(player) {
+  const out = [];
+  const ht = player.height || player.ht || '';
+  const wt = player.weight ?? player.wt;
+  const size = [String(ht || '').replace(/"/g, '').trim(), wt != null && wt !== '' ? String(wt) : '']
+    .filter(Boolean)
+    .join(' ');
+  if (size) out.push(`${size} frame`);
+  if (player.pffGrade != null && player.snaps != null) {
+    out.push(`PFF ${Number(player.pffGrade).toFixed(1)} on ${player.snaps} snaps`);
+  } else if (player.pffGrade != null) {
+    out.push(`PFF ${Number(player.pffGrade).toFixed(1)}`);
+  } else if (player.snaps != null) {
+    out.push(`${player.snaps} snaps`);
+  }
+  const schoolBits = [player.conference, player.school || player.previousSchool].filter(Boolean);
+  if (schoolBits.length) out.push(schoolBits.join(' · '));
+  if (player.announcedPortal) out.push('Entering the portal');
+  else out.push('Not in the portal yet');
+  return out.slice(0, 5);
+}
+
+/**
+ * HS-shaped Vault Scouting for a portal call.
+ * Film Pearl wins when it exists. Otherwise production only — no invented comps.
+ */
+function buildPortalCallVaultScouting(player) {
+  if (!player) return null;
+  try {
+    const elite = require('./recruiting-hub-elite');
+    const film = elite.getVaultScoutingForSlug(player.slug);
+    if (film && film.evaluation && film.comparison && film.projection) {
+      return { ...film, tapeVerified: true, source: 'film' };
+    }
+  } catch {
+    /* War Room optional */
+  }
+  const name = String(player.name || '').trim() || 'This player';
+  const last = lastName(name);
+  const room = roomForPlayer(player);
+  const hole = roomLabel(room);
+  const evaluation =
+    String(player.skinny || player.profileNote || '').trim() ||
+    `${name} is a GatorVault call for Florida's January window.`;
+  const projection = `${last} is a ${hole} call for the January window. Projection after GatorVault film sit.`;
+  const strengths = productionStrengths(player);
+  return {
+    evaluation,
+    comparison: null,
+    projection,
+    strengths,
+    schemeFit: null,
+    tapeVerified: false,
+    source: 'production',
+  };
+}
+
 function chipToPlayer(chip) {
   if (!chip) return null;
   const slug = String(chip.slug || '')
@@ -68,6 +177,7 @@ function chipToPlayer(chip) {
     slug,
     name,
     position: chip.position || chip.pos || '',
+    room: chip.room || chip.posRoom || null,
     category: 'portal_scan',
     status: chip.announcedPortal ? 'portal' : 'portal_watch',
     school,
@@ -90,13 +200,26 @@ function chipToPlayer(chip) {
 
 function chipsFromReport(report) {
   const out = [];
+  const seen = new Set();
   const rooms = (report && report.rooms) || {};
-  for (const rows of Object.values(rooms)) {
+  for (const [room, rows] of Object.entries(rooms)) {
     if (!Array.isArray(rows)) continue;
-    for (const row of rows) out.push(row);
+    for (const row of rows) {
+      const slug = String(row.slug || '')
+        .trim()
+        .toLowerCase();
+      if (slug) seen.add(slug);
+      out.push({ ...row, room: row.room || room });
+    }
   }
   if (Array.isArray(report && report.targets)) {
-    for (const row of report.targets) out.push(row);
+    for (const row of report.targets) {
+      const slug = String(row.slug || '')
+        .trim()
+        .toLowerCase();
+      if (slug && seen.has(slug)) continue;
+      out.push(row);
+    }
   }
   return out;
 }
@@ -115,7 +238,11 @@ function provisionCallProfilesFromReport(report, opts = {}) {
       added += 1;
       continue;
     }
-    bySlug.set(next.slug, { ...prev, ...next });
+    bySlug.set(next.slug, {
+      ...prev,
+      ...next,
+      room: next.room || prev.room || null,
+    });
     updated += 1;
   }
   const players = [...bySlug.values()].sort((a, b) =>
@@ -150,7 +277,10 @@ module.exports = {
   BUNDLE_FILE,
   profilesPath,
   chipToPlayer,
+  chipsFromReport,
   provisionCallProfilesFromReport,
   getPortalCallProfileBySlug,
   listPortalCallProfiles,
+  buildPortalCallVaultScouting,
+  roomForPlayer,
 };

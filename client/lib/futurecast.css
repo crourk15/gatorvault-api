@@ -820,6 +820,11 @@
   line-height: 1.55;
 }
 
+.fc-vault-scouting__body--pending {
+  font-weight: 600;
+  color: var(--gv-muted, #64748b);
+}
+
 .fc-profile-dl {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));

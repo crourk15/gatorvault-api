@@ -279,7 +279,12 @@ export function PlayerProfilePage({
         {activeTab === 'high-school' && (
           <HighSchoolTab player={data.player} profile={data.highSchoolProfile} />
         )}
-        {activeTab === 'college' && <CollegeTab profile={data.collegeProfile} />}
+        {activeTab === 'college' && (
+          <CollegeTab
+            profile={data.collegeProfile}
+            tapePending={profile?.vaultScouting?.tapeVerified === false}
+          />
+        )}
         {activeTab === 'portal' && (
           <PortalTab
             player={data.player}

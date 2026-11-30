@@ -258,6 +258,14 @@ export function buildRecruitingContext(input: {
         emphasize: true,
       });
     }
+    const stats = (collegeProfile?.stats || {}) as Record<string, unknown>;
+    if (stats.room) {
+      rows.push({
+        label: 'Room',
+        value: String(stats.room),
+        emphasize: false,
+      });
+    }
     if (portalProfile?.previousSchool || collegeProfile?.college) {
       rows.push({
         label: 'From',
@@ -272,7 +280,6 @@ export function buildRecruitingContext(input: {
         emphasize: false,
       });
     }
-    const stats = (collegeProfile?.stats || {}) as Record<string, unknown>;
     if (stats.pffGrade != null && stats.pffGrade !== '') {
       rows.push({ label: 'PFF', value: String(stats.pffGrade), emphasize: false });
     }
@@ -364,5 +371,5 @@ export function buildRosterContext(player: RosterPlayer): {
 }
 
 export function shouldShowFutureCastPicks(mode: ProfileOverviewMode): boolean {
-  return mode === 'target' || mode === 'portal' || mode === 'college' || mode === 'unknown';
+  return mode === 'target' || mode === 'college' || mode === 'unknown';
 }
