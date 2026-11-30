@@ -110,6 +110,8 @@ function roomForPlayer(player) {
 
 function productionStrengths(player) {
   const out = [];
+  const lastGame = String((player && player.lastGame) || '').trim();
+  if (lastGame) out.push(lastGame);
   const ht = player.height || player.ht || '';
   const wt = player.weight ?? player.wt;
   const size = [String(ht || '').replace(/"/g, '').trim(), wt != null && wt !== '' ? String(wt) : '']
@@ -150,7 +152,7 @@ function buildPortalCallVaultScouting(player) {
   const room = roomForPlayer(player);
   const hole = roomLabel(room);
   const evaluation =
-    String(player.skinny || player.profileNote || '').trim() ||
+    String(player.beatTake || player.skinny || player.profileNote || '').trim() ||
     `${name} is a GatorVault call for Florida's January window.`;
   const projection = `${last} is a ${hole} call for the January window. Projection after GatorVault film sit.`;
   const strengths = productionStrengths(player);
@@ -238,11 +240,21 @@ function provisionCallProfilesFromReport(report, opts = {}) {
       added += 1;
       continue;
     }
-    bySlug.set(next.slug, {
+    const merged = {
       ...prev,
       ...next,
       room: next.room || prev.room || null,
-    });
+    };
+    const beatTake = prev.beatTake || next.beatTake;
+    const lastGame = prev.lastGame || next.lastGame;
+    const beatTakeAt = prev.beatTakeAt || next.beatTakeAt;
+    if (beatTake) merged.beatTake = beatTake;
+    else delete merged.beatTake;
+    if (lastGame) merged.lastGame = lastGame;
+    else delete merged.lastGame;
+    if (beatTakeAt) merged.beatTakeAt = beatTakeAt;
+    else delete merged.beatTakeAt;
+    bySlug.set(next.slug, merged);
     updated += 1;
   }
   const players = [...bySlug.values()].sort((a, b) =>
