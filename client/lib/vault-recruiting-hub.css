@@ -1451,12 +1451,23 @@
   overflow-wrap: anywhere;
 }
 
-.gv-rh-portal-room__signed a {
+.gv-rh-portal-room__signed a,
+.gv-rh-portal-room__chip-link {
   display: inline-block;
   min-height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: inherit;
   color: inherit;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
   touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
   -webkit-tap-highlight-color: rgba(250, 70, 22, 0.16);
 }
 
@@ -1494,13 +1505,21 @@
 
 .gv-rh-portal-room__call-link {
   display: block;
+  width: 100%;
+  margin: 0;
   padding: 10px 12px;
   min-height: 44px;
   box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  font: inherit;
   color: inherit;
+  text-align: left;
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
   -webkit-tap-highlight-color: rgba(250, 70, 22, 0.16);
 }
 

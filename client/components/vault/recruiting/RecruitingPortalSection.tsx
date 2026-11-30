@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { fetchRecruitingPortalPayload } from '@/lib/recruiting-api';
 import { playerProfilePath } from '@/lib/player-routes';
 import { ensurePlayerSlug, isValidSlug } from '@/lib/slug';
-import { PlayerNavLink } from '@/components/vault/PlayerNavLink';
+import { navigateVaultHref } from '@/lib/navigate-vault-href';
 import {
   PORTAL_PREP_SEED,
   daysUntilPortalOpen,
@@ -31,6 +31,32 @@ function chipHref(chip: FanPortalPrepChip): string {
 
 function chipHasProfile(chip: FanPortalPrepChip): boolean {
   return isValidSlug(ensurePlayerSlug(chip.slug, chip.name));
+}
+
+/** Capacitor has no per-slug HTML. An `<a href>` tap is swallowed on iOS. */
+function PortalProfileButton({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: React.ReactNode;
+}): React.ReactElement {
+  return (
+    <button
+      type="button"
+      className={className}
+      data-testid="portal-call-open"
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        navigateVaultHref(href);
+      }}
+    >
+      {children}
+    </button>
+  );
 }
 
 function chipLabel(chip: FanPortalPrepChip): string {
@@ -78,9 +104,9 @@ function CallCards({ rows }: { rows: FanPortalPrepChip[] }): React.ReactElement 
           return (
             <li key={chip.slug || chip.name} className="gv-rh-portal-room__call">
               {href ? (
-                <PlayerNavLink href={href} className="gv-rh-portal-room__call-link">
+                <PortalProfileButton href={href} className="gv-rh-portal-room__call-link">
                   {body}
-                </PlayerNavLink>
+                </PortalProfileButton>
               ) : (
                 <div className="gv-rh-portal-room__call-link">{body}</div>
               )}
@@ -111,7 +137,13 @@ function RoomChips({
           const text = chipLabel(chip);
           return (
             <li key={chip.slug || chip.name}>
-              {href ? <PlayerNavLink href={href}>{text}</PlayerNavLink> : text}
+              {href ? (
+                <PortalProfileButton href={href} className="gv-rh-portal-room__chip-link">
+                  {text}
+                </PortalProfileButton>
+              ) : (
+                text
+              )}
             </li>
           );
         })}

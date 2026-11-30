@@ -68,7 +68,7 @@ const must = [
   ['lib/native-boot-script.ts', 'consumeSpaPending'],
   ['components/futurecast/EarlyDiscoveryGrid.tsx', 'profileContext="futurecast"'],
   ['components/vault/ClassicRecruitCard.tsx', 'VaultNavLink'],
-  ['components/vault/recruiting/RecruitingPortalSection.tsx', 'PlayerNavLink'],
+  ['components/vault/recruiting/RecruitingPortalSection.tsx', 'navigateVaultHref'],
   ['components/team/RosterList.tsx', 'PlayerNavLink'],
   ['hooks/usePlayerProfileRoute.ts', 'navigateVaultHref'],
 ];
