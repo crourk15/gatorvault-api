@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Portal Room college-film Pearls: Harris III, Hawkins, Marshall, Sowell, Hayes, Hooper, Powe (`filmWatched: true`). Hofer / OL / IDL without a named college package stay production-pending — no invented comps. Live `/api/player/full-profile/:slug` after Render — no Codemagic. Reopen Harris III or Hawkins once.
 - [x] Portal Room hunt copy is GV fan voice. Must add / High rooms drop names that miss the hunt frame (Bejarano 5-10 / Bynum 255). Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Home NOW is bowl week: Game **Bowl — assignment Sunday, Dec 6**, News **Florida 26, FSU 10**, Season **8-4 heading into the bowl**. Official FSU final is 26-10. Bowl opponent is not official until Dec 6 — do not invent SMU/Clemson/Gator Bowl. Edge pins `/api/recruiting/hub/ticker` and `/api/schedule` (`currentGameId` bowl, FSU final, TBD bowl row) and one-shot busts `gv-now-bust=bowl-assign-dec6`. API + Netlify after deploy — no Codemagic. Force-quit and reopen Home once. Saved FSU Doak / 7-4 / Grant last-good is the bake row.
 - [x] Portal Room one-year starters stay on the board when they have hunt frame, starter snaps, and PFF 75+. Two years is preferred, not a cutoff. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.

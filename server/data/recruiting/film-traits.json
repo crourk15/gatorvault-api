@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T11:51:44.763Z",
+  "updatedAt": "2026-11-30T16:32:23.257Z",
   "notes": "Curated Hudl / On3 highlight traits for Beat Desk Copy Brief. Paste → brief includes film so posts can use the tape as fact. Do not tell the audience you're different — just be. Upsert via Admin Hub API or edit this file.",
   "bySlug": {
     "cj-craig-james": {
@@ -4038,6 +4038,223 @@
         "sideline"
       ],
       "vaultFilmAngle": "Lead with Bartley closing the keep and the sideline stop.",
+      "doNotClaim": [
+        "Do not invent tackle totals or grades from highlight reps alone",
+        "Do not overclaim NFL projection from camp/highlight reps alone"
+      ],
+      "clipNotes": "Vault film desk — persisted with War Room eval/comp/projection.",
+      "ingestStatus": null,
+      "on3RecruitSlug": null,
+      "on3ProfileUrl": null,
+      "lastIngestAt": null,
+      "evaluatedBy": null,
+      "evalMode": null,
+      "evaluatedAt": null
+    },
+    "leroy-harris-iii": {
+      "playerName": "Leroy Harris III",
+      "position": null,
+      "classYear": null,
+      "sources": [
+        {
+          "type": "hudl",
+          "label": "Vault film desk highlight",
+          "url": "https://www.youtube.com/watch?v=guCoa9-UKVw"
+        }
+      ],
+      "traits": [
+        "shed",
+        "redirect",
+        "wingspan",
+        "close"
+      ],
+      "vaultFilmAngle": "Lead with Harris shedding and dropping the back, then the sack that ends the drive.",
+      "doNotClaim": [
+        "Do not invent tackle totals or grades from highlight reps alone",
+        "Do not overclaim NFL projection from camp/highlight reps alone"
+      ],
+      "clipNotes": "Vault film desk — persisted with War Room eval/comp/projection.",
+      "ingestStatus": null,
+      "on3RecruitSlug": null,
+      "on3ProfileUrl": null,
+      "lastIngestAt": null,
+      "evaluatedBy": null,
+      "evalMode": null,
+      "evaluatedAt": null
+    },
+    "caleb-hawkins": {
+      "playerName": "Caleb Hawkins",
+      "position": null,
+      "classYear": null,
+      "sources": [
+        {
+          "type": "hudl",
+          "label": "Vault film desk highlight",
+          "url": "https://www.youtube.com/watch?v=r_q0e62RyL0"
+        }
+      ],
+      "traits": [
+        "contact balance",
+        "finish",
+        "delayed handoff",
+        "power"
+      ],
+      "vaultFilmAngle": "Lead with Hawkins taking the hit in the hole and still scoring.",
+      "doNotClaim": [
+        "Do not invent tackle totals or grades from highlight reps alone",
+        "Do not overclaim NFL projection from camp/highlight reps alone"
+      ],
+      "clipNotes": "Vault film desk — persisted with War Room eval/comp/projection.",
+      "ingestStatus": null,
+      "on3RecruitSlug": null,
+      "on3ProfileUrl": null,
+      "lastIngestAt": null,
+      "evaluatedBy": null,
+      "evalMode": null,
+      "evaluatedAt": null
+    },
+    "chris-marshall": {
+      "playerName": "Chris Marshall",
+      "position": null,
+      "classYear": null,
+      "sources": [
+        {
+          "type": "hudl",
+          "label": "Vault film desk highlight",
+          "url": "https://www.youtube.com/watch?v=HjEIacnW8J0"
+        }
+      ],
+      "traits": [
+        "contest",
+        "back shoulder",
+        "ball security",
+        "YAC"
+      ],
+      "vaultFilmAngle": "Lead with the one-hand grab upstairs.",
+      "doNotClaim": [
+        "Do not invent tackle totals or grades from highlight reps alone",
+        "Do not overclaim NFL projection from camp/highlight reps alone"
+      ],
+      "clipNotes": "Vault film desk — persisted with War Room eval/comp/projection.",
+      "ingestStatus": null,
+      "on3RecruitSlug": null,
+      "on3ProfileUrl": null,
+      "lastIngestAt": null,
+      "evaluatedBy": null,
+      "evalMode": null,
+      "evaluatedAt": null
+    },
+    "chase-sowell": {
+      "playerName": "Chase Sowell",
+      "position": null,
+      "classYear": null,
+      "sources": [
+        {
+          "type": "hudl",
+          "label": "Vault film desk highlight",
+          "url": "https://www.youtube.com/watch?v=H8wWeDeKgQ4"
+        }
+      ],
+      "traits": [
+        "deep ball",
+        "whip",
+        "YAC",
+        "sideline"
+      ],
+      "vaultFilmAngle": "Lead with Sowell not breaking stride on the deep ball.",
+      "doNotClaim": [
+        "Do not invent tackle totals or grades from highlight reps alone",
+        "Do not overclaim NFL projection from camp/highlight reps alone"
+      ],
+      "clipNotes": "Vault film desk — persisted with War Room eval/comp/projection.",
+      "ingestStatus": null,
+      "on3RecruitSlug": null,
+      "on3ProfileUrl": null,
+      "lastIngestAt": null,
+      "evaluatedBy": null,
+      "evalMode": null,
+      "evaluatedAt": null
+    },
+    "nathan-hayes": {
+      "playerName": "Nathan Hayes",
+      "position": null,
+      "classYear": null,
+      "sources": [
+        {
+          "type": "hudl",
+          "label": "Vault film desk highlight",
+          "url": "https://www.youtube.com/watch?v=DUReBDbVtVg"
+        }
+      ],
+      "traits": [
+        "flag",
+        "keep",
+        "seam",
+        "eyes downfield"
+      ],
+      "vaultFilmAngle": "Lead with the flag in the back of the end zone and the seam.",
+      "doNotClaim": [
+        "Do not invent tackle totals or grades from highlight reps alone",
+        "Do not overclaim NFL projection from camp/highlight reps alone"
+      ],
+      "clipNotes": "Vault film desk — persisted with War Room eval/comp/projection.",
+      "ingestStatus": null,
+      "on3RecruitSlug": null,
+      "on3ProfileUrl": null,
+      "lastIngestAt": null,
+      "evaluatedBy": null,
+      "evalMode": null,
+      "evaluatedAt": null
+    },
+    "hudson-hooper": {
+      "playerName": "Hudson Hooper",
+      "position": null,
+      "classYear": null,
+      "sources": [
+        {
+          "type": "hudl",
+          "label": "Vault film desk highlight",
+          "url": "https://www.youtube.com/watch?v=ZKj2cDx7BmA"
+        }
+      ],
+      "traits": [
+        "eyes",
+        "zone",
+        "stiff arm",
+        "finish"
+      ],
+      "vaultFilmAngle": "Lead with Hooper stepping in front of the throw and finishing 91 yards.",
+      "doNotClaim": [
+        "Do not invent tackle totals or grades from highlight reps alone",
+        "Do not overclaim NFL projection from camp/highlight reps alone"
+      ],
+      "clipNotes": "Vault film desk — persisted with War Room eval/comp/projection.",
+      "ingestStatus": null,
+      "on3RecruitSlug": null,
+      "on3ProfileUrl": null,
+      "lastIngestAt": null,
+      "evaluatedBy": null,
+      "evalMode": null,
+      "evaluatedAt": null
+    },
+    "justin-powe": {
+      "playerName": "Justin Powe",
+      "position": null,
+      "classYear": null,
+      "sources": [
+        {
+          "type": "hudl",
+          "label": "Vault film desk highlight",
+          "url": "https://www.youtube.com/watch?v=ueH_zoy84y8"
+        }
+      ],
+      "traits": [
+        "eyes",
+        "run support",
+        "ball skills",
+        "finish"
+      ],
+      "vaultFilmAngle": "Lead with Powe coming down, jumping the window, and taking it back.",
       "doNotClaim": [
         "Do not invent tackle totals or grades from highlight reps alone",
         "Do not overclaim NFL projection from camp/highlight reps alone"
