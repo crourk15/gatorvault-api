@@ -94,7 +94,19 @@ test('portal call Vault Scouting is HS-shaped without invented comps', () => {
 test('sat portal calls show the film Pearl; Hofer stays production-pending', () => {
   const { buildPortalCallVaultScouting, getPortalCallProfileBySlug } = require('../../lib/portal-call-profiles');
   const { getVaultScoutingForSlug } = require('../../lib/recruiting-hub-elite');
-  for (const slug of ['aidan-chiles', 'aiden-flora', 'reed-harris', 'caden-veltkamp']) {
+  for (const slug of [
+    'aidan-chiles',
+    'aiden-flora',
+    'reed-harris',
+    'caden-veltkamp',
+    'leroy-harris-iii',
+    'caleb-hawkins',
+    'chris-marshall',
+    'chase-sowell',
+    'nathan-hayes',
+    'hudson-hooper',
+    'justin-powe',
+  ]) {
     assert.ok(getVaultScoutingForSlug(slug), slug + ' Pearl must show');
     const row = getPortalCallProfileBySlug(slug);
     assert.ok(row, slug);
@@ -130,6 +142,13 @@ test('portal film Pearls stay in GV fan voice — no sit shop-talk or named coll
     'jahiem-white',
     'collin-dixon',
     'logan-bartley',
+    'leroy-harris-iii',
+    'caleb-hawkins',
+    'chris-marshall',
+    'chase-sowell',
+    'nathan-hayes',
+    'hudson-hooper',
+    'justin-powe',
   ];
   for (const slug of slugs) {
     const card = getVaultScoutingForSlug(slug);

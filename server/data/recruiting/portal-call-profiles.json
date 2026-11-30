@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T02:07:11.454Z",
-  "playerCount": 55,
+  "generatedAt": "2026-11-30T16:28:53.744Z",
+  "playerCount": 57,
   "players": [
     {
       "slug": "aaron-clark",
@@ -647,6 +647,29 @@
       "room": "TE"
     },
     {
+      "slug": "jotavion-pierce",
+      "name": "Jo'Tavion Pierce",
+      "position": "S",
+      "room": "S",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "UAB",
+      "previousSchool": "UAB",
+      "committedTo": null,
+      "height": "6'2\"",
+      "weight": 210,
+      "jersey": null,
+      "conference": "AAC",
+      "pffGrade": 84.4,
+      "snaps": 674,
+      "yearsLeft": null,
+      "skinny": "AAC safety. 6'2 210. PFF 84.4 on 674 snaps. Size for SS / STAR. Not in the portal yet.",
+      "profileNote": "AAC safety. 6'2 210. PFF 84.4 on 674 snaps. Size for SS / STAR. Not in the portal yet.",
+      "announcedPortal": false,
+      "classYear": 0,
+      "lifecycle": "PORTAL"
+    },
+    {
       "slug": "joker-johnson",
       "name": "Joker Johnson",
       "position": "CB",
@@ -737,6 +760,29 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "room": "QB"
+    },
+    {
+      "slug": "keenan-wilson",
+      "name": "Keenan Wilson",
+      "position": "IDL",
+      "room": "IDL",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "North Dakota State",
+      "previousSchool": "North Dakota State",
+      "committedTo": null,
+      "height": "6'1\"",
+      "weight": 290,
+      "jersey": null,
+      "conference": "FCS",
+      "pffGrade": 82,
+      "snaps": 473,
+      "yearsLeft": null,
+      "skinny": "FCS interior (NDSU). 6'1 290. PFF 82.0 on 473 snaps. Not in the portal yet.",
+      "profileNote": "FCS interior (NDSU). 6'1 290. PFF 82.0 on 473 snaps. Not in the portal yet.",
+      "announcedPortal": false,
+      "classYear": 0,
+      "lifecycle": "PORTAL"
     },
     {
       "slug": "koron-hayward",

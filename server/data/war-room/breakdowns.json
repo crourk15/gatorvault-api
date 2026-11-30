@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T11:51:44.752Z",
+  "updatedAt": "2026-11-30T16:28:38.393Z",
   "breakdowns": {
     "elias-pearl": {
       "playerSlug": "elias-pearl",
@@ -19440,6 +19440,251 @@
       "nflProjection": null,
       "featured": false,
       "updatedAt": "2026-11-30T11:51:44.745Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "leroy-harris-iii": {
+      "playerSlug": "leroy-harris-iii",
+      "playerName": "Leroy Harris III",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=guCoa9-UKVw",
+          "publishedAt": "2026-11-30"
+        }
+      ],
+      "strengths": [
+        "Harris redirects, sheds the lineman, and drops the back for a loss.",
+        "Harris punches the ball out and Kansas recovers.",
+        "Harris gets home on the quarterback and ends the drive.",
+        "Harris sets the edge in space and still makes the tackle."
+      ],
+      "weaknesses": [
+        "Harris wins with length and close — he has to prove he can two-gap and hold the point when the offense runs right at him."
+      ],
+      "comparison": "Harris comps to Danielle Hunter — 6-5 / 263 edge who wins with length, closes from the backside, and still sets the edge in space.",
+      "schemeFit": "Harris fits a wide-nine / wide-align front that will let him close from the edge and still set it versus the run.",
+      "staffNotes": "Vault film desk sit 2026-11-30 from Kansas' Leroy Harris III Midseason Highlights (YouTube guCoa9-UKVw, Big 12 Conference). College snaps at Kansas, #33. LIU TFL, punch-out, blocked kick, sack vs Utah. Comp height-matched at 6-5 — not a Florida-alum default.",
+      "projection": "Harris projects as a Year 1 rotation edge, then a Year 2 starter if he holds the point versus the run, with starter upside from the close and the 6-5 frame.",
+      "insiderNotes": "Harris is a 6-5 / 270 Kansas edge who sheds, drops the back for a loss, punches the ball out, and still gets home on the quarterback. Next step is holding the point when they run right at him.",
+      "recruitingStory": "Leroy Harris III is a Kansas EDGE · listed 6-5 / 270 · Big 12 · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T16:28:38.062Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "caleb-hawkins": {
+      "playerSlug": "caleb-hawkins",
+      "playerName": "Caleb Hawkins",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=r_q0e62RyL0",
+          "publishedAt": "2026-11-30"
+        }
+      ],
+      "strengths": [
+        "Hawkins plows through the first man and still gets the first down.",
+        "Hawkins keeps his feet, barrels, and scores.",
+        "Hawkins makes the first man miss and still finishes downhill.",
+        "Hawkins takes the delayed handoff, stays up, and turns it into a chunk."
+      ],
+      "weaknesses": [
+        "Hawkins coughed it up — the ball has to stay in when he is dragging defenders."
+      ],
+      "comparison": "Hawkins comps to Rhamondre Stevenson — 6-0 / 227 downhill back who plows the first man, keeps his feet, and still finishes the run.",
+      "schemeFit": "Hawkins fits a downhill backfield that will let him take the delayed handoff and still finish inside.",
+      "staffNotes": "Vault film desk sit 2026-11-30 from Oklahoma State's Caleb Hawkins Midseason Highlights (YouTube r_q0e62RyL0) plus vs West Virginia (myrAGFc17jQ). College snaps after North Texas. Comp height-matched at 6-0 — not a Florida-alum default.",
+      "projection": "Hawkins projects as a Year 1 rotation back, then a Year 2 starter if the ball stays in, with starter upside from the contact balance and the 6-0 frame.",
+      "insiderNotes": "Hawkins is a 6-0 / 219 Oklahoma State back who plows the first man, keeps his feet, and scores. He coughed it up. Next step is keeping the ball when he is dragging defenders.",
+      "recruitingStory": "Caleb Hawkins is an Oklahoma State RB · listed 6-0 / 219 · Big 12 · former North Texas · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T16:28:38.141Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "chris-marshall": {
+      "playerSlug": "chris-marshall",
+      "playerName": "Chris Marshall",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=FdnZesWiDsw",
+          "publishedAt": "2026-11-30"
+        }
+      ],
+      "strengths": [
+        "Marshall goes up with one hand and still secures it.",
+        "Marshall wins the back-shoulder ball and reels it in.",
+        "Marshall catches, spins, and still gets upfield.",
+        "Marshall finishes the catch and scores."
+      ],
+      "weaknesses": [
+        "Marshall wins the spectacular ball — he has to prove he can win the short and intermediate on schedule every week, not just the one-hander."
+      ],
+      "comparison": "Marshall comps to Rome Odunze — 6-3 / 212 receiver who wins the back-shoulder, goes up with one hand, and still gets yards after.",
+      "schemeFit": "Marshall fits an offense that will throw him the back-shoulder and still get him the ball over the middle.",
+      "staffNotes": "Vault film desk sit 2026-11-30 from Chris Marshall 2025 Highlights (YouTube FdnZesWiDsw, Boise State stop) plus the Arkansas vs Georgia one-hand grab (HjEIacnW8J0). College snaps. Comp height-matched at 6-3 — not a Florida-alum default.",
+      "projection": "Marshall projects as a Year 1 rotation receiver, then a Year 2 starter if the on-schedule answers hold, with WR1 upside from the 6-3 catch radius.",
+      "insiderNotes": "Marshall is a 6-3 / 213 Arkansas receiver who goes up with one hand, wins the back-shoulder, and still gets upfield after the catch. Next step is winning the short and intermediate on schedule every week.",
+      "recruitingStory": "Chris Marshall is an Arkansas WR · listed 6-3 / 213 · SEC · former Boise State · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T16:28:38.205Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "chase-sowell": {
+      "playerSlug": "chase-sowell",
+      "playerName": "Chase Sowell",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=H8wWeDeKgQ4",
+          "publishedAt": "2026-11-30"
+        }
+      ],
+      "strengths": [
+        "Sowell wins the deep ball over the top and scores.",
+        "Sowell runs the whip, comes back outside, and scores.",
+        "Sowell breaks a tackle and still gets the first down.",
+        "Sowell wins one-on-one on the sideline on third-and-long."
+      ],
+      "weaknesses": [
+        "Sowell dropped one and had to win the same route back — the hands have to stay clean the first time."
+      ],
+      "comparison": "Sowell comps to Drake London — 6-4 / 213 receiver who wins the deep ball, the sideline, and still breaks the first tackle.",
+      "schemeFit": "Sowell fits an offense that will throw him the deep ball and still run the whip when the corner sits.",
+      "staffNotes": "Vault film desk sit 2026-11-30 from Chase Sowell Regular Season Highlights | 2025 Big 12 Football (YouTube H8wWeDeKgQ4). College snaps at Iowa State after ECU — he is now at Penn State. Comp height-matched at 6-3/6-4 — not a Florida-alum default.",
+      "projection": "Sowell projects as a Year 1 rotation receiver, then a Year 2 starter if the hands stay clean, with WR1 upside from the 6-3 frame and the deep ball.",
+      "insiderNotes": "Sowell is a 6-3 / 203 Penn State receiver who wins the deep ball, the whip, and still breaks a tackle for the first down. He dropped one. Next step is keeping the hands clean the first time.",
+      "recruitingStory": "Chase Sowell is a Penn State WR · listed 6-3 / 203 · Big Ten · former Iowa State / ECU · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T16:28:38.252Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "nathan-hayes": {
+      "playerSlug": "nathan-hayes",
+      "playerName": "Nathan Hayes",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=DUReBDbVtVg",
+          "publishedAt": "2026-11-30"
+        }
+      ],
+      "strengths": [
+        "Hayes puts the ball on the tight end in the back of the end zone.",
+        "Hayes keeps it versus the blitz and still gets the first down.",
+        "Hayes throws the seam over the corner and in front of the safety.",
+        "Hayes gets flushed, keeps his eyes, and still hits the conversion."
+      ],
+      "weaknesses": [
+        "Hayes is not a burner — he has to win from the pocket and the play-action keep, not a 4.4 scramble."
+      ],
+      "comparison": "Hayes comps to Dak Prescott — 6-2 / 238 pocket size who can still keep it for the first down and throw the seam without being a 4.4 runner.",
+      "schemeFit": "Hayes fits a play-action offense that will let him throw the seam and still keep it versus the blitz.",
+      "staffNotes": "Vault film desk sit 2026-11-30 from Nathan Hayes 2026 CFB Game Highlights vs Jacksonville State (YouTube DUReBDbVtVg). College snaps at NDSU. Comp height-matched at 6-2/6-3 — not a Florida-alum default.",
+      "projection": "Hayes projects as a Year 1 compete for the Florida job, then a Year 2 starter if the answers hold from the pocket, with starter upside from the play-action keep and the 6-3 frame.",
+      "insiderNotes": "Hayes is a 6-3 / 228 NDSU quarterback who puts the ball in the back of the end zone, keeps it versus the blitz, and still throws the seam. He is not a burner. Next step is winning from the pocket when they take the keep away.",
+      "recruitingStory": "Nathan Hayes is a North Dakota State QB · listed 6-3 / 228 · FCS starter · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T16:28:38.298Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "hudson-hooper": {
+      "playerSlug": "hudson-hooper",
+      "playerName": "Hudson Hooper",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=ZKj2cDx7BmA",
+          "publishedAt": "2026-11-30"
+        }
+      ],
+      "strengths": [
+        "Hooper reads the quarterback's eyes and jumps the throw.",
+        "Hooper stiff-arms the first man and keeps running.",
+        "Hooper finishes the 91-yard pick-six with the blockers.",
+        "Hooper steps in front of the route from zone and takes it the other way."
+      ],
+      "weaknesses": [
+        "Hooper wins the stolen throw — he has to prove he can stack and shed versus the run every down, not just the pick."
+      ],
+      "comparison": "Hooper comps to Fred Warner — 6-3 / 230 linebacker who reads the quarterback's eyes, jumps the throw, and still has the juice to take it back.",
+      "schemeFit": "Hooper fits a zone linebacker who can jump the throw and still run with the ball in his hands.",
+      "staffNotes": "Vault film desk sit 2026-11-30 from TCU's Hudson Hooper 93 Yard PICK-SIX vs. Arizona (YouTube ZKj2cDx7BmA, Big 12 Conference). College snap. Comp height-matched at 6-2/6-3 — not a Florida-alum default.",
+      "projection": "Hooper projects as a Year 1 special-teams and rotation linebacker, then a Year 2 starter if the run fits hold, with starter upside from the range and the ball skills.",
+      "insiderNotes": "Hooper is a 6-2 / 235 TCU linebacker who reads the quarterback's eyes, jumps the throw, stiff-arms, and takes it 91 yards. Next step is stacking and shedding versus the run every down.",
+      "recruitingStory": "Hudson Hooper is a TCU LB · listed 6-2 / 235 · Big 12 · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T16:28:38.345Z",
+      "filmWatched": true,
+      "provisional": false
+    },
+    "justin-powe": {
+      "playerSlug": "justin-powe",
+      "playerName": "Justin Powe",
+      "playerType": "target",
+      "verified": true,
+      "sources": [
+        {
+          "writer": "Charles Power",
+          "writerId": "power",
+          "outlet": "GatorVault film desk (Hudl)",
+          "url": "https://www.youtube.com/watch?v=ueH_zoy84y8",
+          "publishedAt": "2026-11-30"
+        }
+      ],
+      "strengths": [
+        "Powe comes down versus the run and still jumps the slant window.",
+        "Powe tips it to himself and takes it the other way.",
+        "Powe finishes the pick-six.",
+        "Powe reads the quarterback's eyes and reacts instead of guessing."
+      ],
+      "weaknesses": [
+        "Powe wins the stolen throw — he has to prove he can stay in the deep middle when they do not throw the slant."
+      ],
+      "comparison": "Powe comps to Minkah Fitzpatrick — 6-1 / 207 safety who comes down versus the run, jumps the window, and still takes it the other way.",
+      "schemeFit": "Powe fits a safety who can come down versus two tight ends and still jump the slant when they pull it.",
+      "staffNotes": "Vault film desk sit 2026-11-30 from Justin Powe Made A Hell Of A Play: Film Breakdown (YouTube ueH_zoy84y8) — Troy vs James Madison pick-six. College snap. Comp height-matched at 6-0/6-1 — not a Florida-alum default.",
+      "projection": "Powe projects as a Year 1 special-teams and rotation safety, then a Year 2 starter if the deep-middle answers hold, with starter upside from the ball skills.",
+      "insiderNotes": "Powe is a 6-0 / 210 Troy safety who comes down versus the run, jumps the slant, tips it to himself, and takes it back. Next step is covering the deep middle when they do not throw the slant.",
+      "recruitingStory": "Justin Powe is a Troy S · listed 6-0 / 210 · Sun Belt · GatorVault January portal call. Not in the portal yet.",
+      "nflProjection": null,
+      "featured": false,
+      "updatedAt": "2026-11-30T16:28:38.386Z",
       "filmWatched": true,
       "provisional": false
     }
