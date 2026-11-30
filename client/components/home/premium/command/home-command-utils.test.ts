@@ -58,4 +58,13 @@ describe('home Game Week badge', () => {
     assert.equal(view.dateLabel, 'October 3, 2026 · 3:30 PM ET');
     assert.equal(/3:30\s*[-–]\s*8:00/.test(view.dateLabel), false);
   });
+
+  it('advances the home card to bowl assignment after the FSU final', () => {
+    const view = buildGameDayView(new Date('2026-11-30T16:00:00-05:00'));
+    assert.equal(view.gameId, 'bowl');
+    assert.equal(view.pendingBowl, true);
+    assert.equal(view.opponent, 'TBD');
+    assert.equal(view.dateLabel, 'Assignment Sunday, December 6');
+    assert.equal(view.venue, '');
+  });
 });

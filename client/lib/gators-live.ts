@@ -2,7 +2,7 @@
  * Gators Live — Florida football game-day scoreboard helpers.
  * Poll provider APIs only inside a UF live window (not year-round).
  */
-import { SCHEDULE_GAMES, type ScheduleGame } from './schedule-data';
+import { isBowlPending, SCHEDULE_GAMES, type ScheduleGame } from './schedule-data';
 
 /** Hours before kickoff to start polling. */
 const PREGAME_HOURS = 3;
@@ -108,12 +108,17 @@ export function getFeaturedUfGame(now = new Date(), games?: ScheduleGame[]): Sch
   let current: ScheduleGame | null = null;
   let next: ScheduleGame | null = null;
   let nextTs = Infinity;
+  let bowlPending: ScheduleGame | null = null;
 
   for (const g of pool) {
     if (g.kind === 'bye' || String(g.id || '').startsWith('bye')) continue;
+    const t = now.getTime();
+    if (isBowlPending(g)) {
+      bowlPending = bowlPending || g;
+      continue;
+    }
     const kick = parseScheduleKickoff(g.date);
     if (!kick) continue;
-    const t = now.getTime();
     // Final on the row means the whistle already blew — do not hold the home
     // Game Week card on last week's opponent through the postgame window.
     const postedFinal =
@@ -131,7 +136,7 @@ export function getFeaturedUfGame(now = new Date(), games?: ScheduleGame[]): Sch
     }
   }
 
-  return current || next || pool[0] || null;
+  return current || next || bowlPending || null;
 }
 
 /** True when UF is in pregame → final window — only then should we hit score/odds APIs. */
@@ -140,6 +145,7 @@ export function isUfGameLiveWindow(now = new Date()): boolean {
   const t = now.getTime();
   for (const g of games) {
     if (g.kind === 'bye' || String(g.id || '').startsWith('bye')) continue;
+    if (isBowlPending(g)) continue;
     const kick = parseScheduleKickoff(g.date);
     if (!kick) continue;
     const start = kick.getTime() - PREGAME_HOURS * 3600_000;
@@ -312,6 +318,7 @@ export function findLastCompletedUfGame(now = new Date()): ScheduleGame | null {
   const t = now.getTime();
   for (const g of games) {
     if (g.kind === 'bye' || String(g.id || '').startsWith('bye')) continue;
+    if (isBowlPending(g)) continue;
     const kick = parseScheduleKickoff(g.date);
     if (!kick) continue;
     const end = kick.getTime() + POSTGAME_HOURS * 3600_000;

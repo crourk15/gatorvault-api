@@ -7,8 +7,10 @@
 const DENIED = [{ slug: 'tranard-roberts', nameRe: /tranard\s+roberts/i, schoolRe: /auburn/i }];
 
 const APP_STORE_UPDATE_RE = /1\.0\.29|update in the App Store/i;
-const SEASON_STANDING = '7-4 heading into Friday';
-// Vanderbilt is final. Saved boards still pin the Swamp / 6-4 / Grant.
+const SEASON_STANDING = '8-4 heading into the bowl';
+const BOWL_NOW_GAME = 'Bowl — assignment Sunday, Dec 6';
+const BOWL_NOW_NEWS = 'Florida 26, FSU 10';
+// FSU is final. Saved boards still pin Doak / 7-4 / Grant.
 const FSU_NOW_GAME = 'Florida State at Doak Campbell Stadium — 3:30 PM · ABC';
 const FSU_NOW_NEWS = 'Terrance Grant flips to Florida';
 const VANDY_NOW_GAME = 'Vanderbilt in the Swamp — 12:00 PM';
@@ -16,13 +18,13 @@ const VANDY_NOW_NEWS = 'Terrance Grant flips to Florida';
 const KY_NOW_GAME = 'Kentucky at Kroger Field — 6:15 PM · ESPN';
 const KY_NOW_NEWS = 'Moreno Fisher commits to Florida';
 const STALE_NOW_NEWS_RE =
-  /cyion\s+smith|lorenzo\s+mcmullen|samuel\s+bailey|florida 7,\s*oklahoma 23|moreno\s+fisher|florida 21,\s*kentucky 14|florida 34,\s*vanderbilt 27/i;
+  /cyion\s+smith|lorenzo\s+mcmullen|samuel\s+bailey|florida 7,\s*oklahoma 23|moreno\s+fisher|florida 21,\s*kentucky 14|florida 34,\s*vanderbilt 27|terrance\s+grant/i;
 /**
  * Posted Kentucky final — last-good Kroger / 5-4 / Fisher must not beat
  * Vanderbilt week. Older leftover boards stay in the same rewrite.
  */
 const LEFTOVER_MISSOURI_NOW_RE =
-  /missouri|faurot|4-0 heading into saturday|abc or sec network|12:00\s*[–-]\s*1:00|samuel\s+bailey|south carolina|4-1\s*·\s*sec home|12:45|visitors\s*[—–-]\s*easton royal|texas at dkr|dkr-texas|4-2 heading into saturday|12:00\s*pm\s*·\s*abc|georgia at mercedes|mercedes-benz|5-2 heading into saturday|florida 27,\s*texas 24|oklahoma in the swamp|7:45 pm · sec network|5-3\s*·\s*sec home saturday|florida 8,\s*georgia 27|moreno fisher|kentucky at kroger|kroger field|6:15 pm · espn|5-4 heading into saturday|florida 7,\s*oklahoma 23|vanderbilt|live — florida vs|6-4 heading|6-4\s*·\s*sec home saturday|florida 21,\s*kentucky 14/i;
+  /missouri|faurot|4-0 heading into saturday|abc or sec network|12:00\s*[–-]\s*1:00|samuel\s+bailey|south carolina|4-1\s*·\s*sec home|12:45|visitors\s*[—–-]\s*easton royal|texas at dkr|dkr-texas|4-2 heading into saturday|12:00\s*pm\s*·\s*abc|georgia at mercedes|mercedes-benz|5-2 heading into saturday|florida 27,\s*texas 24|oklahoma in the swamp|7:45 pm · sec network|5-3\s*·\s*sec home saturday|florida 8,\s*georgia 27|moreno fisher|kentucky at kroger|kroger field|6:15 pm · espn|5-4 heading into saturday|florida 7,\s*oklahoma 23|vanderbilt|live — florida vs|6-4 heading|6-4\s*·\s*sec home saturday|florida 21,\s*kentucky 14|florida state at doak|doak campbell|7-4 heading into friday/i;
 /** Sep 21 was ABC-or-ESPN. SEC locked ABC Sep 27. Git ESPN overlay snapped NOW back. */
 const MISSOURI_ESPN_NOW_RE = /missouri[\s\S]{0,80}espn|espn[\s\S]{0,80}missouri/i;
 
@@ -59,14 +61,14 @@ function pinLeftoverMissouriNow(data) {
   return {
     data: {
       ...data,
-      items: [`Game — ${FSU_NOW_GAME}`, `News — ${FSU_NOW_NEWS}`, `Season — ${SEASON_STANDING}`],
+      items: [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, `Season — ${SEASON_STANDING}`],
       nowWeek: [
-        { key: 'game', label: 'Game', items: [FSU_NOW_GAME] },
-        { key: 'news', label: 'News', items: [FSU_NOW_NEWS] },
+        { key: 'game', label: 'Game', items: [BOWL_NOW_GAME] },
+        { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] },
         { key: 'season', label: 'Season', items: [SEASON_STANDING] },
       ],
       ...(Array.isArray(data.ticker)
-        ? { ticker: [`Game — ${FSU_NOW_GAME}`, `News — ${FSU_NOW_NEWS}`, `Season — ${SEASON_STANDING}`] }
+        ? { ticker: [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, `Season — ${SEASON_STANDING}`] }
         : {}),
     },
     changed: true,
@@ -111,13 +113,13 @@ const TICKER_FALLBACK = {
   ok: true,
   status: 'ready',
   items: [
-    `Game — ${FSU_NOW_GAME}`,
-    `News — ${FSU_NOW_NEWS}`,
+    `Game — ${BOWL_NOW_GAME}`,
+    `News — ${BOWL_NOW_NEWS}`,
     `Season — ${SEASON_STANDING}`,
   ],
   nowWeek: [
-    { key: 'game', label: 'Game', items: [FSU_NOW_GAME] },
-    { key: 'news', label: 'News', items: [FSU_NOW_NEWS] },
+    { key: 'game', label: 'Game', items: [BOWL_NOW_GAME] },
+    { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] },
     { key: 'season', label: 'Season', items: [SEASON_STANDING] },
   ],
   meta: { endpoint: 'ticker', cacheReason: 'now-edge-fallback' },
@@ -137,7 +139,7 @@ function isPingPath(pathname) {
 }
 
 const NOW_BUST_COOKIE = 'gv-now-bust';
-const NOW_BUST_VALUE = 'fsu-legend';
+const NOW_BUST_VALUE = 'bowl-assign-dec6';
 
 function lockAbcOnlyString(value) {
   return String(value ?? '').replace(/ABC or ESPN/gi, 'ABC');
@@ -229,6 +231,25 @@ const GEORGIA_BOX = 'https://floridagators.com/sports/football/stats/2026/georgi
 const OKLAHOMA_BOX = 'https://floridagators.com/sports/football/stats/2026/oklahoma/boxscore/27911';
 const KENTUCKY_BOX = 'https://floridagators.com/sports/football/stats/2026/kentucky/boxscore/27912';
 const VANDY_BOX = 'https://floridagators.com/game-center/27913';
+const FSU_BOX = 'https://floridagators.com/game-center/27914';
+const BOWL_DATE = 'December 6, 2026 · Assignment';
+const BOWL_EDGE_GAME = {
+  id: 'bowl',
+  label: 'Bowl',
+  opp: 'TBD',
+  date: BOWL_DATE,
+  venue: 'TBD',
+  ufPct: 0,
+  tv: 'TBD',
+  keys: [],
+  swing: [],
+  film: 'Bowl assignment is Sunday, December 6. Opponent, site, and kickoff are not official yet.',
+  pred: '',
+  predUF: 0,
+  predOpp: 0,
+  predPending: true,
+  filmWatched: false,
+};
 const VANDY_DATE = 'November 21, 2026 · 12:00 PM ET';
 const VANDY_KEY_TITLES = [
   'Make the Freshman Beat You',
@@ -543,6 +564,21 @@ function fsuWindowNeedPin(fsu) {
   return fsu?.tv !== FSU_TV || String(fsu?.date || '') !== FSU_DATE;
 }
 
+function fsuFinalNeedPin(fsu) {
+  return Number(fsu?.finalUF) !== 26 || Number(fsu?.finalOpp) !== 10 || fsu?.finalSource !== 'official';
+}
+
+function bowlOppIsOfficial(game) {
+  const opp = String(game?.opp || '').trim();
+  return Boolean(opp) && !/^(tbd|—|-)$/i.test(opp);
+}
+
+function bowlNeedPin(game) {
+  if (!game || typeof game !== 'object') return true;
+  if (bowlOppIsOfficial(game)) return false;
+  return String(game.opp || '').trim() !== 'TBD' || String(game.date || '') !== BOWL_DATE;
+}
+
 /** Installed radar still first-word splits opponentName — "Florida State" became UF / Florida. */
 function fsuLegendNeedPin(fsu) {
   return String(fsu?.opp || '').trim() !== 'FSU';
@@ -589,14 +625,22 @@ function fsuEdgeNeedPin(fsu) {
   return false;
 }
 
-/** Render can still be on Vanderbilt week. Stamp the final, point the board at FSU. */
+/** Render can still be on FSU week. Stamp the final, point the board at the bowl. */
 function pinVanderbiltWeek(data) {
   if (!data || typeof data !== 'object') return { data, changed: false };
   const next = { ...data };
   let changed = false;
-  if (Array.isArray(next.games) && next.currentGameId !== 'fsu') {
-    next.currentGameId = 'fsu';
-    changed = true;
+  if (Array.isArray(next.games)) {
+    const officialBowl = next.games.find((game) => game && bowlOppIsOfficial(game) && String(game.id || '') === 'bowl');
+    const pointer = officialBowl?.id || 'bowl';
+    if (next.currentGameId !== pointer) {
+      next.currentGameId = pointer;
+      changed = true;
+    }
+    if (!next.games.some((game) => game && String(game.id || '') === 'bowl')) {
+      next.games = [...next.games, { ...BOWL_EDGE_GAME }];
+      changed = true;
+    }
   }
   if (Array.isArray(next.games)) {
     next.games = next.games.map((game) => {
@@ -791,6 +835,16 @@ function pinVanderbiltWeek(data) {
           fsu = { ...fsu, opp: 'FSU' };
           fsuChanged = true;
         }
+        if (fsuFinalNeedPin(fsu)) {
+          fsu = {
+            ...fsu,
+            finalUF: 26,
+            finalOpp: 10,
+            finalSource: 'official',
+            boxScoreUrl: fsu.boxScoreUrl || FSU_BOX,
+          };
+          fsuChanged = true;
+        }
         if (fsuKeysNeedPin(fsu)) {
           fsu = {
             ...fsu,
@@ -823,6 +877,13 @@ function pinVanderbiltWeek(data) {
           return fsu;
         }
         return game;
+      }
+      if (game.id === 'bowl' && bowlNeedPin(game)) {
+        changed = true;
+        return {
+          ...game,
+          ...BOWL_EDGE_GAME,
+        };
       }
       return game;
     });
@@ -876,7 +937,7 @@ function pinBaileyNowNews(data) {
     const next = out.items.map((line) => {
       if (typeof line !== 'string') return line;
       if (/^News — /i.test(line) && STALE_NOW_NEWS_RE.test(line)) {
-        return `News — ${VANDY_NOW_NEWS}`;
+        return `News — ${BOWL_NOW_NEWS}`;
       }
       return line;
     });
@@ -892,7 +953,7 @@ function pinBaileyNowNews(data) {
       const key = String(row.key || row.label || '').toLowerCase();
       const items = Array.isArray(row.items) ? row.items.map((s) => String(s || '')) : [];
       if ((key === 'news' || String(row.label || '') === 'News') && items.some((s) => STALE_NOW_NEWS_RE.test(s))) {
-        return { ...row, key: 'news', label: 'News', items: [VANDY_NOW_NEWS] };
+        return { ...row, key: 'news', label: 'News', items: [BOWL_NOW_NEWS] };
       }
       return row;
     });
@@ -906,7 +967,7 @@ function pinBaileyNowNews(data) {
     const next = out.ticker.map((line) => {
       if (typeof line !== 'string') return line;
       if (/^News — /i.test(line) && STALE_NOW_NEWS_RE.test(line)) {
-        return `News — ${VANDY_NOW_NEWS}`;
+        return `News — ${BOWL_NOW_NEWS}`;
       }
       return line;
     });

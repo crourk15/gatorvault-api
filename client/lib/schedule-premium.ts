@@ -85,6 +85,7 @@ const SECTION_BY_ID: Record<string, ScheduleSectionId> = {
   scar: 'sec',
   uga: 'rivalry',
   fsu: 'rivalry',
+  bowl: 'non-conference',
 };
 
 const OPPONENT_META: Record<string, { short: string; logo: string }> = {
@@ -100,6 +101,7 @@ const OPPONENT_META: Record<string, { short: string; logo: string }> = {
   vandy: { short: 'VAN', logo: 'VU' },
   scar: { short: 'SC', logo: 'SC' },
   fsu: { short: 'FSU', logo: 'FSU' },
+  bowl: { short: 'TBD', logo: 'TBD' },
 };
 
 /**

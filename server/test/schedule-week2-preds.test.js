@@ -13,7 +13,7 @@ describe('schedule remaining-season predictions (2026-W11)', () => {
   it('keeps the sat FSU card after Vanderbilt 34-27', () => {
     const payload = scheduleBoard.toApiPayload();
     assert.equal(payload.predThrough, '2026-W11');
-    assert.equal(payload.currentGameId, 'fsu');
+    assert.equal(payload.currentGameId, 'bowl');
     const uga = payload.games.find((g) => g.id === 'uga');
     assert.equal(uga.finalUF, 8);
     assert.equal(uga.finalOpp, 27);

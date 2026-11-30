@@ -381,7 +381,8 @@ export async function fetchRecruitingSnapshot(force = false): Promise<Recruiting
     fetchNilDashboard().catch(() => null),
   ]);
 
-  const nextGame = getFeaturedUfGame() || SCHEDULE_GAMES.find((g) => g.kind !== 'bye') || SCHEDULE_GAMES[0];
+  const nextGame =
+    getFeaturedUfGame() || [...SCHEDULE_GAMES].reverse().find((g) => g.kind !== 'bye') || SCHEDULE_GAMES[0];
   const snapshot: RecruitingSnapshot = {
     commits: board?.commits?.length ?? fc?.commits?.length ?? fc?.commitTotal ?? 0,
     targets: board?.targets?.length ?? fc?.topTargets?.length ?? 0,

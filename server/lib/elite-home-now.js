@@ -364,7 +364,7 @@ function parseScheduleKickoffMs(dateStr) {
 }
 
 function shortenOpponentName(opp) {
-  return String(opp || '')
+  const name = String(opp || '')
     .replace(/\s+Rebels$/i, '')
     .replace(/\s+Tigers$/i, '')
     .replace(/\s+Bulldogs$/i, '')
@@ -379,6 +379,8 @@ function shortenOpponentName(opp) {
     .replace(/\s+Owls$/i, '')
     .replace(/\s+Camels$/i, '')
     .trim();
+  if (/^fsu$/i.test(name)) return 'Florida State';
+  return name;
 }
 
 function formatKickClock(dateStr) {
@@ -397,6 +399,13 @@ function weekdayFromKick(kickMs) {
   });
 }
 
+function isBowlPending(game) {
+  if (!game || String(game.id || '') !== 'bowl') return false;
+  if (Number.isFinite(Number(game.finalUF)) && Number.isFinite(Number(game.finalOpp))) return false;
+  const opp = String(game.opp || '').trim();
+  return !opp || /^(tbd|—|-)$/i.test(opp);
+}
+
 function pickCurrentNowGame(now = new Date(), games) {
   const list = Array.isArray(games) ? games : loadScheduleGamesForNow();
   if (!list.length) return null;
@@ -406,9 +415,17 @@ function pickCurrentNowGame(now = new Date(), games) {
   let current = null;
   let next = null;
   let nextTs = Infinity;
+  let bowlPending = null;
   for (const g of list) {
     if (!g || g.kind === 'bye' || String(g.id || '').startsWith('bye')) continue;
     const kickMs = parseScheduleKickoffMs(g.date);
+    if (isBowlPending(g)) {
+      bowlPending = bowlPending || {
+        game: g,
+        kickMs: Number.isFinite(kickMs) ? kickMs : nowMs + 7 * 24 * 60 * 60 * 1000,
+      };
+      continue;
+    }
     if (!Number.isFinite(kickMs)) continue;
     const postedFinal =
       Number.isFinite(Number(g.finalUF)) && Number.isFinite(Number(g.finalOpp));
@@ -424,7 +441,7 @@ function pickCurrentNowGame(now = new Date(), games) {
       next = { game: g, kickMs };
     }
   }
-  return current || next;
+  return current || next || bowlPending;
 }
 
 /**
@@ -437,6 +454,9 @@ function buildHomeNowGameStory(now = new Date(), games) {
 
   const nowMs = now instanceof Date ? now.getTime() : Date.parse(now);
   const { game, kickMs } = picked;
+  if (isBowlPending(game)) {
+    return 'Bowl — assignment Sunday, Dec 6';
+  }
   const opp = shortenOpponentName(game.opp) || 'the opponent';
   const venue = String(game.venue || '');
   const home = /gainesville|swamp|hill griffin/i.test(venue);
@@ -510,6 +530,7 @@ module.exports = {
   isFreshHomeNowTimestamp,
   isOfferPulseSummary,
   isFreshHomeNowOffer,
+  isBowlPending,
   pickCurrentNowGame,
   buildHomeNowGameStory,
   parseScheduleKickoffMs,
