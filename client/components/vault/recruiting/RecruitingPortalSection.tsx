@@ -3,6 +3,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { fetchRecruitingPortalPayload } from '@/lib/recruiting-api';
 import { playerProfilePath } from '@/lib/player-routes';
+import { ensurePlayerSlug, isValidSlug } from '@/lib/slug';
+import { PlayerNavLink } from '@/components/vault/PlayerNavLink';
 import {
   PORTAL_PREP_SEED,
   daysUntilPortalOpen,
@@ -25,6 +27,10 @@ function chipHref(chip: FanPortalPrepChip): string {
     chip.name,
     portal ? 'futurecast' : 'recruiting'
   );
+}
+
+function chipHasProfile(chip: FanPortalPrepChip): boolean {
+  return isValidSlug(ensurePlayerSlug(chip.slug, chip.name));
 }
 
 function chipLabel(chip: FanPortalPrepChip): string {
@@ -57,21 +63,27 @@ function CallCards({ rows }: { rows: FanPortalPrepChip[] }): React.ReactElement 
             chip.pffGrade != null ? `PFF ${Number(chip.pffGrade).toFixed(1)}` : null,
             chip.yearsLeft != null ? `${chip.yearsLeft} yr left` : null,
           ].filter(Boolean);
-          return (
-            <li key={chip.slug || chip.name} className="gv-rh-portal-room__call">
+          const href = chipHasProfile(chip) ? `${chipHref(chip)}?from=portal` : '';
+          const body = (
+            <>
               <div className="gv-rh-portal-room__call-head">
-                <span className="gv-rh-portal-room__call-name">
-                  {chip.slug ? (
-                    <a href={`${chipHref(chip)}?from=portal`}>{chip.name}</a>
-                  ) : (
-                    chip.name
-                  )}
-                </span>
+                <span className="gv-rh-portal-room__call-name">{chip.name}</span>
                 {chip.announcedPortal ? (
                   <span className="gv-rh-portal-room__call-stamp">Entering portal</span>
                 ) : null}
               </div>
               {meta.length ? <p className="gv-rh-portal-room__call-meta">{meta.join(' · ')}</p> : null}
+            </>
+          );
+          return (
+            <li key={chip.slug || chip.name} className="gv-rh-portal-room__call">
+              {href ? (
+                <PlayerNavLink href={href} className="gv-rh-portal-room__call-link">
+                  {body}
+                </PlayerNavLink>
+              ) : (
+                <div className="gv-rh-portal-room__call-link">{body}</div>
+              )}
             </li>
           );
         })}
@@ -95,11 +107,11 @@ function RoomChips({
       <p className="gv-rh-portal-room__chip-label">{label}</p>
       <ul className="gv-rh-portal-room__signed">
         {rows.map((chip) => {
-          const href = chip.slug ? chipHref(chip) : '';
+          const href = chipHasProfile(chip) ? chipHref(chip) : '';
           const text = chipLabel(chip);
           return (
             <li key={chip.slug || chip.name}>
-              {href ? <a href={href}>{text}</a> : text}
+              {href ? <PlayerNavLink href={href}>{text}</PlayerNavLink> : text}
             </li>
           );
         })}
