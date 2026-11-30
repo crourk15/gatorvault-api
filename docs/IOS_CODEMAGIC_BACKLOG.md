@@ -280,6 +280,7 @@ Add a row when a change is **bundled client UI/JS** that iOS will not see until 
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
+| 2026-11-29 | Portal Room GatorVault calls are tap-through names onto the same profile shell as HS prospects (Overview / College / Portal). Prep loads from `/api/recruiting/portal-prep` so names do not wait on the full player board. **Live Netlify hydrates after deploy.** Installed 1.0.34 still has unlinked names until this bake. | Call-card links + profile back `from=portal` in the binary. | this PR |
 | 2026-11-29 | Portal Room dek is professional (ranked holes + GatorVault calls). Live names show a “Loading live GatorVault calls…” status plus skeletons until `/api/recruiting/portal` lands. **Live Netlify hydrates after deploy.** Installed 1.0.34 still has the old “not 30 practice bodies” line and no loading cue until this bake. | Header copy + loading chrome in the binary. | this PR |
 | 2026-11-29 | Portal Room works like GNL: nameless rooms first, then live `/api/recruiting/portal` names, poll every 20s. A baked top five cannot keep a player who already entered somewhere else. **Live Netlify hydrates after deploy.** Installed 1.0.34 still flashes last-good names until this bake. | `RecruitingPortalSection.tsx` + SWR skip in the binary. | this PR |
 | 2026-11-29 | Pin Codemagic to **Xcode 26.2**. `latest` became 27.2 on Nov 29 and TestFlight 1.0.34 died on install (`UIScene life cycle is required`). Capacitor 7 is AppDelegate-only. | `codemagic.yaml` + AppDelegate launch path. | this PR |

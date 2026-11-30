@@ -51,16 +51,19 @@ export function playerProfilePath(
   const kind = playerLifecycleKind(lifecycle);
 
   if (inVault) {
-    if (context === 'recruiting' || kind === 'portal') {
+    if (context === 'recruiting') {
       return playerProfileRoute(resolved, 'recruiting');
     }
     if (context === 'roster' || kind === 'roster') {
       return playerProfileRoute(resolved, 'roster');
     }
-    if (context === 'futurecast' || kind === 'hs') {
+    if (context === 'futurecast') {
       return playerProfileRoute(resolved, 'futurecast');
     }
-    return playerProfileRoute(resolved, kind === 'roster' ? 'roster' : 'futurecast');
+    if (kind === 'portal') {
+      return playerProfileRoute(resolved, 'recruiting');
+    }
+    return playerProfileRoute(resolved, 'futurecast');
   }
 
   if (kind === 'portal') return playerProfileRoute(resolved, 'recruiting');

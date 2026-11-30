@@ -126,16 +126,9 @@ export function buildRecruitingStand(input: {
   }
 
   if (mode === 'portal') {
-    if (!input.metrics.portalHidden && input.metrics.portalLikelihoodPct != null) {
-      metrics.push({
-        label: 'Portal likelihood',
-        value: `${input.metrics.portalLikelihoodPct}%`,
-      });
-    }
-    const status = String(input.player.status || 'PORTAL');
     return {
-      eyebrow: 'Portal watch',
-      headline: staffTake || `Portal watch · ${status.replace(/_/g, ' ')}`,
+      eyebrow: 'GatorVault call',
+      headline: staffTake || 'College production Florida is tracking for this hole',
       metrics,
       note: null,
     };
@@ -276,6 +269,20 @@ export function buildRecruitingContext(input: {
       rows.push({
         label: 'Destination',
         value: portalProfile.destinationSchool,
+        emphasize: false,
+      });
+    }
+    const stats = (collegeProfile?.stats || {}) as Record<string, unknown>;
+    if (stats.pffGrade != null && stats.pffGrade !== '') {
+      rows.push({ label: 'PFF', value: String(stats.pffGrade), emphasize: false });
+    }
+    if (stats.snaps != null && stats.snaps !== '') {
+      rows.push({ label: 'Snaps', value: String(stats.snaps), emphasize: false });
+    }
+    if (portalProfile?.eligibilityRemaining != null) {
+      rows.push({
+        label: 'Years left',
+        value: String(portalProfile.eligibilityRemaining),
         emphasize: false,
       });
     }

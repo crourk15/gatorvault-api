@@ -60,7 +60,13 @@ function CallCards({ rows }: { rows: FanPortalPrepChip[] }): React.ReactElement 
           return (
             <li key={chip.slug || chip.name} className="gv-rh-portal-room__call">
               <div className="gv-rh-portal-room__call-head">
-                <span className="gv-rh-portal-room__call-name">{chip.name}</span>
+                <span className="gv-rh-portal-room__call-name">
+                  {chip.slug ? (
+                    <a href={`${chipHref(chip)}?from=portal`}>{chip.name}</a>
+                  ) : (
+                    chip.name
+                  )}
+                </span>
                 {chip.announcedPortal ? (
                   <span className="gv-rh-portal-room__call-stamp">Entering portal</span>
                 ) : null}

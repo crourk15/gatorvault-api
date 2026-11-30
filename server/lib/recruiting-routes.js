@@ -91,6 +91,20 @@ function mountRecruitingRoutes(app) {
     }
   });
 
+  app.get('/api/recruiting/portal-prep', async (req, res) => {
+    try {
+      const prep = await getFanPortalPrepLive();
+      return res.json({
+        ok: true,
+        fanShip: false,
+        season: prep && prep.season ? prep.season : null,
+        prep,
+      });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
+  });
+
   app.get('/api/recruiting/portal', async (req, res) => {
     try {
       const gm2 = require('./gm2');

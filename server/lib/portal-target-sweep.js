@@ -34,18 +34,26 @@ function reportHasTargets(report) {
   return Object.keys(rooms).some((key) => Array.isArray(rooms[key]) && rooms[key].length > 0);
 }
 
+let lastReportCache = null;
+
 function readLastReport() {
+  if (lastReportCache && reportHasTargets(lastReportCache)) return lastReportCache;
   const live = readJson(reportPath());
   const bundle = readJson(BUNDLE_REPORT);
-  if (reportHasTargets(live)) return live;
-  if (reportHasTargets(bundle)) return bundle;
-  return live || bundle || { ok: true, targets: [], rooms: {} };
+  const report = reportHasTargets(live)
+    ? live
+    : reportHasTargets(bundle)
+      ? bundle
+      : live || bundle || { ok: true, targets: [], rooms: {} };
+  lastReportCache = report;
+  return report;
 }
 
 function writeLastReport(report) {
   const dest = reportPath();
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, `${JSON.stringify(report, null, 2)}\n`);
+  lastReportCache = report;
   return dest;
 }
 
@@ -123,7 +131,15 @@ async function runPortalTargetSweep(opts = {}) {
     rooms,
     targets: targets.map(toScanChip).filter(Boolean),
   };
-  if (!opts.dryRun) writeLastReport(report);
+  if (!opts.dryRun) {
+    writeLastReport(report);
+    try {
+      const { provisionCallProfilesFromReport } = require('./portal-call-profiles');
+      provisionCallProfilesFromReport(report);
+    } catch (err) {
+      console.warn('[portal-target-sweep] call-profile provision failed', err && err.message);
+    }
+  }
   return report;
 }
 

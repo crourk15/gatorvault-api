@@ -328,6 +328,17 @@ async function getFanPortalPrepLive(at = new Date()) {
   }
   const withScans = report ? attachScanTargets(prep, report) : prep;
 
+  if (report) {
+    setImmediate(() => {
+      try {
+        const { provisionCallProfilesFromReport } = require('./portal-call-profiles');
+        provisionCallProfilesFromReport(report, { writeBundle: false });
+      } catch (err) {
+        console.warn('[portal-fan-prep] call-profile provision failed', err && err.message);
+      }
+    });
+  }
+
   if (!livePrepInflight) {
     livePrepInflight = new Promise((resolve, reject) => {
       setImmediate(() => {
