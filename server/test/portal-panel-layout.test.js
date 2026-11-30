@@ -75,6 +75,7 @@ describe('FutureCast Portal Room layout', () => {
 
   it('Portal Room first-paints nameless rooms and polls live like GNL', () => {
     const src = read('client/components/vault/recruiting/RecruitingPortalSection.tsx');
+    const api = read('client/lib/recruiting-api.ts');
     const prep = read('client/lib/portal-prep.ts');
     const swr = read('client/lib/stale-while-revalidate.ts');
     const seed = JSON.parse(read('client/lib/portal-prep-seed.json'));
@@ -87,6 +88,8 @@ describe('FutureCast Portal Room layout', () => {
     assert.match(src, /Loading live GatorVault calls/);
     assert.match(src, /portal-loading/);
     assert.match(src, /CallSkeleton/);
+    assert.match(src, /from=portal/);
+    assert.match(api, /\/api\/recruiting\/portal-prep/);
     assert.doesNotMatch(src, /practice bodies/);
     assert.doesNotMatch(src, /NIL decides/);
     assert.doesNotMatch(src, /overlayPortalScanLastGood/);

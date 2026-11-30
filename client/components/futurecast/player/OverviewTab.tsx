@@ -90,7 +90,7 @@ export function OverviewTab({
     metrics,
     competingSchools,
     futurecastSummary,
-    staffNote: notes.recruitingNotes,
+    staffNote: notes.recruitingNotes || portalProfile?.likelihoodReason,
     evaluationNote: notes.evaluationNotes,
   });
   const context = buildRecruitingContext({
@@ -109,7 +109,9 @@ export function OverviewTab({
   const who = (
     <dl className="fc-profile-dl fc-overview-who-dl">
       <div><dt>Position</dt><dd>{player.position}</dd></div>
-      <div><dt>Class</dt><dd>{player.classYear}</dd></div>
+      {player.classYear ? (
+        <div><dt>Class</dt><dd>{player.classYear}</dd></div>
+      ) : null}
       <div><dt>Lifecycle</dt><dd>{player.status}</dd></div>
       {player.highSchool ? (
         <div><dt>High School</dt><dd>{player.highSchool}</dd></div>

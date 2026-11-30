@@ -26,5 +26,6 @@ describe('shouldSkipSwrCache', () => {
 
   it('skips Portal Room so a last-good top five cannot keep a player who already entered', () => {
     assert.equal(shouldSkipSwrCache('/api/recruiting/portal'), true);
+    assert.equal(shouldSkipSwrCache('/api/recruiting/portal-prep'), true);
   });
 });

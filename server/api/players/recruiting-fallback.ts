@@ -93,25 +93,40 @@ function parseHeight(raw?: string): number | null {
 }
 
 function lifecycleFromRecruiting(p: RecruitingPlayer): 'HS' | 'COLLEGE' | 'PORTAL' {
-  if (p.category === 'portal' || /portal/i.test(String(p.status || ''))) return 'PORTAL';
-  if (p.category === 'roster' || /enrolled|roster/i.test(String(p.status || ''))) return 'COLLEGE';
+  const category = String(p.category || '').toLowerCase();
+  const status = String(p.status || '');
+  if (
+    category === 'portal' ||
+    category === 'portal_scan' ||
+    String((p as { lifecycle?: string }).lifecycle || '').toUpperCase() === 'PORTAL' ||
+    /portal/i.test(status)
+  ) {
+    return 'PORTAL';
+  }
+  if (p.category === 'roster' || /enrolled|roster/i.test(status)) return 'COLLEGE';
   return 'HS';
 }
 
 export async function getRecruitingPlayerBySlug(slug: string): Promise<RecruitingPlayer | null> {
+  const key = String(slug || '').trim();
   try {
     const store = require('../../lib/recruiting-store');
     const resolve =
       typeof store.resolvePlayerKey === 'function'
         ? store.resolvePlayerKey.bind(store)
         : store.getPlayerBySlug.bind(store);
-    const player = await resolve(String(slug || '').trim());
-    return player || null;
+    const player = await resolve(key);
+    if (player) return player;
   } catch (err) {
     console.warn(
       '[recruiting-fallback] player lookup failed:',
       err instanceof Error ? err.message : err
     );
+  }
+  try {
+    const { getPortalCallProfileBySlug } = require('../../lib/portal-call-profiles');
+    return getPortalCallProfileBySlug(key) || null;
+  } catch {
     return null;
   }
 }
@@ -142,7 +157,7 @@ export function mapRecruitingToPlayerCore(p: RecruitingPlayer): FallbackPlayerCo
       (p.hometownCity ? String(p.hometownCity).split(',')[0].trim() : null) ??
       (p.hometown ? String(p.hometown).split(',')[0].trim() : null),
     state: p.hometownState ?? p.state ?? null,
-    highSchool: resolveHighSchoolLabel(p.highSchool, p.school),
+    highSchool: lifecycle === 'PORTAL' ? null : resolveHighSchoolLabel(p.highSchool, p.school),
     stars: p.stars ?? null,
     compositeRating: p.rating ?? null,
     rankingNational: p.natlRank ?? null,
@@ -163,6 +178,23 @@ export function mapRecruitingProfiles(p: RecruitingPlayer) {
     isUnderclassmenClassYear(classYear)
       ? intelUuidForSlug(p.slug)
       : String(p.on3Id || p.slug);
+  const school = p.previousSchool || p.school || null;
+  const note = p.skinny || p.profileNote || null;
+  const extra = p as RecruitingPlayer & {
+    pffGrade?: number | null;
+    snaps?: number | null;
+    conference?: string | null;
+    jersey?: string | null;
+    yearsLeft?: number | null;
+    announcedPortal?: boolean;
+  };
+  const stats: Record<string, unknown> = {};
+  if (extra.conference) stats.conference = extra.conference;
+  if (extra.pffGrade != null) stats.pffGrade = extra.pffGrade;
+  if (extra.snaps != null) stats.snaps = extra.snaps;
+  if (extra.jersey) stats.jersey = extra.jersey;
+  if (extra.yearsLeft != null) stats.yearsLeft = extra.yearsLeft;
+
   return {
     highSchoolProfile:
       lifecycle === 'HS'
@@ -177,21 +209,35 @@ export function mapRecruitingProfiles(p: RecruitingPlayer) {
             interestMeter: p.interestMeter ?? null,
           }
         : null,
-    collegeProfile: null,
+    collegeProfile:
+      lifecycle !== 'HS' && school
+        ? {
+            id: p.slug,
+            playerId,
+            college: school,
+            yearsPlayed: extra.yearsLeft ?? null,
+            gamesPlayed: null,
+            snaps: {},
+            stats,
+            depthHistory: [],
+          }
+        : null,
     portalProfile:
       lifecycle === 'PORTAL'
         ? {
             id: p.slug,
             playerId,
-            previousSchool: p.previousSchool ?? p.highSchool ?? null,
+            previousSchool: school,
             enteredPortalAt: null,
             exitedPortalAt: null,
-            portalStatus: p.portalStatus || 'ACTIVE',
-            destinationSchool: p.committedTo ?? null,
-            eligibilityRemaining: null,
+            portalStatus: extra.announcedPortal
+              ? 'ENTERING'
+              : p.portalStatus || 'WATCH',
+            destinationSchool: null,
+            eligibilityRemaining: extra.yearsLeft ?? null,
             reasonTags: [],
             portalLikelihood: null,
-            likelihoodReason: null,
+            likelihoodReason: note,
           }
         : null,
     ufSpecificProfile: null,

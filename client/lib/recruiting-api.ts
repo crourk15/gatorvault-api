@@ -50,7 +50,7 @@ export async function fetchRecruitingPortalBoard(): Promise<RecruitingBoardPlaye
 }
 
 export async function fetchRecruitingPortalPayload(): Promise<RecruitingPortalBoardResponse> {
-  return apiFetch<RecruitingPortalBoardResponse>('/api/recruiting/portal');
+  return apiFetch<RecruitingPortalBoardResponse>('/api/recruiting/portal-prep');
 }
 
 export async function fetchAllRecruitingPlayers(): Promise<RecruitingBoardPlayer[]> {

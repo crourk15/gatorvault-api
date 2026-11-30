@@ -54,7 +54,7 @@ export function warmVaultApi(): void {
 
   // Portal Room names come from this payload — start it before /api/ping returns.
   if (path.startsWith('/vault/futurecast')) {
-    void ping('/api/recruiting/portal');
+    void ping('/api/recruiting/portal-prep');
   }
 
   // Ping first so Render wakes before the heavier hub bundle.
@@ -74,7 +74,7 @@ export function warmVaultApi(): void {
     if (path.startsWith('/vault/futurecast')) {
       void ping('/api/futurecast/home');
       void ping('/api/futurecast/high-priority?year=2028');
-      void ping('/api/recruiting/portal');
+      void ping('/api/recruiting/portal-prep');
     }
     if (path.startsWith('/vault/community')) {
       void ping('/api/community/page?sort=recent&limit=40');
