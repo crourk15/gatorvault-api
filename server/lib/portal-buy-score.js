@@ -277,10 +277,25 @@ function pffQualityPoints(player, productionPts) {
   return 0;
 }
 
-function yearsLeftPoints(left) {
+/**
+ * Two years is still preferred. A one-year starter is a full buy when he
+ * actually raises the room: hunt frame, starter snaps, and a real PFF grade.
+ * A one-year backup / no-grade body stays at the small bump.
+ */
+function isOneYearStarterBuy(player, productionPts, framePts) {
+  if (!(productionPts > 0) || !(framePts > 0)) return false;
+  if (volumeBand(player) !== 'starter') return false;
+  const grade = pffGrade(player);
+  return grade != null && grade >= 75;
+}
+
+function yearsLeftPoints(left, player, productionPts, framePts) {
   if (left == null) return 0;
   if (left >= 2) return 10;
-  if (left >= 1) return 4;
+  if (left >= 1) {
+    if (isOneYearStarterBuy(player, productionPts, framePts)) return 10;
+    return 4;
+  }
   return 0;
 }
 
@@ -330,15 +345,16 @@ function computePortalBuyScore(player = {}, opts = {}) {
   const productionPts = Math.max(p4Pts, nonPowerPts);
   const productionPath =
     nonPowerPts > p4Pts ? 'fcs-g5-pff' : p4Pts > 0 ? 'p4-starter' : 'none';
+  const framePts = frameFitPoints(player, room);
 
   const pts = {
     roomWeight: roomWeight(tier),
     year1Starter: p4Pts,
     nonPowerProduction: nonPowerPts,
-    yearsLeft: yearsLeftPoints(yearsLeft(player)),
+    yearsLeft: yearsLeftPoints(yearsLeft(player), player, productionPts, framePts),
     schemeFit: schemeFitPoints(player),
     floridaProcess: floridaProcessPoints(player),
-    frameFit: frameFitPoints(player, room),
+    frameFit: framePts,
     pffQuality: pffQualityPoints(player, productionPts),
     budgetTax: budgetTax(player, room),
     stayTax: stayTax(player),

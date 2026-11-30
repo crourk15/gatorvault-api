@@ -222,6 +222,33 @@ test('Wake Forest AP #8 stay tax knocks a looking-good QB behind a real buy', ()
   assert.ok(nw.buyScore > wake.buyScore, `NW ${nw.buyScore} should beat Wake stay ${wake.buyScore}`);
 });
 
+test('one-year OT starter with frame, snaps, and PFF scores the same years as two years', () => {
+  const one = computePortalBuyScore(
+    { conference: 'Big Ten', snaps: 700, pffGrade: 82, yearsLeft: 1, ht: '6\'6"', wt: 315 },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  const two = computePortalBuyScore(
+    { conference: 'Big Ten', snaps: 700, pffGrade: 82, yearsLeft: 2, ht: '6\'6"', wt: 315 },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  assert.equal(one.pts.yearsLeft, 10);
+  assert.equal(two.pts.yearsLeft, 10);
+  assert.equal(one.buyScore, two.buyScore);
+});
+
+test('one-year OT without PFF or hunt frame does not get the full years bump', () => {
+  const noGrade = computePortalBuyScore(
+    { conference: 'Big Ten', snaps: 700, yearsLeft: 1, ht: '6\'6"', wt: 315 },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  const small = computePortalBuyScore(
+    { conference: 'Big Ten', snaps: 700, pffGrade: 82, yearsLeft: 1, ht: '6\'2"', wt: 280 },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  assert.equal(noGrade.pts.yearsLeft, 4);
+  assert.equal(small.pts.yearsLeft, 4);
+});
+
 test('hunt frame scores length at OT and two-gap mass at IDL', () => {
   assert.equal(frameFitPoints({ ht: '6\'6"', wt: 320 }, 'OT'), 8);
   assert.equal(frameFitPoints({ ht: '6\'5"', wt: 288 }, 'OT'), 4);
