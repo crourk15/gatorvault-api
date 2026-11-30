@@ -142,4 +142,17 @@ describe('FutureCast Portal Room layout', () => {
     assert.match(src, /title="Priority Targets"/);
     assert.match(src, /Portal Room is on FutureCast/);
   });
+
+  it('portal call profiles keep the HS Vault Scouting shell without fake tape', () => {
+    const scouting = read('client/components/futurecast/player/VaultScoutingSection.tsx');
+    const college = read('client/components/futurecast/player/CollegeTab.tsx');
+    const builder = read('server/lib/portal-call-profiles.js');
+    assert.match(scouting, /tape sit pending/);
+    assert.match(scouting, /Comp after GatorVault film sit/);
+    assert.match(scouting, /The call/);
+    assert.match(college, /Tape not verified/);
+    assert.match(builder, /buildPortalCallVaultScouting/);
+    assert.match(builder, /tapeVerified: false/);
+    assert.doesNotMatch(builder, /comparison: .*Lloyd|Pacheco/);
+  });
 });

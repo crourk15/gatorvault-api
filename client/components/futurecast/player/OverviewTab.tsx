@@ -7,10 +7,11 @@ import type { PlayerMetrics } from '../../../lib/player-derived';
 import {
   signalSummaryText,
   formatSignalValue,
-  formatDate,
   fanSignalTypeLabel,
   formatRelativeSignalDate,
   isStaleCommitBioSignal,
+  formatHeight,
+  formatWeight,
 } from '../../../lib/player-derived';
 import { dedupeDiscoverySignals, isFeedSignal, signalTimestamp } from '../../../lib/player-profile-normalize';
 import { coerceDisplayText } from '../../../lib/coerce-text';
@@ -113,6 +114,14 @@ export function OverviewTab({
         <div><dt>Class</dt><dd>{player.classYear}</dd></div>
       ) : null}
       <div><dt>Lifecycle</dt><dd>{player.status}</dd></div>
+      {player.height != null || player.weight != null ? (
+        <div>
+          <dt>Size</dt>
+          <dd>
+            {[formatHeight(player.height), formatWeight(player.weight)].filter((v) => v && v !== '—').join(' · ') || '—'}
+          </dd>
+        </div>
+      ) : null}
       {player.highSchool ? (
         <div><dt>High School</dt><dd>{player.highSchool}</dd></div>
       ) : null}
@@ -152,7 +161,11 @@ export function OverviewTab({
         appear here when On3 provides a real offer date.
       </p>
     ) : (
-      <p className="fc-profile-muted">{signalSummaryText(eventSignals)}</p>
+      <p className="fc-profile-muted">
+        {mode === 'portal'
+          ? 'No portal movement logged yet.'
+          : signalSummaryText(eventSignals)}
+      </p>
     );
 
   const moveDelta = futurecastSummary?.movementDelta;

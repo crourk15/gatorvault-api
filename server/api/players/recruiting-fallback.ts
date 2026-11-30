@@ -187,6 +187,7 @@ export function mapRecruitingProfiles(p: RecruitingPlayer) {
     jersey?: string | null;
     yearsLeft?: number | null;
     announcedPortal?: boolean;
+    room?: string | null;
   };
   const stats: Record<string, unknown> = {};
   if (extra.conference) stats.conference = extra.conference;
@@ -194,6 +195,16 @@ export function mapRecruitingProfiles(p: RecruitingPlayer) {
   if (extra.snaps != null) stats.snaps = extra.snaps;
   if (extra.jersey) stats.jersey = extra.jersey;
   if (extra.yearsLeft != null) stats.yearsLeft = extra.yearsLeft;
+  let room = extra.room || null;
+  if (!room && lifecycle === 'PORTAL') {
+    try {
+      const { roomForPlayer } = require('../../lib/portal-call-profiles');
+      room = roomForPlayer(p);
+    } catch {
+      room = extra.position || extra.pos || null;
+    }
+  }
+  if (room) stats.room = room;
 
   return {
     highSchoolProfile:

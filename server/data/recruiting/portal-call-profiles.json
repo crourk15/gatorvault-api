@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T01:06:21.517Z",
+  "generatedAt": "2026-11-30T02:07:11.454Z",
   "playerCount": 55,
   "players": [
     {
@@ -22,7 +22,8 @@
       "profileNote": "Sun Belt interior. 6'0 305 two-gap body. PFF 83.3 on 457 snaps. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IDL"
     },
     {
       "slug": "ahmad-carwise",
@@ -44,7 +45,8 @@
       "profileNote": "MAC guard. 6'5 300. PFF 75.2 on 763 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IOL"
     },
     {
       "slug": "aidan-chiles",
@@ -66,7 +68,8 @@
       "profileNote": "Big Ten starter. 6'4 220. PFF 87.1 on 512 snaps. Not on 2027 QB R1-R3 lists. Pocket size. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "QB"
     },
     {
       "slug": "aiden-flora",
@@ -88,7 +91,8 @@
       "profileNote": "Big 12. PFF 91.0 on 499 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "RB"
     },
     {
       "slug": "ameir-glenn",
@@ -110,7 +114,8 @@
       "profileNote": "MAC interior. 6'1 304. PFF 82.2 on 426 snaps. Two-gap size. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IDL"
     },
     {
       "slug": "anthony-boswell",
@@ -132,7 +137,8 @@
       "profileNote": "Big 12 center. PFF 87.1 on 763 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IOL"
     },
     {
       "slug": "anthony-bynum",
@@ -154,7 +160,8 @@
       "profileNote": "Sun Belt interior. PFF 85.1 on 467 snaps. 6'3 255 — more 3-tech than two-gap nose. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IDL"
     },
     {
       "slug": "avery-demery",
@@ -176,7 +183,8 @@
       "profileNote": "Sun Belt corner. 6'2 195. PFF 80.7 on 694 snaps. Press-man size. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "CB"
     },
     {
       "slug": "blake-herold",
@@ -198,7 +206,8 @@
       "profileNote": "Big 12 interior. 6'3 300 two-gap body. PFF 79.2 on 536 snaps. Priority UDFA, not Day 1-2. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IDL"
     },
     {
       "slug": "brent-gordon-jr",
@@ -220,7 +229,8 @@
       "profileNote": "Sun Belt corner. PFF 90.9 on 703 snaps — the G5 high-PFF path. 5'11 200. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "CB"
     },
     {
       "slug": "bryce-davis",
@@ -242,7 +252,8 @@
       "profileNote": "ACC. 6'3 265. PFF 89.8 on 408 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "EDGE"
     },
     {
       "slug": "caden-veltkamp",
@@ -264,7 +275,8 @@
       "profileNote": "AAC / FAU. 6'5 245. PFF 91.7 on 829 snaps. NFL sleeper, not R1-R3. Florida school, Year-1 size. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "QB"
     },
     {
       "slug": "caleb-hawkins",
@@ -286,7 +298,8 @@
       "profileNote": "Big 12. 6'0 219. PFF 89.6 on 620 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "RB"
     },
     {
       "slug": "caleb-nix",
@@ -308,7 +321,8 @@
       "profileNote": "CUSA safety. PFF 87.9 on 685 snaps. Range-and-tackle volume. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "S"
     },
     {
       "slug": "chase-sowell",
@@ -330,7 +344,8 @@
       "profileNote": "Big Ten. 6'3. PFF 86.6 on 506 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "WR"
     },
     {
       "slug": "chris-marshall",
@@ -352,7 +367,8 @@
       "profileNote": "SEC. 6'3 213. PFF 83.8 on 580 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "WR"
     },
     {
       "slug": "cole-tabb",
@@ -374,7 +390,8 @@
       "profileNote": "Big 12. PFF 91.9 on 356 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "RB"
     },
     {
       "slug": "collin-dixon",
@@ -396,7 +413,8 @@
       "profileNote": "Big Ten. PFF 86.2 on 678 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "WR"
     },
     {
       "slug": "cooper-catalano",
@@ -418,7 +436,8 @@
       "profileNote": "Big Ten starter. PFF 89.3 on 728 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "LB"
     },
     {
       "slug": "david-santiago",
@@ -440,7 +459,8 @@
       "profileNote": "Big 12. 6'4 255. PFF 88.2 on 531 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "EDGE"
     },
     {
       "slug": "delvon-gulley",
@@ -462,7 +482,8 @@
       "profileNote": "AAC corner. 6'1 190 — press length. PFF 82.2 on 667 snaps. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "CB"
     },
     {
       "slug": "devon-manuel",
@@ -484,7 +505,8 @@
       "profileNote": "Sun Belt tackle. 6'7 325 — the length the hunt copy wants. PFF 78.4 on 487 snaps. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "OT"
     },
     {
       "slug": "eli-finley",
@@ -506,7 +528,8 @@
       "profileNote": "C-USA. 6'6 246. PFF 86.7 on 671 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "TE"
     },
     {
       "slug": "hudson-hooper",
@@ -528,7 +551,8 @@
       "profileNote": "Big 12 starter. PFF 86.5 on 643 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "LB"
     },
     {
       "slug": "jackson-forrest",
@@ -550,7 +574,8 @@
       "profileNote": "Sun Belt. PFF 91.8 on 431 snaps. G5 high-PFF path.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "LB"
     },
     {
       "slug": "jahiem-white",
@@ -572,7 +597,8 @@
       "profileNote": "AAC. PFF 91.4 on 593 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "RB"
     },
     {
       "slug": "javon-bejarano",
@@ -594,7 +620,8 @@
       "profileNote": "Entering the January portal as a grad transfer (On3 Wiltfong / Nakos; player post Nov 22). 63 tackles, 3 pick-sixes, 4 FF. PFF 87.8. One year left.",
       "announcedPortal": true,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "S"
     },
     {
       "slug": "jelani-thurman",
@@ -616,7 +643,8 @@
       "profileNote": "ACC. 6'6 245. PFF 84.0 on 592 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "TE"
     },
     {
       "slug": "joker-johnson",
@@ -638,7 +666,8 @@
       "profileNote": "SEC corner. 6'0 195. PFF 81.0 on 649 snaps. Not on the 2027 CB consensus board. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "CB"
     },
     {
       "slug": "josiah-freeman",
@@ -660,7 +689,8 @@
       "profileNote": "Mountain West. 6'4. PFF 88.2 on 543 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "WR"
     },
     {
       "slug": "justin-powe",
@@ -682,7 +712,8 @@
       "profileNote": "Sun Belt safety. 6'0 210. PFF 85.2 on 668 snaps. SS body. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "S"
     },
     {
       "slug": "kalieb-osborne",
@@ -704,7 +735,8 @@
       "profileNote": "Independent starter. 6'4 218. PFF 91.9 on 729 snaps. SEC-size G5 path. Not a 2027 Day 1-2 board name. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "QB"
     },
     {
       "slug": "koron-hayward",
@@ -726,7 +758,8 @@
       "profileNote": "Big 12. 6'5 245. PFF 84.4 on 442 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "EDGE"
     },
     {
       "slug": "leroy-harris-iii",
@@ -748,7 +781,8 @@
       "profileNote": "Big 12. 6'5 270. PFF 91.6 on 551 snaps. Not Heldt/Traore.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "EDGE"
     },
     {
       "slug": "logan-bartley",
@@ -770,7 +804,8 @@
       "profileNote": "Big 12 safety, Naples FL. Sophomore — 2028 draft class. 6'2 213. PFF 83.1 on 624 snaps. Range-and-tackle body. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "S"
     },
     {
       "slug": "lucas-struck",
@@ -792,7 +827,8 @@
       "profileNote": "Sun Belt safety. PFF 85.0 on 573 snaps. Starter volume. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "S"
     },
     {
       "slug": "luke-reynolds",
@@ -814,7 +850,8 @@
       "profileNote": "ACC. 6'4 250. PFF 83.3 on 614 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "TE"
     },
     {
       "slug": "makilan-thomas",
@@ -836,7 +873,8 @@
       "profileNote": "ACC guard. 6'3 317. PFF 82.8 on 641 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IOL"
     },
     {
       "slug": "mason-posa",
@@ -858,7 +896,8 @@
       "profileNote": "Big Ten starter. PFF 90.8 on 689 snaps. Not on 2027 LB Day 1-2 boards.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "LB"
     },
     {
       "slug": "matt-hofer",
@@ -880,7 +919,8 @@
       "profileNote": "MAC tackle. PFF 87.9 on 840 snaps. G5 high-production path. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "OT"
     },
     {
       "slug": "matthew-stenbroten",
@@ -902,7 +942,8 @@
       "profileNote": "FCS (NDSU). 6'4 250. PFF 87.9 on 536 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "EDGE"
     },
     {
       "slug": "michael-hawkins-jr",
@@ -924,7 +965,8 @@
       "profileNote": "Big 12 starter. 6'1 205. PFF 90.6 on 811 snaps. Dual-threat volume. Not a 2027 Day 1-2. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "QB"
     },
     {
       "slug": "moshood-giwa",
@@ -946,7 +988,8 @@
       "profileNote": "Big Ten tackle. 6'6 320. PFF 77.8 on 641 snaps. Late-round / priority UDFA — not a 2027 Day 1-2. P4 starter-volume path. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "OT"
     },
     {
       "slug": "nate-sheppard",
@@ -968,7 +1011,8 @@
       "profileNote": "ACC. PFF 89.5 on 555 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "RB"
     },
     {
       "slug": "nathan-hayes",
@@ -990,7 +1034,8 @@
       "profileNote": "FCS starter (NDSU). 6'3 228. PFF 87.6 on 671 snaps. FCS + PFF path. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "QB"
     },
     {
       "slug": "niki-prongos",
@@ -1012,7 +1057,8 @@
       "profileNote": "ACC tackle. 6'7 310. PFF 77.0 on 523 snaps. Day 3 / not R1-R3. Hunt length. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "OT"
     },
     {
       "slug": "preston-watson",
@@ -1034,7 +1080,8 @@
       "profileNote": "ACC interior. 6'1 300. PFF 81.0 on 414 snaps. Not on 2027 DT R1-R3 lists. Two-gap size. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IDL"
     },
     {
       "slug": "reed-harris",
@@ -1056,7 +1103,8 @@
       "profileNote": "Big 12. 6'5 220. PFF 87.9 on 733 snaps. WR1 size.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "WR"
     },
     {
       "slug": "reis-kessel",
@@ -1078,7 +1126,8 @@
       "profileNote": "FCS (NDSU). 6'5 245. PFF 80.3.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "TE"
     },
     {
       "slug": "timmy-hinspeter",
@@ -1100,7 +1149,8 @@
       "profileNote": "Independent. PFF 90.1 on 502 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "LB"
     },
     {
       "slug": "trent-fraley",
@@ -1122,7 +1172,8 @@
       "profileNote": "Big Ten center. PFF 81.4 on 713 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IOL"
     },
     {
       "slug": "vernon-glover-jr",
@@ -1144,7 +1195,8 @@
       "profileNote": "Big 12 corner. 6'1 195. PFF 81.1 on 663 snaps. Press length. Undrafted on 2027 CB board. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "CB"
     },
     {
       "slug": "william-boone",
@@ -1166,7 +1218,8 @@
       "profileNote": "Sun Belt tackle. 6'6 351. PFF 78.6 on 808 snaps. Mass for a Year-1 SEC bookend. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "OT"
     },
     {
       "slug": "willie-rodriguez",
@@ -1188,7 +1241,8 @@
       "profileNote": "SEC. PFF 81.4 on 636 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "TE"
     },
     {
       "slug": "xavier-lozowicki",
@@ -1210,7 +1264,8 @@
       "profileNote": "Big 12 guard. 6'5 320. PFF 79.6 on 738 snaps.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "room": "IOL"
     }
   ]
 }

@@ -7,7 +7,17 @@ import { depthChartTier, snapSharePercent } from '../../../lib/player-derived';
 
 export interface CollegeTabProps {
   profile: CollegeProfile | null;
+  tapePending?: boolean;
 }
+
+const STAT_LABELS: Record<string, string> = {
+  pffGrade: 'PFF',
+  snaps: 'Snaps',
+  conference: 'Conference',
+  jersey: 'Jersey',
+  yearsLeft: 'Years left',
+  room: 'Room',
+};
 
 function statEntries(stats: Record<string, unknown>): [string, string][] {
   const groups = ['passing', 'rushing', 'receiving', 'defense', 'defensive'];
@@ -20,7 +30,7 @@ function statEntries(stats: Record<string, unknown>): [string, string][] {
         if (subVal != null && subVal !== '') out.push([`${key} ${sub}`, String(subVal)]);
       }
     } else {
-      out.push([key.replace(/_/g, ' '), String(val)]);
+      out.push([STAT_LABELS[key] || key.replace(/_/g, ' '), String(val)]);
     }
   }
 
@@ -37,7 +47,7 @@ function statEntries(stats: Record<string, unknown>): [string, string][] {
   return out.slice(0, 24);
 }
 
-export function CollegeTab({ profile }: CollegeTabProps): React.ReactElement {
+export function CollegeTab({ profile, tapePending = false }: CollegeTabProps): React.ReactElement {
   if (!profile) {
     return <p className="fc-profile-empty">No college profile on file.</p>;
   }
@@ -74,6 +84,15 @@ export function CollegeTab({ profile }: CollegeTabProps): React.ReactElement {
           </ul>
         </section>
       )}
+
+      {tapePending ? (
+        <section className="fc-profile-section" data-testid="college-tape-pending">
+          <h2>Tape</h2>
+          <p className="fc-profile-muted">
+            Tape not verified. College production is on file until a GatorVault film sit.
+          </p>
+        </section>
+      ) : null}
 
       {statRows.length > 0 && (
         <section className="fc-profile-section">

@@ -47,6 +47,8 @@ export type FullProfileVaultScouting = {
   projection: string | null;
   strengths: string[];
   schemeFit?: string | null;
+  tapeVerified?: boolean;
+  source?: 'film' | 'production';
 };
 
 export type FullProfilePayload = {

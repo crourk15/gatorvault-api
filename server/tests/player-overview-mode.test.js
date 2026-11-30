@@ -54,6 +54,18 @@ describe('player-overview-mode', () => {
   it('PORTAL status resolves to portal mode', () => {
     const mode = mod.resolveProfileOverviewMode({ status: 'PORTAL', committedTo: null });
     assert.equal(mode, 'portal');
+    assert.equal(mod.shouldShowFutureCastPicks(mode), false);
+    const ctx = mod.buildRecruitingContext({
+      mode,
+      player: { status: 'PORTAL', committedTo: null, classYear: 0 },
+      collegeProfile: { college: 'Toledo', stats: { room: 'OT', pffGrade: 87.9, snaps: 840 } },
+      portalProfile: { portalStatus: 'WATCH', previousSchool: 'Toledo' },
+      competingSchools: [],
+      futurecastSummary: null,
+    });
+    assert.equal(ctx.title, 'Context');
+    assert.ok(ctx.rows.some((r) => r.label === 'Room' && r.value === 'OT'));
+    assert.ok(ctx.rows.some((r) => r.label === 'PFF'));
   });
 
   it('buildRosterStand avoids board and competing-school language', () => {
