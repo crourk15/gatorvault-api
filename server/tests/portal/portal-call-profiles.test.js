@@ -91,6 +91,24 @@ test('portal call Vault Scouting is HS-shaped without invented comps', () => {
   assert.doesNotMatch(JSON.stringify(scouting), /Lloyd|Pacheco|Tebow|Emmanuel/i);
 });
 
+test('sat portal calls show the film Pearl; Hofer stays production-pending', () => {
+  const { buildPortalCallVaultScouting, getPortalCallProfileBySlug } = require('../../lib/portal-call-profiles');
+  const { getVaultScoutingForSlug } = require('../../lib/recruiting-hub-elite');
+  for (const slug of ['aidan-chiles', 'aiden-flora', 'reed-harris', 'caden-veltkamp']) {
+    assert.ok(getVaultScoutingForSlug(slug), slug + ' Pearl must show');
+    const row = getPortalCallProfileBySlug(slug);
+    assert.ok(row, slug);
+    const scouting = buildPortalCallVaultScouting(row);
+    assert.equal(scouting.tapeVerified, true, slug);
+    assert.equal(scouting.source, 'film', slug);
+    assert.ok(scouting.comparison, slug);
+  }
+  const hofer = buildPortalCallVaultScouting(getPortalCallProfileBySlug('matt-hofer'));
+  assert.equal(hofer.tapeVerified, false);
+  assert.equal(hofer.source, 'production');
+  assert.equal(hofer.comparison, null);
+});
+
 test('full-profile builder falls back to portal-call Vault Scouting', () => {
   const src = fs.readFileSync(
     path.join(__dirname, '../../api/player/build-full-profile.ts'),
