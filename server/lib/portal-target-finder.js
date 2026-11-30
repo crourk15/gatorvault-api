@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const { slugify } = require('./slug');
-const { computePortalBuyScore } = require('./portal-buy-score');
+const { computePortalBuyScore, fitsHuntFrame } = require('./portal-buy-score');
 const { portalRoomForPos, isUfPortalCommit, isFloridaSchoolName } = require('./portal-fan-prep');
 const { isLockedStay } = require('./portal-school-stay');
 
@@ -283,6 +283,7 @@ function rankPortalTargets(candidates, rooms) {
     for (const cand of candidates || []) {
       if (!isPortalTargetCandidate(cand, room.room)) continue;
       const scored = computePortalBuyScore(cand, { roomTier: room.tier, room: room.room });
+      if (!fitsHuntFrame(cand, room.room, room.tier)) continue;
       if (!passesHoldGate(scored, room.tier)) continue;
       fits.push({
         ...cand,

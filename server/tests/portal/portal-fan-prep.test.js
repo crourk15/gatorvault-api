@@ -44,6 +44,12 @@ test('fan portal prep is the January 2027 war room without named candidates', ()
   assert.equal(prep.rooms[0].tier, 'must-add');
   assert.match(prep.rooms[0].hunt, /one-year starter still counts/);
   assert.doesNotMatch(prep.rooms[0].hunt, /2\+ years left/);
+  assert.doesNotMatch(prep.rooms[0].hunt, /budget holds/);
+  const hunts = prep.rooms.map((row) => row.hunt).join('\n');
+  assert.doesNotMatch(hunts, /a count/);
+  assert.doesNotMatch(hunts, /a body/);
+  assert.doesNotMatch(hunts, /depth body/);
+  assert.doesNotMatch(hunts, /10–12 slot/);
   assert.deepEqual(prep.mustAdd, ['OT', 'S', 'QB']);
   assert.ok(prep.rooms.length >= 8);
   assert.equal('namedCandidates' in prep, false);
@@ -115,6 +121,10 @@ test('live portal rooms show HS signed context, not remaining HS targets', async
   assert.ok((byRoom.OT.scanTargets || []).length >= 3, 'OT should carry last-good GatorVault calls');
   assert.ok((byRoom.S.scanTargets || []).length >= 3, 'S should carry last-good GatorVault calls');
   assert.ok((byRoom.QB.scanTargets || []).length >= 3, 'QB should carry last-good GatorVault calls');
+  const sNames = (byRoom.S.scanTargets || []).map(chipName);
+  const idlNames = (byRoom.IDL.scanTargets || []).map(chipName);
+  assert.equal(sNames.includes('Javon Bejarano'), false);
+  assert.equal(idlNames.includes('Anthony Bynum'), false);
   assert.equal(prep.incomingCount, 0);
   const blob = JSON.stringify(prep);
   for (const name of OUTGOING_DESK_NAMES) {

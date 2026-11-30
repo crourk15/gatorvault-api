@@ -102,6 +102,10 @@ describe('FutureCast Portal Room layout', () => {
     assert.doesNotMatch(src, /fallbackPortalPrep/);
     assert.doesNotMatch(src, /writePortalLastLive/);
     assert.match(prep, /Live `\/api\/recruiting\/portal` owns the names/);
+    const fan = read('server/lib/portal-fan-prep.js');
+    assert.doesNotMatch(fan, /budget holds/);
+    assert.doesNotMatch(fan, /a count/);
+    assert.doesNotMatch(fan, /10–12 slot on a body/);
     assert.match(swr, /\/api\/recruiting\/portal/);
     const signed = (seed.prep.rooms || []).flatMap((room) => room.alreadySigned || []);
     assert.ok(signed.some((row) => row.name === 'Elijah Hutcheson'));

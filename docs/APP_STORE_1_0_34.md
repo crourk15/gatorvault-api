@@ -35,5 +35,5 @@ I will not start Codemagic.
 ## Whats New (paste)
 
 ```
-The 2027 recruiting class chart stays on the current class. It no longer snaps back to the old rank and commit count.
+Portal Room is live for January: ranked holes, GatorVault calls on every room, tap a name for the profile. Names land faster and keep updating while you stay on the page. Who’s Moving stays on the board. Gator Nation Live refreshes quicker. Recruiting keeps the live 2027 class chart.
 ```

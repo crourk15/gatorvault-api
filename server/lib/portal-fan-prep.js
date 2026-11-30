@@ -20,38 +20,38 @@ const TIER_LABEL = {
 const FAN_COPY = {
   OT: {
     dek: 'Both tackle spots. Most expensive portal buy. 2027 true freshmen are not Year-1 SEC starters.',
-    hunt: 'Power-conference tackle who can start in 2027. Length. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade. Two if the budget holds.',
+    hunt: 'Power-conference tackle who can start in 2027. Length. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade.',
   },
   S: {
     dek: 'One-year safeties leave a hole. One 2027 commit is not enough.',
-    hunt: 'Range-and-tackle safety who can play SS or STAR in Year 1. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade.',
+    hunt: 'Range-and-tackle safety who can play SS or STAR in Year 1. Two years preferred.',
   },
   CB: {
     dek: 'Secondary is a portal shop. Quality starter snaps still look thin.',
-    hunt: 'Press-man corner with starter snaps. Not a depth body.',
+    hunt: 'Press-man corner with starter snaps. Not a backup.',
   },
   IDL: {
     dek: 'Interior only if the staff needs a Year-1 two-gap piece.',
-    hunt: 'Year-1 interior who can two-gap. Not a roster filler.',
+    hunt: 'Year-1 interior who can two-gap.',
   },
   QB: {
     dek: 'If a 2026 quarterback leaves, Florida is in the market. A portal QB still taxes the tackle budget.',
-    hunt: 'Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade.',
+    hunt: 'Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.',
   },
   LB: {
-    dek: 'Only a difference-maker. Not a depth body.',
-    hunt: 'A Year-1 MIKE/WILL who changes the front. Pass if he is just a count.',
+    dek: 'Only a difference-maker. Not a backup.',
+    hunt: 'A Year-1 MIKE/WILL who changes the front. Not a depth piece.',
   },
   EDGE: {
-    dek: 'Pass-rush JACK piece. Not a 30-man roster filler.',
+    dek: 'Pass-rush JACK piece.',
     hunt: 'A rush piece who can play JACK in Year 1.',
   },
   WR: {
-    dek: 'Headcount is fine. A true WR1 only if the staff wants a Year-1 dude.',
-    hunt: 'Do not spend a 10–12 slot on a body. Royal is a freshman.',
+    dek: 'Headcount is fine. A true WR1 only if the staff wants a Year-1 difference-maker.',
+    hunt: 'Royal is a freshman. Do not spend a January slot on a rotation wideout.',
   },
   IOL: {
-    dek: 'Interior is signed. Not a 10–12 portal slot unless a Year-1 starter falls.',
+    dek: 'Interior is signed. Not a January slot unless a Year-1 starter falls.',
     hunt: 'Hold the room.',
   },
   RB: {
@@ -59,7 +59,7 @@ const FAN_COPY = {
     hunt: 'Hold the room.',
   },
   TE: {
-    dek: 'Not a 10–12 slot unless a difference-maker falls.',
+    dek: 'Not a January slot unless a difference-maker falls.',
     hunt: 'Hold the room.',
   },
 };
@@ -231,7 +231,7 @@ const LIVE_PREP_TTL_MS = 20_000;
 async function overlayLiveHsClass(prep, opts = {}) {
   const elite = require('./recruiting-hub-elite');
   const store = require('./recruiting-store');
-  const { scanTargetsForRoom, readLastReport } = require('./portal-target-sweep');
+  const { readLastReport } = require('./portal-target-sweep');
   const report = opts.report || readLastReport();
   const withScans = attachScanTargets(prep, report);
   const { commits } = await elite.loadHubHsClassCommits(2027);
@@ -272,7 +272,7 @@ async function overlayLiveHsClass(prep, opts = {}) {
         )
       )
       .filter(Boolean);
-    const scans = (scanTargetsForRoom(row.room, report) || row.scanTargets || []).filter((chip) => {
+    const scans = (row.scanTargets || []).filter((chip) => {
       const name = String(chip.name || '').trim().toLowerCase();
       const slug = String(chip.slug || '').trim().toLowerCase();
       return !fillers.some(
@@ -295,11 +295,14 @@ async function overlayLiveHsClass(prep, opts = {}) {
 
 function attachScanTargets(prep, report) {
   const { scanTargetsForRoom } = require('./portal-target-sweep');
+  const { fitsHuntFrame } = require('./portal-buy-score');
   return {
     ...prep,
     rooms: (prep.rooms || []).map((row) => ({
       ...row,
-      scanTargets: scanTargetsForRoom(row.room, report) || [],
+      scanTargets: (scanTargetsForRoom(row.room, report) || []).filter((chip) =>
+        fitsHuntFrame(chip, row.room, row.tier)
+      ),
     })),
   };
 }

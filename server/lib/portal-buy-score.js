@@ -289,6 +289,13 @@ function isOneYearStarterBuy(player, productionPts, framePts) {
   return grade != null && grade >= 75;
 }
 
+/** Must add / High rooms only keep names that match the hunt frame. */
+function fitsHuntFrame(player, room, tier) {
+  const t = String(tier || '').toLowerCase();
+  if (t !== 'must-add' && t !== 'high') return true;
+  return frameFitPoints(player, room) > 0;
+}
+
 function yearsLeftPoints(left, player, productionPts, framePts) {
   if (left == null) return 0;
   if (left >= 2) return 10;
@@ -394,6 +401,7 @@ module.exports = {
   pffGrade,
   nonPowerProductionPoints,
   frameFitPoints,
+  fitsHuntFrame,
   heightInches,
   snapCount,
   volumeBand,
