@@ -42,6 +42,8 @@ test('fan portal prep is the January 2027 war room without named candidates', ()
   assert.equal(prep.incomingCount, 0);
   assert.equal(prep.rooms[0].room, 'OT');
   assert.equal(prep.rooms[0].tier, 'must-add');
+  assert.match(prep.rooms[0].hunt, /one-year starter still counts/);
+  assert.doesNotMatch(prep.rooms[0].hunt, /2\+ years left/);
   assert.deepEqual(prep.mustAdd, ['OT', 'S', 'QB']);
   assert.ok(prep.rooms.length >= 8);
   assert.equal('namedCandidates' in prep, false);

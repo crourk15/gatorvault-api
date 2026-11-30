@@ -107,6 +107,41 @@ test('rejects invented / HS / Florida-commit names', () => {
   );
 });
 
+test('one-year OT starter with frame, snaps, and PFF still ranks ahead of a two-year backup', () => {
+  const ranked = rankPortalTargets(
+    collectPortalTargetCandidates({
+      on3: [
+        {
+          name: 'One Year Tackle',
+          position: 'OT',
+          fromSchool: 'Wisconsin',
+          conference: 'Big Ten',
+          snaps: 700,
+          pffGrade: 84,
+          ht: '6\'6"',
+          wt: 320,
+          yearsLeft: 1,
+          source: 'on3',
+        },
+        {
+          name: 'Two Year Backup',
+          position: 'OT',
+          fromSchool: 'Rutgers',
+          conference: 'Big Ten',
+          snaps: 200,
+          yearsLeft: 2,
+          source: 'on3',
+        },
+      ],
+      intel: [],
+      incoming: [],
+    }),
+    ROOMS
+  );
+  assert.equal(ranked.get('OT')[0].name, 'One Year Tackle');
+  assert.equal(ranked.get('OT')[0].pts.yearsLeft, 10);
+});
+
 test('On3 / beat college transfers that fill a hole rank by Buy score', () => {
   const candidates = collectPortalTargetCandidates({
     on3: [

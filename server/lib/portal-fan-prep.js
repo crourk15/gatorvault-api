@@ -20,11 +20,11 @@ const TIER_LABEL = {
 const FAN_COPY = {
   OT: {
     dek: 'Both tackle spots. Most expensive portal buy. 2027 true freshmen are not Year-1 SEC starters.',
-    hunt: 'Power-conference tackle who can start in 2027. Length, 2+ years left. Two if the budget holds.',
+    hunt: 'Power-conference tackle who can start in 2027. Length. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade. Two if the budget holds.',
   },
   S: {
     dek: 'One-year safeties leave a hole. One 2027 commit is not enough.',
-    hunt: 'Range-and-tackle safety who can play SS or STAR in Year 1. 2+ years left.',
+    hunt: 'Range-and-tackle safety who can play SS or STAR in Year 1. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade.',
   },
   CB: {
     dek: 'Secondary is a portal shop. Quality starter snaps still look thin.',
@@ -36,7 +36,7 @@ const FAN_COPY = {
   },
   QB: {
     dek: 'If a 2026 quarterback leaves, Florida is in the market. A portal QB still taxes the tackle budget.',
-    hunt: 'Year-1 starter. Pocket plus enough legs for Sumrall. 2+ years left if we can get it.',
+    hunt: 'Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade.',
   },
   LB: {
     dek: 'Only a difference-maker. Not a depth body.',
