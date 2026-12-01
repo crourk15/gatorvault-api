@@ -65,11 +65,66 @@ test('a rotation Florida-out bumps a High room to Must add', () => {
   assert.equal(bumpTierForOut('hold', 'rotation'), 'high');
 });
 
+test('Hayes NEWS true-freshman tweets stamp Florida-outs, not hunt names', () => {
+  const mccoy = parseTransferPortalText(
+    'NEWS: Florida true freshman DL JaReylan McCoy plans to enter the @TransferPortal, he tells @On3'
+  );
+  assert.equal(mccoy.kind, 'florida_out');
+  assert.equal(mccoy.name, 'JaReylan McCoy');
+  assert.equal(mccoy.school, 'Florida');
+  assert.equal(mccoy.room, 'IDL');
+  assert.equal(isFloridaSchoolName(mccoy.school), true);
+  const luckas = parseTransferPortalText(
+    "NEWS: Florida true freshman OT Javarii Luckas plans to enter the @TransferPortal, he tells @On3"
+  );
+  assert.equal(luckas.kind, 'florida_out');
+  assert.equal(luckas.name, 'Javarii Luckas');
+  assert.equal(luckas.room, 'OT');
+  const groce = parseTransferPortalText(
+    'NEWS: Florida true freshman WR Davian Groce plans to enter the @TransferPortal, he tells @On3'
+  );
+  assert.equal(groce.kind, 'florida_out');
+  assert.equal(groce.name, 'Davian Groce');
+  assert.equal(groce.room, 'WR');
+});
+
+test('unused true-freshman Florida-outs do not manufacture a hunt hole', () => {
+  const rooms = applyFloridaOutsToRooms(
+    [
+      { room: 'IDL', tier: 'high', tierLabel: 'High' },
+      { room: 'OT', tier: 'must-add', tierLabel: 'Must add' },
+      { room: 'WR', tier: 'watch', tierLabel: 'Watch' },
+      { room: 'CB', tier: 'high', tierLabel: 'High' },
+    ],
+    [
+      { room: 'IDL', depth: 'roster', kind: 'florida_out' },
+      { room: 'OT', depth: 'roster', kind: 'florida_out' },
+      { room: 'WR', depth: 'roster', kind: 'florida_out' },
+      { room: 'CB', depth: 'rotation', kind: 'florida_out' },
+    ]
+  );
+  assert.equal(rooms.find((row) => row.room === 'IDL').tier, 'high');
+  assert.equal(rooms.find((row) => row.room === 'OT').tier, 'must-add');
+  assert.equal(rooms.find((row) => row.room === 'WR').tier, 'watch');
+  assert.equal(rooms.find((row) => row.room === 'CB').tier, 'must-add');
+  assert.equal(bumpTierForOut('high', 'roster'), 'high');
+  assert.equal(bumpTierForOut('watch', 'roster'), 'watch');
+});
+
 test('Dijon Johnson leaving UF makes CB a Must add hole without painting his name', () => {
-  const prep = getFanPortalPrep(new Date('2026-12-01T18:00:00Z'));
+  const prep = getFanPortalPrep(new Date('2026-12-01T21:30:00Z'));
   assert.ok(prep.mustAdd.includes('CB'));
+  assert.equal(prep.mustAdd.includes('WR'), false);
+  assert.equal(prep.mustAdd.includes('IDL'), false);
+  const wr = prep.rooms.find((row) => row.room === 'WR');
+  const idl = prep.rooms.find((row) => row.room === 'IDL');
+  assert.equal(wr.tier, 'watch');
+  assert.equal(idl.tier, 'high');
   const blob = JSON.stringify(prep);
   assert.equal(blob.includes('Dijon Johnson'), false);
+  assert.equal(blob.includes('JaReylan McCoy'), false);
+  assert.equal(blob.includes('Javarii Luckas'), false);
+  assert.equal(blob.includes('Davian Groce'), false);
 });
 
 test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock', () => {
