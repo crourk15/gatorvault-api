@@ -565,9 +565,24 @@ const DEFAULT_SEARCH_QUERIES = [
   'Florida HC Jon Sumrall Press Conference',
 ];
 
+/** GNFP film reviews — RSS only keeps ~15, so search catches the latest sit after a cron miss. */
+const DEFAULT_GNFP_SEARCH_QUERIES = [
+  'GNFP Film Review 2026 Florida Gators',
+  'GNFP Film Review Florida Gators Offense',
+  'GNFP Film Review Florida Gators Defense',
+];
+
+const GNFP_SEARCH_SOURCE = { kind: 'gnfp', bucket: 'gnfp', label: 'GNFP' };
+
 function searchQueries() {
   const raw = String(process.env.FILM_ROOM_YOUTUBE_SEARCH_QUERIES || '').trim();
   if (!raw) return DEFAULT_SEARCH_QUERIES.slice();
+  return raw.split('|').map((s) => s.trim()).filter(Boolean);
+}
+
+function gnfpSearchQueries() {
+  const raw = String(process.env.FILM_ROOM_GNFP_SEARCH_QUERIES || '').trim();
+  if (!raw) return DEFAULT_GNFP_SEARCH_QUERIES.slice();
   return raw.split('|').map((s) => s.trim()).filter(Boolean);
 }
 
@@ -659,6 +674,38 @@ async function syncYouTubeSearchPressers() {
   return { enabled: true, rows: kept, scanned: ids.size, matched: kept.length };
 }
 
+async function syncYouTubeSearchGnfp() {
+  if (String(process.env.FILM_ROOM_YOUTUBE_SEARCH_DISABLED || '').toLowerCase() === 'true') {
+    return { enabled: false, added: 0, matched: 0, scanned: 0, rows: [] };
+  }
+  const ids = new Set();
+  for (const q of gnfpSearchQueries()) {
+    try {
+      for (const id of await fetchSearchVideoIds(q)) ids.add(id);
+    } catch {
+      // soft-fail one query
+    }
+  }
+  const kept = [];
+  for (const id of ids) {
+    try {
+      const meta = await fetchOEmbed(id);
+      if (!meta) continue;
+      const entry = {
+        youtubeId: meta.youtubeId,
+        title: meta.title,
+        publishedAt: null,
+        thumbUrl: meta.thumbUrl,
+      };
+      if (!shouldKeepEntry(entry, GNFP_SEARCH_SOURCE)) continue;
+      kept.push(toCacheRow(entry, GNFP_SEARCH_SOURCE));
+    } catch {
+      // ignore bad ids
+    }
+  }
+  return { enabled: true, rows: kept, scanned: ids.size, matched: kept.length };
+}
+
 
 async function syncFilmRoomYouTube(opts = {}) {
   const { runHeavyJob } = require('./heavy-job-gate');
@@ -718,6 +765,39 @@ async function syncFilmRoomYouTubeInner({ sources } = {}) {
         error: err.message,
       });
     }
+  }
+
+  // Search ingest catches GNFP film reviews that fell off the 15-item channel RSS.
+  try {
+    const search = await syncYouTubeSearchGnfp();
+    if (search.enabled) {
+      const { rows, added, updated } = mergeBucket(cache.auto.gnfp || [], search.rows || [], {
+        pruneGnfpNonFilm: true,
+      });
+      cache.auto.gnfp = rows;
+      totalAdded += added;
+      details.push({
+        channelId: 'youtube-search',
+        label: 'YouTube search (GNFP film reviews)',
+        bucket: 'gnfp',
+        scanned: search.scanned,
+        matched: search.matched,
+        added,
+        updated,
+      });
+    } else {
+      details.push({
+        channelId: 'youtube-search-gnfp',
+        label: 'YouTube search (GNFP film reviews)',
+        enabled: false,
+      });
+    }
+  } catch (err) {
+    details.push({
+      channelId: 'youtube-search-gnfp',
+      label: 'YouTube search (GNFP film reviews)',
+      error: err.message,
+    });
   }
 
   // Search ingest catches coach/player pressers posted off the official channel (Media Days, etc.).
@@ -793,6 +873,8 @@ module.exports = {
   classifySourceBucket,
   shouldKeepEntry,
   shouldKeepSearchHit,
+  DEFAULT_GNFP_SEARCH_QUERIES,
+  gnfpSearchQueries,
   toCacheRow,
   mergeBucket,
   normalizePresserSpeaker,
@@ -800,5 +882,6 @@ module.exports = {
   dedupePressersByEvent,
   fetchChannelFeed,
   syncYouTubeSearchPressers,
+  syncYouTubeSearchGnfp,
   syncFilmRoomYouTube,
 };
