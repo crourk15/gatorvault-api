@@ -480,4 +480,5 @@ module.exports = {
   writeUniverseReport,
   loadGvpsUniverseBoard,
   compactChip,
+  schoolsLooselyMatch,
 };
