@@ -2,6 +2,8 @@
  * Score the ESPN universe with GVPS and keep a desk hunt board per room.
  *
  * Hunt (Must add / High) requires: real PPG, hunt frame, not D2/D3, GVPS ≥ 60.
+ * Stay lock: AP 1–10 unannounced, plus AP 11–25 Power 4 featured starters.
+ * G5/FCS starters stay hunt-eligible (NIL exception — no invented dollars).
  * D2/D3 bodies can show on a below-FCS watch list when the frame fits — they
  * do not take a January slot. SFT is NULL without film. Eligibility is the
  * 5-for-5 leftover (SR 1, GR 0). Portal status is NOT IN PORTAL unless
@@ -402,7 +404,7 @@ function scoreUniverse(universe, opts = {}) {
     generatedAt: new Date().toISOString(),
     season: universe.season || 2026,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
     universe: {
       teamCount: universe.teamCount,
       fbs: universe.fbs,

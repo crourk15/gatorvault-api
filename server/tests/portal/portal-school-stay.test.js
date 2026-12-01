@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const {
   apRankForSchool,
   isLockedStay,
+  isFeaturedStarter,
+  isPowerFour,
   stayTax,
   schoolKey,
 } = require('../../lib/portal-school-stay');
@@ -33,11 +35,76 @@ test('unannounced AP top-10 starters are locked stay — they do not leave for U
   assert.equal(isLockedStay({ fromSchool: 'Northwestern' }), false);
 });
 
-test('AP 11-25 get a stay tax, not a lock', () => {
+test('AP 11-25 backups get a stay tax, not a lock', () => {
   assert.equal(isLockedStay({ fromSchool: 'Iowa' }), false);
   assert.equal(stayTax({ fromSchool: 'Iowa' }), 14);
   assert.equal(stayTax({ fromSchool: 'Louisville' }), 8);
   assert.equal(stayTax({ fromSchool: 'Wake Forest' }), 24);
   assert.equal(stayTax({ fromSchool: 'Wake Forest', announcedPortal: true }), 0);
   assert.equal(stayTax({ fromSchool: 'Toledo' }), 0);
+});
+
+test('featured starter is snaps/starts or ESPN featured counting stats', () => {
+  assert.equal(isFeaturedStarter({ stats: { rushingAttempts: 195, rushingYards: 1021 } }), true);
+  assert.equal(isFeaturedStarter({ snaps: 641 }), true);
+  assert.equal(isFeaturedStarter({ starts: 10 }), true);
+  assert.equal(
+    isFeaturedStarter({ stats: { passingAttempts: 192, passingYards: 2007, passingTouchdowns: 19 } }),
+    true
+  );
+  assert.equal(isFeaturedStarter({ stats: { rushingAttempts: 70, rushingYards: 400 } }), false);
+  assert.equal(isFeaturedStarter({ stats: { totalTackles: 32, passesDefended: 2 } }), false);
+  assert.equal(isFeaturedStarter({ stats: { totalTackles: 72 } }), true);
+  assert.equal(isPowerFour({ conferenceTier: 'p4' }), true);
+  assert.equal(isPowerFour({ conferenceTier: 'g5' }), false);
+});
+
+test('AP 11-25 Power 4 featured starters lock — G5/FCS do not (NIL exception)', () => {
+  const osuStarter = {
+    name: 'Bo Jackson',
+    fromSchool: 'Ohio State Buckeyes',
+    conference: 'Big Ten',
+    conferenceTier: 'p4',
+    position: 'RB',
+    stats: { rushingAttempts: 195, rushingYards: 1021, rushingTouchdowns: 12 },
+  };
+  const osuBackup = {
+    name: 'OSU Backup',
+    fromSchool: 'Ohio State Buckeyes',
+    conferenceTier: 'p4',
+    position: 'RB',
+    stats: { rushingAttempts: 40, rushingYards: 180 },
+  };
+  const iowaStarter = {
+    name: 'Iowa Mike',
+    fromSchool: 'Iowa Hawkeyes',
+    conference: 'Big Ten',
+    conferenceTier: 'p4',
+    position: 'LB',
+    stats: { totalTackles: 95, tacklesForLoss: 12 },
+  };
+  const boiseStarter = {
+    name: 'Boise Back',
+    fromSchool: 'Boise State Broncos',
+    conference: 'Mountain West',
+    conferenceTier: 'g5',
+    position: 'RB',
+    stats: { rushingAttempts: 180, rushingYards: 950, rushingTouchdowns: 10 },
+  };
+  const osuQb = {
+    name: 'Julian Sayin',
+    fromSchool: 'Ohio State Buckeyes',
+    conference: 'Big Ten',
+    conferenceTier: 'p4',
+    position: 'QB',
+    stats: { passingAttempts: 192, passingYards: 2007, passingTouchdowns: 19 },
+  };
+  assert.equal(isLockedStay(osuStarter), true);
+  assert.equal(isLockedStay(osuQb), true);
+  assert.equal(isLockedStay(osuBackup), false);
+  assert.equal(isLockedStay({ ...osuStarter, announcedPortal: true }), false);
+  assert.equal(isLockedStay(iowaStarter), true);
+  assert.equal(isLockedStay(boiseStarter), false);
+  assert.equal(stayTax(osuStarter), 8);
+  assert.equal(stayTax(boiseStarter), 8);
 });

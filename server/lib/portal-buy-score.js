@@ -7,7 +7,8 @@
  *   FCS / G5 high snaps AND PFF ≥ 75 → nonPowerProduction (volume)
  *   Then PFF grade adds quality on that production. No snaps → no PFF points.
  * Missing PFF on a non-P4 body is not a buy. Elite PFF without snaps is not a buy.
- * Stay tax: AP top-25 looking-good schools. Top 10 unannounced are gated in the finder.
+ * Stay tax: AP top-25 looking-good schools. Finder/hunt also gate AP 1–10
+ * unannounced and AP 11–25 Power 4 featured starters. G5/FCS stay gettable.
  * Frame fit is the hunt: length at OT, press at CB, two-gap mass at IDL, range body at S.
  */
 

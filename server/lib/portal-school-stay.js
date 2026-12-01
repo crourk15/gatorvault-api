@@ -1,7 +1,18 @@
 /**
  * Likelihood a player actually leaves for Florida.
- * AP top-10 looking-good schools do not portal their starters to UF
- * unless they already stamped entering. Top-25 still get a stay tax.
+ *
+ * Stay lock (off the hunt unless they already stamped entering):
+ *   AP 1–10 unannounced — anyone. Those rooms do not shop UF.
+ *   AP 11–25 Power 4 + featured starter — a legit starter at a
+ *   top-15/20-ish P4 school is not a Florida portal buy.
+ *
+ * NIL exception without invented dollars:
+ *   G5 / FCS starters stay hunt-eligible even when the school is ranked.
+ *   Florida can actually pull those rooms on pay. A Buckeye / Tiger
+ *   starter's NIL is already competitive — we do not pretend we can
+ *   double it.
+ *
+ * Stay tax still hits AP 11–25 backups (Buy score only, not GVPS hunt).
  * Ranks are scoring input only — do not paint them on the fan board.
  */
 const fs = require('fs');
@@ -68,12 +79,108 @@ function fromSchoolOf(player) {
   ).trim();
 }
 
-/** Unannounced names at AP 1–10 schools are staying put. */
+function num(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function statNum(player, keys) {
+  const stats = player && player.stats && typeof player.stats === 'object' ? player.stats : {};
+  for (const key of keys) {
+    const n = num(player?.[key] ?? stats[key]);
+    if (n != null) return n;
+  }
+  return null;
+}
+
+/**
+ * Power 4 only. Do not import buy-score (circular — buy-score already
+ * requires this module for stayTax).
+ */
+function isPowerFour(player) {
+  const tier = String(player?.conferenceTier || player?.level || player?.subdivision || '')
+    .toLowerCase()
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (tier === 'p4' || tier === 'power 4' || tier === 'power four' || tier === 'fbs p4') return true;
+  if (
+    tier === 'g5' ||
+    tier === 'group of 5' ||
+    tier === 'group of five' ||
+    tier === 'fbs g5' ||
+    tier === 'fcs' ||
+    tier === 'd2' ||
+    tier === 'd3' ||
+    tier === 'd2d3'
+  ) {
+    return false;
+  }
+  const conf = String(player?.conference || player?.conf || '')
+    .toLowerCase()
+    .replace(/[_-]+/g, ' ');
+  if (/\b(sec|big ten|big 10|b1g|acc|big 12|big twelve)\b/.test(conf)) return true;
+  if (/\bnotre dame\b/.test(conf)) return true;
+  return /\bnotre dame\b/.test(fromSchoolOf(player).toLowerCase());
+}
+
+/**
+ * Legit starter — snaps/starts when we have them, else ESPN counting stats
+ * that are clearly above the GVPS sample floor (featured, not rotational).
+ */
+function isFeaturedStarter(player) {
+  if (!player) return false;
+  const depth = num(player.depthRank ?? player.depth);
+  if (depth === 1) return true;
+  const starts = statNum(player, ['starts', 'gamesStarted', 'games_started']);
+  if (starts != null && starts >= 8) return true;
+  let snap = num(player.snapPct ?? player.snap_pct ?? player.snapShare);
+  if (snap != null) {
+    if (snap > 1) snap /= 100;
+    if (snap >= 0.7) return true;
+  }
+  const snaps = statNum(player, ['snaps', 'offenseSnaps', 'defenseSnaps']);
+  if (snaps != null && snaps >= 500) return true;
+
+  const rush = statNum(player, ['rushingAttempts']);
+  if (rush != null && rush >= 100) return true;
+  const rushYds = statNum(player, ['rushingYards']);
+  if (rushYds != null && rushYds >= 800) return true;
+  const passAtt = statNum(player, ['passingAttempts']);
+  if (passAtt != null && passAtt >= 150) return true;
+  const passYds = statNum(player, ['passingYards']);
+  if (passYds != null && passYds >= 1500) return true;
+  const passTd = statNum(player, ['passingTouchdowns']);
+  if (passTd != null && passTd >= 12) return true;
+  const rec = statNum(player, ['receptions']);
+  if (rec != null) {
+    const pos = String(player.position || player.listedPosition || player.room || '').toUpperCase();
+    if (/\bTE\b/.test(pos) && rec >= 25) return true;
+    if (rec >= 35) return true;
+  }
+  const tackles = statNum(player, ['totalTackles']);
+  if (tackles != null && tackles >= 50) return true;
+  const sacks = statNum(player, ['sacks']);
+  if (sacks != null && sacks >= 6) return true;
+  const pds = statNum(player, ['passesDefended', 'passBreakups']);
+  if (pds != null && pds >= 8) return true;
+  const ints = statNum(player, ['interceptions']);
+  if (ints != null && ints >= 3) return true;
+  return false;
+}
+
+/**
+ * Unannounced AP 1–10 stay put. Unannounced P4 featured starters at
+ * AP 11–25 stay put. G5/FCS never lock here — that is the NIL exception.
+ */
 function isLockedStay(player, list = ranks()) {
   if (!player) return false;
   if (player.announcedPortal) return false;
   const rank = apRankForSchool(fromSchoolOf(player), list);
-  return rank != null && rank <= 10;
+  if (rank == null) return false;
+  if (rank <= 10) return true;
+  if (rank <= 25 && isPowerFour(player) && isFeaturedStarter(player)) return true;
+  return false;
 }
 
 /**
@@ -96,6 +203,8 @@ module.exports = {
   loadApRanks,
   resetApRankCache,
   apRankForSchool,
+  isPowerFour,
+  isFeaturedStarter,
   isLockedStay,
   stayTax,
 };
