@@ -97,11 +97,21 @@ function roomsFromPrep(prep) {
   }));
 }
 
+function loadScanBoard() {
+  try {
+    const gvps = require('./portal-gvps-scan').loadGvpsUniverseBoard();
+    if (Array.isArray(gvps) && gvps.length) return gvps;
+  } catch {
+    // Fall through to the PFF six-name board until a universe scan exists.
+  }
+  return loadPffScanBoard();
+}
+
 async function runPortalTargetSweep(opts = {}) {
   const prep = getFanPortalPrep(opts.at || new Date());
   const [incoming, on3] = await Promise.all([loadIncoming(), loadOn3(opts)]);
   const intel = opts.intel || loadIntel();
-  const scan = opts.skipScan ? [] : (opts.scan || loadPffScanBoard());
+  const scan = opts.skipScan ? [] : opts.scan || loadScanBoard();
   const candidates = collectPortalTargetCandidates({
     incoming: opts.incoming || incoming,
     intel,

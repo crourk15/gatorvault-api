@@ -68,7 +68,7 @@ function portalRoomForPos(raw) {
   const p = String(raw || '')
     .toUpperCase()
     .replace(/[^A-Z]/g, '');
-  if (p === 'OT') return 'OT';
+  if (p === 'OT' || p === 'T' || p === 'LT' || p === 'RT') return 'OT';
   if (p === 'IOL' || p === 'OG' || p === 'G' || p === 'C' || p === 'OC') return 'IOL';
   if (p === 'S' || p === 'SS' || p === 'FS' || p === 'STAR') return 'S';
   if (p === 'CB') return 'CB';

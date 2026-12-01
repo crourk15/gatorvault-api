@@ -181,6 +181,25 @@ function conferenceTier(player) {
     return 'g5';
   }
   if (explicit === 'fcs') return 'fcs';
+  if (
+    explicit === 'd2' ||
+    explicit === 'd3' ||
+    explicit === 'd2d3' ||
+    explicit === 'division ii' ||
+    explicit === 'division iii' ||
+    explicit === 'div ii' ||
+    explicit === 'div iii' ||
+    explicit === 'ncaa division ii' ||
+    explicit === 'ncaa division iii'
+  ) {
+    if (explicit === 'd2' || explicit === 'division ii' || explicit === 'div ii' || explicit === 'ncaa division ii') {
+      return 'd2';
+    }
+    if (explicit === 'd3' || explicit === 'division iii' || explicit === 'div iii' || explicit === 'ncaa division iii') {
+      return 'd3';
+    }
+    return 'd2d3';
+  }
 
   const conf = norm(player?.conference ?? player?.conf);
   if (P4_CONFERENCES.has(conf) || P4_INDEPENDENTS.has(conf)) return 'p4';
@@ -203,7 +222,6 @@ function isNonPower(tier) {
 }
 
 function hasHighProduction(player) {
-  if (norm(player?.production) === 'high') return true;
   const snap = snapPct(player);
   if (snap != null && snap >= 0.7) return true;
   const startCount = starts(player);
@@ -403,6 +421,7 @@ module.exports = {
   frameFitPoints,
   fitsHuntFrame,
   heightInches,
+  weightLbs,
   snapCount,
   volumeBand,
   pffQualityPoints,

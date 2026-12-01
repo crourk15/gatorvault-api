@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Portal GVPS universe scan scores ESPN rosters from Power 4 through D3 (not the old 5–6 PFF names). Desk hunt still requires real production + hunt frame; D3 size-only stays off Must add. Live `/api/recruiting/portal` after Render — no Codemagic.
 - [x] Portal Room pending calls (Hofer / OL / IDL / remaining EDGE-LB-DB) lead with last-game beat and honor copy, not a film Pearl. No invented comps. Live `/api/player/full-profile/:slug` after Render — no Codemagic. Reopen Hofer once.
 - [x] Portal Room college-film Pearls: Harris III, Hawkins, Marshall, Sowell, Hayes, Hooper, Powe (`filmWatched: true`). Hofer / OL / IDL without a named college package stay production-pending — no invented comps. Live `/api/player/full-profile/:slug` after Render — no Codemagic. Reopen Harris III or Hawkins once.
 - [x] Portal Room hunt copy is GV fan voice. Must add / High rooms drop names that miss the hunt frame (Bejarano 5-10 / Bynum 255). Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
