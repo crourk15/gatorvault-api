@@ -50,9 +50,9 @@ async function main() {
   const ot = (report.hunt && report.hunt.OT) || [];
   const newOt = ot.filter((row) => !oldOt.has(String(row.name || '').toLowerCase()));
   console.log(`[gvps-universe] wrote ${dest}`);
-  console.log(`[gvps-universe] OT hunt: ${ot.map((row) => `${row.name} ${row.gvps}`).join(' | ') || '(none)'}`);
+  console.log(`[gvps-universe] OT hunt: ${ot.map((row) => `${row.name} ${row.gvps}${row.incomplete ? ' INCOMPLETE' : ''}`).join(' | ') || '(none)'}`);
   console.log(`[gvps-universe] OT names not in the old six: ${newOt.map((row) => row.name).join(', ') || '(none yet — OL PPG is PFF-only)'}`);
-  for (const room of ['S', 'QB', 'CB', 'EDGE', 'IDL', 'WR', 'RB']) {
+  for (const room of ['S', 'QB', 'CB', 'IOL', 'EDGE', 'IDL', 'WR', 'RB']) {
     const rows = (report.hunt && report.hunt[room]) || [];
     console.log(`[gvps-universe] ${room} hunt: ${rows.map((r) => `${r.name} ${r.gvps}`).join(' | ') || '(none)'}`);
   }

@@ -79,8 +79,21 @@ function isPortalTargetCandidate(row, room) {
   if (isUfPortalCommit(row)) return false;
   const from = fromSchoolOf(row);
   if (!from || isFloridaSchoolNameSafe(from)) return false;
-  if (portalRoomForPos(row.position || row.pos) !== room) return false;
+  if (!candidateFitsRoom(row, room)) return false;
   return true;
+}
+
+/** ESPN lists OL/DB/DL. GVPS already scored those into one room — honor it. */
+function candidateFitsRoom(row, room) {
+  const want = String(room || '')
+    .toUpperCase()
+    .replace(/[^A-Z]/g, '');
+  if (!want) return false;
+  const scored = String(row.room || '')
+    .toUpperCase()
+    .replace(/[^A-Z]/g, '');
+  if (scored && scored === want) return true;
+  return portalRoomForPos(row.position || row.pos) === room;
 }
 
 function scanish(source) {
@@ -106,6 +119,8 @@ function toCandidate(row, source) {
     snaps: row.snaps ?? row.offenseSnaps ?? row.defenseSnaps ?? null,
     pffGrade: row.pffGrade ?? row.pff_grade ?? row.pff ?? null,
     yearsLeft: row.yearsLeft ?? row.years_left ?? row.elig ?? null,
+    room: row.room || null,
+    incomplete: !!row.incomplete,
     ht: row.ht || row.height || null,
     wt: row.wt ?? row.weight ?? null,
     jersey: row.jersey ?? row.number ?? null,
@@ -231,6 +246,11 @@ function candKey(row) {
 
 function targetRank(row) {
   const gvps = Number(row && (row.gvpsScore ?? row.gvps));
+  // Incomplete chips fill leftover slots. Do not let PHY+URN without PPG
+  // outrank a real production hunt name.
+  if (row && row.incomplete) {
+    return Number.isFinite(gvps) ? gvps / 1000 : -1;
+  }
   if (Number.isFinite(gvps)) return gvps;
   return Number(row && row.buyScore) || 0;
 }
@@ -335,6 +355,7 @@ function toScanChip(row) {
     buyScore: row.buyScore,
     gvpsScore: row.gvpsScore ?? row.gvps ?? null,
     gvpsBand: row.gvpsBand || row.band || null,
+    incomplete: !!row.incomplete,
     portalStatus: row.portalStatus || null,
     productionPath: row.productionPath || null,
     source: row.source,
@@ -346,6 +367,7 @@ module.exports = {
   ROOM_CAP,
   SCAN_BOARD,
   isPortalTargetCandidate,
+  candidateFitsRoom,
   collectPortalTargetCandidates,
   rankPortalTargets,
   toScanChip,

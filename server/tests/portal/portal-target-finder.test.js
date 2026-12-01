@@ -50,6 +50,81 @@ test('Day 1-2 NFL projections are not portal buys', () => {
   );
 });
 
+test('incomplete OT chips rank after production hunt names', () => {
+  const ranked = rankPortalTargets(
+    [
+      {
+        name: 'Size Only Tackle',
+        position: 'OT',
+        room: 'OT',
+        fromSchool: 'Purdue',
+        source: 'gvps',
+        incomplete: true,
+        gvpsScore: 96.6,
+        ht: '6\'6"',
+        wt: 320,
+      },
+      {
+        name: 'Graded Tackle',
+        position: 'OT',
+        room: 'OT',
+        fromSchool: 'Toledo',
+        source: 'gvps',
+        gvpsScore: 91.3,
+        snaps: 840,
+        pffGrade: 87.9,
+        ht: '6\'5"',
+        wt: 310,
+      },
+    ],
+    [{ room: 'OT', tier: 'must-add' }]
+  );
+  assert.equal(ranked.get('OT')[0].name, 'Graded Tackle');
+  assert.equal(ranked.get('OT')[1].name, 'Size Only Tackle');
+});
+
+test('GVPS lumped ESPN positions still fit the scored room', () => {
+  assert.equal(
+    isPortalTargetCandidate(
+      {
+        name: 'Matt Hofer',
+        position: 'OL',
+        room: 'OT',
+        fromSchool: 'Toledo',
+        source: 'gvps',
+      },
+      'OT'
+    ),
+    true
+  );
+  assert.equal(
+    isPortalTargetCandidate(
+      {
+        name: 'Matt Hofer',
+        position: 'OL',
+        room: 'OT',
+        fromSchool: 'Toledo',
+        source: 'gvps',
+      },
+      'IOL'
+    ),
+    false
+  );
+  assert.equal(
+    isPortalTargetCandidate(
+      {
+        name: 'Kaleb Beasley',
+        position: 'DB',
+        room: 'CB',
+        fromSchool: 'Louisville',
+        source: 'gvps',
+      },
+      'CB'
+    ),
+    true
+  );
+});
+
 test('rejects invented / HS / Florida-commit names', () => {
   assert.equal(looksLikePersonName('A verified OT'), false);
   assert.equal(

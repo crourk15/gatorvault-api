@@ -133,10 +133,29 @@ test('production high flag without snaps is not high production', () => {
   assert.equal(hasHighProduction({ snaps: 500 }), true);
 });
 
-test('ESPN lumped OL/DB/DL map onto hunt rooms', () => {
-  assert.deepEqual(roomsForListedPos('OL'), ['OT', 'IOL']);
-  assert.deepEqual(roomsForListedPos('DB'), ['S', 'CB']);
-  assert.deepEqual(roomsForListedPos('DL'), ['IDL', 'EDGE']);
+test('ESPN lumped OL/DB/DL map onto one hunt room', () => {
+  const { roomsForPlayer } = require('../../lib/portal-gvps-scan');
+  assert.deepEqual(roomsForListedPos('OL', { ht: '6\'6"', wt: 320 }), ['OT']);
+  assert.deepEqual(roomsForListedPos('OL', { ht: '6\'3"', wt: 330 }), ['IOL']);
+  assert.deepEqual(roomsForListedPos('OL', { pffPosition: 'G', ht: '6\'6"', wt: 320 }), ['IOL']);
+  assert.deepEqual(
+    roomsForPlayer({
+      position: 'DB',
+      stats: { passesDefended: 12, interceptions: 3, totalTackles: 28 },
+    }),
+    ['CB']
+  );
+  assert.deepEqual(
+    roomsForPlayer({
+      position: 'DB',
+      stats: { passesDefended: 2, interceptions: 1, totalTackles: 78 },
+      wt: 215,
+    }),
+    ['S']
+  );
+  assert.deepEqual(roomsForPlayer({ position: 'DB', pffPosition: 'CB' }), ['CB']);
+  assert.deepEqual(roomsForListedPos('DL', { wt: 310 }), ['IDL']);
+  assert.deepEqual(roomsForListedPos('DL', { wt: 250 }), ['EDGE']);
   assert.deepEqual(roomsForListedPos('S'), ['S']);
 });
 
@@ -152,9 +171,9 @@ test('universe scan hunt names are not stuck on the old six OTs', () => {
       {
         name: 'Keon Sabb',
         position: 'S',
-        fromSchool: 'Alabama Crimson Tide',
-        conference: 'SEC',
-        conferenceTier: 'p4',
+        fromSchool: 'Wyoming Cowboys',
+        conference: 'Mountain West',
+        conferenceTier: 'g5',
         ht: '6\'1"',
         heightInches: 73,
         wt: 210,
@@ -206,6 +225,175 @@ test('universe scan hunt names are not stuck on the old six OTs', () => {
   assert.equal((report.hunt.OT || []).some((row) => row.fromSchool && /amherst/i.test(row.fromSchool)), false);
   assert.ok((report.belowFcs.OT || []).some((row) => /Amherst/.test(row.name)));
   assert.equal(report.hunt.S[0].portalStatus, 'NOT IN PORTAL');
+});
+
+test('unmatched PFF tackle still lands on OT hunt', () => {
+  const report = scoreUniverse(
+    {
+      teamCount: 1,
+      fbs: 1,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 0,
+      playerCount: 1,
+      players: [
+        {
+          name: 'Random Receiver',
+          position: 'WR',
+          fromSchool: 'Troy Trojans',
+          conferenceTier: 'p4',
+          ht: '6\'1"',
+          wt: 190,
+        },
+      ],
+    },
+    {
+      pff: [
+        {
+          name: 'Moshood Giwa',
+          position: 'OT',
+          fromSchool: 'Rutgers',
+          conference: 'Big Ten',
+          conferenceTier: 'p4',
+          ht: '6\'6"',
+          wt: 320,
+          pffGrade: 77.8,
+          snaps: 641,
+          yearsLeft: 1,
+        },
+      ],
+    }
+  );
+  const ot = (report.hunt.OT || []).map((row) => row.name);
+  assert.ok(ot.includes('Moshood Giwa'), `OT hunt was ${ot.join(', ')}`);
+  assert.equal(report.hunt.OT.find((row) => row.name === 'Moshood Giwa').hasPpg, true);
+  assert.equal(report.hunt.OT.find((row) => row.name === 'Moshood Giwa').incomplete, false);
+});
+
+test('must-add OT fills leftover slots with incomplete chips, not fake PPG', () => {
+  const report = scoreUniverse(
+    {
+      teamCount: 2,
+      fbs: 2,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 1,
+      playerCount: 2,
+      players: [
+        {
+          name: 'Size Only Tackle',
+          position: 'OT',
+          fromSchool: 'Purdue Boilermakers',
+          conference: 'Big Ten',
+          conferenceTier: 'p4',
+          ht: '6\'6"',
+          wt: 320,
+          yearsLeft: 2,
+        },
+        {
+          name: 'Graded Tackle',
+          position: 'OT',
+          fromSchool: 'Toledo Rockets',
+          conference: 'MAC',
+          conferenceTier: 'g5',
+          ht: '6\'5"',
+          wt: 310,
+          pffGrade: 87.9,
+          snaps: 840,
+          yearsLeft: 2,
+          stats: { pffGrade: 87.9 },
+        },
+      ],
+    },
+    { skipPff: true }
+  );
+  const ot = report.hunt.OT || [];
+  const graded = ot.find((row) => row.name === 'Graded Tackle');
+  const incomplete = ot.find((row) => row.name === 'Size Only Tackle');
+  assert.ok(graded, `OT hunt was ${ot.map((row) => row.name).join(', ')}`);
+  assert.equal(graded.hasPpg, true);
+  assert.equal(graded.incomplete, false);
+  assert.ok(incomplete, 'size-only tackle should fill an incomplete OT slot');
+  assert.equal(incomplete.hasPpg, false);
+  assert.equal(incomplete.incomplete, true);
+  assert.equal(incomplete.band, 'INCOMPLETE');
+  assert.equal(incomplete.huntEligible, false);
+  assert.equal(ot[0].name, 'Graded Tackle');
+  assert.equal(ot[ot.length - 1].name, 'Size Only Tackle');
+});
+
+test('AP top-10 unannounced names do not take a hunt chip', () => {
+  const report = scoreUniverse(
+    {
+      teamCount: 1,
+      fbs: 1,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 1,
+      playerCount: 1,
+      players: [
+        {
+          name: 'Locked Longhorn',
+          position: 'CB',
+          fromSchool: 'Texas Longhorns',
+          conference: 'SEC',
+          conferenceTier: 'p4',
+          ht: '6\'1"',
+          heightInches: 73,
+          wt: 195,
+          yearsLeft: 2,
+          stats: { totalTackles: 40, passesDefended: 10, interceptions: 3 },
+        },
+      ],
+    },
+    { skipPff: true }
+  );
+  assert.equal((report.hunt.CB || []).some((row) => row.name === 'Locked Longhorn'), false);
+});
+
+test('lumped DBs do not land on both S and CB', () => {
+  const report = scoreUniverse(
+    {
+      teamCount: 2,
+      fbs: 2,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 2,
+      playerCount: 2,
+      players: [
+        {
+          name: 'Press Corner',
+          position: 'DB',
+          fromSchool: 'Louisville Cardinals',
+          conference: 'ACC',
+          conferenceTier: 'p4',
+          ht: '6\'1"',
+          heightInches: 73,
+          wt: 190,
+          yearsLeft: 2,
+          stats: { totalTackles: 32, passesDefended: 11, interceptions: 3 },
+        },
+        {
+          name: 'Box Safety',
+          position: 'DB',
+          fromSchool: 'Missouri Tigers',
+          conference: 'SEC',
+          conferenceTier: 'p4',
+          ht: '6\'2"',
+          heightInches: 74,
+          wt: 215,
+          yearsLeft: 2,
+          stats: { totalTackles: 78, passesDefended: 2, interceptions: 1 },
+        },
+      ],
+    },
+    { skipPff: true }
+  );
+  const safeties = (report.hunt.S || []).map((row) => row.name);
+  const corners = (report.hunt.CB || []).map((row) => row.name);
+  assert.equal(safeties.includes('Press Corner'), false);
+  assert.equal(corners.includes('Box Safety'), false);
+  assert.ok(corners.includes('Press Corner') || safeties.includes('Box Safety'));
 });
 
 test('finder ranks a GVPS universe name ahead of the old PFF six', () => {

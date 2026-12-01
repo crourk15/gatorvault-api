@@ -5,12 +5,17 @@
  * D2/D3 bodies can show on a below-FCS watch list when the frame fits — they
  * do not take a January slot. SFT is NULL without film. Seniors stay
  * yearsLeft NULL. Portal status is NOT IN PORTAL unless announced.
+ *
+ * ESPN lumps OL / DB / DL. Assign each body to one room: PFF position first,
+ * then a split heuristic. Never dual-list the same player onto OT+IOL or S+CB.
  */
 const fs = require('fs');
 const path = require('path');
 const { slugify } = require('./slug');
 const { portalRoomForPos, isFloridaSchoolName } = require('./portal-fan-prep');
 const { loadPffScanBoard, pickHuntBoard, looksLikePersonName, isNflBound } = require('./portal-target-finder');
+const { heightInches, weightLbs } = require('./portal-buy-score');
+const { isLockedStay } = require('./portal-school-stay');
 const { scoreRoom } = require('./portal-gvps');
 
 const RESEARCH = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-research.json');
@@ -33,6 +38,7 @@ const URN_BY_RANK = {
 
 const ROOM_CAP = 5;
 const BELOW_CAP = 5;
+const OT_INCOMPLETE_NOTE = 'INCOMPLETE — no OL production until PFF or film';
 
 function readJson(file) {
   const buf = fs.readFileSync(file);
@@ -77,15 +83,72 @@ function roomsFromResearch(research) {
     .sort((a, b) => a.rank - b.rank);
 }
 
-function roomsForListedPos(raw) {
-  const p = String(raw || '')
+function listedPosOf(raw) {
+  return String(raw || '')
     .toUpperCase()
     .replace(/[^A-Z]/g, '');
-  if (p === 'OL') return ['OT', 'IOL'];
-  if (p === 'DB') return ['S', 'CB'];
-  if (p === 'DL') return ['IDL', 'EDGE'];
-  const primary = portalRoomForPos(p);
+}
+
+function numStat(player, key) {
+  const n = Number(player && player.stats ? player.stats[key] : player ? player[key] : null);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function splitOlRoom(player) {
+  const inches = heightInches(player);
+  const wt = weightLbs(player);
+  if (inches == null && wt == null) return [];
+  if (inches != null && inches >= 77) return ['OT'];
+  if (inches != null && inches < 76) return ['IOL'];
+  if (wt != null && wt >= 315) return ['IOL'];
+  if (inches != null && inches >= 76) return ['OT'];
+  return ['IOL'];
+}
+
+function splitDbRoom(player) {
+  const pd = numStat(player, 'passesDefended');
+  const ints = numStat(player, 'interceptions');
+  const tackles = numStat(player, 'totalTackles');
+  const cover = pd + ints * 1.5;
+  const wt = weightLbs(player);
+  const inches = heightInches(player);
+  const hasStats = pd > 0 || ints > 0 || tackles > 0;
+  if (hasStats) {
+    if (cover >= 6 && (tackles <= 0 || cover >= tackles * 0.15)) return ['CB'];
+    if (tackles >= 50 && pd < 8) return ['S'];
+    if (pd >= 4 && cover >= tackles * 0.18) return ['CB'];
+    if (wt != null && wt >= 205 && tackles >= 40) return ['S'];
+    if (pd >= 4) return ['CB'];
+    if (tackles >= 35) return ['S'];
+  }
+  if (wt != null && wt <= 195 && inches != null && inches >= 71) return ['CB'];
+  return ['S'];
+}
+
+function splitDlRoom(player) {
+  const wt = weightLbs(player);
+  if (wt != null && wt >= 290) return ['IDL'];
+  return ['EDGE'];
+}
+
+/**
+ * One room only. PFF listed position wins, then ESPN specific pos,
+ * then OL/DB/DL split. Do not return both OT and IOL, or both S and CB.
+ */
+function roomsForPlayer(player = {}) {
+  const pffPos = listedPosOf(player.pffPosition || player.pffPos);
+  const pffRoom = portalRoomForPos(pffPos);
+  if (pffRoom) return [pffRoom];
+  const listed = listedPosOf(player.position);
+  if (listed === 'OL') return splitOlRoom(player);
+  if (listed === 'DB') return splitDbRoom(player);
+  if (listed === 'DL') return splitDlRoom(player);
+  const primary = portalRoomForPos(listed);
   return primary ? [primary] : [];
+}
+
+function roomsForListedPos(raw, player = {}) {
+  return roomsForPlayer({ ...player, position: raw || player.position });
 }
 
 function schoolKey(raw) {
@@ -95,28 +158,48 @@ function schoolKey(raw) {
     .trim();
 }
 
+function schoolsLooselyMatch(a, b) {
+  const ka = schoolKey(a);
+  const kb = schoolKey(b);
+  if (!ka || !kb) return false;
+  if (ka === kb) return true;
+  return ka.includes(kb) || kb.includes(ka);
+}
+
 function pffKey(name, school) {
   return `${slugify(name)}|${schoolKey(school)}`;
 }
 
 function pffIndex(rows) {
   const byKey = new Map();
-  const bySlug = new Map();
+  const bySlugAll = new Map();
   for (const row of rows || []) {
     const name = row.name || '';
     const school = row.fromSchool || row.school || '';
-    const key = pffKey(name, school);
-    byKey.set(key, row);
-    bySlug.set(slugify(name), row);
+    const slug = slugify(name);
+    byKey.set(pffKey(name, school), row);
+    if (!bySlugAll.has(slug)) bySlugAll.set(slug, []);
+    bySlugAll.get(slug).push(row);
   }
-  return { byKey, bySlug };
+  return { byKey, bySlugAll };
+}
+
+function findPffHit(player, index) {
+  if (!index) return null;
+  const name = player.name || '';
+  const school = player.fromSchool || player.school || '';
+  const keyHit = index.byKey.get(pffKey(name, school));
+  if (keyHit) return keyHit;
+  const group = index.bySlugAll.get(slugify(name)) || [];
+  const schoolHit = group.find((row) => schoolsLooselyMatch(row.fromSchool || row.school, school));
+  if (schoolHit) return schoolHit;
+  if (group.length === 1) return group[0];
+  return null;
 }
 
 function applyPffOverlay(player, index) {
   if (!index) return player;
-  const hit =
-    index.byKey.get(pffKey(player.name, player.fromSchool || player.school)) ||
-    index.bySlug.get(slugify(player.name));
+  const hit = findPffHit(player, index);
   if (!hit) return player;
   const stats = { ...(player.stats || {}) };
   if (hit.pffGrade != null) stats.pffGrade = Number(hit.pffGrade);
@@ -128,17 +211,63 @@ function applyPffOverlay(player, index) {
     announcedPortal: player.announcedPortal || hit.announcedPortal,
     nflBound: player.nflBound || hit.nflBound,
     sourceUrl: hit.sourceUrl || player.sourceUrl,
+    ht: player.ht || hit.ht,
+    wt: player.wt != null ? player.wt : hit.wt,
     stats,
     pffOverlay: true,
+    pffPosition: hit.position || player.pffPosition,
   };
 }
 
+function samePlayer(a, b) {
+  if (slugify(a && a.name) !== slugify(b && b.name)) return false;
+  return schoolsLooselyMatch(a.fromSchool || a.school, b.fromSchool || b.school);
+}
+
+function mergeUnmatchedPff(players, pffRows) {
+  const extra = [];
+  for (const row of pffRows || []) {
+    const slug = slugify(row.name);
+    if (!slug) continue;
+    if ((players || []).some((player) => samePlayer(player, row))) continue;
+    if (!looksLikePersonName(row.name)) continue;
+    if (isFloridaSchoolName(row.fromSchool || row.school)) continue;
+    extra.push({
+      name: row.name,
+      slug,
+      position: row.position,
+      fromSchool: row.fromSchool || row.school,
+      school: row.fromSchool || row.school,
+      conference: row.conference || '',
+      conferenceTier: row.conferenceTier || '',
+      ht: row.ht,
+      wt: row.wt,
+      yearsLeft: row.yearsLeft ?? null,
+      pffGrade: row.pffGrade != null ? Number(row.pffGrade) : null,
+      snaps: row.snaps,
+      jersey: row.jersey,
+      sourceUrl: row.sourceUrl,
+      note: row.note,
+      announcedPortal: !!row.announcedPortal,
+      nflBound: !!row.nflBound,
+      stats: row.pffGrade != null ? { pffGrade: Number(row.pffGrade) } : {},
+      pffOverlay: true,
+      pffPosition: row.position,
+      pffOnly: true,
+    });
+  }
+  return (players || []).concat(extra);
+}
+
 function compactChip(row) {
+  const incomplete = !!row.incomplete;
   return {
     name: row.name,
     slug: row.slug || slugify(row.name),
     espnId: row.espnId || null,
     position: row.position,
+    listedPosition: row.listedPosition || row.position,
+    pffPosition: row.pffPosition || null,
     room: row.room,
     roomTier: row.roomTier,
     fromSchool: row.fromSchool || row.school,
@@ -151,29 +280,50 @@ function compactChip(row) {
     pffGrade: row.pffGrade ?? row.stats?.pffGrade ?? null,
     snaps: row.snaps ?? null,
     gvps: row.gvps,
-    band: row.band,
+    band: incomplete ? 'INCOMPLETE' : row.band,
     confidence: row.confidence,
     dropped: row.dropped,
     hasPpg: row.hasPpg,
     frameOk: row.frameOk,
     portalStatus: row.portalStatus,
-    huntEligible: row.huntEligible,
+    huntEligible: incomplete ? false : row.huntEligible,
+    incomplete,
+    note: incomplete ? OT_INCOMPLETE_NOTE : row.note || null,
     pffOverlay: !!row.pffOverlay,
-    source: row.pffOverlay ? 'espn+pff' : 'espn-universe',
+    source: row.pffOverlay || row.pffOnly ? 'espn+pff' : 'espn-universe',
     sourceUrl: row.sourceUrl || null,
   };
+}
+
+function pickIncompleteOt(scored, huntRows, blocked) {
+  const taken = new Set(huntRows.map((row) => String(row.slug || slugify(row.name))));
+  return scored
+    .filter((row) => {
+      if (row.hasPpg || !row.frameOk || row.belowFcs) return false;
+      if (isNflBound(row) || isLockedStay(row)) return false;
+      const name = String(row.name || '').trim().toLowerCase();
+      if (name && blocked.has(name)) return false;
+      const slug = row.slug || slugify(row.name);
+      return slug && !taken.has(slug);
+    })
+    .sort((a, b) => (b.gvps ?? -1) - (a.gvps ?? -1) || String(a.name).localeCompare(String(b.name)))
+    .slice(0, Math.max(0, ROOM_CAP - huntRows.length))
+    .map((row) => compactChip({ ...row, incomplete: true }));
 }
 
 function scoreUniverse(universe, opts = {}) {
   const research = opts.research || loadResearch();
   const rooms = opts.rooms || roomsFromResearch(research);
-  const pff = pffIndex(opts.pff || (opts.skipPff ? [] : loadPffScanBoard()));
+  const pffRows = opts.pff || (opts.skipPff ? [] : loadPffScanBoard());
+  const pff = pffIndex(pffRows);
   const blocked = opts.blockedNfl || loadBlockedNfl();
   const byRoom = new Map(rooms.map((row) => [row.room, []]));
 
+  const incoming = opts.skipPff ? universe.players || [] : mergeUnmatchedPff(universe.players || [], pffRows);
+
   let skippedFlorida = 0;
   let skippedName = 0;
-  for (const raw of universe.players || []) {
+  for (const raw of incoming) {
     if (!looksLikePersonName(raw.name)) {
       skippedName += 1;
       continue;
@@ -183,10 +333,14 @@ function scoreUniverse(universe, opts = {}) {
       continue;
     }
     const player = applyPffOverlay(raw, pff);
-    const listed = roomsForListedPos(player.position);
+    const listed = roomsForPlayer(player);
     for (const room of listed) {
       if (!byRoom.has(room)) continue;
-      byRoom.get(room).push({ ...player, room });
+      byRoom.get(room).push({
+        ...player,
+        room,
+        listedPosition: player.position,
+      });
     }
   }
 
@@ -199,12 +353,16 @@ function scoreUniverse(universe, opts = {}) {
     const scored = scoreRoom(pool, { room: room.room, roomTier: room.tier, urn: room.urn });
     const huntFits = scored.filter((row) => {
       if (!row.huntEligible) return false;
-      if (isNflBound(row)) return false;
+      if (isNflBound(row) || isLockedStay(row)) return false;
       const name = String(row.name || '').trim().toLowerCase();
       if (name && blocked.has(name)) return false;
       return true;
     });
-    hunt[room.room] = pickHuntBoard(huntFits, ROOM_CAP).map(compactChip);
+    let huntRows = pickHuntBoard(huntFits, ROOM_CAP).map(compactChip);
+    if (room.room === 'OT' && String(room.tier).toLowerCase() === 'must-add' && huntRows.length < ROOM_CAP) {
+      huntRows = huntRows.concat(pickIncompleteOt(scored, huntRows, blocked));
+    }
+    hunt[room.room] = huntRows;
     watch[room.room] = scored
       .filter((row) => row.hasPpg && row.frameOk && !row.belowFcs)
       .slice(0, 12)
@@ -217,6 +375,7 @@ function scoreUniverse(universe, opts = {}) {
       pool: pool.length,
       withPpg: scored.filter((row) => row.hasPpg).length,
       huntEligible: huntFits.length,
+      incomplete: huntRows.filter((row) => row.incomplete).length,
       p4: scored.filter((row) => row.conferenceTier === 'p4').length,
       g5: scored.filter((row) => row.conferenceTier === 'g5').length,
       fcs: scored.filter((row) => row.conferenceTier === 'fcs').length,
@@ -231,7 +390,7 @@ function scoreUniverse(universe, opts = {}) {
     generatedAt: new Date().toISOString(),
     season: universe.season || 2026,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades.',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
     universe: {
       teamCount: universe.teamCount,
       fbs: universe.fbs,
@@ -271,7 +430,8 @@ function loadGvpsUniverseBoard(file = OUT_FILE) {
       for (const row of hunt[room] || []) {
         out.push({
           ...row,
-          position: row.position || row.room,
+          position: row.room || row.position,
+          listedPosition: row.listedPosition || row.position,
           source: 'gvps',
           gvpsScore: row.gvps,
         });
@@ -285,9 +445,12 @@ function loadGvpsUniverseBoard(file = OUT_FILE) {
 
 module.exports = {
   OUT_FILE,
+  OT_INCOMPLETE_NOTE,
   roomsFromResearch,
   roomsForListedPos,
+  roomsForPlayer,
   applyPffOverlay,
+  mergeUnmatchedPff,
   scoreUniverse,
   writeUniverseReport,
   loadGvpsUniverseBoard,
