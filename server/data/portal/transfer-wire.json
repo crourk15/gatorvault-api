@@ -4,6 +4,23 @@
   "handle": "TransferPortal",
   "events": [
     {
+      "id": "tae-harris-enter",
+      "kind": "enter",
+      "name": "Tae Harris",
+      "slug": "tae-harris",
+      "position": "S",
+      "listedPosition": "SAFETY",
+      "room": "S",
+      "school": "Georgia Tech",
+      "reporter": "On3",
+      "text": "BREAKING: Georgia Tech starting Safety Tae Harris is entering the @TransferPortal, he tells @On3\n\nHarris totaled 96 tackles, 7 PD, and 1 FF through his first 2 seasons\n\nHe'll be one of the top safeties in the portal",
+      "source": "transferportal",
+      "handle": "Hayesfawcett3",
+      "sourceUrl": "https://x.com/Hayesfawcett3",
+      "announcedAt": "2026-12-01T22:51:00.000Z",
+      "note": "P4 ACC starter. 5-11 205. Frame miss for S Must add (needs 6-0 / 200). Wire only — not a hunt slot."
+    },
+    {
       "id": "marcus-stokes-enter",
       "kind": "enter",
       "name": "Marcus Stokes",

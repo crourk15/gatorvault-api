@@ -149,6 +149,56 @@ test('On3 Nakos Memphis-star tweet stamps Marcus Stokes as a hunt entry', () => 
   assert.equal(chip.portalStatus, 'CONFIRMED ENTRY');
 });
 
+test('Hayes Safety tweet stamps Tae Harris enter and keeps him off the S hunt', async () => {
+  const row = parseTransferPortalText(
+    'BREAKING: Georgia Tech starting Safety Tae Harris is entering the @TransferPortal, he tells @On3\n\nHarris totaled 96 tackles, 7 PD, and 1 FF through his first 2 seasons'
+  );
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Tae Harris');
+  assert.equal(row.school, 'Georgia Tech');
+  assert.equal(row.position, 'S');
+  assert.equal(row.room, 'S');
+  assert.equal(row.reporter, 'On3');
+  const chip = {
+    name: 'Tae Harris',
+    slug: 'tae-harris',
+    room: 'S',
+    roomTier: 'must-add',
+    fromSchool: 'Georgia Tech Yellow Jackets',
+    conferenceTier: 'p4',
+    ht: '5\' 11"',
+    heightInches: 71,
+    wt: 205,
+    yearsLeft: 3,
+    pffGrade: null,
+    snaps: null,
+    huntEligible: false,
+    hasPpg: true,
+    frameOk: false,
+    incomplete: false,
+    gvps: 70,
+  };
+  assert.equal(shouldPromoteEnteredHunt(chip, 'S', 'must-add'), false);
+  const universe = {
+    rooms: [{ room: 'S', tier: 'must-add', rank: 2, urn: 90 }],
+    hunt: { S: [{ name: 'Alex McLaughlin', slug: 'alex-mclaughlin', gvps: 89.2 }] },
+    next: { S: [] },
+    watch: { S: [] },
+  };
+  const result = persistEnteredHuntChip(row, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, false);
+  assert.equal(result.reason, 'not-hunt-fit');
+  assert.equal(
+    (universe.hunt.S || []).some((item) => item.slug === 'tae-harris'),
+    false
+  );
+  const prep = await getFanPortalPrepLive(new Date('2026-12-01T22:55:00Z'));
+  const safety = prep.rooms.find((item) => item.room === 'S');
+  const names = (safety.scanTargets || []).map((item) => item.name);
+  assert.equal(names.includes('Tae Harris'), false);
+  assert.equal(JSON.stringify(prep).includes('Tae Harris'), false);
+});
+
 test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting incoming', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-01T22:30:00Z'));
   const qb = prep.rooms.find((row) => row.room === 'QB');

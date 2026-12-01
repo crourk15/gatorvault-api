@@ -27,7 +27,7 @@ const WIRE_HANDLES = [
 ];
 
 const POS_RE =
-  'CB|DB|S|SS|FS|STAR|QB|RB|HB|WR|TE|OT|OG|IOL|OL|C|OC|G|LB|ILB|OLB|EDGE|DE|DT|DL|IDL|NT|ATH|P|K|LS';
+  'Safety|Cornerback|Linebacker|Quarterback|Corner|SAFETY|CB|DB|SS|FS|STAR|QB|RB|HB|WR|TE|OT|OG|IOL|OL|C|OC|G|LB|ILB|OLB|EDGE|DE|DT|DL|IDL|NT|ATH|P|K|LS|S';
 
 const ENTER_RE = new RegExp(
   `\\b(?:NEW|NEWS|BREAKING|New|News|Breaking)[:\\s]+(.+?)\\s+(${POS_RE})\\s+([A-Z][A-Za-z.'-]+(?:\\s+(?:[A-Z][A-Za-z.'-]+|Jr\\.?|Sr\\.?|II|III|IV|V))+)\\s+(?:plans to enter|has entered|enters|intends to enter|is entering|will enter|to enter)`,
@@ -106,6 +106,10 @@ function mapPos(raw) {
   const p = String(raw || '')
     .toUpperCase()
     .replace(/[^A-Z]/g, '');
+  if (p === 'SAFETY' || p === 'SAFETIES') return 'S';
+  if (p === 'CORNER' || p === 'CORNERBACK') return 'CB';
+  if (p === 'LINEBACKER') return 'LB';
+  if (p === 'QUARTERBACK') return 'QB';
   if (p === 'DB') return 'CB';
   if (p === 'G' || p === 'OG' || p === 'C' || p === 'OC' || p === 'OL') return p === 'OL' ? 'OT' : 'IOL';
   if (p === 'HB') return 'RB';
@@ -115,8 +119,11 @@ function mapPos(raw) {
 }
 
 function reporterOf(text) {
-  const m = String(text || '').match(/@([A-Za-z0-9_]+)\s+reports/i);
-  return m ? m[1] : null;
+  const raw = String(text || '');
+  const reports = raw.match(/@([A-Za-z0-9_]+)\s+reports/i);
+  if (reports) return reports[1];
+  const tells = raw.match(/\btells?\s+@([A-Za-z0-9_]+)/i);
+  return tells ? tells[1] : null;
 }
 
 function normalizeSchool(raw) {
@@ -150,7 +157,7 @@ function parseTransferPortalText(text, meta = {}) {
     listedPosition: listedPos,
     room: room || null,
     school,
-    reporter: reporterOf(raw) || meta.reporter || null,
+    reporter: reporterOf(raw) || meta.reporter || meta.handle || null,
     text: String(text || '').trim(),
     source: 'transferportal',
     handle: meta.handle || HANDLE,
