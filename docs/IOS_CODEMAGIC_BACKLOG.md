@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Every Portal Room GatorVault call now has a full player profile (Overview / College / Portal) with production call, years left, PFF/snaps when we have them, and Vault Scouting. New hunt names (Cherry, Harden, Evans, Mayes, Seelmann, …) are provisioned the same way as HS — no invented comps, film Pearls stay on sat names. Live `/api/player/full-profile/:slug` after Render — no Codemagic. Tap a new call once.
 - [x] Portal Room reads `@TransferPortal` for enter/leave. Florida-outs bump the hole (Dijon Johnson → CB Must add). Confirmed entries stamp hunt names CONFIRMED ENTRY and unlock stay lock. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Portal stay lock: AP 1–10 unannounced stay off the hunt, and AP 11–25 Power 4 **featured starters** (Bo Jackson / Ohio State) stay off too. G5/FCS starters stay hunt-eligible — that is the NIL exception without invented dollars. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Portal GVPS eligibility uses the June 2026 5-for-5 clock (FR 4 / SO 3 / JR 2 / SR 1 leftover / GR 0). All-room hunt overlays the 5-for-5 board even when last-report already had S/QB, so leftover-year juniors are not stuck behind the old five. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
@@ -292,6 +293,7 @@ Add a row when a change is **bundled client UI/JS** that iOS will not see until 
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
+| 2026-12-01 | College tab labels portal production as Last game / The call / Height / Weight. Live API already sends those stats. Installed 1.0.34 still shows raw `lastGame` keys until this bake. | `CollegeTab` STAT_LABELS in the binary. | this PR |
 | 2026-11-30 | Home Game Week card is bowl pending (TBD opponent, assignment Sunday Dec 6, Open Schedule) instead of leftover FAU / Kickoff — Go Gators. Live `/api/schedule` already hydrates the next game. Installed 1.0.34 still first-paints FAU if last-good is empty. | `HomeCommandGameDay` pending-bowl chrome in the binary. | this PR |
 | 2026-11-30 | Portal Room names open on iOS with a **button** + `navigateVaultHref`. Catch-all shell match strips `?from=portal` so Capacitor loads `vault/futurecast/player/index.html` then restores the slug. TestFlight 1.0.34 / 137–138 still swallow the tap. | Call-card button + query-safe shell match in the binary. | this PR |
 | 2026-11-30 | Portal Room GatorVault call cards open the player profile on tap (full-card `PlayerNavLink`, same catch-all path as HS cards). Installed 1.0.34 / build 137 still uses a raw `<a>` on the name only — TestFlight tap does nothing. | Call-card `PlayerNavLink` in the binary. | this PR |

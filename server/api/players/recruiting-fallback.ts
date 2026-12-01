@@ -188,6 +188,11 @@ export function mapRecruitingProfiles(p: RecruitingPlayer) {
     yearsLeft?: number | null;
     announcedPortal?: boolean;
     room?: string | null;
+    beatTake?: string | null;
+    lastGame?: string | null;
+    height?: string | null;
+    weight?: number | null;
+    portalStatus?: string | null;
   };
   const stats: Record<string, unknown> = {};
   if (extra.conference) stats.conference = extra.conference;
@@ -195,6 +200,11 @@ export function mapRecruitingProfiles(p: RecruitingPlayer) {
   if (extra.snaps != null) stats.snaps = extra.snaps;
   if (extra.jersey) stats.jersey = extra.jersey;
   if (extra.yearsLeft != null) stats.yearsLeft = extra.yearsLeft;
+  if (extra.height) stats.height = extra.height;
+  if (extra.weight != null) stats.weight = extra.weight;
+  if (extra.lastGame) stats.lastGame = extra.lastGame;
+  const bio = String(extra.beatTake || note || '').trim();
+  if (bio) stats.bio = bio;
   let room = extra.room || null;
   if (!room && lifecycle === 'PORTAL') {
     try {
@@ -205,6 +215,16 @@ export function mapRecruitingProfiles(p: RecruitingPlayer) {
     }
   }
   if (room) stats.room = room;
+
+  let portalStatus = 'WATCH';
+  if (lifecycle === 'PORTAL') {
+    try {
+      const { fanPortalStatus } = require('../../lib/portal-call-profiles');
+      portalStatus = fanPortalStatus(extra);
+    } catch {
+      portalStatus = extra.announcedPortal ? 'ENTERING' : 'WATCH';
+    }
+  }
 
   return {
     highSchoolProfile:
@@ -226,7 +246,7 @@ export function mapRecruitingProfiles(p: RecruitingPlayer) {
             id: p.slug,
             playerId,
             college: school,
-            yearsPlayed: extra.yearsLeft ?? null,
+            yearsPlayed: null,
             gamesPlayed: null,
             snaps: {},
             stats,
@@ -241,14 +261,12 @@ export function mapRecruitingProfiles(p: RecruitingPlayer) {
             previousSchool: school,
             enteredPortalAt: null,
             exitedPortalAt: null,
-            portalStatus: extra.announcedPortal
-              ? 'ENTERING'
-              : p.portalStatus || 'WATCH',
+            portalStatus,
             destinationSchool: null,
             eligibilityRemaining: extra.yearsLeft ?? null,
             reasonTags: [],
             portalLikelihood: null,
-            likelihoodReason: note,
+            likelihoodReason: extra.beatTake || note,
           }
         : null,
     ufSpecificProfile: null,

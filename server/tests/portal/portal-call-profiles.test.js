@@ -205,3 +205,92 @@ test('full-profile builder falls back to portal-call Vault Scouting', () => {
   assert.match(src, /portalCallVaultScouting/);
   assert.match(src, /buildPortalCallVaultScouting/);
 });
+
+test('new hunt names get GatorVault production profiles without fake comps', () => {
+  const { chipToPlayer, buildCallNote, buildPortalCallVaultScouting } = require('../../lib/portal-call-profiles');
+  const cherry = chipToPlayer({
+    name: 'Blake Cherry',
+    slug: 'blake-cherry',
+    position: 'OT',
+    room: 'OT',
+    school: 'New Mexico State Aggies',
+    conference: 'Conference USA',
+    pffGrade: 76.1,
+    snaps: 701,
+    ht: '6\'6"',
+    wt: 315,
+    yearsLeft: 3,
+    announcedPortal: false,
+  });
+  assert.equal(cherry.category, 'portal_scan');
+  assert.equal(cherry.lifecycle, 'PORTAL');
+  assert.equal(cherry.committedTo, null);
+  assert.equal(cherry.yearsLeft, 3);
+  assert.equal(cherry.portalStatus, 'WATCH');
+  assert.match(cherry.skinny, /C-USA offensive tackle/);
+  assert.match(cherry.skinny, /PFF 76\.1 on 701 snaps/);
+  assert.match(cherry.skinny, /Three years left/);
+  assert.match(cherry.skinny, /Not in the portal yet/);
+  const scouting = buildPortalCallVaultScouting(cherry);
+  assert.equal(scouting.tapeVerified, false);
+  assert.equal(scouting.comparison, null);
+  assert.match(String(scouting.projection), /Cherry/);
+  assert.doesNotMatch(JSON.stringify(scouting), /Lloyd|Pacheco|Tebow|Emmanuel/i);
+  assert.match(buildCallNote(cherry), /6'6 315/);
+});
+
+test('hunt provision fills missing GatorVault call profiles and keeps film Pearls', () => {
+  const { provisionCallProfilesFromReport, getPortalCallProfileBySlug } = require('../../lib/portal-call-profiles');
+  const { readLastReport } = require('../../lib/portal-target-sweep');
+  const { getVaultScoutingForSlug } = require('../../lib/recruiting-hub-elite');
+  const result = provisionCallProfilesFromReport(readLastReport(), { dryRun: true });
+  assert.ok(result.playerCount >= 50);
+  for (const slug of ['blake-cherry', 'zack-harden', 'jc-evans', 'dangelo-mayes', 'peyton-seelmann']) {
+    const row = getPortalCallProfileBySlug(slug);
+    assert.ok(row, slug + ' must have a GatorVault profile');
+    assert.equal(row.category, 'portal_scan');
+    assert.equal(row.lifecycle, 'PORTAL');
+    assert.equal(row.committedTo, null);
+    assert.ok(row.yearsLeft != null || row.pffGrade != null, slug);
+    assert.match(String(row.skinny || row.profileNote), /Not in the portal yet|Entering the portal/);
+    assert.doesNotMatch(String(row.skinny || ''), /INCOMPLETE/i);
+  }
+  const hofer = getPortalCallProfileBySlug('matt-hofer');
+  assert.match(String(hofer.beatTake), /MAC title/);
+  assert.equal(hofer.yearsLeft, 3);
+  assert.ok(getVaultScoutingForSlug('aidan-chiles'));
+  assert.ok(getVaultScoutingForSlug('justin-powe'));
+  const { listPortalCallProfiles } = require('../../lib/portal-call-profiles');
+  for (const row of listPortalCallProfiles()) {
+    assert.doesNotMatch(String(row.skinny || ''), /INCOMPLETE/i, row.slug);
+  }
+});
+
+test('college tab labels GatorVault production fields', () => {
+  const src = fs.readFileSync(
+    path.join(__dirname, '../../../client/components/futurecast/player/CollegeTab.tsx'),
+    'utf8'
+  );
+  assert.match(src, /lastGame: 'Last game'/);
+  assert.match(src, /bio: 'The call'/);
+});
+
+test('prepared-meal stamp list includes portal GatorVault calls', () => {
+  const stamp = require('../../lib/player-profile-stamp');
+  const slugs = stamp.listPortalCallStampSlugs();
+  assert.ok(slugs.includes('blake-cherry'));
+  assert.ok(slugs.includes('matt-hofer'));
+  assert.ok(slugs.includes('jc-evans'));
+});
+
+test('portal fallback maps beat take onto the college/portal profile', () => {
+  const src = fs.readFileSync(
+    path.join(__dirname, '../../api/players/recruiting-fallback.ts'),
+    'utf8'
+  );
+  assert.match(src, /likelihoodReason: extra\.beatTake \|\| note/);
+  assert.match(src, /stats\.lastGame/);
+  assert.match(src, /stats\.bio/);
+  assert.match(src, /fanPortalStatus/);
+  assert.match(src, /yearsPlayed: null/);
+});
