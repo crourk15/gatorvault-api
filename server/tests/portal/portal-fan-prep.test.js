@@ -121,6 +121,8 @@ test('live portal rooms show HS signed context, not remaining HS targets', async
   assert.ok((byRoom.OT.scanTargets || []).length >= 3, 'OT should carry last-good GatorVault calls');
   assert.ok((byRoom.S.scanTargets || []).length >= 3, 'S should carry last-good GatorVault calls');
   assert.ok((byRoom.QB.scanTargets || []).length >= 3, 'QB should carry last-good GatorVault calls');
+  assert.ok((byRoom.CB.scanTargets || []).length >= 3, 'CB should carry GatorVault calls');
+  assert.ok((byRoom.IOL.scanTargets || []).length >= 1, 'IOL should carry GatorVault calls');
   const sNames = (byRoom.S.scanTargets || []).map(chipName);
   const idlNames = (byRoom.IDL.scanTargets || []).map(chipName);
   assert.equal(sNames.includes('Javon Bejarano'), false);

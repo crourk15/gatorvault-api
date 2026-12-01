@@ -348,6 +348,23 @@ test('hold-room names need production, not a random WR body', () => {
   assert.equal((ranked.get('WR') || []).length, 0);
 });
 
+test('stale last-report with empty CB/IOL still hydrates from GVPS hunt', () => {
+  const { overlayEmptyRoomsFromGvps } = require('../../lib/portal-target-sweep');
+  const filled = overlayEmptyRoomsFromGvps({
+    ok: true,
+    fanShip: false,
+    rooms: {
+      S: [{ name: 'Santana Banner', slug: 'santana-banner', school: 'Missouri', status: 'scan' }],
+      CB: [],
+      IOL: [],
+    },
+  });
+  assert.ok((filled.rooms.CB || []).length >= 3, `CB was ${(filled.rooms.CB || []).length}`);
+  assert.ok((filled.rooms.IOL || []).length >= 1, `IOL was ${(filled.rooms.IOL || []).length}`);
+  assert.equal(filled.rooms.S[0].name, 'Santana Banner');
+  assert.ok(filled.sources && filled.sources.gvpsFill >= 1);
+});
+
 test('sweep with empty sources does not invent names', async () => {
   const report = await runPortalTargetSweep({
     dryRun: true,

@@ -36,8 +36,48 @@ function reportHasTargets(report) {
 
 let lastReportCache = null;
 
+/**
+ * A last-report with S/QB filled still counts as "has targets", so empty
+ * CB/IOL never fell through to the bundle. Fill those rooms from the GVPS
+ * hunt on disk so iOS/web do not paint blank Must-buy / Hold cards.
+ */
+function overlayEmptyRoomsFromGvps(report) {
+  if (!report || typeof report !== 'object') return report;
+  let hunt = [];
+  try {
+    hunt = require('./portal-gvps-scan').loadGvpsUniverseBoard();
+  } catch {
+    return report;
+  }
+  if (!Array.isArray(hunt) || !hunt.length) return report;
+  const byRoom = new Map();
+  for (const row of hunt) {
+    const room = String(row.room || '').trim();
+    if (!room) continue;
+    const chip = toScanChip({ ...row, source: row.source || 'gvps' });
+    if (!chip) continue;
+    if (!byRoom.has(room)) byRoom.set(room, []);
+    byRoom.get(room).push(chip);
+  }
+  const rooms = { ...(report.rooms || {}) };
+  let filled = 0;
+  for (const [room, rows] of byRoom) {
+    if (Array.isArray(rooms[room]) && rooms[room].length) continue;
+    rooms[room] = rows;
+    filled += 1;
+  }
+  if (!filled) return report;
+  return {
+    ...report,
+    rooms,
+    sources: { ...(report.sources || {}), gvpsFill: filled },
+  };
+}
+
 function readLastReport() {
-  if (lastReportCache && reportHasTargets(lastReportCache)) return lastReportCache;
+  if (lastReportCache && reportHasTargets(lastReportCache)) {
+    return overlayEmptyRoomsFromGvps(lastReportCache);
+  }
   const live = readJson(reportPath());
   const bundle = readJson(BUNDLE_REPORT);
   const report = reportHasTargets(live)
@@ -45,8 +85,8 @@ function readLastReport() {
     : reportHasTargets(bundle)
       ? bundle
       : live || bundle || { ok: true, targets: [], rooms: {} };
-  lastReportCache = report;
-  return report;
+  lastReportCache = overlayEmptyRoomsFromGvps(report);
+  return lastReportCache;
 }
 
 function writeLastReport(report) {
@@ -163,6 +203,7 @@ module.exports = {
   BUNDLE_REPORT,
   reportPath,
   readLastReport,
+  overlayEmptyRoomsFromGvps,
   runPortalTargetSweep,
   scanTargetsForRoom,
 };
