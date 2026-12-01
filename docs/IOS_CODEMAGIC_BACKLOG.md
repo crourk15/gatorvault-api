@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Film Room GNFP FSU sit: offense `38L6FISu11Y` + defense `31JDR5JxeAA` (Florida 26 · FSU 10). Repo cache unions into stale durable so a YouTube cron miss cannot keep Texas/Vandy on top of Breakdowns. Live `/api/film-room/catalog` after Render — no Codemagic. Reopen Film Room Breakdowns once. Hub seed first paint is the bake row.
 - [x] Every Portal Room GatorVault call now has a full player profile (Overview / College / Portal) with production call, years left, PFF/snaps when we have them, and Vault Scouting. New hunt names (Cherry, Harden, Evans, Mayes, Seelmann, …) are provisioned the same way as HS — no invented comps, film Pearls stay on sat names. Live `/api/player/full-profile/:slug` after Render — no Codemagic. Tap a new call once.
 - [x] Portal Room reads `@TransferPortal` for enter/leave. Florida-outs bump the hole (Dijon Johnson → CB Must add). Confirmed entries stamp hunt names CONFIRMED ENTRY and unlock stay lock. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Portal stay lock: AP 1–10 unannounced stay off the hunt, and AP 11–25 Power 4 **featured starters** (Bo Jackson / Ohio State) stay off too. G5/FCS starters stay hunt-eligible — that is the NIL exception without invented dollars. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.

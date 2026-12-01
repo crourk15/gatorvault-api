@@ -140,6 +140,29 @@ function fromLocalCache() {
   return rows.slice(0, 40);
 }
 
+/** Repo cache can be ahead of production after a cron miss. Keep those youtubeIds. */
+function unionLocal(items, localItems) {
+  const list = Array.isArray(items) ? items.slice() : [];
+  const extra = Array.isArray(localItems) ? localItems : [];
+  const seen = new Set(list.map((row) => String(row.youtubeId || row.id || '')).filter(Boolean));
+  let added = 0;
+  for (const row of extra) {
+    const key = String(row.youtubeId || row.id || '');
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    list.push(row);
+    added += 1;
+  }
+  if (added) {
+    list.sort((a, b) => {
+      const ta = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
+      const tb = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
+      return tb - ta;
+    });
+  }
+  return { items: list.slice(0, 40), added };
+}
+
 function retainPrevious() {
   try { return JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { return null; }
 }
@@ -161,13 +184,20 @@ async function main() {
     }
   }
 
+  let localItems = [];
+  try {
+    localItems = fromLocalCache();
+  } catch (err) {
+    console.warn('[generate-film-room-hub-seed] local cache failed:', err.message);
+  }
+
   if (!items.length) {
-    try {
-      items = fromLocalCache();
-      source = 'local-cache';
-    } catch (err) {
-      console.warn('[generate-film-room-hub-seed] local cache failed:', err.message);
-    }
+    items = localItems;
+    source = 'local-cache';
+  } else if (localItems.length) {
+    const merged = unionLocal(items, localItems);
+    items = merged.items;
+    if (merged.added > 0) source = 'prod-api+local-cache';
   }
 
   const prev = retainPrevious();

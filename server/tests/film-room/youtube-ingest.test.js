@@ -6,6 +6,7 @@ const {
   mergeBucket,
   toCacheRow,
   isCurrentStaffGnfpReview,
+  gnfpSearchQueries,
 } = require('../../lib/film-room-youtube-ingest');
 
 const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -111,4 +112,26 @@ test('GNFP ingest keeps 2026 staff film and drops 2025 Napier-era reviews', () =
   const pruned = mergeBucket([stale, fresh], [], { pruneGnfpNonFilm: true });
   assert.equal(pruned.rows.length, 1);
   assert.equal(pruned.rows[0].youtubeId, 'new2026fau11');
+});
+
+test('GNFP ingest keeps 2026 Florida vs FSU film reviews', () => {
+  const gnfp = { kind: 'gnfp', bucket: 'gnfp', label: 'GNFP' };
+  const offense = {
+    title: 'GNFP Film Review- 2026 Florida Gators Offense vs. the Florida State Seminoles',
+    publishedAt: '2026-11-30T23:39:57.000Z',
+  };
+  const defense = {
+    title: 'GNFP Film Review- 2026 Florida Gators Defense vs. the Florida State Seminoles',
+    publishedAt: '2026-11-30T23:42:50.000Z',
+  };
+  assert.equal(isCurrentStaffGnfpReview(offense), true);
+  assert.equal(isCurrentStaffGnfpReview(defense), true);
+  assert.equal(shouldKeepEntry(offense, gnfp), true);
+  assert.equal(shouldKeepEntry(defense, gnfp), true);
+});
+
+test('GNFP search queries are film reviews, not pressers', () => {
+  const queries = gnfpSearchQueries();
+  assert.ok(queries.some((q) => /GNFP Film Review/i.test(q)));
+  assert.ok(queries.every((q) => !/press conference/i.test(q)));
 });
