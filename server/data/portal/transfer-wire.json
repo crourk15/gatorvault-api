@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "updatedAt": "2026-12-01T16:17:32.312Z",
+  "handle": "TransferPortal",
+  "events": [
+    {
+      "id": "dijon-johnson-florida-out",
+      "kind": "florida_out",
+      "name": "Dijon Johnson",
+      "slug": "dijon-johnson",
+      "position": "CB",
+      "listedPosition": "CB",
+      "room": "CB",
+      "school": "Florida",
+      "depth": "rotation",
+      "ufRoster": true,
+      "reporter": "Hayesfawcett3",
+      "text": "NEW: Florida CB Dijon Johnson plans to enter the NCAA transfer portal, @Hayesfawcett3 reports.\n\nJohnson has totaled 44 tackles and 6 pass deflections in his career.",
+      "source": "transferportal",
+      "handle": "TransferPortal",
+      "sourceUrl": "https://x.com/TransferPortal",
+      "announcedAt": "2026-12-01T16:13:00.000Z"
+    }
+  ]
+}

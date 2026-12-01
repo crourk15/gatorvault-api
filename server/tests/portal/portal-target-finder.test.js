@@ -361,7 +361,7 @@ test('stale last-report with empty CB/IOL still hydrates from GVPS hunt', () => 
   });
   assert.ok((filled.rooms.CB || []).length >= 3, `CB was ${(filled.rooms.CB || []).length}`);
   assert.ok((filled.rooms.IOL || []).length >= 1, `IOL was ${(filled.rooms.IOL || []).length}`);
-  assert.equal(filled.rooms.S[0].name, 'Santana Banner');
+  assert.equal((filled.rooms.S || []).some((row) => row.name === 'Santana Banner'), false);
   assert.ok((filled.rooms.S || []).length >= 5, `S was ${(filled.rooms.S || []).length}`);
   assert.ok(filled.sources && filled.sources.gvpsFill >= 1);
 });

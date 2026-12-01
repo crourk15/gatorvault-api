@@ -67,9 +67,22 @@ function overlayEmptyRoomsFromGvps(report) {
     filled += 1;
   }
   if (!filled) return report;
+  let nextRooms = rooms;
+  try {
+    const wire = require('./portal-transfer-wire');
+    const universe = readJson(require('./portal-gvps-scan').OUT_FILE);
+    nextRooms = wire.promoteEnteredChips(rooms, universe, wire.portalEntries());
+    for (const room of Object.keys(nextRooms)) {
+      nextRooms[room] = (nextRooms[room] || []).map((chip) =>
+        wire.applyEntriesToChip(chip, wire.portalEntries())
+      );
+    }
+  } catch (err) {
+    console.warn('[portal-target-sweep] transfer-wire overlay failed', err && err.message);
+  }
   return {
     ...report,
-    rooms,
+    rooms: nextRooms,
     sources: { ...(report.sources || {}), gvpsFill: filled },
   };
 }
@@ -180,6 +193,14 @@ function loadScanBoard() {
 }
 
 async function runPortalTargetSweep(opts = {}) {
+  if (!opts.skipWire) {
+    try {
+      const { runTransferWireSweep } = require('./portal-transfer-wire');
+      await runTransferWireSweep({ skipFetch: opts.skipWireFetch === true });
+    } catch (err) {
+      console.warn('[portal-target-sweep] transfer-wire sweep failed', err && err.message);
+    }
+  }
   const prep = getFanPortalPrep(opts.at || new Date());
   const [incoming, on3] = await Promise.all([loadIncoming(), loadOn3(opts)]);
   const intel = opts.intel || loadIntel();

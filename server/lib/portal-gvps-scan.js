@@ -200,6 +200,15 @@ function findPffHit(player, index) {
   return null;
 }
 
+function overlayTransferEntry(player) {
+  try {
+    const wire = require('./portal-transfer-wire');
+    return wire.applyEntriesToChip(player, wire.portalEntries());
+  } catch {
+    return player;
+  }
+}
+
 function applyPffOverlay(player, index) {
   if (!index) return player;
   const hit = findPffHit(player, index);
@@ -338,7 +347,7 @@ function scoreUniverse(universe, opts = {}) {
       skippedFlorida += 1;
       continue;
     }
-    const player = applyPffOverlay(raw, pff);
+    const player = overlayTransferEntry(applyPffOverlay(raw, pff));
     const listed = roomsForPlayer(player);
     for (const room of listed) {
       if (!byRoom.has(room)) continue;

@@ -89,7 +89,7 @@ const JOBS = {
     }
   },
   'portal-target-sweep': {
-    label: 'Portal Room target sweep (On3 + beat + Buy score)',
+    label: 'Portal Room target sweep (On3 + @TransferPortal wire + Buy score)',
     subsystem: 'cron:portal-target-sweep',
     schedule: 'With recruiting-light cron',
     async run(opts = {}) {

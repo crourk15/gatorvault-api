@@ -20,6 +20,7 @@ const OUTGOING_DESK_NAMES = [
   'Emmanuel Oyebadejo',
   'Jordy Lowery',
   'Javion Toombs',
+  'Dijon Johnson',
 ];
 
 test('fan portal prep is the January 2027 war room without named candidates', () => {
@@ -50,7 +51,7 @@ test('fan portal prep is the January 2027 war room without named candidates', ()
   assert.doesNotMatch(hunts, /a body/);
   assert.doesNotMatch(hunts, /depth body/);
   assert.doesNotMatch(hunts, /10–12 slot/);
-  assert.deepEqual(prep.mustAdd, ['OT', 'S', 'QB']);
+  assert.deepEqual(prep.mustAdd, ['OT', 'S', 'QB', 'CB']);
   assert.ok(prep.rooms.length >= 8);
   assert.equal('namedCandidates' in prep, false);
   assert.equal('outgoingLikely' in prep, false);
