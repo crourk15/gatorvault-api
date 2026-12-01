@@ -308,6 +308,8 @@ function writeStamp(slug, profile, opts = {}) {
 }
 
 function inferProfileKind(profile) {
+  const status = String(profile?.player?.status || '').toUpperCase();
+  if (status === 'PORTAL') return 'portal-call';
   const year = Number(profile?.player?.classYear || profile?.player?.class_year || 0);
   const committed = String(profile?.player?.committedTo || '');
   if (year === 2027 || (year > 0 && year <= 2027 && isFloridaSchool(committed))) {
@@ -722,12 +724,28 @@ function listVisitorStampSlugs() {
   }
 }
 
+function listPortalCallStampSlugs() {
+  try {
+    const { listPortalCallProfiles } = require('./portal-call-profiles');
+    return (listPortalCallProfiles() || [])
+      .map((row) =>
+        String(row && row.slug ? row.slug : '')
+          .trim()
+          .toLowerCase()
+      )
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
 function listAllowlistStampSlugs() {
   const { ALLOWLIST_2027, ALLOWLIST_2028 } = require('./recruiting-target-allowlist');
   const slugs = new Set();
   for (const s of ALLOWLIST_2027 || []) slugs.add(String(s).toLowerCase());
   for (const s of ALLOWLIST_2028 || []) slugs.add(String(s).toLowerCase());
   for (const s of listVisitorStampSlugs()) slugs.add(s);
+  for (const s of listPortalCallStampSlugs()) slugs.add(s);
   return [...slugs];
 }
 
@@ -792,6 +810,7 @@ module.exports = {
   getStampedFullProfile,
   listVisitorStampSlugs,
   listAllowlistStampSlugs,
+  listPortalCallStampSlugs,
   listRosterStampSlugs,
   listPreparedMealSlugs,
   stampExists,

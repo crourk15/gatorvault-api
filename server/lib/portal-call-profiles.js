@@ -64,6 +64,75 @@ function lastName(name) {
   return parts[parts.length - 1] || name || 'This player';
 }
 
+function shortConference(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (/mid-american|^mac\b/i.test(s)) return 'MAC';
+  if (/sun belt/i.test(s)) return 'Sun Belt';
+  if (/pac-?12/i.test(s)) return 'Pac-12';
+  if (/big ten/i.test(s)) return 'Big Ten';
+  if (/southeastern|^sec\b/i.test(s)) return 'SEC';
+  if (/\bacc\b|atlantic coast/i.test(s)) return 'ACC';
+  if (/big\s*12/i.test(s)) return 'Big 12';
+  if (/american athletic|^aac\b/i.test(s)) return 'AAC';
+  if (/mountain west/i.test(s)) return 'Mountain West';
+  if (/conference usa|c-?usa/i.test(s)) return 'C-USA';
+  if (/independent/i.test(s)) return 'Independent';
+  return s.replace(/\s+conference$/i, '').trim();
+}
+
+function yearsLeftPhrase(raw) {
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0) return '';
+  if (n === 0) return 'No leftover years';
+  if (n === 1) return 'One year left';
+  if (n === 2) return 'Two years left';
+  if (n === 3) return 'Three years left';
+  if (n === 4) return 'Four years left';
+  return `${Math.round(n)} years left`;
+}
+
+function sizeLabel(player) {
+  const ht = String((player && (player.height || player.ht)) || '')
+    .replace(/"/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const wt = player && (player.weight ?? player.wt);
+  return [ht, wt != null && wt !== '' ? String(wt) : ''].filter(Boolean).join(' ');
+}
+
+function fanPortalStatus(player) {
+  if (player && player.announcedPortal) return 'ENTERING';
+  const raw = String((player && player.portalStatus) || '').toUpperCase();
+  if (/ENTER|CONFIRMED/.test(raw)) return 'ENTERING';
+  return 'WATCH';
+}
+
+/**
+ * GatorVault production call — school/hole/size/PFF/years.
+ * No invented last-game copy. No fake comps.
+ */
+function buildCallNote(player) {
+  if (!player) return '';
+  const bits = [];
+  const conf = shortConference(player.conference);
+  const hole = roomLabel(roomForPlayer(player) || player.position || player.pos);
+  bits.push(conf ? `${conf} ${hole}` : hole);
+  const size = sizeLabel(player);
+  if (size) bits.push(size);
+  if (player.pffGrade != null && player.snaps != null) {
+    bits.push(`PFF ${Number(player.pffGrade).toFixed(1)} on ${player.snaps} snaps`);
+  } else if (player.pffGrade != null) {
+    bits.push(`PFF ${Number(player.pffGrade).toFixed(1)}`);
+  } else if (player.snaps != null) {
+    bits.push(`${player.snaps} snaps`);
+  }
+  const years = yearsLeftPhrase(player.yearsLeft);
+  if (years) bits.push(years);
+  bits.push(player.announcedPortal ? 'Entering the portal' : 'Not in the portal yet');
+  return `${bits.join('. ')}.`;
+}
+
 function roomLabel(room) {
   const key = String(room || '')
     .trim()
@@ -112,11 +181,7 @@ function productionStrengths(player) {
   const out = [];
   const lastGame = String((player && player.lastGame) || '').trim();
   if (lastGame) out.push(lastGame);
-  const ht = player.height || player.ht || '';
-  const wt = player.weight ?? player.wt;
-  const size = [String(ht || '').replace(/"/g, '').trim(), wt != null && wt !== '' ? String(wt) : '']
-    .filter(Boolean)
-    .join(' ');
+  const size = sizeLabel(player);
   if (size) out.push(`${size} frame`);
   if (player.pffGrade != null && player.snaps != null) {
     out.push(`PFF ${Number(player.pffGrade).toFixed(1)} on ${player.snaps} snaps`);
@@ -125,8 +190,8 @@ function productionStrengths(player) {
   } else if (player.snaps != null) {
     out.push(`${player.snaps} snaps`);
   }
-  const schoolBits = [player.conference, player.school || player.previousSchool].filter(Boolean);
-  if (schoolBits.length) out.push(schoolBits.join(' · '));
+  const years = yearsLeftPhrase(player.yearsLeft);
+  if (years) out.push(years);
   if (player.announcedPortal) out.push('Entering the portal');
   else out.push('Not in the portal yet');
   return out.slice(0, 5);
@@ -175,7 +240,7 @@ function chipToPlayer(chip) {
   const name = String(chip.name || '').trim();
   if (!slug || !name) return null;
   const school = chip.school || chip.committedTo || null;
-  return {
+  const draft = {
     slug,
     name,
     position: chip.position || chip.pos || '',
@@ -192,12 +257,24 @@ function chipToPlayer(chip) {
     pffGrade: chip.pffGrade ?? null,
     snaps: chip.snaps ?? null,
     yearsLeft: chip.yearsLeft ?? null,
-    skinny: chip.note || chip.skinny || null,
-    profileNote: chip.note || chip.profileNote || null,
     announcedPortal: !!chip.announcedPortal,
+    portalStatus: fanPortalStatus({
+      announcedPortal: !!chip.announcedPortal,
+      portalStatus: chip.portalStatus,
+    }),
+    gvpsScore: chip.gvpsScore ?? null,
+    gvpsBand: chip.gvpsBand || null,
     classYear: 0,
     lifecycle: 'PORTAL',
   };
+  const rawNote = String(chip.note || chip.skinny || chip.profileNote || '').trim();
+  const note = rawNote && !/incomplete/i.test(rawNote) ? rawNote : buildCallNote(draft);
+  draft.skinny = note;
+  draft.profileNote = note;
+  if (chip.beatTake) draft.beatTake = chip.beatTake;
+  if (chip.lastGame) draft.lastGame = chip.lastGame;
+  if (chip.beatTakeAt) draft.beatTakeAt = chip.beatTakeAt;
+  return draft;
 }
 
 function chipsFromReport(report) {
@@ -236,6 +313,8 @@ function provisionCallProfilesFromReport(report, opts = {}) {
     if (!next) continue;
     const prev = bySlug.get(next.slug);
     if (!prev) {
+      next.skinny = buildCallNote(next);
+      next.profileNote = next.skinny;
       bySlug.set(next.slug, next);
       added += 1;
       continue;
@@ -244,6 +323,7 @@ function provisionCallProfilesFromReport(report, opts = {}) {
       ...prev,
       ...next,
       room: next.room || prev.room || null,
+      yearsLeft: next.yearsLeft != null ? next.yearsLeft : prev.yearsLeft ?? null,
     };
     const beatTake = prev.beatTake || next.beatTake;
     const lastGame = prev.lastGame || next.lastGame;
@@ -254,8 +334,18 @@ function provisionCallProfilesFromReport(report, opts = {}) {
     else delete merged.lastGame;
     if (beatTakeAt) merged.beatTakeAt = beatTakeAt;
     else delete merged.beatTakeAt;
+    merged.skinny = buildCallNote(merged);
+    merged.profileNote = merged.skinny;
     bySlug.set(next.slug, merged);
     updated += 1;
+  }
+  for (const row of bySlug.values()) {
+    const skinny = String(row.skinny || '');
+    const note = String(row.profileNote || '');
+    if (!skinny || /incomplete/i.test(skinny) || /incomplete/i.test(note)) {
+      row.skinny = buildCallNote(row);
+      row.profileNote = row.skinny;
+    }
   }
   const players = [...bySlug.values()].sort((a, b) =>
     String(a.name || '').localeCompare(String(b.name || ''))
@@ -294,5 +384,7 @@ module.exports = {
   getPortalCallProfileBySlug,
   listPortalCallProfiles,
   buildPortalCallVaultScouting,
+  buildCallNote,
+  fanPortalStatus,
   roomForPlayer,
 };

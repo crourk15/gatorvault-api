@@ -17,6 +17,10 @@ const STAT_LABELS: Record<string, string> = {
   jersey: 'Jersey',
   yearsLeft: 'Years left',
   room: 'Room',
+  lastGame: 'Last game',
+  bio: 'The call',
+  height: 'Height',
+  weight: 'Weight',
 };
 
 function statEntries(stats: Record<string, unknown>): [string, string][] {
