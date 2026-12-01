@@ -94,13 +94,27 @@ test('PFF 75+ on production scores quality points, not just a gate', () => {
   const row = computePortalBuyScore(
     {
       conferenceTier: 'fcs',
-      production: 'high',
+      snaps: 500,
       pffGrade: 76,
     },
     { roomTier: 'high', room: 'CB' }
   );
   assert.equal(row.pts.nonPowerProduction, 20);
   assert.equal(row.pts.pffQuality, 3);
+});
+
+test('production high flag without snaps or starts is not a buy', () => {
+  const row = computePortalBuyScore(
+    {
+      conferenceTier: 'fcs',
+      production: 'high',
+      pffGrade: 90,
+    },
+    { roomTier: 'must-add', room: 'OT' }
+  );
+  assert.equal(row.highProduction, false);
+  assert.equal(row.pts.nonPowerProduction, 0);
+  assert.equal(row.pts.pffQuality, 0);
 });
 
 test('PFF without production still scores zero', () => {

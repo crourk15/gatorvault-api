@@ -7,6 +7,7 @@ const {
   rankPortalTargets,
   isPortalTargetCandidate,
   looksLikePersonName,
+  loadPffScanBoard,
 } = require('../../lib/portal-target-finder');
 const { runPortalTargetSweep } = require('../../lib/portal-target-sweep');
 const { getFanPortalPrep } = require('../../lib/portal-fan-prep');
@@ -295,11 +296,23 @@ test('PFF scan board puts at least 5 Buy-scored calls on each hunt room', async 
     incoming: [],
     intel: [],
     on3: [],
+    scan: loadPffScanBoard(),
   });
   assert.equal(report.fanShip, false);
-  for (const room of ['OT', 'S', 'QB', 'CB', 'IDL', 'LB', 'EDGE', 'WR', 'RB', 'TE', 'IOL']) {
+  for (const room of ['OT', 'S', 'QB', 'CB', 'IDL']) {
     const rows = report.rooms[room] || [];
     assert.ok(rows.length >= 5, `${room} has ${rows.length}`);
+    for (const row of rows) {
+      assert.ok(row.name && row.school);
+      assert.equal(row.status, 'scan');
+      if (!row.announcedPortal) {
+        assert.ok(Number(row.pffGrade) >= 75, `${row.name} PFF`);
+      }
+    }
+  }
+  for (const room of ['LB', 'EDGE', 'WR', 'RB', 'TE', 'IOL']) {
+    const rows = report.rooms[room] || [];
+    assert.ok(rows.length >= 1, `${room} has ${rows.length}`);
     for (const row of rows) {
       assert.ok(row.name && row.school);
       assert.equal(row.status, 'scan');

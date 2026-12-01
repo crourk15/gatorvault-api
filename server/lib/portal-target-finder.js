@@ -50,7 +50,7 @@ function fromSchoolOf(row) {
 function isVerifiedPortalSource(row) {
   const source = String(row.source || '').toLowerCase();
   if (source === 'on3' || source === 'beat' || source === 'store') return true;
-  if (source === 'pff' || source === 'gv-scan' || source === 'scan') return true;
+  if (source === 'pff' || source === 'gv-scan' || source === 'scan' || source === 'gvps' || source === 'espn-universe' || source === 'espn+pff') return true;
   if (String(row.category || '').toLowerCase() === 'portal') return true;
   const status = String(row.status || row.eventType || row.triggerType || '').toLowerCase();
   return status.includes('portal');
@@ -85,7 +85,7 @@ function isPortalTargetCandidate(row, room) {
 
 function scanish(source) {
   const s = String(source || '').toLowerCase();
-  return s === 'pff' || s === 'gv-scan' || s === 'scan';
+  return s === 'pff' || s === 'gv-scan' || s === 'scan' || s === 'gvps' || s === 'espn-universe' || s === 'espn+pff';
 }
 
 function toCandidate(row, source) {
@@ -113,7 +113,10 @@ function toCandidate(row, source) {
     announcedPortal: !!row.announcedPortal,
     nflBound: isNflBound(row),
     nflDraftRound: row.nflDraftRound ?? row.draftRound ?? null,
-    production: row.production || null,
+    gvpsScore: row.gvpsScore ?? row.gvps ?? null,
+    gvpsBand: row.band || row.gvpsBand || null,
+    gvpsConfidence: row.confidence ?? row.gvpsConfidence ?? null,
+    portalStatus: row.portalStatus || null,
     stars: row.stars ?? null,
     natlRank: row.natlRank ?? row.natl ?? null,
     schemeFit: row.schemeFit ?? row.scheme_score ?? null,
@@ -226,6 +229,12 @@ function candKey(row) {
     .toLowerCase();
 }
 
+function targetRank(row) {
+  const gvps = Number(row && (row.gvpsScore ?? row.gvps));
+  if (Number.isFinite(gvps)) return gvps;
+  return Number(row && row.buyScore) || 0;
+}
+
 function isP4Row(row) {
   return String(row && row.conferenceTier ? row.conferenceTier : '').toLowerCase() === 'p4';
 }
@@ -233,7 +242,7 @@ function isP4Row(row) {
 /** Best score, but G5 grades cannot bury two buyable P4 names when they exist. */
 function pickHuntBoard(fits, cap) {
   const ranked = [...fits].sort(
-    (a, b) => b.buyScore - a.buyScore || String(a.name).localeCompare(String(b.name))
+    (a, b) => targetRank(b) - targetRank(a) || String(a.name).localeCompare(String(b.name))
   );
   const out = [];
   const taken = new Set();
@@ -272,7 +281,7 @@ function pickHuntBoard(fits, cap) {
     if (out.length >= cap) break;
     add(row);
   }
-  out.sort((a, b) => b.buyScore - a.buyScore || String(a.name).localeCompare(String(b.name)));
+  out.sort((a, b) => targetRank(b) - targetRank(a) || String(a.name).localeCompare(String(b.name)));
   return out.slice(0, cap);
 }
 
@@ -290,12 +299,13 @@ function rankPortalTargets(candidates, rooms) {
         room: room.room,
         roomTier: room.tier,
         buyScore: scored.buyScore,
+        gvpsScore: cand.gvpsScore ?? cand.gvps ?? null,
         productionPath: scored.productionPath,
         conferenceTier: scored.conferenceTier,
         pts: scored.pts,
       });
     }
-    fits.sort((a, b) => b.buyScore - a.buyScore || String(a.name).localeCompare(String(b.name)));
+    fits.sort((a, b) => targetRank(b) - targetRank(a) || String(a.name).localeCompare(String(b.name)));
     byRoom.set(room.room, pickHuntBoard(fits, roomCap(room.tier)));
   }
   return byRoom;
@@ -323,6 +333,9 @@ function toScanChip(row) {
     note: row.note || null,
     announcedPortal: !!row.announcedPortal,
     buyScore: row.buyScore,
+    gvpsScore: row.gvpsScore ?? row.gvps ?? null,
+    gvpsBand: row.gvpsBand || row.band || null,
+    portalStatus: row.portalStatus || null,
     productionPath: row.productionPath || null,
     source: row.source,
     sourceUrl: row.sourceUrl || null,
@@ -340,6 +353,7 @@ module.exports = {
   loadPffScanBoard,
   isNflBound,
   pickHuntBoard,
+  targetRank,
   HUNT_P4_FLOOR,
   HUNT_NON_POWER_CAP,
 };
