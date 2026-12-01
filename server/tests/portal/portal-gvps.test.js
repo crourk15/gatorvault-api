@@ -54,17 +54,28 @@ test('SFT stays NULL without a film sit and does not become zero', () => {
   assert.notEqual(row.gvps, null);
 });
 
-test('seniors do not get an invented leftover year', () => {
-  assert.equal(yearsLeftFromClass({ abbreviation: 'SR' }), null);
-  assert.equal(yearsLeftFromClass('Graduate'), null);
-  assert.equal(yearsLeftFromClass({ abbreviation: 'JR' }), 1);
-  assert.equal(yearsLeftFromClass({ displayValue: 'Freshman' }), 3);
-  const row = computeGvps(
+test('5-for-5 class map gives seniors a leftover year, not a dropped pillar', () => {
+  assert.equal(yearsLeftFromClass({ abbreviation: 'FR' }), 4);
+  assert.equal(yearsLeftFromClass({ displayValue: 'Freshman' }), 4);
+  assert.equal(yearsLeftFromClass({ abbreviation: 'SO' }), 3);
+  assert.equal(yearsLeftFromClass({ abbreviation: 'JR' }), 2);
+  assert.equal(yearsLeftFromClass({ abbreviation: 'SR' }), 1);
+  assert.equal(yearsLeftFromClass({ displayValue: 'Redshirt Senior' }), 1);
+  assert.equal(yearsLeftFromClass('Graduate'), 0);
+  const senior = computeGvps(
     { experience: { abbreviation: 'SR' }, conferenceTier: 'p4', ht: '6\'5"', wt: 310 },
     { room: 'OT', urn: 97, roomTier: 'must-add' }
   );
-  assert.equal(row.yearsLeft, null);
-  assert.ok(row.dropped.includes('elg'));
+  assert.equal(senior.yearsLeft, 1);
+  assert.equal(senior.pillars.elg.score, 55);
+  assert.equal(senior.dropped.includes('elg'), false);
+  const grad = computeGvps(
+    { experience: { abbreviation: 'GR' }, conferenceTier: 'p4', ht: '6\'5"', wt: 310 },
+    { room: 'OT', urn: 97, roomTier: 'must-add' }
+  );
+  assert.equal(grad.yearsLeft, 0);
+  assert.equal(grad.pillars.elg.score, 0);
+  assert.equal(grad.dropped.includes('elg'), false);
 });
 
 test('portal status is NOT IN PORTAL unless announced', () => {

@@ -6,8 +6,11 @@
  *
  * Missing pillars are NULL. Their weight is dropped and the rest is
  * redistributed. Do not fill zeros. SFT stays NULL without a film sit.
- * Eligibility is unknown for seniors (do not invent a leftover year).
- * Portal status is factual only: CONFIRMED ENTRY or NOT IN PORTAL.
+ * Eligibility follows the June 2026 5-for-5 clock (five seasons in five
+ * years). Class map is leftover years after this season: FR 4, SO 3,
+ * JR 2, SR 1, GR 0. Explicit yearsLeft still wins. Do not invent a 6th
+ * year for graduates. Portal status is factual only: CONFIRMED ENTRY
+ * or NOT IN PORTAL.
  */
 const { fitsHuntFrame, frameFitPoints, heightInches, weightLbs, conferenceTier } =
   require('./portal-buy-score');
@@ -115,10 +118,12 @@ function yearsLeftFromClass(experience) {
     .trim()
     .toUpperCase();
   if (!raw) return null;
-  if (/\b(SR|SENIOR|GR|GRAD)/.test(raw)) return null;
-  if (/\b(JR|JUNIOR)/.test(raw)) return 1;
-  if (/\b(SO|SOPH)/.test(raw)) return 2;
-  if (/\b(FR|FROSH|FRESH)/.test(raw)) return 3;
+  // 5-for-5 leftover after this season. Graduate is already in the last year.
+  if (/\b(GR|GRAD|5TH|FIFTH)/.test(raw)) return 0;
+  if (/\b(SR|SENIOR)/.test(raw)) return 1;
+  if (/\b(JR|JUNIOR)/.test(raw)) return 2;
+  if (/\b(SO|SOPH)/.test(raw)) return 3;
+  if (/\b(FR|FROSH|FRESH)/.test(raw)) return 4;
   return null;
 }
 
