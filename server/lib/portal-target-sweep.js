@@ -36,8 +36,48 @@ function reportHasTargets(report) {
 
 let lastReportCache = null;
 
+/**
+ * GVPS hunt is the named board. A last-report that already has S/QB (or a
+ * short LB/EDGE leftover) must not freeze the old 4-in-5 five. Paint every
+ * room from the on-disk hunt so 5-for-5 leftover years actually show up.
+ */
+function overlayEmptyRoomsFromGvps(report) {
+  if (!report || typeof report !== 'object') return report;
+  let hunt = [];
+  try {
+    hunt = require('./portal-gvps-scan').loadGvpsUniverseBoard();
+  } catch {
+    return report;
+  }
+  if (!Array.isArray(hunt) || !hunt.length) return report;
+  const byRoom = new Map();
+  for (const row of hunt) {
+    const room = String(row.room || '').trim();
+    if (!room) continue;
+    const chip = toScanChip({ ...row, source: row.source || 'gvps' });
+    if (!chip) continue;
+    if (!byRoom.has(room)) byRoom.set(room, []);
+    byRoom.get(room).push(chip);
+  }
+  const rooms = { ...(report.rooms || {}) };
+  let filled = 0;
+  for (const [room, rows] of byRoom) {
+    if (!rows.length) continue;
+    rooms[room] = rows;
+    filled += 1;
+  }
+  if (!filled) return report;
+  return {
+    ...report,
+    rooms,
+    sources: { ...(report.sources || {}), gvpsFill: filled },
+  };
+}
+
 function readLastReport() {
-  if (lastReportCache && reportHasTargets(lastReportCache)) return lastReportCache;
+  if (lastReportCache && reportHasTargets(lastReportCache)) {
+    return overlayEmptyRoomsFromGvps(lastReportCache);
+  }
   const live = readJson(reportPath());
   const bundle = readJson(BUNDLE_REPORT);
   const report = reportHasTargets(live)
@@ -45,8 +85,8 @@ function readLastReport() {
     : reportHasTargets(bundle)
       ? bundle
       : live || bundle || { ok: true, targets: [], rooms: {} };
-  lastReportCache = report;
-  return report;
+  lastReportCache = overlayEmptyRoomsFromGvps(report);
+  return lastReportCache;
 }
 
 function writeLastReport(report) {
@@ -55,6 +95,38 @@ function writeLastReport(report) {
   fs.writeFileSync(dest, `${JSON.stringify(report, null, 2)}\n`);
   lastReportCache = report;
   return dest;
+}
+
+function reportFromGvpsHunt() {
+  const hunt = require('./portal-gvps-scan').loadGvpsUniverseBoard();
+  const rooms = {};
+  const targets = [];
+  for (const row of hunt) {
+    const chip = toScanChip({ ...row, source: row.source || 'gvps' });
+    if (!chip) continue;
+    const room = String(row.room || '').trim();
+    if (!room) continue;
+    if (!rooms[room]) rooms[room] = [];
+    rooms[room].push(chip);
+    targets.push(chip);
+  }
+  return {
+    ok: true,
+    fanShip: false,
+    updatedAt: new Date().toISOString(),
+    sources: { gvps: hunt.length },
+    targetCount: targets.length,
+    rooms,
+    targets,
+  };
+}
+
+function stampBundleFromGvps() {
+  const report = overlayEmptyRoomsFromGvps(reportFromGvpsHunt());
+  fs.mkdirSync(path.dirname(BUNDLE_REPORT), { recursive: true });
+  fs.writeFileSync(BUNDLE_REPORT, `${JSON.stringify(report, null, 2)}\n`);
+  writeLastReport(report);
+  return report;
 }
 
 async function loadIncoming() {
@@ -163,6 +235,9 @@ module.exports = {
   BUNDLE_REPORT,
   reportPath,
   readLastReport,
+  overlayEmptyRoomsFromGvps,
+  reportFromGvpsHunt,
+  stampBundleFromGvps,
   runPortalTargetSweep,
   scanTargetsForRoom,
 };

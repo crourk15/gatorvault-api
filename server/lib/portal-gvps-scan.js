@@ -3,8 +3,9 @@
  *
  * Hunt (Must add / High) requires: real PPG, hunt frame, not D2/D3, GVPS ≥ 60.
  * D2/D3 bodies can show on a below-FCS watch list when the frame fits — they
- * do not take a January slot. SFT is NULL without film. Seniors stay
- * yearsLeft NULL. Portal status is NOT IN PORTAL unless announced.
+ * do not take a January slot. SFT is NULL without film. Eligibility is the
+ * 5-for-5 leftover (SR 1, GR 0). Portal status is NOT IN PORTAL unless
+ * announced.
  *
  * ESPN lumps OL / DB / DL. Assign each body to one room: PFF position first,
  * then a split heuristic. Never dual-list the same player onto OT+IOL or S+CB.
@@ -16,7 +17,7 @@ const { portalRoomForPos, isFloridaSchoolName } = require('./portal-fan-prep');
 const { loadPffScanBoard, pickHuntBoard, looksLikePersonName, isNflBound } = require('./portal-target-finder');
 const { heightInches, weightLbs } = require('./portal-buy-score');
 const { isLockedStay } = require('./portal-school-stay');
-const { scoreRoom } = require('./portal-gvps');
+const { scoreRoom, yearsLeftFromClass } = require('./portal-gvps');
 
 const RESEARCH = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-research.json');
 const SCAN_BOARD = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-scan.json');
@@ -207,7 +208,10 @@ function applyPffOverlay(player, index) {
     ...player,
     pffGrade: hit.pffGrade != null ? Number(hit.pffGrade) : player.pffGrade,
     snaps: player.snaps != null ? player.snaps : hit.snaps,
-    yearsLeft: player.yearsLeft != null ? player.yearsLeft : hit.yearsLeft,
+    yearsLeft:
+      player.yearsLeft != null
+        ? player.yearsLeft
+        : yearsLeftFromClass(player.experience) ?? hit.yearsLeft,
     announcedPortal: player.announcedPortal || hit.announcedPortal,
     nflBound: player.nflBound || hit.nflBound,
     sourceUrl: hit.sourceUrl || player.sourceUrl,
@@ -345,6 +349,7 @@ function scoreUniverse(universe, opts = {}) {
   }
 
   const hunt = {};
+  const next = {};
   const watch = {};
   const belowFcs = {};
   const coverage = {};
@@ -362,7 +367,13 @@ function scoreUniverse(universe, opts = {}) {
     if (room.room === 'OT' && String(room.tier).toLowerCase() === 'must-add' && huntRows.length < ROOM_CAP) {
       huntRows = huntRows.concat(pickIncompleteOt(scored, huntRows, blocked));
     }
+    const huntKeys = new Set(huntRows.map((row) => String(row.slug || slugify(row.name))));
+    const nextRows = huntFits
+      .filter((row) => !huntKeys.has(String(row.slug || slugify(row.name))))
+      .slice(0, ROOM_CAP)
+      .map(compactChip);
     hunt[room.room] = huntRows;
+    next[room.room] = nextRows;
     watch[room.room] = scored
       .filter((row) => row.hasPpg && row.frameOk && !row.belowFcs)
       .slice(0, 12)
@@ -375,6 +386,7 @@ function scoreUniverse(universe, opts = {}) {
       pool: pool.length,
       withPpg: scored.filter((row) => row.hasPpg).length,
       huntEligible: huntFits.length,
+      next: nextRows.length,
       incomplete: huntRows.filter((row) => row.incomplete).length,
       p4: scored.filter((row) => row.conferenceTier === 'p4').length,
       g5: scored.filter((row) => row.conferenceTier === 'g5').length,
@@ -390,7 +402,7 @@ function scoreUniverse(universe, opts = {}) {
     generatedAt: new Date().toISOString(),
     season: universe.season || 2026,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
     universe: {
       teamCount: universe.teamCount,
       fbs: universe.fbs,
@@ -409,6 +421,7 @@ function scoreUniverse(universe, opts = {}) {
     })),
     coverage,
     hunt,
+    next,
     watch,
     belowFcs,
   };
@@ -451,6 +464,7 @@ module.exports = {
   roomsForPlayer,
   applyPffOverlay,
   mergeUnmatchedPff,
+  pffIndex,
   scoreUniverse,
   writeUniverseReport,
   loadGvpsUniverseBoard,

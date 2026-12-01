@@ -348,6 +348,41 @@ test('hold-room names need production, not a random WR body', () => {
   assert.equal((ranked.get('WR') || []).length, 0);
 });
 
+test('stale last-report with empty CB/IOL still hydrates from GVPS hunt', () => {
+  const { overlayEmptyRoomsFromGvps } = require('../../lib/portal-target-sweep');
+  const filled = overlayEmptyRoomsFromGvps({
+    ok: true,
+    fanShip: false,
+    rooms: {
+      S: [{ name: 'Santana Banner', slug: 'santana-banner', school: 'Missouri', status: 'scan' }],
+      CB: [],
+      IOL: [],
+    },
+  });
+  assert.ok((filled.rooms.CB || []).length >= 3, `CB was ${(filled.rooms.CB || []).length}`);
+  assert.ok((filled.rooms.IOL || []).length >= 1, `IOL was ${(filled.rooms.IOL || []).length}`);
+  assert.equal(filled.rooms.S[0].name, 'Santana Banner');
+  assert.ok((filled.rooms.S || []).length >= 5, `S was ${(filled.rooms.S || []).length}`);
+  assert.ok(filled.sources && filled.sources.gvpsFill >= 1);
+});
+
+test('short last-report rooms are replaced by the 5-for-5 GVPS hunt', () => {
+  const { overlayEmptyRoomsFromGvps } = require('../../lib/portal-target-sweep');
+  const filled = overlayEmptyRoomsFromGvps({
+    ok: true,
+    fanShip: false,
+    rooms: {
+      LB: [{ name: 'Michael Molnar', slug: 'michael-molnar', school: 'Toledo', status: 'scan' }],
+      EDGE: [{ name: 'Leroy Harris III', slug: 'leroy-harris-iii', school: 'Missouri', status: 'scan' }],
+      OT: [{ name: 'Bott Mulitalo', slug: 'bott-mulitalo', school: 'BYU', status: 'scan' }],
+    },
+  });
+  assert.ok((filled.rooms.LB || []).length >= 5, `LB was ${(filled.rooms.LB || []).length}`);
+  assert.ok((filled.rooms.EDGE || []).length >= 5, `EDGE was ${(filled.rooms.EDGE || []).length}`);
+  assert.ok((filled.rooms.OT || []).map((row) => row.name).includes('Matt Hofer'));
+  assert.equal((filled.rooms.OT || []).map((row) => row.name).includes('Bott Mulitalo'), false);
+});
+
 test('sweep with empty sources does not invent names', async () => {
   const report = await runPortalTargetSweep({
     dryRun: true,

@@ -52,9 +52,19 @@ async function main() {
   console.log(`[gvps-universe] wrote ${dest}`);
   console.log(`[gvps-universe] OT hunt: ${ot.map((row) => `${row.name} ${row.gvps}${row.incomplete ? ' INCOMPLETE' : ''}`).join(' | ') || '(none)'}`);
   console.log(`[gvps-universe] OT names not in the old six: ${newOt.map((row) => row.name).join(', ') || '(none yet — OL PPG is PFF-only)'}`);
-  for (const room of ['S', 'QB', 'CB', 'IOL', 'EDGE', 'IDL', 'WR', 'RB']) {
+  for (const room of ['S', 'QB', 'CB', 'IOL', 'EDGE', 'IDL', 'WR', 'RB', 'TE', 'LB']) {
     const rows = (report.hunt && report.hunt[room]) || [];
+    const next = (report.next && report.next[room]) || [];
     console.log(`[gvps-universe] ${room} hunt: ${rows.map((r) => `${r.name} ${r.gvps}`).join(' | ') || '(none)'}`);
+    if (next.length) {
+      console.log(`[gvps-universe] ${room} next: ${next.map((r) => `${r.name} ${r.gvps} yl=${r.yearsLeft}`).join(' | ')}`);
+    }
+  }
+  try {
+    const stamped = require('../lib/portal-target-sweep').stampBundleFromGvps();
+    console.log(`[gvps-universe] stamped portal bundle rooms=${Object.keys(stamped.rooms || {}).length} targets=${stamped.targetCount}`);
+  } catch (err) {
+    console.warn('[gvps-universe] bundle stamp failed', err && err.message);
   }
 }
 
