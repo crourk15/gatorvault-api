@@ -19,9 +19,14 @@ const POS_RE =
   'CB|DB|S|SS|FS|STAR|QB|RB|HB|WR|TE|OT|OG|IOL|OL|C|OC|G|LB|ILB|OLB|EDGE|DE|DT|DL|IDL|NT|ATH|P|K|LS';
 
 const ENTER_RE = new RegExp(
-  `\\b(?:NEW|BREAKING|New|Breaking)[:\\s]+(.+?)\\s+(${POS_RE})\\s+([A-Z][A-Za-z.'-]+(?:\\s+(?:[A-Z][A-Za-z.'-]+|Jr\\.?|Sr\\.?|II|III|IV|V))+)\\s+(?:plans to enter|has entered|enters|intends to enter|is entering|will enter|to enter)`,
+  `\\b(?:NEW|NEWS|BREAKING|New|News|Breaking)[:\\s]+(.+?)\\s+(${POS_RE})\\s+([A-Z][A-Za-z.'-]+(?:\\s+(?:[A-Z][A-Za-z.'-]+|Jr\\.?|Sr\\.?|II|III|IV|V))+)\\s+(?:plans to enter|has entered|enters|intends to enter|is entering|will enter|to enter)`,
   ''
 );
+
+const CLASS_YEAR_RE =
+  /\b(?:true\s+)?(?:redshirt(?:ed)?\s+|rs[-.\s]*)?(?:freshman|sophomore|junior|senior|fr\.?|so\.?|jr\.?|sr\.?)\b/gi;
+
+const DEPTH_RANK = { starter: 0, s: 0, rotation: 1, third: 2, roster: 3 };
 
 const TIER_RANK = { 'must-add': 0, high: 1, watch: 2, conditional: 3, stable: 4, hold: 5 };
 
@@ -72,14 +77,21 @@ function reporterOf(text) {
   return m ? m[1] : null;
 }
 
+function normalizeSchool(raw) {
+  CLASS_YEAR_RE.lastIndex = 0;
+  return String(raw || '')
+    .replace(/^(?:the)\s+/i, '')
+    .replace(CLASS_YEAR_RE, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function parseTransferPortalText(text, meta = {}) {
   const raw = String(text || '').replace(/\s+/g, ' ').trim();
   if (!raw) return null;
   const hit = raw.match(ENTER_RE);
   if (!hit) return null;
-  const school = String(hit[1] || '')
-    .replace(/^(?:the)\s+/i, '')
-    .trim();
+  const school = normalizeSchool(hit[1]);
   const listedPos = String(hit[2] || '').toUpperCase();
   const name = String(hit[3] || '').replace(/\s+/g, ' ').trim();
   if (!name || name.split(/\s+/).length < 2) return null;
@@ -239,12 +251,25 @@ function sameWirePlayer(row, event) {
 
 function bumpTierForOut(currentTier, depth) {
   const d = String(depth || '').toLowerCase();
-  const starter = d === 'starter' || d === 's';
-  if (starter) return 'must-add';
   const t = String(currentTier || 'watch').toLowerCase();
   if (t === 'must-add') return 'must-add';
-  if (t === 'high' || t === 'watch' || t === 'conditional') return 'must-add';
-  return 'high';
+  if (d === 'starter' || d === 's') return 'must-add';
+  if (d === 'rotation') {
+    if (t === 'high' || t === 'watch' || t === 'conditional') return 'must-add';
+    return 'high';
+  }
+  // Unused roster / true freshman with 0 snaps — stamp the out, do not manufacture a hunt hole.
+  return t;
+}
+
+function bestOutDepth(hits) {
+  return (hits || [])
+    .slice()
+    .sort((a, b) => {
+      const left = DEPTH_RANK[String(a && a.depth ? a.depth : 'roster').toLowerCase()] ?? 9;
+      const right = DEPTH_RANK[String(b && b.depth ? b.depth : 'roster').toLowerCase()] ?? 9;
+      return left - right;
+    })[0]?.depth;
 }
 
 function applyFloridaOutsToRooms(rooms, outs = floridaOuts()) {
@@ -260,7 +285,7 @@ function applyFloridaOutsToRooms(rooms, outs = floridaOuts()) {
   return rooms.map((row) => {
     const hits = byRoom.get(row.room);
     if (!hits || !hits.length) return row;
-    const depth = hits.some((h) => h.depth === 'starter') ? 'starter' : hits[0].depth;
+    const depth = bestOutDepth(hits);
     const tier = bumpTierForOut(row.tier, depth);
     const TIER_LABEL = {
       'must-add': 'Must add',
@@ -338,5 +363,6 @@ module.exports = {
   applyEntriesToChip,
   promoteEnteredChips,
   bumpTierForOut,
+  normalizeSchool,
   TIER_RANK,
 };

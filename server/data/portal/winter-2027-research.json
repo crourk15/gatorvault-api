@@ -1,6 +1,6 @@
 {
   "id": "winter-2027-portal-research",
-  "updatedAt": "2026-11-28T04:10:00Z",
+  "updatedAt": "2026-12-01T21:10:00Z",
   "fanShip": false,
   "status": "desk-only",
   "fanPrepLive": true,
@@ -68,11 +68,12 @@
       "rank": 1,
       "room": "OT",
       "tier": "must-add",
-      "why": "Sumrall / SI: both tackle spots are immediate needs and the most expensive portal buy. HS incoming Hutcheson and Fisher are 2027 true freshmen — not Year-1 SEC starters. Listed LT Lovett and RT Ugorji (Jones has taken snaps) have not locked the room.",
+      "why": "Sumrall / SI: both tackle spots are immediate needs and the most expensive portal buy. HS incoming Hutcheson and Fisher are 2027 true freshmen — not Year-1 SEC starters. Listed LT Lovett and RT Ugorji (Jones has taken snaps) have not locked the room. Hayes Dec 1: true freshman OT Javarii Luckas (0 snaps) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 9,
       "olOnRoster": 20,
       "departingLikely": [
-        "Knijeah Harris"
+        "Knijeah Harris",
+        "Javarii Luckas"
       ],
       "hsIncoming": [
         "Elijah Hutcheson (OT)",
@@ -136,11 +137,12 @@
       "rank": 5,
       "room": "IDL",
       "tier": "high",
-      "why": "SI: interior DL depends on outgoing. Kamran James (starter, Sr.) and Emmanuel Oyebadejo (listed with James / McCray, R-Sr.) are on one year. Bett / McCloud / McCray return. Two 2027 DL commits (Tookes, Kendrick).",
+      "why": "SI: interior DL depends on outgoing. Kamran James (starter, Sr.) and Emmanuel Oyebadejo (listed with James / McCray, R-Sr.) are on one year. Bett / McCloud / McCray return. Two 2027 DL commits (Tookes, Kendrick). Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 5,
       "departingLikely": [
         "Kamran James",
-        "Emmanuel Oyebadejo"
+        "Emmanuel Oyebadejo",
+        "JaReylan McCoy"
       ],
       "hsIncoming": [
         "Zahmar Tookes",
@@ -206,11 +208,12 @@
       "rank": 8,
       "room": "WR",
       "tier": "watch",
-      "why": "Eric Singleton Jr. (Sr. starter) and Kahleil Jackson (Gr.) are on the way out. Wilson, Vernell Brown III, Stockton return. Four 2027 WR commits including Royal. Headcount is fine. A true WR1 if Singleton is not back would still be a dude, not a body.",
+      "why": "Eric Singleton Jr. (Sr. starter) and Kahleil Jackson (Gr.) are on the way out. Wilson, Vernell Brown III, Stockton return. Four 2027 WR commits including Royal. Headcount is fine. A true WR1 if Singleton is not back would still be a dude, not a body. Hayes Dec 1: true freshman WR Davian Groce (0 snaps, highest-ranked 2026 signee) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 7,
       "departingLikely": [
         "Eric Singleton Jr.",
-        "Kahleil Jackson"
+        "Kahleil Jackson",
+        "Davian Groce"
       ],
       "hsIncoming": [
         "Easton Royal",
@@ -253,6 +256,42 @@
     }
   ],
   "outgoingLikely": [
+    {
+      "name": "Dijon Johnson",
+      "pos": "CB",
+      "class": "R-Jr.",
+      "elig": 2,
+      "tier": "rotation",
+      "confirmed": true,
+      "note": "Hayes / @TransferPortal Dec 1. Rotation CB. Hole bump: CB Must add."
+    },
+    {
+      "name": "JaReylan McCoy",
+      "pos": "DL",
+      "class": "Fr.",
+      "elig": 4,
+      "tier": "roster",
+      "confirmed": true,
+      "note": "Hayes Dec 1. True freshman, 0 snaps. Stamp the out. Do not bump IDL."
+    },
+    {
+      "name": "Javarii Luckas",
+      "pos": "OT",
+      "class": "Fr.",
+      "elig": 4,
+      "tier": "roster",
+      "confirmed": true,
+      "note": "Hayes Dec 1. True freshman, 0 snaps. Stamp the out. Do not bump OT."
+    },
+    {
+      "name": "Davian Groce",
+      "pos": "WR",
+      "class": "Fr.",
+      "elig": 4,
+      "tier": "roster",
+      "confirmed": true,
+      "note": "Hayes Dec 1. True freshman, 0 snaps. Highest-ranked 2026 signee. Stamp the out. Do not bump WR."
+    },
     {
       "name": "Kahleil Jackson",
       "pos": "WR",
