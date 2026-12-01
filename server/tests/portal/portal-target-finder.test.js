@@ -8,6 +8,7 @@ const {
   isPortalTargetCandidate,
   looksLikePersonName,
   loadPffScanBoard,
+  pickHuntBoard,
 } = require('../../lib/portal-target-finder');
 const { runPortalTargetSweep } = require('../../lib/portal-target-sweep');
 const { getFanPortalPrep } = require('../../lib/portal-fan-prep');
@@ -476,4 +477,41 @@ test('fan prep still does not ship research namedCandidates', () => {
     assert.ok(Array.isArray(room.scanTargets));
     assert.equal(room.scanTargets.length, 0);
   }
+});
+
+test('hunt board keeps at most one close-frame exception', () => {
+  const rows = [
+    { name: 'Range One', slug: 'range-one', gvps: 89, conferenceTier: 'p4', ht: '6\'2"', wt: 210, room: 'S', roomTier: 'must-add' },
+    { name: 'Range Two', slug: 'range-two', gvps: 88, conferenceTier: 'p4', ht: '6\'1"', wt: 205, room: 'S', roomTier: 'must-add' },
+    { name: 'Range Three', slug: 'range-three', gvps: 87, conferenceTier: 'p4', ht: '6\'2"', wt: 215, room: 'S', roomTier: 'must-add' },
+    {
+      name: 'Close Frame Ace',
+      slug: 'close-frame-ace',
+      gvps: 86,
+      conferenceTier: 'p4',
+      ht: '5\'11"',
+      wt: 205,
+      starts: 12,
+      room: 'S',
+      roomTier: 'must-add',
+    },
+    {
+      name: 'Close Frame Two',
+      slug: 'close-frame-two',
+      gvps: 85.5,
+      conferenceTier: 'p4',
+      ht: '5\'11"',
+      wt: 208,
+      starts: 12,
+      room: 'S',
+      roomTier: 'must-add',
+    },
+    { name: 'Range Four', slug: 'range-four', gvps: 84, conferenceTier: 'p4', ht: '6\'0"', wt: 205, room: 'S', roomTier: 'must-add' },
+  ];
+  const board = pickHuntBoard(rows, 5);
+  const names = board.map((row) => row.slug);
+  assert.equal(names.includes('close-frame-ace'), true);
+  assert.equal(names.includes('close-frame-two'), false);
+  assert.equal(names.includes('range-four'), true);
+  assert.equal(board.length, 5);
 });

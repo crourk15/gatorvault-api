@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const { slugify } = require('./slug');
-const { computePortalBuyScore, fitsHuntFrame } = require('./portal-buy-score');
+const { computePortalBuyScore, fitsHuntFrame, isHuntFrameException } = require('./portal-buy-score');
 const { portalRoomForPos, isUfPortalCommit, isFloridaSchoolName } = require('./portal-fan-prep');
 const { isLockedStay } = require('./portal-school-stay');
 
@@ -230,6 +230,7 @@ function roomCap(tier) {
 
 const HUNT_P4_FLOOR = 2;
 const HUNT_NON_POWER_CAP = 3;
+const FRAME_EXCEPTION_CAP = 1;
 
 function passesHoldGate(score, tier) {
   const t = String(tier || '').toLowerCase();
@@ -267,10 +268,19 @@ function pickHuntBoard(fits, cap) {
   );
   const out = [];
   const taken = new Set();
+  function exceptionCount() {
+    return out.filter((row) => isHuntFrameException(row, row.room || row.position, row.roomTier)).length;
+  }
   function add(row) {
     if (!row) return false;
     const key = candKey(row);
     if (!key || taken.has(key) || out.length >= cap) return false;
+    if (
+      isHuntFrameException(row, row.room || row.position, row.roomTier) &&
+      exceptionCount() >= FRAME_EXCEPTION_CAP
+    ) {
+      return false;
+    }
     taken.add(key);
     out.push(row);
     return true;
@@ -283,6 +293,12 @@ function pickHuntBoard(fits, cap) {
   const extras = ranked.filter((row) => isP4Row(row) && !taken.has(candKey(row)));
   for (const extra of extras) {
     if (out.filter(isP4Row).length >= HUNT_P4_FLOOR) break;
+    if (
+      isHuntFrameException(extra, extra.room || extra.position, extra.roomTier) &&
+      exceptionCount() >= FRAME_EXCEPTION_CAP
+    ) {
+      continue;
+    }
     let replaceAt = -1;
     for (let i = out.length - 1; i >= 0; i -= 1) {
       if (!isP4Row(out[i])) {
@@ -379,4 +395,5 @@ module.exports = {
   targetRank,
   HUNT_P4_FLOOR,
   HUNT_NON_POWER_CAP,
+  FRAME_EXCEPTION_CAP,
 };

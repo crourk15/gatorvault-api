@@ -5,6 +5,9 @@ const {
   conferenceTier,
   frameFitPoints,
   fitsHuntFrame,
+  closeFrameFit,
+  huntProductionOverride,
+  isHuntFrameException,
 } = require('../../lib/portal-buy-score');
 
 test('P4 starter snaps score as year-1 starter, not the FCS lane', () => {
@@ -281,4 +284,27 @@ test('Must add and High rooms require hunt frame; Hold rooms do not', () => {
   assert.equal(fitsHuntFrame(smallS, 'S', 'watch'), true);
   assert.equal(fitsHuntFrame(massIdl, 'IDL', 'high'), true);
   assert.equal(fitsHuntFrame({ ht: '6\'3"', wt: 255 }, 'IDL', 'high'), false);
+});
+
+test('one-inch P4 starter can fit Must add; FCS and two-inch misses stay off', () => {
+  const harris = {
+    ht: '5\'11"',
+    wt: 205,
+    conference: 'ACC',
+    starts: 12,
+    depthRank: 1,
+  };
+  const bejarano = { ht: '5\'10"', wt: 190, conferenceTier: 'fcs', starts: 12, pffGrade: 87.8 };
+  const twoInch = { ht: '5\'10"', wt: 205, conference: 'ACC', starts: 12 };
+  const light = { ht: '5\'11"', wt: 190, conference: 'ACC', starts: 12 };
+  const g5NoPff = { ht: '5\'11"', wt: 205, conference: 'Sun Belt', starts: 12 };
+  assert.equal(frameFitPoints(harris, 'S'), 0);
+  assert.equal(closeFrameFit(harris, 'S'), true);
+  assert.equal(huntProductionOverride(harris), true);
+  assert.equal(fitsHuntFrame(harris, 'S', 'must-add'), true);
+  assert.equal(isHuntFrameException(harris, 'S', 'must-add'), true);
+  assert.equal(fitsHuntFrame(bejarano, 'S', 'must-add'), false);
+  assert.equal(fitsHuntFrame(twoInch, 'S', 'must-add'), false);
+  assert.equal(fitsHuntFrame(light, 'S', 'must-add'), false);
+  assert.equal(fitsHuntFrame(g5NoPff, 'S', 'must-add'), false);
 });
