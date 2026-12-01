@@ -370,6 +370,63 @@ test('must-add OT fills leftover slots with incomplete chips, not fake PPG', () 
   assert.equal(ot[ot.length - 1].name, 'Size Only Tackle');
 });
 
+test('AP 11-25 Power 4 featured starters do not take a hunt chip; G5 starters still do', () => {
+  const report = scoreUniverse(
+    {
+      teamCount: 3,
+      fbs: 3,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 3,
+      playerCount: 3,
+      players: [
+        {
+          name: 'Bo Jackson',
+          position: 'RB',
+          fromSchool: 'Ohio State Buckeyes',
+          conference: 'Big Ten',
+          conferenceTier: 'p4',
+          ht: '6\'0"',
+          heightInches: 72,
+          wt: 218,
+          yearsLeft: 3,
+          stats: { rushingAttempts: 195, rushingYards: 1021, rushingTouchdowns: 12, yardsPerRushAttempt: 5.2 },
+        },
+        {
+          name: 'Iowa Range',
+          position: 'S',
+          fromSchool: 'Iowa Hawkeyes',
+          conference: 'Big Ten',
+          conferenceTier: 'p4',
+          ht: '6\'2"',
+          heightInches: 74,
+          wt: 210,
+          yearsLeft: 2,
+          stats: { totalTackles: 78, passesDefended: 6, interceptions: 3 },
+        },
+        {
+          name: 'Wyoming Range',
+          position: 'S',
+          fromSchool: 'Wyoming Cowboys',
+          conference: 'Mountain West',
+          conferenceTier: 'g5',
+          ht: '6\'2"',
+          heightInches: 74,
+          wt: 210,
+          yearsLeft: 2,
+          stats: { totalTackles: 80, passesDefended: 7, interceptions: 2 },
+        },
+      ],
+    },
+    { skipPff: true }
+  );
+  const rb = (report.hunt.RB || []).map((row) => row.name);
+  const safeties = (report.hunt.S || []).map((row) => row.name);
+  assert.equal(rb.includes('Bo Jackson'), false, `RB hunt was ${rb.join(', ')}`);
+  assert.equal(safeties.includes('Iowa Range'), false, `S hunt was ${safeties.join(', ')}`);
+  assert.ok(safeties.includes('Wyoming Range'), `S hunt was ${safeties.join(', ')}`);
+});
+
 test('AP top-10 unannounced names do not take a hunt chip', () => {
   const report = scoreUniverse(
     {
@@ -412,8 +469,8 @@ test('lumped DBs do not land on both S and CB', () => {
         {
           name: 'Press Corner',
           position: 'DB',
-          fromSchool: 'Louisville Cardinals',
-          conference: 'ACC',
+          fromSchool: 'Rutgers Scarlet Knights',
+          conference: 'Big Ten',
           conferenceTier: 'p4',
           ht: '6\'1"',
           heightInches: 73,
@@ -424,8 +481,8 @@ test('lumped DBs do not land on both S and CB', () => {
         {
           name: 'Box Safety',
           position: 'DB',
-          fromSchool: 'Missouri Tigers',
-          conference: 'SEC',
+          fromSchool: 'Northwestern Wildcats',
+          conference: 'Big Ten',
           conferenceTier: 'p4',
           ht: '6\'2"',
           heightInches: 74,

@@ -75,6 +75,7 @@ function isPortalTargetCandidate(row, room) {
   if (String(row.category || '').toLowerCase() === 'recruit') return false;
   if (String(row.status || '').toLowerCase() === 'portal_out') return false;
   if (isNflBound(row)) return false;
+  // AP 1–10 unannounced, plus AP 11–25 P4 featured starters. G5/FCS stay.
   if (isLockedStay(row)) return false;
   if (isUfPortalCommit(row)) return false;
   const from = fromSchoolOf(row);
