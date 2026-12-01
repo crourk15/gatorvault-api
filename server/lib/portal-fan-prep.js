@@ -374,7 +374,13 @@ function getFanPortalPrep(at = new Date()) {
     throw new Error('winter 2027 portal research is desk-only — fanShip must stay false');
   }
   const season = getPortalSeasonState(at);
-  const rooms = fanRooms(research.needs);
+  let rooms = fanRooms(research.needs);
+  try {
+    const { applyFloridaOutsToRooms, floridaOuts } = require('./portal-transfer-wire');
+    rooms = applyFloridaOutsToRooms(rooms, floridaOuts());
+  } catch (err) {
+    console.warn('[portal-fan-prep] transfer-wire outs failed', err && err.message);
+  }
   const mustAdd = rooms.filter((row) => row.tier === 'must-add').map((row) => row.room);
   const prep = {
     ok: true,

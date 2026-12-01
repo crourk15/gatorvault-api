@@ -7,7 +7,8 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
-- [x] Portal stay lock: AP 1–10 unannounced stay off the hunt, and AP 11–25 Power 4 **featured starters** (Bo Jackson / Ohio State) stay off too. G5/FCS starters remain hunt-eligible — that is the NIL exception without invented dollars. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
+- [x] Portal Room reads `@TransferPortal` for enter/leave. Florida-outs bump the hole (Dijon Johnson → CB Must add). Confirmed entries stamp hunt names CONFIRMED ENTRY and unlock stay lock. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
+- [x] Portal stay lock: AP 1–10 unannounced stay off the hunt, and AP 11–25 Power 4 **featured starters** (Bo Jackson / Ohio State) stay off too. G5/FCS starters stay hunt-eligible — that is the NIL exception without invented dollars. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Portal GVPS eligibility uses the June 2026 5-for-5 clock (FR 4 / SO 3 / JR 2 / SR 1 leftover / GR 0). All-room hunt overlays the 5-for-5 board even when last-report already had S/QB, so leftover-year juniors are not stuck behind the old five. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Portal Room empty CB / IOL cards: a last-report that already has S/QB still counted as complete, so iOS kept the blank rooms. Live `/api/recruiting/portal` hydrates those rooms from the GVPS hunt. API after Render — no Codemagic. Force-quit and reopen Portal Room once.
 - [x] Portal GVPS universe scan scores ESPN rosters from Power 4 through D3 (not the old 5–6 PFF names). Desk hunt still requires real production + hunt frame; D3 size-only stays off Must add. Live `/api/recruiting/portal` after Render — no Codemagic.
