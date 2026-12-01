@@ -1,8 +1,24 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-01T21:10:00.000Z",
+  "updatedAt": "2026-12-01T22:19:13.056Z",
   "handle": "TransferPortal",
   "events": [
+    {
+      "id": "marcus-stokes-enter",
+      "kind": "enter",
+      "name": "Marcus Stokes",
+      "slug": "marcus-stokes",
+      "position": "QB",
+      "listedPosition": "QB",
+      "room": "QB",
+      "school": "Memphis",
+      "reporter": "PeteNakos",
+      "text": "BREAKING: Memphis star QB Marcus Stokes plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nStokes totaled 3,307 passing yards and 35 total touchdowns this season.",
+      "source": "transferportal",
+      "handle": "TransferPortal",
+      "sourceUrl": "https://x.com/On3",
+      "announcedAt": "2026-12-01T22:13:00.000Z"
+    },
     {
       "id": "davian-groce-florida-out",
       "kind": "florida_out",

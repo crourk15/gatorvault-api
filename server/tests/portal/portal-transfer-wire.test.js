@@ -7,7 +7,7 @@ const {
   applyEntriesToChip,
   bumpTierForOut,
 } = require('../../lib/portal-transfer-wire');
-const { getFanPortalPrep, isFloridaSchoolName } = require('../../lib/portal-fan-prep');
+const { getFanPortalPrep, getFanPortalPrepLive, isFloridaSchoolName } = require('../../lib/portal-fan-prep');
 const { isLockedStay } = require('../../lib/portal-school-stay');
 
 const DIJON_TWEET =
@@ -125,6 +125,35 @@ test('Dijon Johnson leaving UF makes CB a Must add hole without painting his nam
   assert.equal(blob.includes('JaReylan McCoy'), false);
   assert.equal(blob.includes('Javarii Luckas'), false);
   assert.equal(blob.includes('Davian Groce'), false);
+});
+
+test('On3 Nakos Memphis-star tweet stamps Marcus Stokes as a hunt entry', () => {
+  const row = parseTransferPortalText(
+    'BREAKING: Memphis star QB Marcus Stokes plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nStokes totaled 3,307 passing yards and 35 total touchdowns this season.'
+  );
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Marcus Stokes');
+  assert.equal(row.school, 'Memphis');
+  assert.equal(row.room, 'QB');
+  assert.equal(row.reporter, 'PeteNakos');
+  const chip = applyEntriesToChip(
+    { name: 'Marcus Stokes', slug: 'marcus-stokes', fromSchool: 'Memphis Tigers', announcedPortal: false },
+    [row]
+  );
+  assert.equal(chip.announcedPortal, true);
+  assert.equal(chip.portalStatus, 'CONFIRMED ENTRY');
+});
+
+test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting incoming', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-01T22:30:00Z'));
+  const qb = prep.rooms.find((row) => row.room === 'QB');
+  const names = (qb.scanTargets || []).map((row) => row.name);
+  assert.equal(names.includes('Marcus Stokes'), true);
+  const stokes = (qb.scanTargets || []).find((row) => row.slug === 'marcus-stokes');
+  assert.equal(stokes.announcedPortal, true);
+  assert.equal(stokes.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(names.includes('Braden Atkinson'), false);
+  assert.equal(!!stokes.incomplete, false);
 });
 
 test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock', () => {

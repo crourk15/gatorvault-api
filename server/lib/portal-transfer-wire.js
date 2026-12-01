@@ -82,6 +82,7 @@ function normalizeSchool(raw) {
   return String(raw || '')
     .replace(/^(?:the)\s+/i, '')
     .replace(CLASS_YEAR_RE, ' ')
+    .replace(/\b(?:star|standout|starting|starter)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
