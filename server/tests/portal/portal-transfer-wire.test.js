@@ -6,6 +6,11 @@ const {
   applyFloridaOutsToRooms,
   applyEntriesToChip,
   bumpTierForOut,
+  WIRE_HANDLES,
+  promoteEnteredChips,
+  persistEnteredHuntChip,
+  shouldPromoteEnteredHunt,
+  runTransferWireSweep,
 } = require('../../lib/portal-transfer-wire');
 const { getFanPortalPrep, getFanPortalPrepLive, isFloridaSchoolName } = require('../../lib/portal-fan-prep');
 const { isLockedStay } = require('../../lib/portal-school-stay');
@@ -144,6 +149,56 @@ test('On3 Nakos Memphis-star tweet stamps Marcus Stokes as a hunt entry', () => 
   assert.equal(chip.portalStatus, 'CONFIRMED ENTRY');
 });
 
+test('Hayes Safety tweet stamps Tae Harris enter and keeps him off the S hunt', async () => {
+  const row = parseTransferPortalText(
+    'BREAKING: Georgia Tech starting Safety Tae Harris is entering the @TransferPortal, he tells @On3\n\nHarris totaled 96 tackles, 7 PD, and 1 FF through his first 2 seasons'
+  );
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Tae Harris');
+  assert.equal(row.school, 'Georgia Tech');
+  assert.equal(row.position, 'S');
+  assert.equal(row.room, 'S');
+  assert.equal(row.reporter, 'On3');
+  const chip = {
+    name: 'Tae Harris',
+    slug: 'tae-harris',
+    room: 'S',
+    roomTier: 'must-add',
+    fromSchool: 'Georgia Tech Yellow Jackets',
+    conferenceTier: 'p4',
+    ht: '5\' 11"',
+    heightInches: 71,
+    wt: 205,
+    yearsLeft: 3,
+    pffGrade: null,
+    snaps: null,
+    huntEligible: false,
+    hasPpg: true,
+    frameOk: false,
+    incomplete: false,
+    gvps: 70,
+  };
+  assert.equal(shouldPromoteEnteredHunt(chip, 'S', 'must-add'), false);
+  const universe = {
+    rooms: [{ room: 'S', tier: 'must-add', rank: 2, urn: 90 }],
+    hunt: { S: [{ name: 'Alex McLaughlin', slug: 'alex-mclaughlin', gvps: 89.2 }] },
+    next: { S: [] },
+    watch: { S: [] },
+  };
+  const result = persistEnteredHuntChip(row, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, false);
+  assert.equal(result.reason, 'not-hunt-fit');
+  assert.equal(
+    (universe.hunt.S || []).some((item) => item.slug === 'tae-harris'),
+    false
+  );
+  const prep = await getFanPortalPrepLive(new Date('2026-12-01T22:55:00Z'));
+  const safety = prep.rooms.find((item) => item.room === 'S');
+  const names = (safety.scanTargets || []).map((item) => item.name);
+  assert.equal(names.includes('Tae Harris'), false);
+  assert.equal(JSON.stringify(prep).includes('Tae Harris'), false);
+});
+
 test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting incoming', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-01T22:30:00Z'));
   const qb = prep.rooms.find((row) => row.room === 'QB');
@@ -170,4 +225,147 @@ test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock'
   });
   assert.equal(locked, true);
   assert.equal(unlocked, false);
+});
+
+test('wire polls On3, Nakos, and Hayes — not only TransferPortal', () => {
+  const handles = WIRE_HANDLES.map((row) => row.handle);
+  assert.deepEqual(handles, ['TransferPortal', 'On3', 'PeteNakos', 'Hayesfawcett3']);
+});
+
+const STOKES_CHIP = {
+  name: 'Marcus Stokes',
+  slug: 'marcus-stokes',
+  room: 'QB',
+  roomTier: 'must-add',
+  fromSchool: 'Memphis Tigers',
+  conference: 'AAC',
+  conferenceTier: 'g5',
+  ht: '6\'2"',
+  heightInches: 74,
+  wt: 209,
+  pffGrade: 87,
+  snaps: 674,
+  yearsLeft: 1,
+  gvps: 84.4,
+  huntEligible: true,
+  hasPpg: true,
+  frameOk: true,
+  incomplete: false,
+};
+
+test('a hunt-fit confirmed entry off the five still takes a hunt slot', () => {
+  const event = parseTransferPortalText(
+    'BREAKING: Memphis star QB Marcus Stokes plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nStokes totaled 3,307 passing yards and 35 total touchdowns this season.'
+  );
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'must-add', rank: 3, urn: 88 }],
+    hunt: {
+      QB: [
+        {
+          name: 'Braden Atkinson',
+          slug: 'braden-atkinson',
+          gvps: 85.3,
+          conferenceTier: 'p4',
+          huntEligible: true,
+        },
+      ],
+    },
+    next: { QB: [{ ...STOKES_CHIP }] },
+    watch: { QB: [] },
+  };
+  const result = persistEnteredHuntChip(event, STOKES_CHIP, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(universe.hunt.QB[0].slug, 'marcus-stokes');
+  assert.equal(universe.hunt.QB[0].portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(
+    (universe.next.QB || []).some((row) => row.slug === 'marcus-stokes'),
+    false
+  );
+  const painted = promoteEnteredChips(
+    { QB: [{ name: 'Braden Atkinson', slug: 'braden-atkinson' }] },
+    {
+      rooms: universe.rooms,
+      hunt: universe.hunt,
+      next: { QB: [{ ...STOKES_CHIP }] },
+      watch: { QB: [] },
+    },
+    [event]
+  );
+  assert.equal(painted.QB[0].slug, 'marcus-stokes');
+  assert.equal(painted.QB[0].announcedPortal, true);
+});
+
+test('Hold-room / no-production entries stay on the wire and off the hunt', () => {
+  const event = parseTransferPortalText(
+    'BREAKING: South Alabama OL Jamal Siler plans to enter the NCAA transfer portal, @PeteNakos reports.'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.room, 'OT');
+  const siler = {
+    name: 'Jamal Siler',
+    slug: 'jamal-siler',
+    room: 'IOL',
+    roomTier: 'stable',
+    fromSchool: 'South Alabama',
+    conferenceTier: 'g5',
+    ht: '6\'4"',
+    heightInches: 76,
+    wt: 310,
+    pffGrade: null,
+    snaps: null,
+    huntEligible: false,
+    hasPpg: false,
+    frameOk: true,
+    incomplete: false,
+    gvps: 40,
+  };
+  assert.equal(shouldPromoteEnteredHunt(siler, 'IOL', 'stable'), false);
+  const universe = {
+    rooms: [{ room: 'IOL', tier: 'stable', rank: 11, urn: 45 }],
+    hunt: { IOL: [] },
+    next: { IOL: [] },
+    watch: { IOL: [] },
+  };
+  const result = persistEnteredHuntChip(event, siler, { universe, dryRun: true });
+  assert.equal(result.promoted, false);
+  assert.equal(result.reason, 'not-hunt-fit');
+  assert.equal((universe.hunt.IOL || []).length, 0);
+});
+
+test('On3 Nakos post promotes a hunt-fit enter without a screenshot', async () => {
+  const eventText =
+    'BREAKING: Memphis star QB Marcus Stokes plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nStokes totaled 3,307 passing yards and 35 total touchdowns this season.';
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'must-add', rank: 3, urn: 88 }],
+    hunt: {
+      QB: [
+        {
+          name: 'Braden Atkinson',
+          slug: 'braden-atkinson',
+          gvps: 85.3,
+          conferenceTier: 'p4',
+          huntEligible: true,
+        },
+      ],
+    },
+    next: { QB: [{ ...STOKES_CHIP }] },
+    watch: { QB: [] },
+  };
+  const result = await runTransferWireSweep({
+    skipFetch: true,
+    posts: [
+      {
+        handle: 'On3',
+        text: eventText,
+        url: 'https://x.com/On3',
+        publishedAt: '2026-12-01T22:13:00Z',
+      },
+    ],
+    dryRun: true,
+    skipEspnLookup: true,
+    universe,
+  });
+  assert.equal(result.parsed, 1);
+  assert.equal(result.promoted.includes('marcus-stokes'), true);
+  assert.equal(universe.hunt.QB[0].slug, 'marcus-stokes');
 });

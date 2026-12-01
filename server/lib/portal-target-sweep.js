@@ -196,7 +196,11 @@ async function runPortalTargetSweep(opts = {}) {
   if (!opts.skipWire) {
     try {
       const { runTransferWireSweep } = require('./portal-transfer-wire');
-      await runTransferWireSweep({ skipFetch: opts.skipWireFetch === true });
+      await runTransferWireSweep({
+        skipFetch: opts.skipWireFetch === true || opts.dryRun === true,
+        dryRun: opts.dryRun === true,
+        skipEspnLookup: opts.dryRun === true || opts.skipEspnLookup === true,
+      });
     } catch (err) {
       console.warn('[portal-target-sweep] transfer-wire sweep failed', err && err.message);
     }

@@ -264,7 +264,8 @@ async function resolveXUserId(handle, headers) {
   return userId;
 }
 
-async function fetchXUserTimeline(handle, { maxPosts } = {}) {
+async function fetchXUserTimeline(handle, opts = {}) {
+  const { maxPosts } = opts;
   const headers = xAuthHeaders();
   if (!headers) return null;
 
@@ -273,10 +274,11 @@ async function fetchXUserTimeline(handle, { maxPosts } = {}) {
   if (!userId) return [];
 
   const maxResults = Math.min(100, Math.max(5, capped));
+  const exclude = opts.includeRetweets ? 'replies' : 'retweets,replies';
   const tweetsJson = await withRetries(
     async () => {
       const tweetsRes = await fetchAbort(
-        `https://api.twitter.com/2/users/${userId}/tweets?max_results=${maxResults}&tweet.fields=created_at,entities&exclude=retweets,replies`,
+        `https://api.twitter.com/2/users/${userId}/tweets?max_results=${maxResults}&tweet.fields=created_at,entities&exclude=${exclude}`,
         { headers }
       );
       if (!tweetsRes.ok) {
@@ -339,12 +341,12 @@ async function fetchNitterRss(handle, { maxPosts = 8 } = {}) {
   throw lastErr || new Error('Nitter unavailable');
 }
 
-async function fetchWriterPosts(writer, { maxPosts } = {}) {
+async function fetchWriterPosts(writer, { maxPosts, includeRetweets } = {}) {
   const capped = maxPosts != null ? maxPosts : maxPostsForHandle(writer.handle);
   try {
     if (getXBearerToken()) {
       try {
-        const posts = await fetchXUserTimeline(writer.handle, { maxPosts: capped });
+        const posts = await fetchXUserTimeline(writer.handle, { maxPosts: capped, includeRetweets });
         if (posts && posts.length) return posts;
       } catch (e) {
         /* fall through to Nitter */
