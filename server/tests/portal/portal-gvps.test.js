@@ -281,6 +281,43 @@ test('unmatched PFF tackle still lands on OT hunt', () => {
   assert.equal(report.hunt.OT.find((row) => row.name === 'Moshood Giwa').incomplete, false);
 });
 
+test('hunt-eligible names cut by the cap-5 land in next', () => {
+  const safeties = ['Alpha Safety', 'Bravo Safety', 'Charlie Safety', 'Delta Safety', 'Echo Safety', 'Foxtrot Safety'];
+  const report = scoreUniverse(
+    {
+      teamCount: 6,
+      fbs: 6,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 6,
+      playerCount: 6,
+      players: safeties.map((name, i) => ({
+        name,
+        position: 'S',
+        fromSchool: `School ${name} Tigers`,
+        conference: 'SEC',
+        conferenceTier: 'p4',
+        ht: '6\'2"',
+        heightInches: 74,
+        wt: 210,
+        experience: { abbreviation: 'JR' },
+        stats: {
+          totalTackles: 80 - i,
+          passesDefended: 8,
+          interceptions: 3,
+          tacklesForLoss: 4,
+        },
+      })),
+    },
+    { skipPff: true }
+  );
+  assert.equal((report.hunt.S || []).length, 5);
+  assert.ok((report.next.S || []).length >= 1, 'sixth hunt-eligible safety should be in next');
+  const huntNames = (report.hunt.S || []).map((row) => row.name);
+  const nextNames = (report.next.S || []).map((row) => row.name);
+  assert.equal(nextNames.some((name) => huntNames.includes(name)), false);
+});
+
 test('must-add OT fills leftover slots with incomplete chips, not fake PPG', () => {
   const report = scoreUniverse(
     {

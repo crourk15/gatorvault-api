@@ -37,9 +37,9 @@ function reportHasTargets(report) {
 let lastReportCache = null;
 
 /**
- * A last-report with S/QB filled still counts as "has targets", so empty
- * CB/IOL never fell through to the bundle. Fill those rooms from the GVPS
- * hunt on disk so iOS/web do not paint blank Must-buy / Hold cards.
+ * GVPS hunt is the named board. A last-report that already has S/QB (or a
+ * short LB/EDGE leftover) must not freeze the old 4-in-5 five. Paint every
+ * room from the on-disk hunt so 5-for-5 leftover years actually show up.
  */
 function overlayEmptyRoomsFromGvps(report) {
   if (!report || typeof report !== 'object') return report;
@@ -62,7 +62,7 @@ function overlayEmptyRoomsFromGvps(report) {
   const rooms = { ...(report.rooms || {}) };
   let filled = 0;
   for (const [room, rows] of byRoom) {
-    if (Array.isArray(rooms[room]) && rooms[room].length) continue;
+    if (!rows.length) continue;
     rooms[room] = rows;
     filled += 1;
   }
@@ -95,6 +95,38 @@ function writeLastReport(report) {
   fs.writeFileSync(dest, `${JSON.stringify(report, null, 2)}\n`);
   lastReportCache = report;
   return dest;
+}
+
+function reportFromGvpsHunt() {
+  const hunt = require('./portal-gvps-scan').loadGvpsUniverseBoard();
+  const rooms = {};
+  const targets = [];
+  for (const row of hunt) {
+    const chip = toScanChip({ ...row, source: row.source || 'gvps' });
+    if (!chip) continue;
+    const room = String(row.room || '').trim();
+    if (!room) continue;
+    if (!rooms[room]) rooms[room] = [];
+    rooms[room].push(chip);
+    targets.push(chip);
+  }
+  return {
+    ok: true,
+    fanShip: false,
+    updatedAt: new Date().toISOString(),
+    sources: { gvps: hunt.length },
+    targetCount: targets.length,
+    rooms,
+    targets,
+  };
+}
+
+function stampBundleFromGvps() {
+  const report = overlayEmptyRoomsFromGvps(reportFromGvpsHunt());
+  fs.mkdirSync(path.dirname(BUNDLE_REPORT), { recursive: true });
+  fs.writeFileSync(BUNDLE_REPORT, `${JSON.stringify(report, null, 2)}\n`);
+  writeLastReport(report);
+  return report;
 }
 
 async function loadIncoming() {
@@ -204,6 +236,8 @@ module.exports = {
   reportPath,
   readLastReport,
   overlayEmptyRoomsFromGvps,
+  reportFromGvpsHunt,
+  stampBundleFromGvps,
   runPortalTargetSweep,
   scanTargetsForRoom,
 };

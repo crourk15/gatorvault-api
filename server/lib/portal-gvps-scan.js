@@ -349,6 +349,7 @@ function scoreUniverse(universe, opts = {}) {
   }
 
   const hunt = {};
+  const next = {};
   const watch = {};
   const belowFcs = {};
   const coverage = {};
@@ -366,7 +367,13 @@ function scoreUniverse(universe, opts = {}) {
     if (room.room === 'OT' && String(room.tier).toLowerCase() === 'must-add' && huntRows.length < ROOM_CAP) {
       huntRows = huntRows.concat(pickIncompleteOt(scored, huntRows, blocked));
     }
+    const huntKeys = new Set(huntRows.map((row) => String(row.slug || slugify(row.name))));
+    const nextRows = huntFits
+      .filter((row) => !huntKeys.has(String(row.slug || slugify(row.name))))
+      .slice(0, ROOM_CAP)
+      .map(compactChip);
     hunt[room.room] = huntRows;
+    next[room.room] = nextRows;
     watch[room.room] = scored
       .filter((row) => row.hasPpg && row.frameOk && !row.belowFcs)
       .slice(0, 12)
@@ -379,6 +386,7 @@ function scoreUniverse(universe, opts = {}) {
       pool: pool.length,
       withPpg: scored.filter((row) => row.hasPpg).length,
       huntEligible: huntFits.length,
+      next: nextRows.length,
       incomplete: huntRows.filter((row) => row.incomplete).length,
       p4: scored.filter((row) => row.conferenceTier === 'p4').length,
       g5: scored.filter((row) => row.conferenceTier === 'g5').length,
@@ -413,6 +421,7 @@ function scoreUniverse(universe, opts = {}) {
     })),
     coverage,
     hunt,
+    next,
     watch,
     belowFcs,
   };
@@ -455,6 +464,7 @@ module.exports = {
   roomsForPlayer,
   applyPffOverlay,
   mergeUnmatchedPff,
+  pffIndex,
   scoreUniverse,
   writeUniverseReport,
   loadGvpsUniverseBoard,
