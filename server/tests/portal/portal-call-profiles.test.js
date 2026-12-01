@@ -34,6 +34,30 @@ test('portal call chips become PORTAL profiles without hitting the incoming boar
   assert.equal(player.room, 'OT');
 });
 
+test('Marcus Stokes has a production-pending GatorVault call profile off incoming', async () => {
+  const { buildPortalCallVaultScouting, getPortalCallProfileBySlug } = require('../../lib/portal-call-profiles');
+  const row = getPortalCallProfileBySlug('marcus-stokes');
+  assert.ok(row);
+  assert.equal(row.category, 'portal_scan');
+  assert.equal(row.lifecycle, 'PORTAL');
+  assert.equal(row.announcedPortal, true);
+  assert.equal(row.portalStatus, 'ENTERING');
+  assert.equal(row.pffGrade, 87);
+  assert.equal(row.snaps, 674);
+  assert.match(String(row.skinny), /Entering the portal/);
+  assert.match(String(row.beatTake), /Nakos/);
+  const scouting = buildPortalCallVaultScouting(row);
+  assert.equal(scouting.tapeVerified, false);
+  assert.equal(scouting.source, 'production');
+  assert.equal(scouting.comparison, null);
+  assert.match(String(scouting.projection), /Stokes/);
+  const board = await getPortalBoard();
+  assert.equal(
+    board.incoming.some((item) => String(item.slug || '').toLowerCase() === 'marcus-stokes'),
+    false
+  );
+});
+
 test('provisioned call profiles resolve by slug and stay off incoming', async () => {
   const report = readLastReport();
   const result = provisionCallProfilesFromReport(report, { dryRun: true });

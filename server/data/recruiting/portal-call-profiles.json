@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-01T19:56:30.348Z",
-  "playerCount": 101,
+  "generatedAt": "2026-12-01T22:19:14.051Z",
+  "playerCount": 102,
   "players": [
     {
       "slug": "aaron-clark",
@@ -1759,6 +1759,37 @@
       "portalStatus": "WATCH",
       "gvpsScore": 75.6,
       "gvpsBand": "Quality"
+    },
+    {
+      "slug": "marcus-stokes",
+      "name": "Marcus Stokes",
+      "position": "QB",
+      "room": "QB",
+      "category": "portal_scan",
+      "status": "portal",
+      "school": "Memphis Tigers",
+      "previousSchool": "Memphis Tigers",
+      "committedTo": null,
+      "height": "6' 2\"",
+      "weight": 209,
+      "jersey": null,
+      "conference": "American Athletic Conference",
+      "pffGrade": 87,
+      "snaps": 674,
+      "yearsLeft": 1,
+      "announcedPortal": true,
+      "portalStatus": "ENTERING",
+      "gvpsScore": 84.4,
+      "gvpsBand": "Strong",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "AAC quarterback. 6' 2 209. PFF 87.0 on 674 snaps. One year left. Entering the portal.",
+      "profileNote": "AAC quarterback. 6' 2 209. PFF 87.0 on 674 snaps. One year left. Entering the portal.",
+      "beatTake": "On3 / Pete Nakos: Stokes plans to enter. Memphis 2026: 3,307 passing yards, 30 passing touchdowns, 9 interceptions, plus 372 rushing yards and 5 rushing scores. PFF 87.0 on 674 snaps.",
+      "lastGame": "3,307 yards · 30 pass TDs · PFF 87.0",
+      "beatTakeAt": "2026-12-01",
+      "hometown": "St. Augustine, Fla.",
+      "highSchool": "Nease HS"
     },
     {
       "slug": "mason-heintschel",
