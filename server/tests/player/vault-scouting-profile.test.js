@@ -25,6 +25,18 @@ describe('full-profile vaultScouting', () => {
     assert.match(String(scouting.projection || ''), /Ceiling:/i);
   });
 
+  it('fan comps drop Florida-alum default shop-talk', () => {
+    const { getVaultScoutingForSlug } = require('../../lib/recruiting-hub-elite');
+    const fisher = getVaultScoutingForSlug('moreno-fisher');
+    assert.ok(fisher, 'fisher vaultScouting present');
+    assert.match(String(fisher.comparison || ''), /Walker Little/);
+    assert.doesNotMatch(String(fisher.comparison || ''), /alum default/i);
+    const royal = getVaultScoutingForSlug('easton-royal');
+    assert.ok(royal, 'royal vaultScouting present');
+    assert.match(String(royal.comparison || ''), /Deebo/);
+    assert.doesNotMatch(String(royal.comparison || ''), /alum default/i);
+  });
+
   it('Antonio Thomas Jr. has a complete Pearl Vault Scouting card', () => {
     const { getVaultScoutingForSlug } = require('../../lib/recruiting-hub-elite');
     const scouting = getVaultScoutingForSlug('antonio-thomas-jr');
@@ -38,8 +50,8 @@ describe('full-profile vaultScouting', () => {
 
   it('does not surface On3 bio stubs as Vault Scouting', () => {
     const { getVaultScoutingForSlug } = require('../../lib/recruiting-hub-elite');
-    // Synthetic-only breakdowns must not render a half-empty Vault Scouting block.
-    assert.equal(getVaultScoutingForSlug('ryan-peterson'), null);
+    // Synthetic-only / beat-snippet breakdowns must not render a Pearl card.
+    assert.equal(getVaultScoutingForSlug('javier-jones'), null);
   });
 
   it('commit board: short commit line like 2026 — Vault Scouting on profile only', async () => {

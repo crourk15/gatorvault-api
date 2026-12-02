@@ -201,6 +201,19 @@ function isFilmDeskMeta(text) {
 }
 
 /**
+ * Strip film-desk asides that leaked onto fan Vault Scouting
+ * ("size-matched; not a Florida-alum default").
+ */
+function scrubFanVaultCopy(text) {
+  let s = String(text || '');
+  if (!s) return s;
+  s = s.replace(/\s*\([^)]*Florida[- ]alum default[^)]*\)/gi, '');
+  s = s.replace(/\s*\([^)]*UF alum default[^)]*\)/gi, '');
+  s = s.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+([.,;:])/g, '$1').trim();
+  return s;
+}
+
+/**
  * True when staffNotes mark a card as a provisional draft.
  * Negations like "Not provisional" must not hide a watched Pearl card.
  */
@@ -417,6 +430,7 @@ module.exports = {
   isGenericBeatArticle,
   isChaseProcessIntel,
   isFilmDeskMeta,
+  scrubFanVaultCopy,
   staffNotesMarkProvisional,
   isProvisionalVaultCard,
   isCompositeBio,

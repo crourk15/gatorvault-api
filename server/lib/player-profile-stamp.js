@@ -582,6 +582,24 @@ function isPearlVaultScouting(vault) {
   return Boolean(evaluation && comparison && projection && strengths.length >= 3);
 }
 
+function scrubStampedVaultScouting(card) {
+  if (!card || typeof card !== 'object') return card;
+  try {
+    const { scrubFanVaultCopy } = require('./recruiting-intel-quality');
+    const scrub = (value) => (value == null ? value : scrubFanVaultCopy(String(value)));
+    return {
+      ...card,
+      evaluation: scrub(card.evaluation),
+      comparison: scrub(card.comparison),
+      projection: scrub(card.projection),
+      schemeFit: scrub(card.schemeFit),
+      strengths: Array.isArray(card.strengths) ? card.strengths.map((row) => scrub(row)) : card.strengths,
+    };
+  } catch {
+    return card;
+  }
+}
+
 function resolveVaultScoutingForStamp(slug, stampVault) {
   try {
     const warRoom = require('./war-room-store');
@@ -595,10 +613,10 @@ function resolveVaultScoutingForStamp(slug, stampVault) {
     // Hide provisional drafts even if an older stamp still has a pearl-shaped card.
     if (provisional) return null;
     // Film-desk clobber recovery: keep stamped Pearl when War Room was wiped.
-    if (isPearlVaultScouting(stampVault)) return stampVault;
+    if (isPearlVaultScouting(stampVault)) return scrubStampedVaultScouting(stampVault);
     return null;
   } catch {
-    return isPearlVaultScouting(stampVault) ? stampVault : null;
+    return isPearlVaultScouting(stampVault) ? scrubStampedVaultScouting(stampVault) : null;
   }
 }
 

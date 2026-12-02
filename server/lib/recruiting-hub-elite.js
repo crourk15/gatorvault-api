@@ -356,16 +356,19 @@ function getVaultScoutingForSlug(slug) {
         if (quality.isFilmDeskMeta?.(text)) continue;
         if (quality.isCompositeBio?.(text)) continue;
         if (quality.isGenericBeatArticle?.(text, bd.playerName || key)) continue;
-        return text;
+        return quality.scrubFanVaultCopy?.(text) || text;
       }
       return null;
     })();
-    const comparison = String(bd.comparison || '').trim() || null;
-    const projection = String(bd.projection || '').trim() || null;
+    const comparison = quality.scrubFanVaultCopy?.(String(bd.comparison || '').trim()) || null;
+    const projection = quality.scrubFanVaultCopy?.(String(bd.projection || '').trim()) || null;
     const strengths = Array.isArray(bd.strengths)
-      ? bd.strengths.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 6)
+      ? bd.strengths
+          .map((s) => quality.scrubFanVaultCopy?.(String(s || '').trim()) || String(s || '').trim())
+          .filter(Boolean)
+          .slice(0, 6)
       : [];
-    const schemeFit = String(bd.schemeFit || '').trim() || null;
+    const schemeFit = quality.scrubFanVaultCopy?.(String(bd.schemeFit || '').trim()) || null;
 
     // Pearl card only — never show a half-empty / On3-bio stub as Vault Scouting.
     if (!evaluation || !comparison || !projection || strengths.length < 3) return null;

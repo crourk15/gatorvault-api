@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Fisher Player Comp drops the desk aside “not a Florida-alum default.” Live `/api/player/full-profile/moreno-fisher` after Render — no Codemagic. Reopen Fisher once.
 - [x] Portal transfer wire now polls @On3 / @PeteNakos / @Hayesfawcett3 plus @TransferPortal (retweets included). A hunt-fit confirmed entry that was off the five — Stokes-class, not a Hold-room body — is stamped CONFIRMED ENTRY, takes a hunt slot, and gets a production-pending GatorVault call without waiting on a screenshot. Hayes “starting Safety” wording parses; 5-11 S (Tae Harris) stays on the wire and off Must add. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Memphis QB Marcus Stokes (Nakos / On3) is a confirmed portal entry. GatorVault call profile is production-pending (PFF 87.0 / 674 snaps, 3,307–30, one year left) — no invented comp. He takes Atkinson's QB hunt slot. Fan incoming stays empty. Live `/api/recruiting/portal` and `/api/player/full-profile/marcus-stokes` after Render — no Codemagic. Reopen Portal Room / his profile once.
 - [x] Dec 1 Florida-outs: rotation CB Dijon Johnson (hole bump → CB Must add) plus unused true freshmen JaReylan McCoy (DL), Javarii Luckas (OT), and Davian Groce (WR). 0-snap roster outs stay stamped on the wire and stay off the hunt — they do not bump IDL / OT / WR. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
