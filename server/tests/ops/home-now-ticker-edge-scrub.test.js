@@ -380,3 +380,14 @@ test('hub edge pins 2028 hero at 3 commits and drops verified commits from battl
   assert.match(src, /cyion-smith/);
   assert.match(src, /samuel-bailey/);
 });
+
+test('player full-profile edge retries Render 502 instead of passing HTML through', () => {
+  assert.match(src, /isPlayerProfileApiPath/);
+  assert.match(src, /playerWarmingResponse/);
+  assert.match(src, /fetchOrigin/);
+  assert.match(src, /retries: 6, gapMs: 1200/);
+  assert.match(src, /The board is waking up/);
+  const toml = fs.readFileSync(path.join(__dirname, '../../../netlify.toml'), 'utf8');
+  assert.match(toml, /path = "\/api\/player\/full-profile\/\*"/);
+  assert.match(toml, /path = "\/api\/player\/resolve\/\*"/);
+});

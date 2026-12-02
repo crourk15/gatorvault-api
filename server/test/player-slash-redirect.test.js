@@ -23,6 +23,14 @@ describe('player profile no-slash Netlify 500', () => {
     assert.match(src, /`\/vault\/recruiting\/player\/\$\{safe\}\/`/);
     assert.match(src, /`\/vault\/futurecast\/player\/\$\{safe\}\/`/);
     assert.match(src, /`\/vault\/players\/\$\{safe\}\/`/);
+    const hub = fs.readFileSync(path.join(ROOT, 'server/lib/recruiting-hub-elite.js'), 'utf8');
+    assert.match(hub, /`\/vault\/recruiting\/player\/\$\{encodeURIComponent\(slug\)\}\/`/);
+    const fountain = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'server/data/player-profiles/stamps/aamaury-fountain.json'), 'utf8')
+    );
+    assert.equal(fountain.player.slug, 'aamaury-fountain');
+    assert.equal(fountain.player.fullName, 'Aamaury Fountain');
+    assert.equal(fountain.player.committedTo, 'Florida');
   });
 
   it('redirect table does not 301 :slug onto itself (Netlify slash loop)', () => {

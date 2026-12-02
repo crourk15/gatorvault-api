@@ -163,7 +163,7 @@ export function RemainingTargetsStrip({ year }: { year?: number } = {}): React.R
           committedTo: flip.committedTo || null,
           flipWatch: true,
           nextVisit: null,
-          profileUrl: `/vault/recruiting/player/${flip.slug}`,
+          profileUrl: `/vault/recruiting/player/${flip.slug}/`,
         });
       }
     }

@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Player profiles (Fountain and the rest) were HTML-502ing while Render bounced. Netlify edge now retries `/api/player/full-profile` and `/api/player/resolve` on 502/503/504 and returns JSON `api_warming` instead of a 502 page. Hub commit links use a trailing slash. Live after Netlify — no Codemagic. Reopen Fountain once.
 - [x] Portal transfer wire now polls @On3 / @PeteNakos / @Hayesfawcett3 plus @TransferPortal (retweets included). A hunt-fit confirmed entry that was off the five — Stokes-class, not a Hold-room body — is stamped CONFIRMED ENTRY, takes a hunt slot, and gets a production-pending GatorVault call without waiting on a screenshot. Hayes “starting Safety” wording parses; 5-11 S (Tae Harris) stays on the wire and off Must add. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Memphis QB Marcus Stokes (Nakos / On3) is a confirmed portal entry. GatorVault call profile is production-pending (PFF 87.0 / 674 snaps, 3,307–30, one year left) — no invented comp. He takes Atkinson's QB hunt slot. Fan incoming stays empty. Live `/api/recruiting/portal` and `/api/player/full-profile/marcus-stokes` after Render — no Codemagic. Reopen Portal Room / his profile once.
 - [x] Dec 1 Florida-outs: rotation CB Dijon Johnson (hole bump → CB Must add) plus unused true freshmen JaReylan McCoy (DL), Javarii Luckas (OT), and Davian Groce (WR). 0-snap roster outs stay stamped on the wire and stay off the hunt — they do not bump IDL / OT / WR. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
@@ -297,6 +298,7 @@ Add a row when a change is **bundled client UI/JS** that iOS will not see until 
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
+| 2026-12-02 | Profile 502 copy: **Board is waking up** + Try again (instead of Player not found). Edge retry already loads the profile on installed iOS. | `PlayerProfilePage` warming error in the binary. | this PR |
 | 2026-12-02 | Signing Day tracker ESP is **December 2–4, 2026** (live window). Installed 1.0.33 / 1.0.34 still first-paints hardcoded December 15–17 / 12 days out. Web after this merge uses the NCAA Wednesday–Friday formula. | `SigningDayTracker` + `getEarlySigningPeriod` in the binary. | this PR |
 | 2026-12-01 | College tab labels portal production as Last game / The call / Height / Weight. Live API already sends those stats. Installed 1.0.34 still shows raw `lastGame` keys until this bake. | `CollegeTab` STAT_LABELS in the binary. | this PR |
 | 2026-11-30 | Home Game Week card is bowl pending (TBD opponent, assignment Sunday Dec 6, Open Schedule) instead of leftover FAU / Kickoff — Go Gators. Live `/api/schedule` already hydrates the next game. Installed 1.0.34 still first-paints FAU if last-good is empty. | `HomeCommandGameDay` pending-bowl chrome in the binary. | this PR |

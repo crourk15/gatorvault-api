@@ -40,6 +40,7 @@ import { usePathname } from '@/lib/use-pathname';
 import { futureCastBase, isVaultPath } from '@/lib/vault-routes';
 import { readProfileCache, profileCacheKey } from '@/lib/profile-cache';
 import { ensureDocumentScrollUnlocked } from '@/lib/body-scroll-lock';
+import { ApiFetchError } from '@/lib/api-fetch';
 
 export interface PlayerProfilePageProps {
   slug: string;
@@ -69,6 +70,8 @@ export function PlayerProfilePage({
 
   const [profile, setProfile] = useState<FullProfilePayload | null>(cached);
   const [error, setError] = useState<string | null>(null);
+  const [boardWarming, setBoardWarming] = useState(false);
+  const [reloadToken, setReloadToken] = useState(0);
   const [loading, setLoading] = useState(!cached);
   const [activeTab, setActiveTab] = useState<ProfileTabId>('overview');
 
@@ -103,11 +106,26 @@ export function PlayerProfilePage({
         if (cancelled) return;
         setProfile(payload);
         setError(null);
+        setBoardWarming(false);
       })
       .catch((err) => {
         if (cancelled) return;
         if (!instant) {
-          setError(err instanceof Error ? err.message : 'Failed to load player');
+          const warming =
+            err instanceof ApiFetchError &&
+            Boolean(
+              err.unavailable ||
+                err.timedOut ||
+                (err.status != null && [502, 503, 504].includes(err.status))
+            );
+          setBoardWarming(warming);
+          setError(
+            warming
+              ? 'The board is waking up. Wait a few seconds and try again.'
+              : err instanceof Error
+                ? err.message
+                : 'Failed to load player'
+          );
         }
       })
       .finally(() => {
@@ -117,7 +135,7 @@ export function PlayerProfilePage({
     return () => {
       cancelled = true;
     };
-  }, [slug, playerIdProp, cacheKey]);
+  }, [slug, playerIdProp, cacheKey, reloadToken]);
 
   const onTabChange = useCallback((tab: ProfileTabId) => {
     setActiveTab(tab);
@@ -240,10 +258,19 @@ export function PlayerProfilePage({
   if (error || !data || !metrics) {
     return (
       <UiError
-        title="Player not found"
+        title={boardWarming ? 'Board is waking up' : 'Player not found'}
         message={
           error ||
           'This profile is not available in FutureCast. Portal and college players are listed in the Player Directory.'
+        }
+        retry={
+          boardWarming
+            ? () => {
+                setError(null);
+                setLoading(true);
+                setReloadToken((n) => n + 1);
+              }
+            : undefined
         }
         backHref={backHref}
         backLabel={backLabel}

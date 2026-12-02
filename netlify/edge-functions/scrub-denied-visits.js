@@ -138,6 +138,54 @@ function isPingPath(pathname) {
   return String(pathname || '') === '/api/ping';
 }
 
+function isPlayerProfileApiPath(pathname) {
+  const p = String(pathname || '');
+  return p.startsWith('/api/player/full-profile/') || p.startsWith('/api/player/resolve/');
+}
+
+const ORIGIN_RETRY_STATUSES = new Set([502, 503, 504]);
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+function playerWarmingResponse() {
+  const headers = new Headers();
+  headers.set('content-type', 'application/json; charset=utf-8');
+  headers.set('cache-control', 'no-store, must-revalidate');
+  headers.set('pragma', 'no-cache');
+  headers.set('x-gv-profile-retry', 'exhausted');
+  return new Response(
+    JSON.stringify({
+      ok: false,
+      code: 'api_warming',
+      error: 'The board is waking up. Wait a few seconds and open this profile again.',
+      unavailable: true,
+    }),
+    { status: 503, headers }
+  );
+}
+
+/** Render disk-attach / crash flaps HTML-502 player profiles. Hold and retry. */
+async function fetchOrigin(origin, init, { retries = 0, gapMs = 800 } = {}) {
+  let lastErr = null;
+  let lastRes = null;
+  const attempts = Math.max(1, retries + 1);
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      const res = await fetch(origin, init);
+      lastRes = res;
+      if (!ORIGIN_RETRY_STATUSES.has(res.status) || attempt === attempts) return res;
+    } catch (err) {
+      lastErr = err;
+      if (attempt === attempts) throw err;
+    }
+    await sleep(gapMs);
+  }
+  if (lastRes) return lastRes;
+  throw lastErr || new Error('origin failed');
+}
+
 const NOW_BUST_COOKIE = 'gv-now-bust';
 const NOW_BUST_VALUE = 'bowl-assign-dec6';
 
@@ -1501,18 +1549,24 @@ export default async (request, context) => {
   const origin = new URL(`https://gatorvault-api.onrender.com${url.pathname}${url.search}`);
   origin.searchParams.set('gvScrub', 't14');
 
+  const playerPath = isPlayerProfileApiPath(url.pathname);
   let upstream;
   try {
-    upstream = await fetch(origin.toString(), {
-      headers: {
-        Accept: 'application/json',
-        'Cache-Control': 'no-cache',
-        Pragma: 'no-cache',
+    upstream = await fetchOrigin(
+      origin.toString(),
+      {
+        headers: {
+          Accept: 'application/json',
+          'Cache-Control': 'no-cache',
+          Pragma: 'no-cache',
+        },
       },
-    });
+      playerPath ? { retries: 6, gapMs: 1200 } : { retries: 0 }
+    );
   } catch {
     if (isTickerPath(url.pathname)) return tickerFallbackResponse(request);
     if (isHubHeroPath(url.pathname) && yearFromRequest(url) === 2028) return heroFallbackResponse();
+    if (playerPath) return playerWarmingResponse();
     return context.next();
   }
 
@@ -1520,7 +1574,11 @@ export default async (request, context) => {
   if (!contentType.includes('application/json')) {
     if (isTickerPath(url.pathname)) return tickerFallbackResponse(request);
     if (isHubHeroPath(url.pathname) && yearFromRequest(url) === 2028) return heroFallbackResponse();
+    if (playerPath) return playerWarmingResponse();
     return upstream;
+  }
+  if (playerPath && ORIGIN_RETRY_STATUSES.has(upstream.status)) {
+    return playerWarmingResponse();
   }
   if (isTickerPath(url.pathname) && !upstream.ok) {
     return tickerFallbackResponse(request);
@@ -1535,6 +1593,7 @@ export default async (request, context) => {
   } catch {
     if (isTickerPath(url.pathname)) return tickerFallbackResponse(request);
     if (isHubHeroPath(url.pathname) && yearFromRequest(url) === 2028) return heroFallbackResponse();
+    if (playerPath) return playerWarmingResponse();
     return upstream;
   }
 

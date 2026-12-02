@@ -22,7 +22,7 @@ const EASTON_ROYAL_COMMIT: RhHubCommit = {
     'Easton Royal flipped from Texas to Florida. 5-star WR, No. 7 nationally, No. 1 at the position.',
   commitDate: 'Oct 11, 2026',
   statusBadge: 'Committed',
-  profileUrl: '/vault/recruiting/player/easton-royal',
+  profileUrl: '/vault/recruiting/player/easton-royal/',
   enrolled: false,
   inState: false,
   stars: 5,
