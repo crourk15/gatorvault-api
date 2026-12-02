@@ -12,11 +12,12 @@ const { isActiveUfTarget } = require('./recruiting-target-filters');
  * Dead elsewhere-commits and UF commits do not belong here.
  * Offer-list / soft 247 open rows are not board membership.
  *
- * Board shape: 1 open hunt (Tranard) + curated Flip Watch.
+ * Board shape: curated Flip Watch only.
+ * Tranard Roberts committed to Alabama on 2026-11-30 — off the hunt.
  * Easton Royal flipped to Florida on 2026-10-11 — commit board, not Flip Watch.
  */
 const ALLOWLIST_2027 = [
-  'tranard-roberts', // still open — in-state RB UF is actively hunting
+  // tranard-roberts — Alabama commit (2026-11-30); removed from Closing Class hunt
   // Flip Watch (order = display rank)
   'jalen-brewster', // 5★ DT — Texas Tech
   'keldrid-ben', // 4★ RB — Oklahoma

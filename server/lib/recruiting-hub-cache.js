@@ -13,7 +13,7 @@ const HUB_SNAPSHOT_DIR = path.join(__dirname, '..', 'hub-snapshot');
 const HUB_METRICS_CACHE_REV = 'hs15';
 
 /** Bump when footprint commit/target tallies logic changes. */
-const FOOTPRINT_CACHE_REV = 'fp8';
+const FOOTPRINT_CACHE_REV = 'fp9';
 
 /**
  * Bump when commit card meta (On3 ranks / rating plate) must invalidate durable

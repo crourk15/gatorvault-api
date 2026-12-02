@@ -89,7 +89,7 @@ export function buildSeedFutureCastLabData(): FutureCastLabDataMap {
   const highPriority = filterDiscoverySeedPlayers(lab.highPriority || []).map((p) =>
     normalizeSeedHighPriorityPlayer(p as unknown as Record<string, unknown>)
   );
-  const highPriorityClosing = (lab.highPriorityClosing || []).map((p) =>
+  const highPriorityClosing = filterDiscoverySeedPlayers(lab.highPriorityClosing || []).map((p) =>
     normalizeSeedHighPriorityPlayer(p as unknown as Record<string, unknown>)
   );
   const hpWithOdds = highPriority.filter(
@@ -114,6 +114,12 @@ export function buildSeedFutureCastLabData(): FutureCastLabDataMap {
 
   return {
     ...lab,
+    masterBoard: lab.masterBoard
+      ? {
+          ...lab.masterBoard,
+          players: filterDiscoverySeedPlayers(lab.masterBoard.players),
+        }
+      : lab.masterBoard,
     movementIntel,
     highPriority,
     highPriorityClosing,

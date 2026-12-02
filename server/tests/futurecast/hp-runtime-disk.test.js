@@ -51,7 +51,12 @@ describe('FutureCast HP durable runtime', () => {
     assert.equal(fs.existsSync(seed), true);
     const doc = JSON.parse(fs.readFileSync(seed, 'utf8'));
     assert.equal(doc.classYear, 2027);
-    assert.ok(Array.isArray(doc.players) && doc.players.some((p) => p.slug === 'tranard-roberts'));
+    assert.ok(Array.isArray(doc.players));
+    assert.equal(
+      doc.players.some((p) => p.slug === 'tranard-roberts'),
+      false,
+      'Tranard Roberts committed to Alabama — off Closing Class HP'
+    );
     const flip = Array.isArray(doc.flipWatch) ? doc.flipWatch : [];
     assert.equal(flip.some((p) => p.slug === 'easton-royal'), false);
     assert.equal(doc.flipWatchCount, flip.length);

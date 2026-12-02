@@ -193,8 +193,10 @@ test('forced Hyppolite Miami + Sales Indiana scrub offer-list reopen', async () 
 
     const hyp = await store.getPlayerBySlug('andre-hyppolite');
     assert.equal(hyp.committedTo, 'Miami');
-    assert.equal(hyp.category, 'recruit');
     assert.equal(hyp.verifiedCommit, true);
+    assert.equal(hyp.status, 'committed');
+    // Flip Watch stays on radar as a committed target — 247 open list must not reopen him.
+    assert.equal(hyp.category, 'target');
 
     const sales = await store.getPlayerBySlug('monshun-sales');
     assert.equal(sales.committedTo, 'Indiana');
@@ -203,8 +205,11 @@ test('forced Hyppolite Miami + Sales Indiana scrub offer-list reopen', async () 
 
     const board = await store.getBoard(2027);
     const slugs = (board.targets || []).map((p) => p.slug);
-    assert.ok(slugs.includes('tranard-roberts'));
-    assert.ok(!slugs.includes('andre-hyppolite'));
+    const tr = await store.getPlayerBySlug('tranard-roberts');
+    assert.equal(tr.committedTo, 'Alabama');
+    assert.equal(tr.category, 'recruit');
+    assert.ok(!slugs.includes('tranard-roberts'));
+    assert.ok(slugs.includes('andre-hyppolite'), 'Flip Watch Miami commit stays on radar');
     assert.ok(!slugs.includes('monshun-sales'));
   } finally {
     if (snapshotBackup != null) fs.writeFileSync(SNAPSHOT_PATH, snapshotBackup);

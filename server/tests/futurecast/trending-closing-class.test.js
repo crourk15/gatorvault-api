@@ -19,9 +19,9 @@ describe('FutureCast trending closing-class wiring', () => {
     assert.match(src, /seedFlat && snapDelta != null/);
   });
 
-  it('2027 allowlist includes open hunt + Flip Watch commits', () => {
+  it('2027 allowlist is Flip Watch only after Tranard Alabama', () => {
     const { ALLOWLIST_2027, FLIP_WATCH_2027 } = require('../../lib/recruiting-target-allowlist');
-    assert.ok(ALLOWLIST_2027.includes('tranard-roberts'));
+    assert.equal(ALLOWLIST_2027.includes('tranard-roberts'), false);
     for (const slug of FLIP_WATCH_2027) {
       assert.ok(
         ALLOWLIST_2027.includes(slug),

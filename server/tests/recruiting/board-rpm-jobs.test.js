@@ -7,7 +7,7 @@ describe('Closing Class / Lab RPM job coverage', () => {
   it('allowlistJobsFromFiles is hunt-list only for 2027 (no 247 offer dump)', () => {
     const jobs = allowlistJobsFromFiles();
     const slugs = new Set(jobs.filter((j) => j.classYear === 2027).map((j) => j.slug));
-    assert.ok(slugs.has('tranard-roberts'), 'curated hunt target present');
+    assert.equal(slugs.has('tranard-roberts'), false, 'Alabama commit must not stay a 2027 hunt job');
     assert.ok(slugs.has('jalen-brewster'), 'flip-watch hunt target present');
     assert.ok(!slugs.has('seth-williams'), 'offer-list noise must not become a sync job');
     assert.ok(!slugs.has('monshun-sales'), 'elsewhere-commit must not become a sync job');
@@ -34,7 +34,7 @@ describe('Closing Class / Lab RPM job coverage', () => {
   it('on3-rpm loadTargetBoard is hunt-list only for 2027', () => {
     const targets = loadTargetBoard(2027);
     const slugs = new Set(targets.map((t) => String(t.slug || '').toLowerCase()));
-    assert.ok(slugs.has('tranard-roberts'));
+    assert.equal(slugs.has('tranard-roberts'), false);
     assert.ok(slugs.has('jalen-brewster'));
     assert.ok(!slugs.has('seth-williams'));
     assert.ok(!slugs.has('monshun-sales'));
@@ -42,16 +42,16 @@ describe('Closing Class / Lab RPM job coverage', () => {
 
   it('persistRpmToRecruitingStore writes competitors onto hunt-list rows', async () => {
     const store = require('../../lib/recruiting-store');
-    const before = await store.getPlayerBySlug('tranard-roberts');
-    assert.ok(before, 'fixture player tranard-roberts should exist in local store');
+    const before = await store.getPlayerBySlug('jalen-brewster');
+    assert.ok(before, 'fixture player jalen-brewster should exist in local store');
 
     try {
       const out = await persistRpmToRecruitingStore(
-        'tranard-roberts',
+        'jalen-brewster',
         2027,
         {
-          name: 'Tranard Roberts',
-          slug: 'tranard-roberts',
+          name: 'Jalen Brewster',
+          slug: 'jalen-brewster',
           topTeams: [
             { year: 2027, prediction: 15, team: { name: 'Florida Gators', fullName: 'Florida' } },
             { year: 2027, prediction: 55, team: { name: 'Georgia Bulldogs', fullName: 'Georgia' } },
@@ -64,7 +64,7 @@ describe('Closing Class / Lab RPM job coverage', () => {
       assert.equal(out.ufRpmPct, 15);
       assert.ok(out.competitors >= 1);
 
-      const player = await store.getPlayerBySlug('tranard-roberts');
+      const player = await store.getPlayerBySlug('jalen-brewster');
       assert.equal(player.ufRpmPct, 15);
       assert.ok((player.competitors || []).some((c) => /georgia/i.test(c.school || c.name || '')));
     } finally {

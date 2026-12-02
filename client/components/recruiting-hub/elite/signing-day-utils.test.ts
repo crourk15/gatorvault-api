@@ -24,8 +24,8 @@ describe('selectSigningBoardPlayers', () => {
     ],
     targets: [
       {
-        slug: 'tranard-roberts',
-        name: 'Tranard Roberts',
+        slug: 'open-rb-hunt',
+        name: 'Open Back',
         classYear: 2027,
         tier: 'HIGH',
         committedTo: null,
@@ -69,14 +69,14 @@ describe('selectSigningBoardPlayers', () => {
     assert.deepEqual(esp, ['armani-strong']);
     assert.deepEqual(nsd, ['hudson-west']);
     assert.ok(!esp.includes('maxwell-hiller'));
-    assert.ok(!nsd.includes('tranard-roberts'));
+    assert.ok(!nsd.includes('open-rb-hunt'));
     assert.ok(!nsd.includes('easton-royal'));
   });
 
   it('NSD remaining targets are open UF hunts only', () => {
     const players = selectSigningBoardPlayers('nsd', board, 2027);
     const slugs = players.map((p) => p.slug);
-    assert.deepEqual(slugs, ['tranard-roberts']);
+    assert.deepEqual(slugs, ['open-rb-hunt']);
     assert.ok(!slugs.includes('easton-royal'));
   });
 

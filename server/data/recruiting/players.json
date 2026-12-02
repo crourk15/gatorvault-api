@@ -20435,20 +20435,20 @@
     "posRank": 38,
     "stateRank": 44,
     "inState": true,
-    "category": "target",
-    "status": "uncommitted",
-    "committedTo": null,
+    "category": "recruit",
+    "status": "committed",
+    "committedTo": "Alabama",
     "fromSchool": null,
-    "commitDate": null,
-    "skinny": "3★ RB · #500 natl · #34 RB · #53 FL · Villages Charter (The Villages, FL)",
-    "profileNote": "Still open — Closing Class open hunt (in-state RB).",
+    "commitDate": "2026-11-30",
+    "skinny": "3★ RB · Villages Charter (The Villages, FL) · committed to Alabama",
+    "profileNote": "Tranard Roberts committed to Alabama on November 30, 2026.",
     "on3Id": "239139",
     "on3Slug": "tranard-roberts-239139",
     "on3ProfileUrl": "https://www.on3.com/rivals/tranard-roberts-239139/",
     "on3Source": "on3-board-sync",
     "boardSource": "247-uf-board-sync",
     "protected": false,
-    "verifiedCommit": false,
+    "verifiedCommit": true,
     "rivalsLastPrediction": null,
     "rivalsAnalyst": null,
     "rivalsConfidence": null,
@@ -20476,17 +20476,26 @@
       {
         "school": "UCF",
         "score": 1.2036108324974923,
-        "pct": 1.2036108324974923
+        "pct": 1.2036108324974923,
+        "source": "legacy",
+        "updatedAt": "2026-12-02T00:17:04.668Z",
+        "trend": "flat"
       },
       {
         "school": "Miami",
         "score": 1.0030090270812437,
-        "pct": 1.0030090270812437
+        "pct": 1.0030090270812437,
+        "source": "legacy",
+        "updatedAt": "2026-12-02T00:17:04.668Z",
+        "trend": "flat"
       },
       {
         "school": "Texas",
         "score": 1.0030090270812437,
-        "pct": 1.0030090270812437
+        "pct": 1.0030090270812437,
+        "source": "legacy",
+        "updatedAt": "2026-12-02T00:17:04.668Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -23376,10 +23385,11 @@
     "height": "5-11.5",
     "weight": 195,
     "ufRpmPct": 74,
-    "updatedAt": "2026-08-14T00:15:02.860Z",
+    "updatedAt": "2026-12-02T00:17:04.723Z",
     "state": "FL",
     "displayRating": 88.33333333333333,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "evaluationSummary": "3★ RB · #508 natl · Villages Charter School, FL"
   },
   {
     "id": "brady-quinn",
@@ -42575,22 +42585,41 @@
       {
         "school": "Texas Tech Red Raiders",
         "score": 96.25016107555518,
-        "pct": 96.25016107555518
+        "pct": 96.25016107555518,
+        "source": "legacy",
+        "updatedAt": "2026-12-02T00:17:19.265Z",
+        "trend": "flat"
       },
       {
         "school": "Oklahoma",
         "score": 1.5334392852540697,
-        "pct": 1.5334392852540697
+        "pct": 1.5334392852540697,
+        "source": "legacy",
+        "updatedAt": "2026-12-02T00:17:19.265Z",
+        "trend": "flat"
       },
       {
         "school": "SMU Mustangs",
         "score": 0.5412138653837893,
-        "pct": 0.5412138653837893
+        "pct": 0.5412138653837893,
+        "source": "legacy",
+        "updatedAt": "2026-12-02T00:17:19.265Z",
+        "trend": "flat"
       },
       {
         "school": "Texas",
         "score": 0.4510115544864911,
-        "pct": 0.4510115544864911
+        "pct": 0.4510115544864911,
+        "source": "legacy",
+        "updatedAt": "2026-12-02T00:17:19.265Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Georgia",
+        "score": 55,
+        "source": "legacy",
+        "updatedAt": "2026-12-02T00:17:18.916Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -46454,7 +46483,7 @@
     "height": "6-3",
     "weight": 300,
     "ufRpmPct": 2,
-    "updatedAt": "2026-08-14T00:12:51.329Z",
+    "updatedAt": "2026-12-02T00:17:19.312Z",
     "state": "TX",
     "displayRating": 98.62849462365591,
     "ratingIsOverride": false
