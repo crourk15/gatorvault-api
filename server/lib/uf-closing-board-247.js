@@ -22,6 +22,15 @@ const SNAPSHOT_PATH = path.join(__dirname, '..', 'data', 'recruiting', 'uf-closi
  */
 const FORCED_ELSEWHERE_COMMITS = [
   {
+    slug: 'tranard-roberts',
+    name: 'Tranard Roberts',
+    pos: 'RB',
+    school: 'The Villages Charter (The Villages, FL)',
+    classYear: 2027,
+    committedTo: 'Alabama',
+    status: 'committed',
+  },
+  {
     slug: 'brysen-wright',
     name: 'Brysen Wright',
     pos: 'WR',

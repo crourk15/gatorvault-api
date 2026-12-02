@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T16:32:23.246Z",
+  "updatedAt": "2026-12-02T00:19:05.409Z",
   "breakdowns": {
     "elias-pearl": {
       "playerSlug": "elias-pearl",
@@ -2452,31 +2452,30 @@
     "keldrid-ben": {
       "playerSlug": "keldrid-ben",
       "playerName": "Keldrid Ben",
-      "playerType": "target",
+      "playerType": "commit",
       "verified": true,
       "sources": [
         {
-          "writer": "Chad Simmons",
-          "writerId": "simmons",
+          "writer": "Sam Spiegelman",
+          "writerId": "spiegelman",
           "outlet": "On3",
-          "url": "https://www.on3.com",
-          "publishedAt": "2026-07-11"
+          "url": "https://www.on3.com/rivals/keldrid-ben-282768/",
+          "publishedAt": "2026-12-02"
         }
       ],
       "strengths": [
-        "Seth Williams thought he would already have his recruitment behind him.",
-        "Instead, the four-star safety from Atlanta Lakeside continues to weigh two"
+        "We have two Saturdays left in the College Football regular season -- and many of the top recruits in the country are hitting the road to see their"
       ],
       "weaknesses": [],
       "comparison": null,
       "schemeFit": null,
       "staffNotes": null,
       "projection": null,
-      "insiderNotes": "Seth Williams thought he would already have his recruitment behind him.  Instead, the four-star safety from Atlanta Lakeside continues to weigh two",
+      "insiderNotes": "We have two Saturdays left in the College Football regular season -- and many of the top recruits in the country are hitting the road to see their",
       "recruitingStory": null,
       "nflProjection": null,
-      "featured": false,
-      "updatedAt": "2026-07-11T11:29:33.535Z"
+      "featured": true,
+      "updatedAt": "2026-12-02T00:18:22.614Z"
     },
     "kamden-lopati": {
       "playerSlug": "kamden-lopati",
@@ -3013,31 +3012,30 @@
     "adryan-cole": {
       "playerSlug": "adryan-cole",
       "playerName": "Adryan Cole",
-      "playerType": "target",
+      "playerType": "commit",
       "verified": true,
       "sources": [
         {
           "writer": "Chad Simmons",
           "writerId": "simmons",
           "outlet": "On3",
-          "url": "https://www.on3.com/rivals/adryan-cole-238584/",
-          "publishedAt": "2026-07-11"
+          "url": "https://www.on3.com",
+          "publishedAt": "2026-12-02"
         }
       ],
       "strengths": [
-        "The calendar has flipped to July, but the recruiting cycle is far from slowing down.",
-        "Many of the Southeast's biggest names came off the board during"
+        "With just hours remaining before National Signing Day, LSU appears to be trending in the right direction in a recruiting battle that has gone back"
       ],
       "weaknesses": [],
       "comparison": null,
       "schemeFit": null,
       "staffNotes": null,
       "projection": null,
-      "insiderNotes": "The calendar has flipped to July, but the recruiting cycle is far from slowing down.  Many of the Southeast's biggest names came off the board during",
+      "insiderNotes": "With just hours remaining before National Signing Day, LSU appears to be trending in the right direction in a recruiting battle that has gone back",
       "recruitingStory": null,
       "nflProjection": null,
-      "featured": false,
-      "updatedAt": "2026-07-11T11:29:37.812Z"
+      "featured": true,
+      "updatedAt": "2026-12-02T00:18:23.746Z"
     },
     "kailib-dillard": {
       "playerSlug": "kailib-dillard",
@@ -4249,12 +4247,12 @@
       "comparison": "Roberts comps to Quinshon Judkins — 5-11 / ~210 mold; patient one-cut vision, contact balance, and downhill finish (size-matched to Roberts' 5-11.5 / 195 frame before fill-out).",
       "schemeFit": "Roberts fits a zone/gap RB room that wants one-cut decisiveness, between-tackle finish, and enough juice to stress the edge.",
       "staffNotes": "Vault film desk verified 2026-08-13 from IMG sophomore Hudl embed (Sophomore Szn). Comp size-matched within ~1–2\" — not a Florida-alum default. Not provisional.",
-      "projection": "Roberts projects as develop into the Florida RB room, earn early package and special-teams snaps, then compete for a feature/RB1 role — starter upside as a vision-first one-cut back.",
-      "insiderNotes": "Roberts is a sturdy 5-11.5 / 195 Villages Charter back who presses the hole on one cut, finishes through contact, and shows a clear second gear outside. Wins with vision and contact balance — a Judkins-mold feature back Florida is still chasing in the Closing Class.",
-      "recruitingStory": "Tranard Roberts is a 3-star RB · listed 5-11.5 / 195 · The Villages Charter (The Villages, FL) · #500 natl / #34 RB / #53 FL — Closing Class open hunt with Florida leading the On3 board.",
+      "projection": "Roberts is an Alabama commit as of November 30, 2026 — off the Florida hunt. Tape eval stands: vision-first one-cut back with starter-upside traits.",
+      "insiderNotes": "Roberts is a sturdy 5-11.5 / 195 Villages Charter back who presses the hole on one cut, finishes through contact, and shows a clear second gear outside. Wins with vision and contact balance — a Judkins-mold feature back. Committed to Alabama on November 30, 2026.",
+      "recruitingStory": "Tranard Roberts is a 3-star RB · listed 5-11.5 / 195 · The Villages Charter (The Villages, FL) · committed to Alabama on November 30, 2026.",
       "nflProjection": null,
       "featured": false,
-      "updatedAt": "2026-08-13T01:24:21.739Z",
+      "updatedAt": "2026-12-02T00:19:05.399Z",
       "filmWatched": true,
       "provisional": false
     },
@@ -5590,30 +5588,30 @@
     "jalen-brewster": {
       "playerSlug": "jalen-brewster",
       "playerName": "Jalen Brewster",
-      "playerType": "target",
+      "playerType": "commit",
       "verified": true,
       "sources": [
         {
-          "writer": "Cody Bellaire",
-          "writerId": "bellaire",
+          "writer": "Sam Spiegelman",
+          "writerId": "spiegelman",
           "outlet": "On3",
           "url": "https://www.on3.com/rivals/jalen-brewster-242708/",
-          "publishedAt": "2026-07-11"
+          "publishedAt": "2026-12-02"
         }
       ],
       "strengths": [
-        "Approved · Jun 12, 2026 Jalen Brewster Scouted by Cody Bellaire DL 2027 · Football"
+        "National Signing Day kicks off in hours - and the vast majority of prospects in the 2027 class will put pen to paper."
       ],
       "weaknesses": [],
       "comparison": null,
       "schemeFit": null,
       "staffNotes": null,
       "projection": null,
-      "insiderNotes": "Approved · Jun 12, 2026 Jalen Brewster Scouted by Cody Bellaire DL 2027 · Football",
+      "insiderNotes": "National Signing Day kicks off in hours - and the vast majority of prospects in the 2027 class will put pen to paper. In the modern recruiting",
       "recruitingStory": null,
       "nflProjection": null,
-      "featured": false,
-      "updatedAt": "2026-07-11T11:30:35.679Z"
+      "featured": true,
+      "updatedAt": "2026-12-02T00:18:22.923Z"
     },
     "james-bethea": {
       "playerSlug": "james-bethea",
@@ -8142,30 +8140,30 @@
     "angelo-smith": {
       "playerSlug": "angelo-smith",
       "playerName": "Angelo Smith",
-      "playerType": "target",
+      "playerType": "commit",
       "verified": true,
       "sources": [
         {
-          "writer": "Andrew Ivins",
-          "writerId": "ivins",
-          "outlet": "247Sports",
-          "url": "https://247sports.com/player/angelo-smith-46146328/",
-          "publishedAt": "2026-07-11"
+          "writer": "Chad Simmons",
+          "writerId": "simmons",
+          "outlet": "On3",
+          "url": "https://www.on3.com",
+          "publishedAt": "2026-12-02"
         }
       ],
       "strengths": [
-        "s Ohio State Buckeyes Hard Commit - 9/21/2025 Angelo Smith Pos S Height 5-10 Weight 170"
+        "With just hours remaining before National Signing Day, LSU appears to be trending in the right direction in a recruiting battle that has gone back"
       ],
       "weaknesses": [],
       "comparison": null,
       "schemeFit": null,
       "staffNotes": null,
       "projection": null,
-      "insiderNotes": "s Ohio State Buckeyes Hard Commit - 9/21/2025 Angelo Smith Pos S Height 5-10 Weight 170",
+      "insiderNotes": "With just hours remaining before National Signing Day, LSU appears to be trending in the right direction in a recruiting battle that has gone back",
       "recruitingStory": null,
       "nflProjection": null,
-      "featured": false,
-      "updatedAt": "2026-07-11T11:29:44.011Z"
+      "featured": true,
+      "updatedAt": "2026-12-02T00:18:24.047Z"
     },
     "travon-hall": {
       "playerSlug": "travon-hall",
@@ -8490,30 +8488,30 @@
     "andre-hyppolite": {
       "playerSlug": "andre-hyppolite",
       "playerName": "Andre Hyppolite",
-      "playerType": "target",
+      "playerType": "commit",
       "verified": true,
       "sources": [
         {
-          "writer": "Andrew Ivins",
-          "writerId": "ivins",
-          "outlet": "247Sports",
-          "url": "https://247sports.com/player/andre-hyppolite-46164901/",
-          "publishedAt": "2026-07-11"
+          "writer": "Chad Simmons",
+          "writerId": "simmons",
+          "outlet": "On3",
+          "url": "https://www.on3.com",
+          "publishedAt": "2026-12-02"
         }
       ],
       "strengths": [
-        "s Miami Hurricanes Hard Commit - 6/14/2026 Andre Hyppolite Pos S Height 6-1 Weight 180"
+        "With just hours remaining before National Signing Day, LSU appears to be trending in the right direction in a recruiting battle that has gone back"
       ],
       "weaknesses": [],
       "comparison": null,
       "schemeFit": null,
       "staffNotes": null,
       "projection": null,
-      "insiderNotes": "s Miami Hurricanes Hard Commit - 6/14/2026 Andre Hyppolite Pos S Height 6-1 Weight 180",
+      "insiderNotes": "With just hours remaining before National Signing Day, LSU appears to be trending in the right direction in a recruiting battle that has gone back",
       "recruitingStory": null,
       "nflProjection": null,
-      "featured": false,
-      "updatedAt": "2026-07-11T11:29:44.692Z"
+      "featured": true,
+      "updatedAt": "2026-12-02T00:18:23.575Z"
     },
     "duke-carpenter": {
       "playerSlug": "duke-carpenter",
@@ -9714,30 +9712,30 @@
     "ace-alston": {
       "playerSlug": "ace-alston",
       "playerName": "Ace Alston",
-      "playerType": "target",
+      "playerType": "commit",
       "verified": true,
       "sources": [
         {
-          "writer": "Andrew Ivins",
-          "writerId": "ivins",
-          "outlet": "247Sports",
-          "url": "https://247sports.com/player/ace-alston-46141063/",
-          "publishedAt": "2026-07-11"
+          "writer": "Chad Simmons",
+          "writerId": "simmons",
+          "outlet": "On3",
+          "url": "https://www.on3.com",
+          "publishedAt": "2026-12-02"
         }
       ],
       "strengths": [
-        "s Notre Dame Fighting Irish Hard Commit - 12/9/2025 Ace Alston Pos CB Height 6-0 Weight 185"
+        "With just hours remaining before National Signing Day, LSU appears to be trending in the right direction in a recruiting battle that has gone back"
       ],
       "weaknesses": [],
       "comparison": null,
       "schemeFit": null,
       "staffNotes": null,
       "projection": null,
-      "insiderNotes": "s Notre Dame Fighting Irish Hard Commit - 12/9/2025 Ace Alston Pos CB Height 6-0 Weight 185",
+      "insiderNotes": "With just hours remaining before National Signing Day, LSU appears to be trending in the right direction in a recruiting battle that has gone back",
       "recruitingStory": null,
       "nflProjection": null,
-      "featured": false,
-      "updatedAt": "2026-07-11T11:29:30.003Z"
+      "featured": true,
+      "updatedAt": "2026-12-02T00:18:23.906Z"
     },
     "aiden-gibson": {
       "playerSlug": "aiden-gibson",

@@ -37,24 +37,6 @@
       "status": "uncommitted"
     },
     {
-      "slug": "tranard-roberts",
-      "name": "Tranard Roberts",
-      "pos": "RB",
-      "school": "The Villages Charter (The Villages, FL)",
-      "htWt": "5-11.5 / 195",
-      "stars": 3,
-      "rating": 88,
-      "natlRank": null,
-      "posRank": 34,
-      "stateRank": 53,
-      "classYear": 2027,
-      "recruit247Id": "46143812",
-      "profileUrl": "https://247sports.com/Player/tranard-roberts-46143812/",
-      "inState": true,
-      "committedTo": null,
-      "status": "uncommitted"
-    },
-    {
       "slug": "jacob-whitehead",
       "name": "Jacob Whitehead",
       "pos": "CB",
@@ -1199,6 +1181,24 @@
       "status": "committed",
       "school": "North Miami Beach (Miami, FL)",
       "inState": true
+    },
+    {
+      "slug": "tranard-roberts",
+      "name": "Tranard Roberts",
+      "pos": "RB",
+      "school": "The Villages Charter (The Villages, FL)",
+      "htWt": "5-11.5 / 195",
+      "stars": 3,
+      "rating": 88,
+      "natlRank": null,
+      "posRank": 34,
+      "stateRank": 53,
+      "classYear": 2027,
+      "recruit247Id": "46143812",
+      "profileUrl": "https://247sports.com/Player/tranard-roberts-46143812/",
+      "inState": true,
+      "committedTo": "Alabama",
+      "status": "committed"
     }
   ],
   "fetchedAt": "2026-07-22T14:00:00.000Z",

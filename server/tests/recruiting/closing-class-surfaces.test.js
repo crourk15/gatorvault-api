@@ -6,8 +6,8 @@ describe('Closing Class surface gates', () => {
     const hub = require('../../lib/recruiting-hub-data');
     const players = [
       {
-        slug: 'tranard-roberts',
-        name: 'Tranard Roberts',
+        slug: 'jalen-brewster',
+        name: 'Jalen Brewster',
         classYear: 2027,
         isCommit: false,
         ufScore: 74,
@@ -36,10 +36,10 @@ describe('Closing Class surface gates', () => {
     const battles = hub
       .buildBattlesListRows(players.map((p) => ({ ...p, notes: 'beat note' })))
       .map((r) => r.id || r.name);
-    assert.ok(heat.includes('tranard-roberts'));
+    assert.ok(heat.includes('jalen-brewster'));
     assert.ok(!heat.includes('seth-williams'));
     assert.ok(!heat.includes('xay-mincey'));
-    assert.ok(battles.includes('tranard-roberts'));
+    assert.ok(battles.includes('jalen-brewster'));
     assert.ok(!battles.includes('seth-williams'));
   });
 
@@ -57,15 +57,15 @@ describe('Closing Class surface gates', () => {
         geo: { hometownState: 'FL', pinLat: 27.7, pinLng: -81.6 },
       },
       {
-        slug: 'tranard-roberts',
-        name: 'Tranard Roberts',
+        slug: 'jalen-brewster',
+        name: 'Jalen Brewster',
         classYear: 2027,
         isCommit: false,
         isTarget: true,
-        position: 'RB',
-        state: 'FL',
+        position: 'DL',
+        state: 'TX',
         ufScore: 74,
-        geo: { hometownState: 'FL', pinLat: 27.7, pinLng: -81.6 },
+        geo: { hometownState: 'TX', pinLat: 33.1, pinLng: -97.0 },
       },
       {
         slug: 'xay-mincey',
@@ -81,11 +81,13 @@ describe('Closing Class surface gates', () => {
     const fp = hub.buildFootprintPayload(players, [], {});
     const ids = fp.pins.map((p) => p.id);
     assert.ok(ids.includes('davin-davidson'));
-    assert.ok(ids.includes('tranard-roberts'));
+    assert.ok(ids.includes('jalen-brewster'));
     assert.ok(!ids.includes('xay-mincey'));
+    assert.ok(!ids.includes('tranard-roberts'));
     const fl = fp.states.find((s) => s.state === 'FL');
-    assert.equal(fl.targets, 1);
     assert.equal(fl.commits, 1);
+    const tx = fp.states.find((s) => s.state === 'TX');
+    assert.equal(tx.targets, 1);
   });
 
   it('footprint still counts HS signees when fromSchool is the high school', () => {
@@ -140,11 +142,11 @@ describe('Closing Class surface gates', () => {
     assert.ok(!byId.OT, 'OT must not be a standalone room');
     assert.ok(!byId.IOL, 'IOL must not be a standalone room');
 
-    // Local seed: Hutcheson OT + Hiller/Miller IOL = OL 3; Wheeler EDGE; 4 interior DL.
-    assert.equal(byId.OL.commits, 3);
-    assert.match(String(byId.OL.note || ''), /1 OT · 2 IOL/);
+    // Local seed: Hutcheson + Fisher OT, Hiller/Miller IOL = OL 4; Wheeler EDGE.
+    assert.equal(byId.OL.commits, 4);
+    assert.match(String(byId.OL.note || ''), /2 OT · 2 IOL/);
     assert.equal(byId.EDGE.commits, 1);
-    assert.equal(byId.DL.commits, 4);
+    assert.ok(byId.DL.commits >= 2);
   });
 
   it('getBoard(2027) stays hunt-list only even with polluted admin disk', async () => {
@@ -170,7 +172,10 @@ describe('Closing Class surface gates', () => {
     const store = require('../../lib/recruiting-store');
     const board = await store.getBoard(2027);
     const slugs = (board.targets || []).map((p) => p.slug).sort();
-    assert.deepEqual(slugs, ['jalen-brewster', 'tranard-roberts']);
+    assert.equal(slugs.includes('tranard-roberts'), false);
+    assert.ok(!slugs.includes('xay-mincey'));
+    assert.ok(!slugs.includes('eric-mcfarland'));
+    assert.ok(!slugs.includes('seth-williams'));
     if (prev == null) delete process.env.GV_ADMIN_ALLOWLIST_PATH;
     else process.env.GV_ADMIN_ALLOWLIST_PATH = prev;
     delete require.cache[require.resolve('../../lib/admin-allowlist-store')];

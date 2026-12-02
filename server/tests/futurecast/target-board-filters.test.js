@@ -64,6 +64,11 @@ test('isActiveUfTarget excludes UF commits and elsewhere commits', () => {
     false,
     'Wright → Miami must never count as an active 2028 chase target'
   );
+  assert.equal(
+    isActiveUfTarget({ slug: 'tranard-roberts', committedTo: null, status: 'uncommitted', category: 'target' }),
+    false,
+    'Tranard → Alabama must never count as an active 2027 chase target'
+  );
   const { getAllowlistSet, ALLOWLIST_2028 } = require('../../lib/recruiting-target-allowlist');
   assert.equal(ALLOWLIST_2028.includes('brysen-wright'), false);
   assert.equal(getAllowlistSet(2028).has('brysen-wright'), false);
@@ -195,7 +200,6 @@ test('getAllowlistSet(2027) ignores durable admin.slugs2027 pollution', () => {
       'andre-hyppolite',
       'jalen-brewster',
       'keldrid-ben',
-      'tranard-roberts',
     ]
   );
   assert.equal(set.has('xay-mincey'), false);
@@ -258,12 +262,12 @@ test('filterAllowlistedTargets drops 2027 247 offer-list rows not on hunt allowl
         status: 'committed',
       },
       {
-        slug: 'tranard-roberts',
-        name: 'Tranard Roberts',
+        slug: 'jalen-brewster',
+        name: 'Jalen Brewster',
         classYear: 2027,
-        committedTo: null,
+        committedTo: 'Texas Tech',
         category: 'target',
-        status: 'uncommitted',
+        status: 'committed',
       },
       {
         slug: 'random-not-on-board',
@@ -278,7 +282,7 @@ test('filterAllowlistedTargets drops 2027 247 offer-list rows not on hunt allowl
   );
   const slugs = targets.map((p) => p.slug).sort();
   // Open hunt + curated Flip Watch only — never raw 247 offer-list names.
-  assert.deepEqual(slugs, ['andre-hyppolite', 'tranard-roberts']);
+  assert.deepEqual(slugs, ['andre-hyppolite', 'jalen-brewster']);
   assert.ok(!slugs.includes('seth-williams'));
   assert.ok(!slugs.includes('random-not-on-board'));
 });

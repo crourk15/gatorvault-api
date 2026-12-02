@@ -1,17 +1,7 @@
 {
   "version": 2,
-  "description": "UF 2027 Closing Class — 1 open hunt + Flip Watch. Easton Royal is a Florida commit as of 2026-10-11.",
+  "description": "UF 2027 Closing Class — Flip Watch only. Tranard Roberts committed to Alabama on 2026-11-30. Easton Royal is a Florida commit as of 2026-10-11.",
   "targets": [
-    {
-      "slug": "tranard-roberts",
-      "name": "Tranard Roberts",
-      "pos": "RB",
-      "classYear": 2027,
-      "stars": 3,
-      "status": "uncommitted",
-      "committedTo": null,
-      "skinny": "Open hunt — in-state RB still on Florida's board."
-    },
     {
       "slug": "jalen-brewster",
       "name": "Jalen Brewster",

@@ -183,6 +183,7 @@ function applyHollowDemote(player) {
  */
 const HUB_EXTERNAL_COMMIT_BY_SLUG = {
   'brysen-wright': 'Miami',
+  'tranard-roberts': 'Alabama',
 };
 
 /** Open 2027 decommits — On3 team-page lag must not re-inflate the UF board. */

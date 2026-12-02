@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('path');
 
 describe('Closing Class HP soft seed (2027 Top UF Targets)', () => {
-  it('ships bundled high-priority-2027.json with Tranard open hunt', () => {
+  it('ships bundled high-priority-2027.json without Tranard after Alabama', () => {
     const seed = path.join(
       __dirname,
       '..',
@@ -20,24 +20,27 @@ describe('Closing Class HP soft seed (2027 Top UF Targets)', () => {
     assert.equal(fs.existsSync(seed), true);
     const doc = JSON.parse(fs.readFileSync(seed, 'utf8'));
     assert.equal(doc.classYear, 2027);
-    assert.ok(Array.isArray(doc.players) && doc.players.length > 0);
+    assert.ok(Array.isArray(doc.players));
     const slugs = doc.players.map((p) => p.slug);
-    assert.ok(slugs.includes('tranard-roberts'));
-    assert.ok(Array.isArray(doc.flipWatch) && doc.flipWatch.length >= 5);
+    assert.equal(slugs.includes('tranard-roberts'), false);
+    assert.ok(Array.isArray(doc.flipWatch) && doc.flipWatch.length >= 4);
   });
 
-  it('softClosingClassHighPriorityFromSeed always returns Tranard + Flip Watch', () => {
+  it('softClosingClassHighPriorityFromSeed is Flip Watch only after Tranard Alabama', () => {
     const { softClosingClassHighPriorityFromSeed } = require('../../api/futurecast/high-priority.ts');
     const soft = softClosingClassHighPriorityFromSeed(2027);
     assert.equal(soft.degraded, 'closing_seed');
     assert.equal(soft.classYear, 2027);
-    assert.ok(soft.players.some((p) => p.slug === 'tranard-roberts'));
+    assert.equal(
+      soft.players.some((p) => p.slug === 'tranard-roberts'),
+      false
+    );
     assert.equal(
       soft.players.every((p) => !p.committedTo),
       true,
       'Top UF Targets players must be open hunts only'
     );
-    assert.ok(soft.flipWatch.length >= 5);
+    assert.ok(soft.flipWatch.length >= 4);
     assert.ok(soft.flipWatch.every((p) => p.committedTo));
   });
 

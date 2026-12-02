@@ -16,6 +16,7 @@ const VERIFIED_UF_COMMIT_SLUGS = new Set([
 
 /** Keep in sync with server/lib/uf-closing-board-247.js FORCED_ELSEWHERE_COMMITS. */
 const FORCED_ELSEWHERE_SLUGS = new Set([
+  'tranard-roberts',
   'brysen-wright',
   'man-robinson',
   'adryan-cole',
