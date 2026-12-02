@@ -469,6 +469,63 @@ function playerHasStats(player) {
   return !!(stats && Object.keys(stats).length);
 }
 
+let cachedLeagueMemo = null;
+
+/** Disk only — never fetch. Hourly enter scoring can reuse the universe cache. */
+function readCachedLeagueStats(cacheDir = DEFAULT_CACHE) {
+  if (cachedLeagueMemo && cachedLeagueMemo.cacheDir === cacheDir) return cachedLeagueMemo.payload;
+  const merged = readCache(cacheDir, 'league-stats-merged');
+  if (merged && Array.isArray(merged.players) && merged.players.length) {
+    cachedLeagueMemo = { cacheDir, payload: merged };
+    return merged;
+  }
+  const byId = new Map();
+  try {
+    for (const file of fs.readdirSync(cacheDir)) {
+      if (!/^league-[a-z]+-p\d+\.json$/i.test(file)) continue;
+      const page = JSON.parse(fs.readFileSync(path.join(cacheDir, file), 'utf8'));
+      for (const player of page.players || []) {
+        if (!player || !player.espnId) continue;
+        const prev = byId.get(player.espnId) || { ...player, stats: {} };
+        prev.stats = { ...prev.stats, ...(player.stats || {}) };
+        prev.name = prev.name || player.name;
+        prev.position = prev.position || player.position;
+        byId.set(player.espnId, prev);
+      }
+    }
+  } catch {
+    /* cache miss is a no-stats enter, not a scrape */
+  }
+  const payload = { players: [...byId.values()], playerCount: byId.size };
+  cachedLeagueMemo = { cacheDir, payload };
+  return payload;
+}
+
+function findCachedLeaguePlayer(espnId, cacheDir = DEFAULT_CACHE) {
+  const id = String(espnId || '').trim();
+  if (!id) return null;
+  const league = readCachedLeagueStats(cacheDir);
+  return (league.players || []).find((row) => String(row.espnId) === id) || null;
+}
+
+const ROOM_LEAGUE_POS = {
+  S: new Set(['S', 'SAF', 'SAFETY', 'FS', 'SS', 'DB']),
+  CB: new Set(['CB', 'DB']),
+  LB: new Set(['LB', 'ILB', 'OLB', 'MLB']),
+  EDGE: new Set(['EDGE', 'DE', 'OLB', 'DL']),
+  IDL: new Set(['DT', 'DL', 'NT', 'IDL']),
+};
+
+function cachedLeaguePoolForRoom(room, cacheDir = DEFAULT_CACHE) {
+  const key = String(room || '')
+    .toUpperCase()
+    .replace(/[^A-Z]/g, '');
+  const allowed = ROOM_LEAGUE_POS[key];
+  if (!allowed) return [];
+  const league = readCachedLeagueStats(cacheDir);
+  return (league.players || []).filter((row) => allowed.has(String(row.position || '').toUpperCase()));
+}
+
 async function loadUniverse({
   cacheDir = DEFAULT_CACHE,
   concurrency = 8,
@@ -544,6 +601,10 @@ module.exports = {
   loadLeagueStats,
   loadUniverse,
   mergeRosterAndStats,
+  playerHasStats,
+  readCachedLeagueStats,
+  findCachedLeaguePlayer,
+  cachedLeaguePoolForRoom,
   statsFromTeamPage,
   statsFromLeaguePage,
   tierFor,

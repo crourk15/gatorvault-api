@@ -308,11 +308,70 @@ function isOneYearStarterBuy(player, productionPts, framePts) {
   return grade != null && grade >= 75;
 }
 
-/** Must add / High rooms only keep names that match the hunt frame. */
+/**
+ * One-inch miss on the hunt height, same weight floor. Not a 4-inch waiver.
+ * Strict frameFitPoints stay unchanged so PHY still tells the truth.
+ */
+function closeFrameFit(player, room) {
+  const pos = String(room || player?.position || player?.pos || '')
+    .toUpperCase()
+    .replace(/[^A-Z]/g, '');
+  const inches = heightInches(player);
+  const wt = weightLbs(player);
+  if (pos === 'OT') return inches != null && inches >= 76 && wt != null && wt >= 300;
+  if (pos === 'S' || pos === 'SS' || pos === 'FS' || pos === 'STAR') {
+    return inches != null && inches >= 71 && wt != null && wt >= 200;
+  }
+  if (pos === 'CB') return inches != null && inches >= 71;
+  if (pos === 'QB') {
+    if (inches != null && inches >= 73 && wt != null && wt >= 210) return true;
+    if (inches != null && inches >= 71 && wt != null && wt >= 205) return true;
+    return false;
+  }
+  if (pos === 'LB' || pos === 'ILB' || pos === 'MIKE' || pos === 'WILL') {
+    return inches != null && inches >= 72 && wt != null && wt >= 230;
+  }
+  if (pos === 'EDGE' || pos === 'DE' || pos === 'JACK') {
+    if (inches != null && inches >= 74 && wt != null && wt >= 240) return true;
+    if (inches != null && inches >= 72 && wt != null && wt >= 245) return true;
+    return false;
+  }
+  if (pos === 'WR') {
+    if (inches != null && inches >= 74 && wt != null && wt >= 200) return true;
+    if (inches != null && inches >= 72) return true;
+    return false;
+  }
+  if (pos === 'TE') return inches != null && inches >= 75 && wt != null && wt >= 245;
+  if (pos === 'IOL' || pos === 'OG' || pos === 'G' || pos === 'C' || pos === 'OC') {
+    return inches != null && inches >= 74 && wt != null && wt >= 310;
+  }
+  return false;
+}
+
+/** P4 starter, or G5 with snaps and PFF 75+. FCS / D2 / D3 stay off. */
+function huntProductionOverride(player) {
+  const conf = conferenceTier(player);
+  if (conf === 'fcs' || conf === 'd2' || conf === 'd3' || conf === 'd2d3') return false;
+  if (conf === 'p4') return volumeBand(player) === 'starter';
+  if (conf === 'g5') {
+    const grade = pffGrade(player);
+    return hasHighProduction(player) && grade != null && grade >= 75;
+  }
+  return false;
+}
+
+/** Must add / High want the hunt frame. One-inch P4/G5 production miss can still fit. */
 function fitsHuntFrame(player, room, tier) {
   const t = String(tier || '').toLowerCase();
   if (t !== 'must-add' && t !== 'high') return true;
-  return frameFitPoints(player, room) > 0;
+  if (frameFitPoints(player, room) > 0) return true;
+  return closeFrameFit(player, room) && huntProductionOverride(player);
+}
+
+function isHuntFrameException(player, room, tier) {
+  if (!player) return false;
+  if (frameFitPoints(player, room) > 0) return false;
+  return fitsHuntFrame(player, room, tier);
 }
 
 function yearsLeftPoints(left, player, productionPts, framePts) {
@@ -420,7 +479,10 @@ module.exports = {
   pffGrade,
   nonPowerProductionPoints,
   frameFitPoints,
+  closeFrameFit,
+  huntProductionOverride,
   fitsHuntFrame,
+  isHuntFrameException,
   heightInches,
   weightLbs,
   snapCount,

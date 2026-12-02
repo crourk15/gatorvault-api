@@ -7,13 +7,15 @@
  * only: Florida-outs bump the hole; confirmed entries that fit the hunt
  * formula stamp CONFIRMED ENTRY, unlock stay lock, and take a hunt slot.
  * Names that do not fit (Hold room, no production, frame miss) stay on the
- * wire only. Do not invent names. Fan incoming stays empty.
+ * wire only. One-inch P4/G5 production misses can take a hunt slot only if
+ * they rank inside the current five. Cap one exception per room. Do not
+ * invent names. Fan incoming stays empty.
  */
 const fs = require('fs');
 const path = require('path');
 const { slugify } = require('./slug');
 const { isFloridaSchoolName, portalRoomForPos } = require('./portal-fan-prep');
-const { fitsHuntFrame } = require('./portal-buy-score');
+const { fitsHuntFrame, isHuntFrameException } = require('./portal-buy-score');
 
 const WIRE_FILE = path.join(__dirname, '..', 'data', 'portal', 'transfer-wire.json');
 const DURABLE_WIRE = '/var/data/portal/transfer-wire.json';
@@ -303,12 +305,32 @@ function scoreEnteredChip(player, event, universe) {
   if (!player) return null;
   const room = event.room || player.room;
   const meta = roomMetaOf(universe, room) || {};
-  const pool = [
+  let body = { ...player, room, announcedPortal: true, portalStatus: 'CONFIRMED ENTRY' };
+  if (event && /\bstart(?:ing|er)\b/i.test(event.text || '')) {
+    body.depthRank = body.depthRank || 1;
+  }
+  try {
+    const espn = require('./portal-universe-espn');
+    if (!espn.playerHasStats(body) && body.espnId) {
+      const hit = espn.findCachedLeaguePlayer(body.espnId);
+      if (hit && hit.stats) body = { ...body, stats: { ...(body.stats || {}), ...hit.stats } };
+    }
+  } catch {
+    /* cache miss keeps identity-only scoring */
+  }
+  let pool = [
     ...((universe && universe.hunt && universe.hunt[room]) || []),
     ...((universe && universe.next && universe.next[room]) || []),
     ...((universe && universe.watch && universe.watch[room]) || []),
-    { ...player, room, announcedPortal: true, portalStatus: 'CONFIRMED ENTRY' },
+    body,
   ];
+  try {
+    const espn = require('./portal-universe-espn');
+    const cached = espn.cachedLeaguePoolForRoom(room);
+    if (cached && cached.length >= 25) pool = cached.concat([body]);
+  } catch {
+    /* hunt/next/watch is the fallback pool */
+  }
   const { scoreRoom } = require('./portal-gvps');
   const scored = scoreRoom(pool, {
     room,
@@ -333,7 +355,11 @@ async function lookupEspnEnteredPlayer(event) {
   if (!team) return null;
   const roster = await espn.loadRoster(team);
   const stats = await espn.loadTeamStats(team);
-  const merged = espn.mergeRosterAndStats(roster.players || [], stats.players || []);
+  let merged = espn.mergeRosterAndStats(roster.players || [], stats.players || []);
+  const league = espn.readCachedLeagueStats();
+  if (league && Array.isArray(league.players) && league.players.length) {
+    merged = espn.mergeRosterAndStats(merged, league.players);
+  }
   const slug = String(event.slug || slugify(event.name)).toLowerCase();
   const named = merged.filter((row) => String(row.slug || slugify(row.name)).toLowerCase() === slug);
   if (!named.length) return null;
@@ -351,13 +377,13 @@ async function lookupEspnEnteredPlayer(event) {
 function shouldPromoteEnteredHunt(chip, room, roomTier) {
   if (!chip) return false;
   if (chip.incomplete) return false;
+  if (chip.belowFcs) return false;
   const t = String(roomTier || chip.roomTier || '').toLowerCase();
   if (t !== 'must-add' && t !== 'high') return false;
   if (!fitsHuntFrame(chip, room, t)) return false;
-  if (chip.huntEligible === true) return true;
-  if (chip.huntEligible === false) return false;
   const gvps = Number(chip.gvps ?? chip.gvpsScore);
-  return !!(chip.hasPpg && chip.frameOk && Number.isFinite(gvps) && gvps >= 60);
+  if (chip.hasPpg && Number.isFinite(gvps) && gvps >= 60) return true;
+  return chip.huntEligible === true;
 }
 
 function persistEnteredHuntChip(event, chip, opts = {}) {
@@ -387,8 +413,22 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
   }
   if (!universe.hunt) universe.hunt = {};
   const hunt = [...(universe.hunt[room] || [])];
-  const compact = scan.compactChip({ ...stamped, huntEligible: true });
-  universe.hunt[room] = [compact, ...hunt.filter((row) => !sameWirePlayer(row, event))].slice(0, 5);
+  const compact = scan.compactChip({ ...stamped, huntEligible: true, frameOk: true });
+  if (isHuntFrameException(stamped, room, roomTier)) {
+    const { pickHuntBoard } = require('./portal-target-finder');
+    const tagged = [compact, ...hunt.filter((row) => !sameWirePlayer(row, event))].map((row) => ({
+      ...row,
+      room,
+      roomTier,
+    }));
+    const nextHunt = pickHuntBoard(tagged, 5);
+    if (!nextHunt.some((row) => sameWirePlayer(row, event))) {
+      return { promoted: false, reason: 'below-hunt-rank', chip: stamped };
+    }
+    universe.hunt[room] = nextHunt.map((row) => scan.compactChip(row));
+  } else {
+    universe.hunt[room] = [compact, ...hunt.filter((row) => !sameWirePlayer(row, event))].slice(0, 5);
+  }
   for (const bucket of ['next', 'watch']) {
     if (universe[bucket] && Array.isArray(universe[bucket][room])) {
       universe[bucket][room] = universe[bucket][room].filter((row) => !sameWirePlayer(row, event));

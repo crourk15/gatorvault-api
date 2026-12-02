@@ -159,35 +159,45 @@ test('Hayes Safety tweet stamps Tae Harris enter and keeps him off the S hunt', 
   assert.equal(row.position, 'S');
   assert.equal(row.room, 'S');
   assert.equal(row.reporter, 'On3');
-  const chip = {
+  const huntFive = [
+    { name: 'Alex McLaughlin', slug: 'alex-mclaughlin', gvps: 89.2, conferenceTier: 'p4', ht: '6\' 2"', wt: 205 },
+    { name: 'Chris Bracy', slug: 'chris-bracy', gvps: 88.6, conferenceTier: 'p4', ht: '6\' 1"', wt: 200 },
+    { name: 'Randon Fontenette', slug: 'randon-fontenette', gvps: 88.6, conferenceTier: 'p4', ht: '6\' 2"', wt: 220 },
+    { name: 'Justin Powe', slug: 'justin-powe', gvps: 85.3, conferenceTier: 'g5', ht: '6\' 0"', wt: 210 },
+    { name: 'Zack Harden', slug: 'zack-harden', gvps: 84.4, conferenceTier: 'p4', ht: '6\' 1"', wt: 210 },
+  ];
+  const scored = {
     name: 'Tae Harris',
     slug: 'tae-harris',
     room: 'S',
     roomTier: 'must-add',
     fromSchool: 'Georgia Tech Yellow Jackets',
+    conference: 'Atlantic Coast Conference',
     conferenceTier: 'p4',
     ht: '5\' 11"',
     heightInches: 71,
     wt: 205,
     yearsLeft: 3,
+    starts: 12,
+    depthRank: 1,
     pffGrade: null,
     snaps: null,
-    huntEligible: false,
+    huntEligible: true,
     hasPpg: true,
-    frameOk: false,
+    frameOk: true,
     incomplete: false,
-    gvps: 70,
+    gvps: 66.9,
   };
-  assert.equal(shouldPromoteEnteredHunt(chip, 'S', 'must-add'), false);
+  assert.equal(shouldPromoteEnteredHunt(scored, 'S', 'must-add'), true);
   const universe = {
     rooms: [{ room: 'S', tier: 'must-add', rank: 2, urn: 90 }],
-    hunt: { S: [{ name: 'Alex McLaughlin', slug: 'alex-mclaughlin', gvps: 89.2 }] },
+    hunt: { S: huntFive },
     next: { S: [] },
     watch: { S: [] },
   };
-  const result = persistEnteredHuntChip(row, chip, { universe, dryRun: true });
+  const result = persistEnteredHuntChip(row, scored, { universe, dryRun: true });
   assert.equal(result.promoted, false);
-  assert.equal(result.reason, 'not-hunt-fit');
+  assert.equal(result.reason, 'below-hunt-rank');
   assert.equal(
     (universe.hunt.S || []).some((item) => item.slug === 'tae-harris'),
     false
@@ -197,6 +207,47 @@ test('Hayes Safety tweet stamps Tae Harris enter and keeps him off the S hunt', 
   const names = (safety.scanTargets || []).map((item) => item.name);
   assert.equal(names.includes('Tae Harris'), false);
   assert.equal(JSON.stringify(prep).includes('Tae Harris'), false);
+});
+
+test('close-frame P4 starter takes a hunt slot only when GVPS ranks inside the five', () => {
+  const row = parseTransferPortalText(
+    'BREAKING: Georgia Tech starting Safety Tae Harris is entering the @TransferPortal, he tells @On3'
+  );
+  const huntFive = [
+    { name: 'Alex McLaughlin', slug: 'alex-mclaughlin', gvps: 89.2, conferenceTier: 'p4', ht: '6\' 2"', wt: 205 },
+    { name: 'Chris Bracy', slug: 'chris-bracy', gvps: 88.6, conferenceTier: 'p4', ht: '6\' 1"', wt: 200 },
+    { name: 'Randon Fontenette', slug: 'randon-fontenette', gvps: 88.6, conferenceTier: 'p4', ht: '6\' 2"', wt: 220 },
+    { name: 'Justin Powe', slug: 'justin-powe', gvps: 85.3, conferenceTier: 'g5', ht: '6\' 0"', wt: 210 },
+    { name: 'Zack Harden', slug: 'zack-harden', gvps: 84.4, conferenceTier: 'p4', ht: '6\' 1"', wt: 210 },
+  ];
+  const inside = {
+    name: 'Tae Harris',
+    slug: 'tae-harris',
+    room: 'S',
+    roomTier: 'must-add',
+    fromSchool: 'Georgia Tech Yellow Jackets',
+    conferenceTier: 'p4',
+    ht: '5\' 11"',
+    heightInches: 71,
+    wt: 205,
+    starts: 12,
+    depthRank: 1,
+    hasPpg: true,
+    incomplete: false,
+    gvps: 86.0,
+  };
+  const universe = {
+    rooms: [{ room: 'S', tier: 'must-add', rank: 2, urn: 90 }],
+    hunt: { S: huntFive },
+    next: { S: [] },
+    watch: { S: [] },
+  };
+  const result = persistEnteredHuntChip(row, inside, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  const names = (universe.hunt.S || []).map((item) => item.slug);
+  assert.equal(names.includes('tae-harris'), true);
+  assert.equal(names.includes('zack-harden'), false);
+  assert.equal(names.length, 5);
 });
 
 test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting incoming', async () => {
