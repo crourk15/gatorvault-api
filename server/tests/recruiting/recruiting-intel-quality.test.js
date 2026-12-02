@@ -5,7 +5,23 @@ const {
   hasMeaningfulOn3Fields,
   assessOn3Intel,
   isFilmDeskMeta,
+  scrubFanVaultCopy,
 } = require('../../lib/recruiting-intel-quality');
+
+test('scrubFanVaultCopy drops Florida-alum default asides from fan comps', () => {
+  assert.equal(
+    scrubFanVaultCopy(
+      'Fisher comps to Walker Little — 6-7 tackle length who filled out later; long-frame OT, not a finished 320-pound mauler yet (size-matched; not a Florida-alum default).'
+    ),
+    'Fisher comps to Walker Little — 6-7 tackle length who filled out later; long-frame OT, not a finished 320-pound mauler yet.'
+  );
+  assert.equal(
+    scrubFanVaultCopy(
+      "Alston comps to Ty'Ron Hopper — 6-2 physical MIKE mold (size-matched within ~1–2\"; not a Florida-alum default)."
+    ),
+    "Alston comps to Ty'Ron Hopper — 6-2 physical MIKE mold."
+  );
+});
 
 test('isFilmDeskMeta rejects upsert provenance (not fan brief)', () => {
   assert.equal(

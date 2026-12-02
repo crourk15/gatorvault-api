@@ -38,6 +38,7 @@ test('Moreno Fisher is a verified 2027 UF commit with live Vault Scouting', () =
   const scouting = getVaultScoutingForSlug('moreno-fisher');
   assert.ok(scouting, 'Vault Scouting must SHOW on the profile');
   assert.match(String(scouting.comparison || ''), /Walker Little/);
+  assert.doesNotMatch(String(scouting.comparison || ''), /alum default/i);
   assert.ok(scouting.strengths.length >= 3);
 });
 
