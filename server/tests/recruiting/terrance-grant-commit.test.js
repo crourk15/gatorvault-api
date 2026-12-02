@@ -32,8 +32,9 @@ test('Terrance Grant is a verified 2027 UF commit with live Vault Scouting', () 
   assert.match(String(doc.projection || ''), /starter-upside|starter upside/i);
   assert.ok(Array.isArray(doc.strengths) && doc.strengths.length >= 3);
   assert.match(String(doc.hudl || ''), /hudl\.com/);
-  assert.doesNotMatch(String(doc.insiderNotes || ''), /hudl/i);
-  assert.doesNotMatch(String(doc.strengths.join(' ')), /hudl/i);
+  assert.doesNotMatch(String(doc.insiderNotes || ''), /hudl|reel|sit|shotgun|pistol/i);
+  assert.doesNotMatch(String(doc.strengths.join(' ')), /hudl|reel|sit|DeMatha/i);
+  assert.match(String(doc.insiderNotes || ''), /downhill back/i);
 
   const bd = warRoom.getBreakdownBySlug('terrance-grant');
   assert.ok(bd, 'War Room breakdown must exist');
@@ -43,6 +44,9 @@ test('Terrance Grant is a verified 2027 UF commit with live Vault Scouting', () 
   const scouting = getVaultScoutingForSlug('terrance-grant');
   assert.ok(scouting, 'Vault Scouting must SHOW on the profile');
   assert.match(String(scouting.comparison || ''), /Pacheco/);
+  assert.match(String(scouting.evaluation || ''), /downhill back/i);
+  assert.doesNotMatch(String(scouting.evaluation || ''), /reel|sit|shotgun|pistol|DeMatha/i);
+  assert.doesNotMatch(String(scouting.strengths.join(' ')), /reel|sit|DeMatha/i);
   assert.ok(scouting.strengths.length >= 3);
 
   const stampPath = path.join(
