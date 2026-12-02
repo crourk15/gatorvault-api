@@ -326,7 +326,7 @@ function commitMovementLabel(player) {
 
 function profileUrl(player) {
   const slug = player.slug || String(player.name || '').toLowerCase().replace(/\s+/g, '-');
-  return `/vault/recruiting/player/${encodeURIComponent(slug)}`;
+  return `/vault/recruiting/player/${encodeURIComponent(slug)}/`;
 }
 
 /**
