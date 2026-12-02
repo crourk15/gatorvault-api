@@ -297,6 +297,7 @@ Add a row when a change is **bundled client UI/JS** that iOS will not see until 
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
+| 2026-12-02 | Signing Day tracker ESP is **December 2–4, 2026** (live window). Installed 1.0.33 / 1.0.34 still first-paints hardcoded December 15–17 / 12 days out. Web after this merge uses the NCAA Wednesday–Friday formula. | `SigningDayTracker` + `getEarlySigningPeriod` in the binary. | this PR |
 | 2026-12-01 | College tab labels portal production as Last game / The call / Height / Weight. Live API already sends those stats. Installed 1.0.34 still shows raw `lastGame` keys until this bake. | `CollegeTab` STAT_LABELS in the binary. | this PR |
 | 2026-11-30 | Home Game Week card is bowl pending (TBD opponent, assignment Sunday Dec 6, Open Schedule) instead of leftover FAU / Kickoff — Go Gators. Live `/api/schedule` already hydrates the next game. Installed 1.0.34 still first-paints FAU if last-good is empty. | `HomeCommandGameDay` pending-bowl chrome in the binary. | this PR |
 | 2026-11-30 | Portal Room names open on iOS with a **button** + `navigateVaultHref`. Catch-all shell match strips `?from=portal` so Capacitor loads `vault/futurecast/player/index.html` then restores the slug. TestFlight 1.0.34 / 137–138 still swallow the tap. | Call-card button + query-safe shell match in the binary. | this PR |

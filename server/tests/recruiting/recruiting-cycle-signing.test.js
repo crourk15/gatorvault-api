@@ -1,41 +1,39 @@
 /**
- * @file Signing calendar tests — mirrors client/lib/recruiting-cycle.ts logic.
+ * @file Signing calendar tests — client/lib/recruiting-cycle.ts
  */
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 
-const ACTIVE_RECRUITING_CLASS_YEAR = 2027;
-
-function calendarDate(year, month, day) {
-  return new Date(year, month - 1, day, 0, 0, 0, 0);
-}
-
-function getNationalSigningDay(classYear) {
-  const year = parseInt(String(classYear), 10);
-  const feb1 = calendarDate(year, 2, 1);
-  const weekday = feb1.getDay();
-  const offset = (3 - weekday + 7) % 7;
-  return calendarDate(year, 2, 1 + offset);
-}
-
-function getEarlySigningPeriod(classYear) {
-  const year = parseInt(String(classYear), 10);
-  const calendarYear = year - 1;
-  return {
-    start: calendarDate(calendarYear, 12, 15),
-    end: calendarDate(calendarYear, 12, 18),
-    dateLabel: `December 15–17, ${calendarYear}`,
-  };
-}
+const {
+  ACTIVE_RECRUITING_CLASS_YEAR,
+  getEarlySigningPeriod,
+  getNationalSigningDay,
+  getSigningCalendar,
+} = require('../../../client/lib/recruiting-cycle.ts');
 
 describe('recruiting cycle signing calendar', () => {
-  it('2027 cycle ESP is Dec 15–17, 2026', () => {
+  it('2027 cycle ESP is Dec 2–4, 2026 — NCAA early window, not a hardcoded mid-December', () => {
     const esp = getEarlySigningPeriod(2027);
-    assert.equal(esp.dateLabel, 'December 15–17, 2026');
+    assert.equal(esp.dateLabel, 'December 2–4, 2026');
     assert.equal(esp.start.getFullYear(), 2026);
     assert.equal(esp.start.getMonth(), 11);
-    assert.equal(esp.start.getDate(), 15);
-    assert.equal(esp.end.getDate(), 18);
+    assert.equal(esp.start.getDate(), 2);
+    assert.equal(esp.end.getDate(), 5);
+  });
+
+  it('2026 cycle ESP is Dec 3–5, 2025', () => {
+    const esp = getEarlySigningPeriod(2026);
+    assert.equal(esp.dateLabel, 'December 3–5, 2025');
+    assert.equal(esp.start.getDate(), 3);
+    assert.equal(esp.end.getDate(), 6);
+  });
+
+  it('2027 ESP is live on December 2, 2026', () => {
+    const cal = getSigningCalendar(2027);
+    const now = new Date(2026, 11, 2, 7, 25);
+    assert.equal(now >= cal.esp.start && now < cal.esp.end, true);
+    assert.equal(new Date(2026, 11, 1, 23, 0) >= cal.esp.start, false);
+    assert.equal(new Date(2026, 11, 5, 0, 0) < cal.esp.end, false);
   });
 
   it('2027 cycle NSD is Feb 3, 2027', () => {

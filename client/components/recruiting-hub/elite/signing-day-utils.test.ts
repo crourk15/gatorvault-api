@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { getSigningEvents, selectSigningBoardPlayers } from './signing-day-utils';
+import { getSigningCountdown, getSigningEvents, selectSigningBoardPlayers } from './signing-day-utils';
 
 describe('selectSigningBoardPlayers', () => {
   const board = {
@@ -84,5 +84,17 @@ describe('selectSigningBoardPlayers', () => {
     const events = getSigningEvents(2028);
     assert.match(events.esp.linkHref, /year=2028/);
     assert.match(events.nsd.linkHref, /year=2028/);
+  });
+
+  it('2027 ESP is live on December 2, 2026', () => {
+    const events = getSigningEvents(2027);
+    assert.equal(events.esp.dateLabel, 'December 2–4, 2026');
+    const live = getSigningCountdown(events.esp, new Date(2026, 11, 2, 7, 25));
+    assert.equal(live.isLive, true);
+    assert.equal(live.isPast, false);
+    const before = getSigningCountdown(events.esp, new Date(2026, 11, 1, 23, 0));
+    assert.equal(before.isLive, false);
+    const after = getSigningCountdown(events.esp, new Date(2026, 11, 5, 0, 0));
+    assert.equal(after.isPast, true);
   });
 });
