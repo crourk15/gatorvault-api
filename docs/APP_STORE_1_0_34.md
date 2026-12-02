@@ -1,5 +1,7 @@
 # Submit 1.0.34 (Build 103+) — recruiting hero stays on the live class
 
+**1.0.34 is closed.** Do not upload another 1.0.34. Next bake is **1.0.35** (`docs/APP_STORE_1_0_35.md`).
+
 **Why:** **1.0.33** is the approved App Store build. TestFlight showed the right recruiting hero. After the App Store install, the old class line can paint back over it. Do not upload another 1.0.33.
 
 Do **not** start Codemagic until this bump is on `main`. Pin **Xcode 26.2** — `latest` is 27.2 and those IPAs crash on install until Capacitor 8.5 / UIScene. The Podfile iOS 15 bump stays for when we move to 27.

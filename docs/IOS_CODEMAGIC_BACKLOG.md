@@ -291,14 +291,15 @@ These ship via Render / Netlify API — current App Store binary (1.0.18) picks 
 
 **1.0.33 is on the App Store.** Do not upload another 1.0.33.
 
-**1.0.34 is on TestFlight** (Xcode 26.2). Do not start another Codemagic until Charles asks.
+**1.0.34 is closed.** Do not upload another 1.0.34.
 
-**Next bake:** later. Installed 1.0.34 still first-paints baked Portal last-good names, then hydrates live. Web after this merge first-paints nameless rooms and puts live `/api/recruiting/portal` names on once.
+**Next bake target: App Store `1.0.35` / build `104`.** Signing Day tracker uses the live ESP window, then NSD on February 3. Portal Room names open on tap. See `docs/APP_STORE_1_0_35.md`. Charles must create **1.0.35** in App Store Connect (`+ Version`) before Codemagic. Do **not** start until this bump is on `main` and Charles says start.
 
 Add a row when a change is **bundled client UI/JS** that iOS will not see until `ios-release` rebakes `client/out`.
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
+| 2026-12-02 | App Store **1.0.35** / build **104**. **1.0.34 is closed — do not re-upload.** Signing Day tracker + Portal tap + bowl-pending home. | `MARKETING_VERSION` 1.0.35. Charles asked for this train. | this PR |
 | 2026-12-02 | Signing Day tracker ESP is **December 2–4, 2026** (live window). Installed 1.0.33 / 1.0.34 still first-paints hardcoded December 15–17 / 12 days out. Web after this merge uses the NCAA Wednesday–Friday formula. | `SigningDayTracker` + `getEarlySigningPeriod` in the binary. | this PR |
 | 2026-12-01 | College tab labels portal production as Last game / The call / Height / Weight. Live API already sends those stats. Installed 1.0.34 still shows raw `lastGame` keys until this bake. | `CollegeTab` STAT_LABELS in the binary. | this PR |
 | 2026-11-30 | Home Game Week card is bowl pending (TBD opponent, assignment Sunday Dec 6, Open Schedule) instead of leftover FAU / Kickoff — Go Gators. Live `/api/schedule` already hydrates the next game. Installed 1.0.34 still first-paints FAU if last-good is empty. | `HomeCommandGameDay` pending-bowl chrome in the binary. | this PR |
