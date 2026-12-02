@@ -61,16 +61,48 @@ function formatMonthDayYear(date: Date): string {
   });
 }
 
+function weekdayOnOrAfter(year: number, month: number, weekday: number): Date {
+  const first = calendarDate(year, month, 1);
+  const offset = (weekday - first.getDay() + 7) % 7;
+  return calendarDate(year, month, 1 + offset);
+}
+
+function addCalendarDays(date: Date, days: number): Date {
+  return calendarDate(date.getFullYear(), date.getMonth() + 1, date.getDate() + days);
+}
+
+function formatDayRange(start: Date, lastInclusive: Date): string {
+  const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+  if (start.getMonth() === lastInclusive.getMonth() && start.getFullYear() === lastInclusive.getFullYear()) {
+    return `${months[start.getMonth()]} ${start.getDate()}–${lastInclusive.getDate()}, ${start.getFullYear()}`;
+  }
+  return `${months[start.getMonth()]} ${start.getDate()}–${months[lastInclusive.getMonth()]} ${lastInclusive.getDate()}, ${lastInclusive.getFullYear()}`;
+}
+
 /** First Wednesday in February — NCAA National Signing Day. */
 export function getNationalSigningDay(classYear: number): Date {
   const year = parseInt(String(classYear), 10);
-  const feb1 = calendarDate(year, 2, 1);
-  const weekday = feb1.getDay();
-  const offset = (3 - weekday + 7) % 7;
-  return calendarDate(year, 2, 1 + offset);
+  return weekdayOnOrAfter(year, 2, 3);
 }
 
-/** Early Signing Period — Dec 15–17 before the class year. */
+/**
+ * Early Signing Period — Wednesday before the first Saturday in December
+ * through that Friday (NCAA Bylaw 13.02.13 football early period).
+ * Class of 2027 → December 2–4, 2026.
+ */
 export function getEarlySigningPeriod(classYear: number): {
   start: Date;
   end: Date;
@@ -78,12 +110,14 @@ export function getEarlySigningPeriod(classYear: number): {
 } {
   const year = parseInt(String(classYear), 10);
   const calendarYear = year - 1;
-  const start = calendarDate(calendarYear, 12, 15);
-  const end = calendarDate(calendarYear, 12, 18);
+  const firstSaturday = weekdayOnOrAfter(calendarYear, 12, 6);
+  const start = addCalendarDays(firstSaturday, -3);
+  const lastInclusive = addCalendarDays(start, 2);
+  const end = addCalendarDays(start, 3);
   return {
     start,
     end,
-    dateLabel: `December 15–17, ${calendarYear}`,
+    dateLabel: formatDayRange(start, lastInclusive),
   };
 }
 
