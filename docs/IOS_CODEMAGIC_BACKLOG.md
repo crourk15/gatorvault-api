@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Terrance Grant Vault Scouting is who he is (compact downhill finisher), not a DeMatha-reel recap. Live `/api/player/full-profile/terrance-grant` after Render — no Codemagic. Reopen Grant once.
 - [x] Fisher Player Comp drops the desk aside “not a Florida-alum default.” Live `/api/player/full-profile/moreno-fisher` after Render — no Codemagic. Reopen Fisher once.
 - [x] Portal transfer wire now polls @On3 / @PeteNakos / @Hayesfawcett3 plus @TransferPortal (retweets included). A hunt-fit confirmed entry that was off the five — Stokes-class, not a Hold-room body — is stamped CONFIRMED ENTRY, takes a hunt slot, and gets a production-pending GatorVault call without waiting on a screenshot. Hayes “starting Safety” wording parses; 5-11 S (Tae Harris) stays on the wire and off Must add. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
 - [x] Memphis QB Marcus Stokes (Nakos / On3) is a confirmed portal entry. GatorVault call profile is production-pending (PFF 87.0 / 674 snaps, 3,307–30, one year left) — no invented comp. He takes Atkinson's QB hunt slot. Fan incoming stays empty. Live `/api/recruiting/portal` and `/api/player/full-profile/marcus-stokes` after Render — no Codemagic. Reopen Portal Room / his profile once.
