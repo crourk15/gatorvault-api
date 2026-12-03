@@ -493,8 +493,10 @@ const LEFTOVER_VANDERBILT_NOW_RE =
 const LEFTOVER_FSU_NOW_RE =
   /florida state at doak|doak campbell|7-4 heading into friday/i;
 const BOWL_NOW_GAME = 'Bowl — assignment Sunday, Dec 6';
+const IOS_UPDATE_TICK = '1.0.35 is up';
 const BOWL_NOW_SEASON = '8-4 heading into the bowl';
 const BOWL_NOW_NEWS = 'Florida 26, FSU 10';
+const BOWL_SEASON_ITEMS = [IOS_UPDATE_TICK, BOWL_NOW_SEASON];
 
 function pinMissouriAbcTick(text: string): string {
   const t = lockBroadcastWindow(text);
@@ -525,7 +527,7 @@ function bowlNowWeek(): HomeNowWeekPillar[] {
   return [
     { key: 'game', label: 'Game', items: [BOWL_NOW_GAME] },
     { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] },
-    { key: 'season', label: 'Season', items: [BOWL_NOW_SEASON] },
+    { key: 'season', label: 'Season', items: BOWL_SEASON_ITEMS.slice() },
   ];
 }
 
@@ -539,7 +541,7 @@ function pinLeftoverMissouriTickerLines(lines: string[]): string[] {
   const next = (Array.isArray(lines) ? lines : []).map((s) => String(s || '').trim()).filter(Boolean);
   const text = next.join(' ');
   if (!next.length || !isLeftoverNowBlob(text)) return next;
-  return [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, `Season — ${BOWL_NOW_SEASON}`];
+  return [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, ...BOWL_SEASON_ITEMS.map((s) => `Season — ${s}`)];
 }
 
 let lastGoodNowWeekMemory: HomeNowWeekPillar[] | null = null;

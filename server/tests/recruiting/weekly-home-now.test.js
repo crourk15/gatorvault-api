@@ -12,7 +12,7 @@ const { getScheduleBoard } = require('../../lib/schedule-board');
 
 test('Ole Miss week NOW is three pillars — Game owns ABC', () => {
   const now = new Date('2026-09-21T18:00:00.000Z');
-  const lines = buildWeeklyHomeNowLines(now);
+  const lines = buildWeeklyHomeNowLines(now, undefined, { seasonTicks: [] });
   assert.ok(lines.length >= 3);
   assert.match(lines[0], /^Game — Ole Miss in the Swamp — 3:30 PM · ABC$/);
   const visitors = lines.filter((s) => /^Visitors — /.test(s));
@@ -28,7 +28,9 @@ test('Ole Miss week NOW is three pillars — Game owns ABC', () => {
 });
 
 test('Ole Miss week categories tick visitor names under Visitors, not ABC', () => {
-  const cats = buildWeeklyHomeNowCategories(new Date('2026-09-21T18:00:00.000Z'));
+  const cats = buildWeeklyHomeNowCategories(new Date('2026-09-21T18:00:00.000Z'), undefined, {
+    seasonTicks: [],
+  });
   assert.equal(cats.length, 3);
   assert.equal(cats[0].label, 'Game');
   assert.ok(cats[0].items.some((s) => /ABC/i.test(s)));
@@ -184,7 +186,9 @@ test('this-week commitDate still takes the Visitors slot', () => {
 
 test('ticker pack is ready with standing Season only', () => {
   const { buildHomeNowTickerPack } = require('../../lib/weekly-home-now');
-  const pack = buildHomeNowTickerPack(new Date('2026-09-21T18:00:00.000Z'));
+  const pack = buildHomeNowTickerPack(new Date('2026-09-21T18:00:00.000Z'), undefined, {
+    seasonTicks: [],
+  });
   assert.equal(pack.status, 'ready');
   assert.ok(pack.nowWeek.length >= 3);
   const season = pack.nowWeek.find((c) => c.key === 'season');
@@ -207,6 +211,15 @@ test('empty seasonTicks leaves only the standing line', () => {
   });
   assert.equal(cats[2].label, 'Season');
   assert.deepEqual(cats[2].items, ['3-0 · first SEC home Saturday']);
+});
+
+test('Season extra tick announces 1.0.35 is up', () => {
+  const cats = buildWeeklyHomeNowCategories(new Date('2026-11-30T16:00:00.000Z'), undefined, {
+    breakInRows: [],
+  });
+  const season = cats.find((c) => c.key === 'season');
+  assert.equal(season.items[0], '1.0.35 is up');
+  assert.ok(season.items.includes('8-4 heading into the bowl'));
 });
 
 test('Ole Miss visitors tick first and last names, not three last names', () => {
@@ -440,6 +453,7 @@ test('after the FSU final NOW points at bowl assignment', () => {
   assert.match(lines[0], /^Game — Bowl — assignment Sunday, Dec 6$/);
   const rec = seasonRecord(now, getScheduleBoard(2026).games);
   assert.deepEqual(rec, { wins: 8, losses: 4 });
+  assert.ok(lines.some((s) => /^Season — 1\.0\.35 is up$/.test(s)));
   assert.ok(lines.some((s) => /^Season — 8-4 heading into the bowl$/.test(s)));
   const cats = buildWeeklyHomeNowCategories(now, undefined, { breakInRows: [] });
   assert.equal(cats[1].label, 'News');

@@ -14,6 +14,7 @@ test('ticker edge strips the 1.0.29 App Store line and falls back when origin 50
   assert.match(src, /APP_STORE_UPDATE_RE/);
   assert.match(src, /now-edge-fallback/);
   assert.match(src, /8-4 heading into the bowl/);
+  assert.match(src, /1\.0\.35 is up/);
   assert.match(src, /Bowl — assignment Sunday, Dec 6/);
   assert.match(src, /Florida 26, FSU 10/);
   assert.match(src, /Florida State at Doak Campbell Stadium — 3:30 PM · ABC/);
@@ -54,7 +55,7 @@ test('ticker edge one-shot busts iOS URLCache and pins the Vanderbilt week pack'
   assert.match(src, /pinVanderbiltWeek/);
   assert.match(src, /applyNowCacheBust/);
   assert.match(src, /NOW_BUST_COOKIE = 'gv-now-bust'/);
-  assert.match(src, /NOW_BUST_VALUE = 'bowl-assign-dec6'/);
+  assert.match(src, /NOW_BUST_VALUE = 'ios-1035-up'/);
   assert.match(src, /lockScheduleBroadcast/);
   assert.match(src, /pinTexasJonesCard/);
   assert.match(src, /Tramell Jones starts/);
@@ -77,7 +78,7 @@ test('ticker edge rewrites leftover Cyion / Bailey NOW News to the Texas road li
   assert.match(src, /samuel\\s\+bailey/);
   assert.match(src, /florida 7,\\s\*oklahoma 23/);
   assert.match(src, /News — \$\{BOWL_NOW_NEWS\}/);
-  assert.match(src, /NOW_BUST_VALUE = 'bowl-assign-dec6'/);
+  assert.match(src, /NOW_BUST_VALUE = 'ios-1035-up'/);
   assert.match(src, /lockScheduleBroadcast/);
   assert.match(src, /lockAbcOnlyString/);
   assert.match(src, /pinEastonRoyalHub/);
@@ -95,7 +96,7 @@ test('iOS launch edge does not clear the cache while the vault page opens', () =
     path.join(__dirname, '../../../netlify/edge-functions/now-ios-bust.js'),
     'utf8'
   );
-  assert.match(bust, /NOW_BUST_VALUE = 'bowl-assign-dec6'/);
+  assert.match(bust, /NOW_BUST_VALUE = 'ios-1035-up'/);
   assert.match(bust, /context\.next\(\)/);
   assert.match(bust, /headers\.delete\('clear-site-data'\)/);
   assert.doesNotMatch(bust, /headers\.set\('clear-site-data'/);

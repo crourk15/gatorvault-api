@@ -7,9 +7,12 @@
 const DENIED = [{ slug: 'tranard-roberts', nameRe: /tranard\s+roberts/i, schoolRe: /auburn/i }];
 
 const APP_STORE_UPDATE_RE = /1\.0\.29|update in the App Store/i;
+const IOS_UPDATE_TICK = '1.0.35 is up';
 const SEASON_STANDING = '8-4 heading into the bowl';
 const BOWL_NOW_GAME = 'Bowl — assignment Sunday, Dec 6';
 const BOWL_NOW_NEWS = 'Florida 26, FSU 10';
+const BOWL_SEASON_ITEMS = [IOS_UPDATE_TICK, SEASON_STANDING];
+const BOWL_SEASON_LINES = BOWL_SEASON_ITEMS.map((s) => `Season — ${s}`);
 // FSU is final. Saved boards still pin Doak / 7-4 / Grant.
 const FSU_NOW_GAME = 'Florida State at Doak Campbell Stadium — 3:30 PM · ABC';
 const FSU_NOW_NEWS = 'Terrance Grant flips to Florida';
@@ -61,14 +64,14 @@ function pinLeftoverMissouriNow(data) {
   return {
     data: {
       ...data,
-      items: [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, `Season — ${SEASON_STANDING}`],
+      items: [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, ...BOWL_SEASON_LINES],
       nowWeek: [
         { key: 'game', label: 'Game', items: [BOWL_NOW_GAME] },
         { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] },
-        { key: 'season', label: 'Season', items: [SEASON_STANDING] },
+        { key: 'season', label: 'Season', items: BOWL_SEASON_ITEMS.slice() },
       ],
       ...(Array.isArray(data.ticker)
-        ? { ticker: [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, `Season — ${SEASON_STANDING}`] }
+        ? { ticker: [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, ...BOWL_SEASON_LINES] }
         : {}),
     },
     changed: true,
@@ -115,12 +118,12 @@ const TICKER_FALLBACK = {
   items: [
     `Game — ${BOWL_NOW_GAME}`,
     `News — ${BOWL_NOW_NEWS}`,
-    `Season — ${SEASON_STANDING}`,
+    ...BOWL_SEASON_LINES,
   ],
   nowWeek: [
     { key: 'game', label: 'Game', items: [BOWL_NOW_GAME] },
     { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] },
-    { key: 'season', label: 'Season', items: [SEASON_STANDING] },
+    { key: 'season', label: 'Season', items: BOWL_SEASON_ITEMS.slice() },
   ],
   meta: { endpoint: 'ticker', cacheReason: 'now-edge-fallback' },
 };
@@ -139,7 +142,7 @@ function isPingPath(pathname) {
 }
 
 const NOW_BUST_COOKIE = 'gv-now-bust';
-const NOW_BUST_VALUE = 'bowl-assign-dec6';
+const NOW_BUST_VALUE = 'ios-1035-up';
 
 function lockAbcOnlyString(value) {
   return String(value ?? '').replace(/ABC or ESPN/gi, 'ABC');
@@ -1257,7 +1260,7 @@ function stripAppStoreUpdateFromNowWeek(nowWeek) {
     .filter((row) => row && row.label && Array.isArray(row.items) && row.items.length);
   const hasSeason = next.some((row) => String(row.key || '').toLowerCase() === 'season' || row.label === 'Season');
   if (!hasSeason) {
-    next.push({ key: 'season', label: 'Season', items: [SEASON_STANDING] });
+    next.push({ key: 'season', label: 'Season', items: BOWL_SEASON_ITEMS.slice() });
     changed = true;
   }
   return { nowWeek: next, changed };
