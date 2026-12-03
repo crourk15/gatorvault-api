@@ -6,8 +6,8 @@
  */
 const DENIED = [{ slug: 'tranard-roberts', nameRe: /tranard\s+roberts/i, schoolRe: /auburn/i }];
 
-const APP_STORE_UPDATE_RE = /1\.0\.29|update in the App Store/i;
-const IOS_UPDATE_TICK = '1.0.35 is up';
+const APP_STORE_UPDATE_RE = /1\.0\.29/i;
+const IOS_UPDATE_TICK = '1.0.35 is live — update in the App Store';
 const SEASON_STANDING = '8-4 heading into the bowl';
 const BOWL_NOW_GAME = 'Bowl — assignment Sunday, Dec 6';
 const BOWL_NOW_NEWS = 'Florida 26, FSU 10';

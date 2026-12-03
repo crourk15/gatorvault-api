@@ -213,12 +213,12 @@ test('empty seasonTicks leaves only the standing line', () => {
   assert.deepEqual(cats[2].items, ['3-0 · first SEC home Saturday']);
 });
 
-test('Season extra tick announces 1.0.35 is up', () => {
+test('Season extra tick announces 1.0.35 is live in the App Store', () => {
   const cats = buildWeeklyHomeNowCategories(new Date('2026-11-30T16:00:00.000Z'), undefined, {
     breakInRows: [],
   });
   const season = cats.find((c) => c.key === 'season');
-  assert.equal(season.items[0], '1.0.35 is up');
+  assert.equal(season.items[0], '1.0.35 is live — update in the App Store');
   assert.ok(season.items.includes('8-4 heading into the bowl'));
 });
 
@@ -453,7 +453,7 @@ test('after the FSU final NOW points at bowl assignment', () => {
   assert.match(lines[0], /^Game — Bowl — assignment Sunday, Dec 6$/);
   const rec = seasonRecord(now, getScheduleBoard(2026).games);
   assert.deepEqual(rec, { wins: 8, losses: 4 });
-  assert.ok(lines.some((s) => /^Season — 1\.0\.35 is up$/.test(s)));
+  assert.ok(lines.some((s) => /^Season — 1\.0\.35 is live — update in the App Store$/.test(s)));
   assert.ok(lines.some((s) => /^Season — 8-4 heading into the bowl$/.test(s)));
   const cats = buildWeeklyHomeNowCategories(now, undefined, { breakInRows: [] });
   assert.equal(cats[1].label, 'News');

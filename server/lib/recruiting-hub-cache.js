@@ -301,7 +301,7 @@ function parseHubSnapshotDoc(endpoint, doc, year) {
     const scrubbed = rawItems ? scrubHubTickerLines(rawItems) : null;
     if (!scrubbed || !scrubbed.length) return null;
     const rev = meta?.cacheRev || doc.cacheRev || null;
-    // t23 = Season extra tick (1.0.35 is up). Reject t22 plates.
+    // t23 = Season extra tick (1.0.35 App Store line). Reject t22 plates.
     if (rev && rev !== TICKER_CACHE_REV) return null;
     return scrubbed;
   }

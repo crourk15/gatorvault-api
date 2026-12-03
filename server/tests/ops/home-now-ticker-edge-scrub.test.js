@@ -14,7 +14,7 @@ test('ticker edge strips the 1.0.29 App Store line and falls back when origin 50
   assert.match(src, /APP_STORE_UPDATE_RE/);
   assert.match(src, /now-edge-fallback/);
   assert.match(src, /8-4 heading into the bowl/);
-  assert.match(src, /1\.0\.35 is up/);
+  assert.match(src, /1\.0\.35 is live — update in the App Store/);
   assert.match(src, /Bowl — assignment Sunday, Dec 6/);
   assert.match(src, /Florida 26, FSU 10/);
   assert.match(src, /Florida State at Doak Campbell Stadium — 3:30 PM · ABC/);
