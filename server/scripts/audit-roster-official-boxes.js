@@ -30,6 +30,46 @@ const BOXES = [
     opponent: 'Ole Miss',
     url: 'https://floridagators.com/sports/football/stats/2026/ole-miss/boxscore/27906',
   },
+  {
+    week: 5,
+    opponent: 'Missouri',
+    url: 'https://floridagators.com/sports/football/stats/2026/missouri/boxscore/27907',
+  },
+  {
+    week: 6,
+    opponent: 'South Carolina',
+    url: 'https://floridagators.com/sports/football/stats/2026/south-carolina/boxscore/27908',
+  },
+  {
+    week: 7,
+    opponent: 'Texas',
+    url: 'https://floridagators.com/sports/football/stats/2026/texas/boxscore/27909',
+  },
+  {
+    week: 8,
+    opponent: 'Georgia',
+    url: 'https://floridagators.com/sports/football/stats/2026/georgia/boxscore/27910',
+  },
+  {
+    week: 9,
+    opponent: 'Oklahoma',
+    url: 'https://floridagators.com/sports/football/stats/2026/oklahoma/boxscore/27911',
+  },
+  {
+    week: 10,
+    opponent: 'Kentucky',
+    url: 'https://floridagators.com/sports/football/stats/2026/kentucky/boxscore/27912',
+  },
+  {
+    week: 11,
+    opponent: 'Vanderbilt',
+    url: 'https://floridagators.com/sports/football/stats/2026/vanderbilt/boxscore/27913',
+  },
+  {
+    week: 12,
+    opponent: 'Florida State',
+    url: 'https://floridagators.com/sports/football/stats/2026/florida-state/boxscore/27914',
+  },
 ];
 
 const SKIP_KEYS = new Set(['avg']);

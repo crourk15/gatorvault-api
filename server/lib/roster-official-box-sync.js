@@ -73,6 +73,10 @@ function extractBoxScoreUrl(html, season) {
   return absoluteUfUrl(match[0]);
 }
 
+function isOfficialBoxScoreUrl(url) {
+  return /\/sports\/football\/stats\/\d{4}\/[^/?#]+\/boxscore\/\d+/i.test(String(url || ''));
+}
+
 function newYorkYmd(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York',
@@ -176,9 +180,9 @@ function gameDateIso(game) {
 
 async function resolveBoxScoreUrl(game, opts = {}) {
   const existing = String(game?.boxScoreUrl || '').trim();
-  if (existing) return existing;
-  const gc = gameCenterUrl(game);
-  if (!gc) return null;
+  if (isOfficialBoxScoreUrl(existing)) return existing;
+  const gc = /game-center/i.test(existing) ? existing : gameCenterUrl(game);
+  if (!gc) return isOfficialBoxScoreUrl(existing) ? existing : null;
   const html = opts.gameCenterHtml || (await fetchBoxHtml(gc));
   return extractBoxScoreUrl(html, opts.season);
 }
@@ -312,6 +316,9 @@ async function rebuildRosterOfficialBoxes(opts = {}) {
         if (!packetsBySlug.has(slug)) packetsBySlug.set(slug, []);
         packetsBySlug.get(slug).push({ game: gameMeta, lines: hit.lines });
       }
+      if (!opts.dryRun && opts.persistSchedule !== false) {
+        persistDiscoveredBox(board, game.id, url);
+      }
       results.push({
         ok: true,
         skipped: false,
@@ -408,6 +415,7 @@ module.exports = {
   weekForGame,
   homeAwayForGame,
   extractBoxScoreUrl,
+  isOfficialBoxScoreUrl,
   gameDayReached,
   resolveBoxScoreUrl,
 };

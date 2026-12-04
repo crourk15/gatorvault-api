@@ -71,23 +71,31 @@ describe('Keumajou enrolled on current roster', () => {
   });
 });
 
-describe('roster official boxes through Oklahoma', () => {
-  it('stamps Texas, Georgia, and Oklahoma weeks on players who recorded a line', () => {
+describe('roster official boxes through FSU', () => {
+  it('stamps Kentucky, Vanderbilt, and FSU weeks on players who recorded a line', () => {
     const roster = require('../lib/roster-store').loadPlayersRaw();
     const { weeksStampedOnRoster } = require('../lib/roster-official-box-sync');
     const weeks = weeksStampedOnRoster(roster, 2026);
     assert.ok(weeks.has(7), 'Texas week 7');
     assert.ok(weeks.has(8), 'Georgia week 8');
     assert.ok(weeks.has(9), 'Oklahoma week 9');
+    assert.ok(weeks.has(10), 'Kentucky week 10');
+    assert.ok(weeks.has(11), 'Vanderbilt week 11');
+    assert.ok(weeks.has(12), 'FSU week 12');
     const graham = roster.find((p) => p.slug === 'myles-graham');
     const ou = (graham?.productionStats?.recentGames || []).find(
       (g) => Number(g.season) === 2026 && String(g.opponent) === 'Oklahoma'
     );
     assert.ok(ou, 'Graham must have an Oklahoma official line');
     assert.equal(Number(ou.stats?.tot), 15);
+    const fsu = (graham?.productionStats?.recentGames || []).find(
+      (g) => Number(g.season) === 2026 && Number(g.week) === 12
+    );
+    assert.ok(fsu, 'Graham must have an FSU official line');
+    assert.equal(Number(fsu.stats?.tot), 12);
     const season = (graham.productionStats.seasons || []).find(
       (s) => Number(s.season) === 2026 && s.category === 'defense'
     );
-    assert.equal(Number(season?.stats?.tot), 70);
+    assert.equal(Number(season?.stats?.tot), 98);
   });
 });

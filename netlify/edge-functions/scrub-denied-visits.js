@@ -234,8 +234,8 @@ const TEXAS_BOX = 'https://floridagators.com/sports/football/stats/2026/texas/bo
 const GEORGIA_BOX = 'https://floridagators.com/sports/football/stats/2026/georgia/boxscore/27910';
 const OKLAHOMA_BOX = 'https://floridagators.com/sports/football/stats/2026/oklahoma/boxscore/27911';
 const KENTUCKY_BOX = 'https://floridagators.com/sports/football/stats/2026/kentucky/boxscore/27912';
-const VANDY_BOX = 'https://floridagators.com/game-center/27913';
-const FSU_BOX = 'https://floridagators.com/game-center/27914';
+const VANDY_BOX = 'https://floridagators.com/sports/football/stats/2026/vanderbilt/boxscore/27913';
+const FSU_BOX = 'https://floridagators.com/sports/football/stats/2026/florida-state/boxscore/27914';
 const BOWL_DATE = 'December 6, 2026 · Assignment';
 const BOWL_EDGE_GAME = {
   id: 'bowl',

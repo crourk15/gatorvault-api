@@ -933,7 +933,7 @@ export const SCHEDULE_GAMES: ScheduleGame[] = [
     finalUF: 34,
     finalOpp: 27,
     finalSource: "official",
-    boxScoreUrl: "https://floridagators.com/game-center/27913",
+    boxScoreUrl: "https://floridagators.com/sports/football/stats/2026/vanderbilt/boxscore/27913",
     tickets: {
       gameCenter: "https://floridagators.com/game-center/27913",
       official: "https://www.ticketmaster.com/florida-gators-football-vs-vanderbilt-commodores-gainesville-florida-11-21-2026/event/2200645C219C0A2B",
@@ -1019,7 +1019,7 @@ export const SCHEDULE_GAMES: ScheduleGame[] = [
     finalUF: 26,
     finalOpp: 10,
     finalSource: "official",
-    boxScoreUrl: "https://floridagators.com/game-center/27914",
+    boxScoreUrl: "https://floridagators.com/sports/football/stats/2026/florida-state/boxscore/27914",
   },
   {
     id: "bowl",
