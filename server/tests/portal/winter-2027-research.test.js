@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const {
   loadWinter2027PortalResearch,
   fanPortalCandidatesFromResearch,
+  extraYearDecisionNames,
+  departingNames,
 } = require('../../lib/portal-winter-research');
 const { getPortalBoard } = require('../../lib/recruiting-store');
 const {
@@ -23,6 +25,34 @@ test('winter 2027 portal research stays desk-only', () => {
   assert.equal(research.needs[0].room, 'OT');
   assert.deepEqual(research.namedCandidates, []);
   assert.equal(fanPortalCandidatesFromResearch().length, 0);
+});
+
+test('extra-year seniors are decision year, not departing', () => {
+  const research = loadWinter2027PortalResearch();
+  const extraYear = extraYearDecisionNames(research);
+  const departing = departingNames(research);
+  const expected = [
+    'Bryce Thornton',
+    'DJ Coleman',
+    'Eric Singleton Jr.',
+    'Knijeah Harris',
+    'Kamran James',
+    'Jaden Robinson',
+  ];
+  assert.deepEqual(extraYear, expected);
+  for (const name of extraYear) {
+    assert.equal(departing.has(name), false, `${name} cannot sit in departingLikely`);
+  }
+  const safety = research.needs.find((need) => need.room === 'S');
+  assert.ok(safety);
+  assert.deepEqual(safety.decisionYear, ['Bryce Thornton', 'DJ Coleman']);
+  assert.match(safety.ifStay, /Upgrade hunt/);
+  assert.match(safety.ifLeave, /Both starting safety spots open/);
+  assert.ok(safety.returning.includes('Cam Dooley'));
+  assert.ok(safety.returning.includes('Kanye Clark'));
+  assert.deepEqual(safety.departingLikely, ['Alfonzo Allen Jr.']);
+  assert.match(safety.why, /either way/);
+  assert.doesNotMatch(safety.why, /on one year/);
 });
 
 test('fan incoming portal board is still empty', async () => {

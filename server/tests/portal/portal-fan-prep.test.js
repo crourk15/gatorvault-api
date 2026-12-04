@@ -15,8 +15,11 @@ const { getPortalBoard } = require('../../lib/recruiting-store');
 const OUTGOING_DESK_NAMES = [
   'Kahleil Jackson',
   'Bryce Thornton',
+  'DJ Coleman',
   'Kamran James',
   'Jaden Robinson',
+  'Eric Singleton Jr.',
+  'Knijeah Harris',
   'Emmanuel Oyebadejo',
   'Jordy Lowery',
   'Javion Toombs',
@@ -51,6 +54,13 @@ test('fan portal prep is the January 2027 war room without named candidates', ()
   assert.doesNotMatch(hunts, /a body/);
   assert.doesNotMatch(hunts, /depth body/);
   assert.doesNotMatch(hunts, /10–12 slot/);
+  const safety = prep.rooms.find((row) => row.room === 'S');
+  assert.ok(safety);
+  assert.match(safety.dek, /if the starters take another year or if they go/);
+  assert.doesNotMatch(safety.dek, /One-year safeties leave a hole/);
+  assert.equal('decisionYear' in prep, false);
+  assert.equal('ifStay' in prep, false);
+  assert.equal('ifLeave' in prep, false);
   assert.deepEqual(prep.mustAdd, ['OT', 'S', 'QB', 'CB']);
   assert.ok(prep.rooms.length >= 8);
   assert.equal('namedCandidates' in prep, false);

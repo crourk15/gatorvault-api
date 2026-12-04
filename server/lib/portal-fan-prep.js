@@ -23,7 +23,7 @@ const FAN_COPY = {
     hunt: 'Power-conference tackle who can start in 2027. Length. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade.',
   },
   S: {
-    dek: 'One-year safeties leave a hole. One 2027 commit is not enough.',
+    dek: 'The hunt stays live if the starters take another year or if they go. The 2027 commit is a freshman.',
     hunt: 'Range-and-tackle safety who can play SS or STAR in Year 1. Two years preferred.',
   },
   CB: {
@@ -143,6 +143,10 @@ const BLOCKED_FAN_KEYS = [
   'namedCandidates',
   'outgoingLikely',
   'departingLikely',
+  'decisionYear',
+  'ifStay',
+  'ifLeave',
+  'returning',
   'staffThesis',
   'fanSurfacesBlocked',
   'why',
