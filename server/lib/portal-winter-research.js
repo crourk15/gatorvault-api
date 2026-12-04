@@ -16,6 +16,22 @@ function loadWinter2027PortalResearch() {
   return raw;
 }
 
+function extraYearDecisionNames(research = loadWinter2027PortalResearch()) {
+  return (research.decisionYear || [])
+    .map((row) => String(row && row.name ? row.name : '').trim())
+    .filter(Boolean);
+}
+
+function departingNames(research = loadWinter2027PortalResearch()) {
+  const fromRooms = (research.needs || []).flatMap((need) => need.departingLikely || []);
+  const fromOutgoing = (research.outgoingLikely || []).map((row) =>
+    String(row && row.name ? row.name : '').trim()
+  );
+  return new Set(
+    [...fromRooms, ...fromOutgoing].map((name) => String(name || '').trim()).filter(Boolean)
+  );
+}
+
 /** Hard lock: this desk file must not become fan portal candidates. */
 function fanPortalCandidatesFromResearch() {
   const research = loadWinter2027PortalResearch();
@@ -27,4 +43,6 @@ module.exports = {
   RESEARCH_PATH,
   loadWinter2027PortalResearch,
   fanPortalCandidatesFromResearch,
+  extraYearDecisionNames,
+  departingNames,
 };

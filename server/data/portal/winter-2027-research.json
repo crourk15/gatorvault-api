@@ -1,6 +1,6 @@
 {
   "id": "winter-2027-portal-research",
-  "updatedAt": "2026-12-01T21:10:00Z",
+  "updatedAt": "2026-12-04T18:30:00Z",
   "fanShip": false,
   "status": "desk-only",
   "fanPrepLive": true,
@@ -68,11 +68,15 @@
       "rank": 1,
       "room": "OT",
       "tier": "must-add",
-      "why": "Sumrall / SI: both tackle spots are immediate needs and the most expensive portal buy. HS incoming Hutcheson and Fisher are 2027 true freshmen — not Year-1 SEC starters. Listed LT Lovett and RT Ugorji (Jones has taken snaps) have not locked the room. Hayes Dec 1: true freshman OT Javarii Luckas (0 snaps) plans to enter — roster depth, not a hole bump.",
+      "why": "Sumrall / SI: both tackle spots are immediate needs and the most expensive portal buy. HS incoming Hutcheson and Fisher are 2027 true freshmen — not Year-1 SEC starters. Listed LT Lovett and RT Ugorji (Jones has taken snaps) have not locked the room. Knijeah Harris has a 2027 year under 5-for-5 and has not announced — stay or leave does not close the tackle buy. Hayes Dec 1: true freshman OT Javarii Luckas (0 snaps) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 9,
       "olOnRoster": 20,
+      "decisionYear": [
+        "Knijeah Harris"
+      ],
+      "ifStay": "Tackle spots are still the most expensive portal buy. Harris staying is rotation, not a locked LT/RT.",
+      "ifLeave": "One more interior/tackle body walks. The hole was already both tackle spots.",
       "departingLikely": [
-        "Knijeah Harris",
         "Javarii Luckas"
       ],
       "hsIncoming": [
@@ -100,11 +104,21 @@
       "rank": 2,
       "room": "S",
       "tier": "must-add",
-      "why": "Starter Bryce Thornton is a senior. DJ Coleman and Alfonzo Allen Jr. are also on one year. Returning two-deep is Cam Dooley and Lagonza Hayward. 2027 class has one safety (3-star Kailib Dillard).",
+      "why": "Bryce Thornton and DJ Coleman have a 2027 year under 5-for-5. Sumrall on Senior Day: the extra year is available and it remains to be seen. Neither has announced a return. If they stay, Safety is still an upgrade hunt — Dooley, Hayward, and 2027 commit Kailib Dillard are not the Year-1 STAR/SS answer. If they go, both starting spots open. Alfonzo Allen Jr. is a redshirt senior (last year, not a 5-for-5 bonus). Kanye Clark returns at STAR. Hunt stays Must Add either way.",
       "schemeMin": 4,
-      "departingLikely": [
+      "decisionYear": [
         "Bryce Thornton",
-        "DJ Coleman",
+        "DJ Coleman"
+      ],
+      "ifStay": "Upgrade hunt. STAR/SS Year-1 range piece still belongs. Dillard is a freshman.",
+      "ifLeave": "Both starting safety spots open. Two-deep is Dooley and Hayward plus Dillard.",
+      "returning": [
+        "Cam Dooley",
+        "Lagonza Hayward",
+        "Kanye Clark",
+        "Brayden Slade"
+      ],
+      "departingLikely": [
         "Alfonzo Allen Jr."
       ],
       "hsIncoming": [
@@ -137,10 +151,19 @@
       "rank": 5,
       "room": "IDL",
       "tier": "high",
-      "why": "SI: interior DL depends on outgoing. Kamran James (starter, Sr.) and Emmanuel Oyebadejo (listed with James / McCray, R-Sr.) are on one year. Bett / McCloud / McCray return. Two 2027 DL commits (Tookes, Kendrick). Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump.",
+      "why": "Kamran James has a 2027 year under 5-for-5 and has not announced. Stay or leave, interior still depends on whether the staff needs a Year-1 two-gap piece. Emmanuel Oyebadejo is a redshirt senior (last year). Bett / McCloud / McCray return. Two 2027 DL commits (Tookes, Kendrick). Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 5,
+      "decisionYear": [
+        "Kamran James"
+      ],
+      "ifStay": "Interior is not automatic Hold. Still a High-room Year-1 two-gap hunt if the staff wants one.",
+      "ifLeave": "Starter interior snaps walk. Bett / McCloud / McCray plus Tookes / Kendrick is the live room.",
+      "returning": [
+        "Brendan Bett",
+        "Jeramiah McCloud",
+        "LJ McCray"
+      ],
       "departingLikely": [
-        "Kamran James",
         "Emmanuel Oyebadejo",
         "JaReylan McCoy"
       ],
@@ -175,10 +198,20 @@
       "rank": 6,
       "room": "LB",
       "tier": "watch",
-      "why": "MIKE starter Jaden Robinson is a senior. TJ Bullard is R-Sr. Graham / Chiles / Ty Jackson / Myles Johnson return. Three 2027 LBs (Ja'Bios Smith, McGaskin, Geathers).",
+      "why": "Jaden Robinson has a 2027 year under 5-for-5 and has not announced. Stay or leave, linebacker is still only a difference-maker — not a backup. TJ Bullard is a redshirt senior (last year). Graham / Chiles / Ty Jackson / Myles Johnson return. Three 2027 LBs (Ja'Bios Smith, McGaskin, Geathers).",
       "schemeMin": 5,
+      "decisionYear": [
+        "Jaden Robinson"
+      ],
+      "ifStay": "Watch room. Only spend a January slot on a Year-1 MIKE/WILL who changes the front.",
+      "ifLeave": "MIKE starter snaps open. Returning two-deep is still Graham / Chiles / Ty Jackson / Myles Johnson.",
+      "returning": [
+        "Myles Graham",
+        "Aaron Chiles",
+        "Ty Jackson",
+        "Myles Johnson"
+      ],
       "departingLikely": [
-        "Jaden Robinson",
         "TJ Bullard"
       ],
       "hsIncoming": [
@@ -208,10 +241,19 @@
       "rank": 8,
       "room": "WR",
       "tier": "watch",
-      "why": "Eric Singleton Jr. (Sr. starter) and Kahleil Jackson (Gr.) are on the way out. Wilson, Vernell Brown III, Stockton return. Four 2027 WR commits including Royal. Headcount is fine. A true WR1 if Singleton is not back would still be a dude, not a body. Hayes Dec 1: true freshman WR Davian Groce (0 snaps, highest-ranked 2026 signee) plans to enter — roster depth, not a hole bump.",
+      "why": "Eric Singleton Jr. has a 2027 year under 5-for-5 and has not announced. Kahleil Jackson is a graduate (done). Wilson, Vernell Brown III, Stockton return. Four 2027 WR commits including Royal. Headcount is fine either way. A true WR1 only if Singleton is not back — still a dude, not a body. Hayes Dec 1: true freshman WR Davian Groce (0 snaps, highest-ranked 2026 signee) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 7,
+      "decisionYear": [
+        "Eric Singleton Jr."
+      ],
+      "ifStay": "Hold the room. Do not spend a January slot on a rotation wideout.",
+      "ifLeave": "WR1 snaps open. Headcount is still fine. Only a Year-1 difference-maker.",
+      "returning": [
+        "Dallas Wilson",
+        "Vernell Brown III",
+        "Bailey Stockton"
+      ],
       "departingLikely": [
-        "Eric Singleton Jr.",
         "Kahleil Jackson",
         "Davian Groce"
       ],
@@ -297,98 +339,114 @@
       "pos": "WR",
       "class": "Gr.",
       "elig": 0,
-      "tier": "rotation"
-    },
-    {
-      "name": "Bryce Thornton",
-      "pos": "S",
-      "class": "Sr.",
-      "elig": 1,
-      "tier": "starter"
-    },
-    {
-      "name": "Eric Singleton Jr.",
-      "pos": "WR",
-      "class": "Sr.",
-      "elig": 1,
-      "tier": "starter"
-    },
-    {
-      "name": "Kamran James",
-      "pos": "DL",
-      "class": "Sr.",
-      "elig": 1,
-      "tier": "starter"
-    },
-    {
-      "name": "Jaden Robinson",
-      "pos": "ILB",
-      "class": "Sr.",
-      "elig": 1,
-      "tier": "starter"
+      "tier": "rotation",
+      "note": "Graduate. Final year. Not a 5-for-5 leftover."
     },
     {
       "name": "Emmanuel Oyebadejo",
       "pos": "DL",
       "class": "R-Sr.",
+      "elig": 0,
+      "tier": "starter",
+      "note": "Redshirt senior. 5-for-5 does not add a sixth year."
+    },
+    {
+      "name": "Alfonzo Allen Jr.",
+      "pos": "S",
+      "class": "R-Sr.",
+      "elig": 0,
+      "tier": "rotation",
+      "note": "Redshirt senior. 5-for-5 does not add a sixth year."
+    },
+    {
+      "name": "Jordy Lowery",
+      "pos": "CB",
+      "class": "R-Sr.",
+      "elig": 0,
+      "tier": "rotation",
+      "note": "Redshirt senior. 5-for-5 does not add a sixth year."
+    },
+    {
+      "name": "Javion Toombs",
+      "pos": "CB",
+      "class": "R-Sr.",
+      "elig": 0,
+      "tier": "rotation",
+      "note": "Redshirt senior. 5-for-5 does not add a sixth year."
+    },
+    {
+      "name": "Evan Pryor",
+      "pos": "RB",
+      "class": "R-Sr.",
+      "elig": 0,
+      "tier": "rotation",
+      "note": "Redshirt senior. 5-for-5 does not add a sixth year."
+    },
+    {
+      "name": "Kofi Asare",
+      "pos": "JACK",
+      "class": "R-Sr.",
+      "elig": 0,
+      "tier": "rotation",
+      "note": "Redshirt senior. 5-for-5 does not add a sixth year."
+    },
+    {
+      "name": "TJ Bullard",
+      "pos": "ILB",
+      "class": "R-Sr.",
+      "elig": 0,
+      "tier": "rotation",
+      "note": "Redshirt senior. 5-for-5 does not add a sixth year."
+    }
+  ],
+  "decisionYear": [
+    {
+      "name": "Bryce Thornton",
+      "pos": "S",
+      "class": "Sr.",
       "elig": 1,
-      "tier": "starter"
+      "tier": "starter",
+      "note": "5-for-5 leftover year. Sumrall Senior Day: extra year available, no return announced. Stay or leave, Safety stays Must Add."
     },
     {
       "name": "DJ Coleman",
       "pos": "S",
       "class": "Sr.",
       "elig": 1,
-      "tier": "rotation"
+      "tier": "starter",
+      "note": "5-for-5 leftover year. Sumrall Senior Day: extra year available, no return announced. Stay or leave, Safety stays Must Add."
     },
     {
-      "name": "Alfonzo Allen Jr.",
-      "pos": "S",
-      "class": "R-Sr.",
+      "name": "Eric Singleton Jr.",
+      "pos": "WR",
+      "class": "Sr.",
       "elig": 1,
-      "tier": "rotation"
+      "tier": "starter",
+      "note": "5-for-5 leftover year. Headcount is fine if he stays. WR1 hunt only if he goes."
     },
     {
       "name": "Knijeah Harris",
       "pos": "OL",
       "class": "Sr.",
       "elig": 1,
-      "tier": "rotation"
+      "tier": "rotation",
+      "note": "5-for-5 leftover year. Stay or leave does not close both tackle spots."
     },
     {
-      "name": "Jordy Lowery",
-      "pos": "CB",
-      "class": "R-Sr.",
+      "name": "Kamran James",
+      "pos": "DL",
+      "class": "Sr.",
       "elig": 1,
-      "tier": "rotation"
+      "tier": "starter",
+      "note": "5-for-5 leftover year. Interior still a High-room two-gap hunt either way."
     },
     {
-      "name": "Javion Toombs",
-      "pos": "CB",
-      "class": "R-Sr.",
-      "elig": 1,
-      "tier": "rotation"
-    },
-    {
-      "name": "Evan Pryor",
-      "pos": "RB",
-      "class": "R-Sr.",
-      "elig": 1,
-      "tier": "rotation"
-    },
-    {
-      "name": "Kofi Asare",
-      "pos": "JACK",
-      "class": "R-Sr.",
-      "elig": 1,
-      "tier": "rotation"
-    },
-    {
-      "name": "TJ Bullard",
+      "name": "Jaden Robinson",
       "pos": "ILB",
-      "class": "R-Sr.",
+      "class": "Sr.",
       "elig": 1,
-      "tier": "rotation"
+      "tier": "starter",
+      "note": "5-for-5 leftover year. Linebacker stays Watch — only a difference-maker."
     }
   ],
   "namedCandidates": [],
@@ -396,6 +454,8 @@
   "doNot": [
     "Write these rooms or hunts onto /vault/portal until Charles says ship.",
     "Upsert category=portal into the recruiting store from this file.",
-    "Treat eligibility 1 as a confirmed departure — five-for-five can bring seniors back."
+    "Treat leftover eligibility 1 as a confirmed departure — five-for-five can bring seniors back.",
+    "Assume extra-year seniors are gone. Account for stay and leave on every leftover year.",
+    "Write fan copy that says one-year starters leave a hole when the extra year is still live."
   ]
 }

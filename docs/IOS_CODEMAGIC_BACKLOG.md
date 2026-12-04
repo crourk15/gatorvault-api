@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Portal Room Safety dek no longer treats extra-year starters as gone. Live copy: hunt stays live if they take another year or if they go. Desk research splits 5-for-5 leftovers (Thornton / Coleman / Singleton / Harris / James / Robinson) into stay-or-leave, not departing. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once. Installed first-paint “One-year safeties leave a hole” is the bake row.
 - [x] Home NOW Season extra tick **1.0.35 is live in the App Store** (then 8-4 heading into the bowl). Copy avoids “update in the App Store” so shipped 1.0.33/1.0.34 JS does not strip it. Live `/api/recruiting/hub/ticker` after Render + Netlify. Edge leftover / 502 fallback carry the same line. One-shot `gv-now-bust=ios-1035-live`. Cache rev `t24`. No Codemagic. Force-quit and reopen Home once so Season shows the update.
 - [x] Terrance Grant Vault Scouting is who he is (compact downhill finisher), not a DeMatha-reel recap. Live `/api/player/full-profile/terrance-grant` after Render — no Codemagic. Reopen Grant once.
 - [x] Fisher Player Comp drops the desk aside “not a Florida-alum default.” Live `/api/player/full-profile/moreno-fisher` after Render — no Codemagic. Reopen Fisher once.
