@@ -1,6 +1,6 @@
 {
   "id": "winter-2027-portal-research",
-  "updatedAt": "2026-12-04T18:30:00Z",
+  "updatedAt": "2026-12-04T18:35:00Z",
   "fanShip": false,
   "status": "desk-only",
   "fanPrepLive": true,
@@ -68,7 +68,7 @@
       "rank": 1,
       "room": "OT",
       "tier": "must-add",
-      "why": "Sumrall / SI: both tackle spots are immediate needs and the most expensive portal buy. HS incoming Hutcheson and Fisher are 2027 true freshmen — not Year-1 SEC starters. Listed LT Lovett and RT Ugorji (Jones has taken snaps) have not locked the room. Knijeah Harris has a 2027 year under 5-for-5 and has not announced — stay or leave does not close the tackle buy. Hayes Dec 1: true freshman OT Javarii Luckas (0 snaps) plans to enter — roster depth, not a hole bump.",
+      "why": "Sumrall / SI: both tackle spots are immediate needs and the most expensive portal buy. HS incoming Hutcheson and Fisher are 2027 true freshmen — not Year-1 SEC starters. Listed LT Lovett and RT Ugorji have not locked the room. Hayes Dec 4: Caden Jones (backup RT, 14 career starts, took starter snaps) is entering — hole bump, OT already Must add. Knijeah Harris has a 2027 year under 5-for-5 and has not announced — stay or leave does not close the tackle buy. Hayes Dec 1: true freshman OT Javarii Luckas (0 snaps) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 9,
       "olOnRoster": 20,
       "decisionYear": [
@@ -77,6 +77,7 @@
       "ifStay": "Tackle spots are still the most expensive portal buy. Harris staying is rotation, not a locked LT/RT.",
       "ifLeave": "One more interior/tackle body walks. The hole was already both tackle spots.",
       "departingLikely": [
+        "Caden Jones",
         "Javarii Luckas"
       ],
       "hsIncoming": [
@@ -298,6 +299,15 @@
     }
   ],
   "outgoingLikely": [
+    {
+      "name": "Caden Jones",
+      "pos": "OT",
+      "class": "R-Jr.",
+      "elig": 1,
+      "tier": "rotation",
+      "confirmed": true,
+      "note": "Hayes / agent tells On3 Dec 4. Backup RT, 14 career starts, took starter snaps. Hole bump: OT already Must add."
+    },
     {
       "name": "Dijon Johnson",
       "pos": "CB",

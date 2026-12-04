@@ -24,6 +24,7 @@ const OUTGOING_DESK_NAMES = [
   'Jordy Lowery',
   'Javion Toombs',
   'Dijon Johnson',
+  'Caden Jones',
 ];
 
 test('fan portal prep is the January 2027 war room without named candidates', () => {

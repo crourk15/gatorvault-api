@@ -1,8 +1,27 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-01T22:19:13.056Z",
+  "updatedAt": "2026-12-04T18:33:00.000Z",
   "handle": "TransferPortal",
   "events": [
+    {
+      "id": "caden-jones-florida-out",
+      "kind": "florida_out",
+      "name": "Caden Jones",
+      "slug": "caden-jones",
+      "position": "OT",
+      "listedPosition": "OT",
+      "room": "OT",
+      "school": "Florida",
+      "depth": "rotation",
+      "ufRoster": true,
+      "reporter": "On3",
+      "text": "NEWS: Florida OT Caden Jones is entering the @TransferPortal, his agent tells @On3\n\nThe 6'8 325 OT made 14 career starts for the Gators and will have 1 year of eligibility left",
+      "source": "transferportal",
+      "handle": "Hayesfawcett3",
+      "sourceUrl": "https://x.com/Hayesfawcett3",
+      "announcedAt": "2026-12-04T18:33:00.000Z",
+      "note": "Hayes Dec 4. Backup RT who took starter snaps. 14 career starts. Hole bump: OT already Must add."
+    },
     {
       "id": "tae-harris-enter",
       "kind": "enter",
