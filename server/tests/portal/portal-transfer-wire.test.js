@@ -70,6 +70,21 @@ test('a rotation Florida-out bumps a High room to Must add', () => {
   assert.equal(bumpTierForOut('hold', 'rotation'), 'high');
 });
 
+test('Hayes Caden Jones tweet stamps a rotation OT Florida-out', () => {
+  const row = parseTransferPortalText(
+    'NEWS: Florida OT Caden Jones is entering the @TransferPortal, his agent tells @On3\n\nThe 6\'8 325 OT made 14 career starts for the Gators and will have 1 year of eligibility left'
+  );
+  assert.equal(row.kind, 'florida_out');
+  assert.equal(row.name, 'Caden Jones');
+  assert.equal(row.school, 'Florida');
+  assert.equal(row.room, 'OT');
+  assert.equal(row.reporter, 'On3');
+  const enriched = enrichFloridaOut(row);
+  assert.equal(enriched.ufRoster, true);
+  assert.equal(enriched.depth, 'rotation');
+  assert.equal(bumpTierForOut('must-add', 'rotation'), 'must-add');
+});
+
 test('Hayes NEWS true-freshman tweets stamp Florida-outs, not hunt names', () => {
   const mccoy = parseTransferPortalText(
     'NEWS: Florida true freshman DL JaReylan McCoy plans to enter the @TransferPortal, he tells @On3'
@@ -130,6 +145,7 @@ test('Dijon Johnson leaving UF makes CB a Must add hole without painting his nam
   assert.equal(blob.includes('JaReylan McCoy'), false);
   assert.equal(blob.includes('Javarii Luckas'), false);
   assert.equal(blob.includes('Davian Groce'), false);
+  assert.equal(blob.includes('Caden Jones'), false);
 });
 
 test('On3 Nakos Memphis-star tweet stamps Marcus Stokes as a hunt entry', () => {
