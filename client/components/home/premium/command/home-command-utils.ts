@@ -493,7 +493,8 @@ const LEFTOVER_VANDERBILT_NOW_RE =
 const LEFTOVER_FSU_NOW_RE =
   /florida state at doak|doak campbell|7-4 heading into friday/i;
 const BOWL_NOW_GAME = 'Bowl — assignment Sunday, Dec 6';
-const IOS_UPDATE_TICK = '1.0.35 is live — update in the App Store';
+/** Do not use "update in the App Store" — shipped 1.0.33/1.0.34 JS still strips that phrase. */
+const IOS_UPDATE_TICK = '1.0.35 is live in the App Store';
 const BOWL_NOW_SEASON = '8-4 heading into the bowl';
 const BOWL_NOW_NEWS = 'Florida 26, FSU 10';
 const BOWL_SEASON_ITEMS = [IOS_UPDATE_TICK, BOWL_NOW_SEASON];

@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-03T12:10:00.000Z",
+  "updatedAt": "2026-12-04T10:50:00.000Z",
   "note": "Optional per-gameId place/standing copy. Leave a field off to use the auto line. Game always comes from the live slate. Root seasonTicks extra Season items (Home NOW rotate). Empty the array to drop without Codemagic.",
-  "seasonTicks": ["1.0.35 is live — update in the App Store"],
+  "seasonTicks": ["1.0.35 is live in the App Store"],
   "weeks": {
     "bowl": {
       "standing": "8-4 heading into the bowl"
