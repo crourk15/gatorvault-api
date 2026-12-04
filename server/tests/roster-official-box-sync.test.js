@@ -8,7 +8,9 @@ const {
   completedBoxes,
   candidateGames,
   gamesNeedingOfficialBox,
+  weeksStampedOnRoster,
   extractBoxScoreUrl,
+  isOfficialBoxScoreUrl,
   gameDayReached,
 } = require('../lib/roster-official-box-sync');
 
@@ -228,6 +230,26 @@ test('extractBoxScoreUrl reads the UF football box from game-center HTML', () =>
   assert.strictEqual(extractBoxScoreUrl('<a href="/boxscore.aspx?id=1">x</a>', 2026), null);
 });
 
+test('game-center leftovers are not treated as official boxes', () => {
+  assert.equal(
+    isOfficialBoxScoreUrl('https://floridagators.com/game-center/27914'),
+    false
+  );
+  assert.equal(
+    isOfficialBoxScoreUrl(
+      'https://floridagators.com/sports/football/stats/2026/florida-state/boxscore/27914'
+    ),
+    true
+  );
+  assert.strictEqual(
+    extractBoxScoreUrl(
+      '<a href="/sports/football/stats/2026/florida-state/boxscore/27914">Boxscore</a>',
+      2026
+    ),
+    'https://floridagators.com/sports/football/stats/2026/florida-state/boxscore/27914'
+  );
+});
+
 test('game-day probe waits until kickoff day in New York', () => {
   const campbell = {
     id: 'campbell',
@@ -310,14 +332,23 @@ test('Auburn Week 3 and Ole Miss Week 4 official boxes are on Philo / Baugh / Wi
   assert.equal(game('aaron-philo', 8, 'Georgia', 'passing')?.stats?.att, 7);
   assert.equal(game('aaron-philo', 8, 'Georgia', 'passing')?.stats?.yds, 26);
   assert.equal(game('aaron-philo', 8, 'Georgia', 'passing')?.stats?.int, 2);
+  assert.equal(game('aaron-philo', 10, 'Kentucky', 'passing')?.stats?.cmp, 16);
+  assert.equal(game('aaron-philo', 10, 'Kentucky', 'passing')?.stats?.att, 24);
+  assert.equal(game('aaron-philo', 10, 'Kentucky', 'passing')?.stats?.yds, 119);
+  assert.equal(game('aaron-philo', 11, 'Vanderbilt', 'passing')?.stats?.cmp, 20);
+  assert.equal(game('aaron-philo', 11, 'Vanderbilt', 'passing')?.stats?.att, 26);
+  assert.equal(game('aaron-philo', 11, 'Vanderbilt', 'passing')?.stats?.yds, 241);
+  assert.equal(game('aaron-philo', 12, 'Florida St.', 'passing')?.stats?.cmp, 9);
+  assert.equal(game('aaron-philo', 12, 'Florida St.', 'passing')?.stats?.att, 12);
+  assert.equal(game('aaron-philo', 12, 'Florida St.', 'passing')?.stats?.yds, 127);
   assert.deepEqual(season('aaron-philo', 'passing')?.stats, {
-    cmp: 110,
-    att: 156,
-    yds: 1367,
+    cmp: 155,
+    att: 218,
+    yds: 1854,
     td: 9,
     int: 5,
-    lng: 63,
-    avg: 8.8,
+    lng: 65,
+    avg: 8.5,
   });
 
   assert.equal(game('jadan-baugh', 3, 'Auburn', 'rushing')?.stats?.yds, 162);
@@ -338,9 +369,18 @@ test('Auburn Week 3 and Ole Miss Week 4 official boxes are on Philo / Baugh / Wi
   assert.equal(game('jadan-baugh', 9, 'Oklahoma', 'rushing')?.stats?.car, 8);
   assert.equal(game('jadan-baugh', 9, 'Oklahoma', 'rushing')?.stats?.yds, 35);
   assert.equal(game('jadan-baugh', 9, 'Oklahoma', 'rushing')?.stats?.td, 1);
-  assert.equal(season('jadan-baugh', 'rushing')?.stats?.car, 160);
-  assert.equal(season('jadan-baugh', 'rushing')?.stats?.yds, 836);
-  assert.equal(season('jadan-baugh', 'rushing')?.stats?.td, 14);
+  assert.equal(game('jadan-baugh', 10, 'Kentucky', 'rushing')?.stats?.car, 18);
+  assert.equal(game('jadan-baugh', 10, 'Kentucky', 'rushing')?.stats?.yds, 69);
+  assert.equal(game('jadan-baugh', 10, 'Kentucky', 'rushing')?.stats?.td, 1);
+  assert.equal(game('jadan-baugh', 11, 'Vanderbilt', 'rushing')?.stats?.car, 19);
+  assert.equal(game('jadan-baugh', 11, 'Vanderbilt', 'rushing')?.stats?.yds, 75);
+  assert.equal(game('jadan-baugh', 11, 'Vanderbilt', 'rushing')?.stats?.td, 1);
+  assert.equal(game('jadan-baugh', 12, 'Florida St.', 'rushing')?.stats?.car, 19);
+  assert.equal(game('jadan-baugh', 12, 'Florida St.', 'rushing')?.stats?.yds, 77);
+  assert.equal(game('jadan-baugh', 12, 'Florida St.', 'rushing')?.stats?.td, 1);
+  assert.equal(season('jadan-baugh', 'rushing')?.stats?.car, 216);
+  assert.equal(season('jadan-baugh', 'rushing')?.stats?.yds, 1057);
+  assert.equal(season('jadan-baugh', 'rushing')?.stats?.td, 17);
 
   assert.equal(game('dallas-wilson', 3, 'Auburn', 'receiving')?.stats?.yds, 74);
   assert.equal(game('dallas-wilson', 3, 'Auburn', 'receiving')?.stats?.td, 1);
@@ -355,8 +395,14 @@ test('Auburn Week 3 and Ole Miss Week 4 official boxes are on Philo / Baugh / Wi
   assert.equal(game('dallas-wilson', 8, 'Georgia', 'receiving')?.stats?.yds, 14);
   assert.equal(game('dallas-wilson', 9, 'Oklahoma', 'receiving')?.stats?.rec, 4);
   assert.equal(game('dallas-wilson', 9, 'Oklahoma', 'receiving')?.stats?.yds, 48);
-  assert.equal(season('dallas-wilson', 'receiving')?.stats?.rec, 35);
-  assert.equal(season('dallas-wilson', 'receiving')?.stats?.yds, 465);
+  assert.equal(game('dallas-wilson', 10, 'Kentucky', 'receiving')?.stats?.rec, 3);
+  assert.equal(game('dallas-wilson', 10, 'Kentucky', 'receiving')?.stats?.yds, 18);
+  assert.equal(game('dallas-wilson', 11, 'Vanderbilt', 'receiving')?.stats?.rec, 3);
+  assert.equal(game('dallas-wilson', 11, 'Vanderbilt', 'receiving')?.stats?.yds, 34);
+  assert.equal(game('dallas-wilson', 12, 'Florida St.', 'receiving')?.stats?.rec, 3);
+  assert.equal(game('dallas-wilson', 12, 'Florida St.', 'receiving')?.stats?.yds, 11);
+  assert.equal(season('dallas-wilson', 'receiving')?.stats?.rec, 44);
+  assert.equal(season('dallas-wilson', 'receiving')?.stats?.yds, 528);
   assert.equal(season('dallas-wilson', 'receiving')?.stats?.td, 3);
 });
 
@@ -393,8 +439,11 @@ test('every 2026 official week is on Brown / Graham after the full-box rebuild',
   assert.equal(game('myles-graham', 8, 'Georgia', 'defense')?.stats?.tot, 7);
   assert.equal(game('myles-graham', 9, 'Oklahoma', 'defense')?.stats?.tot, 15);
   assert.equal(game('myles-graham', 9, 'Oklahoma', 'defense')?.stats?.solo, 10);
-  assert.equal(season('myles-graham', 'defense')?.stats?.tot, 70);
-  assert.equal(season('myles-graham', 'defense')?.stats?.solo, 39);
+  assert.equal(game('myles-graham', 10, 'Kentucky', 'defense')?.stats?.tot, 6);
+  assert.equal(game('myles-graham', 11, 'Vanderbilt', 'defense')?.stats?.tot, 10);
+  assert.equal(game('myles-graham', 12, 'Florida St.', 'defense')?.stats?.tot, 12);
+  assert.equal(season('myles-graham', 'defense')?.stats?.tot, 98);
+  assert.equal(season('myles-graham', 'defense')?.stats?.solo, 51);
   assert.equal(game('drake-stubbs', 2, 'Campbell', 'defense')?.stats?.tot, 2);
 });
 
@@ -513,6 +562,25 @@ test('South Carolina is a completed official box in week 6', () => {
   assert.match(String(scar.boxScoreUrl || ''), /south-carolina\/boxscore\/27908/);
 });
 
+test('Kentucky, Vanderbilt, and FSU are completed official boxes through week 12', () => {
+  const board = require('../lib/schedule-board').getScheduleBoard(2026);
+  const boxes = completedBoxes(board);
+  const kentucky = boxes.find((g) => g.id === 'kentucky');
+  const vandy = boxes.find((g) => g.id === 'vandy');
+  const fsu = boxes.find((g) => g.id === 'fsu');
+  assert.ok(kentucky);
+  assert.ok(vandy);
+  assert.ok(fsu);
+  assert.strictEqual(weekForGame(board, kentucky), 10);
+  assert.strictEqual(weekForGame(board, vandy), 11);
+  assert.strictEqual(weekForGame(board, fsu), 12);
+  assert.match(String(kentucky.boxScoreUrl || ''), /kentucky\/boxscore\/27912/);
+  assert.match(String(vandy.boxScoreUrl || ''), /vanderbilt\/boxscore\/27913/);
+  assert.match(String(fsu.boxScoreUrl || ''), /florida-state\/boxscore\/27914/);
+  assert.equal(isOfficialBoxScoreUrl(vandy.boxScoreUrl), true);
+  assert.equal(isOfficialBoxScoreUrl(fsu.boxScoreUrl), true);
+});
+
 test('automatic sync fetches a missing week and still rechecks the latest final', () => {
   const board = {
     season: 2026,
@@ -565,14 +633,16 @@ test('automatic sync fetches a missing week and still rechecks the latest final'
   assert.deepEqual(forced.map((g) => g.id), ['fau']);
 });
 
-test('after Oklahoma is stamped the automatic sync rechecks that latest final', () => {
+test('after FSU is stamped the automatic sync rechecks that latest final', () => {
   const board = require('../lib/schedule-board').getScheduleBoard(2026);
   const roster = require('../data/roster/players.json');
-  const need = gamesNeedingOfficialBox(board, roster, { now: new Date('2026-11-12T18:00:00.000Z') });
-  assert.deepEqual(
-    need.map((g) => g.id),
-    ['oklahoma']
-  );
+  const stamped = weeksStampedOnRoster(roster, 2026);
+  const need = gamesNeedingOfficialBox(board, roster, { now: new Date('2026-12-04T18:00:00.000Z') });
+  const ids = need.map((g) => g.id);
+  if (!stamped.has(10)) assert.ok(ids.includes('kentucky'));
+  if (!stamped.has(11)) assert.ok(ids.includes('vandy'));
+  if (!stamped.has(12)) assert.ok(ids.includes('fsu'));
+  assert.equal(ids[ids.length - 1], 'fsu');
 });
 
 test('platform-ops cron runs the official box sync first', () => {
