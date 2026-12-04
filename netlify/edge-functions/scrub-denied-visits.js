@@ -7,7 +7,8 @@
 const DENIED = [{ slug: 'tranard-roberts', nameRe: /tranard\s+roberts/i, schoolRe: /auburn/i }];
 
 const APP_STORE_UPDATE_RE = /1\.0\.29/i;
-const IOS_UPDATE_TICK = '1.0.35 is live — update in the App Store';
+/** Do not use "update in the App Store" — shipped 1.0.33/1.0.34 JS still strips that phrase. */
+const IOS_UPDATE_TICK = '1.0.35 is live in the App Store';
 const SEASON_STANDING = '8-4 heading into the bowl';
 const BOWL_NOW_GAME = 'Bowl — assignment Sunday, Dec 6';
 const BOWL_NOW_NEWS = 'Florida 26, FSU 10';
@@ -142,7 +143,7 @@ function isPingPath(pathname) {
 }
 
 const NOW_BUST_COOKIE = 'gv-now-bust';
-const NOW_BUST_VALUE = 'ios-1035-up';
+const NOW_BUST_VALUE = 'ios-1035-live';
 
 function lockAbcOnlyString(value) {
   return String(value ?? '').replace(/ABC or ESPN/gi, 'ABC');

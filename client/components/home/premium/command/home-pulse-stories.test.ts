@@ -429,7 +429,7 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
     ]);
     assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
-    assert.deepEqual(rows[2].items, ['1.0.35 is live — update in the App Store', '8-4 heading into the bowl']);
+    assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /doak|7-4 heading|terrance grant/i.test(s))));
   });
 
@@ -441,7 +441,7 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
     ]);
     assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
-    assert.deepEqual(rows[2].items, ['1.0.35 is live — update in the App Store', '8-4 heading into the bowl']);
+    assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /vanderbilt|6-4 heading/i.test(s))));
   });
 
@@ -453,7 +453,7 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
     assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(rows[1].label, 'News');
     assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
-    assert.deepEqual(rows[2].items, ['1.0.35 is live — update in the App Store', '8-4 heading into the bowl']);
+    assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /missouri|faurot|4-0 heading/i.test(s))));
   });
 
@@ -465,7 +465,7 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
     ]);
     assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
-    assert.deepEqual(rows[2].items, ['1.0.35 is live — update in the App Store', '8-4 heading into the bowl']);
+    assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /ABC or ESPN|dkr|4-2 heading/i.test(s))));
   });
 
@@ -478,7 +478,7 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
     assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(rows[1].label, 'News');
     assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
-    assert.deepEqual(rows[2].items, ['1.0.35 is live — update in the App Store', '8-4 heading into the bowl']);
+    assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /bailey|abc or sec network|south carolina|4-1/i.test(s))));
   });
 
@@ -527,11 +527,28 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       {
         key: 'season',
         label: 'Season',
-        items: ['1.0.35 is live — update in the App Store', '8-4 heading into the bowl'],
+        items: ['1.0.35 is live in the App Store', '8-4 heading into the bowl'],
       },
     ]);
     assert.equal(rows[2].label, 'Season');
-    assert.deepEqual(rows[2].items, ['1.0.35 is live — update in the App Store', '8-4 heading into the bowl']);
+    assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
+  });
+
+  it('1.0.35 copy survives shipped 1.0.33/1.0.34 App Store strip regex', () => {
+    const shipped = /1\.0\.29|update in the App Store/i;
+    assert.ok(shipped.test('1.0.35 is live — update in the App Store'));
+    assert.ok(!shipped.test('1.0.35 is live in the App Store'));
+    const rows = usableHomeNowWeek([
+      { key: 'game', label: 'Game', items: ['Bowl — assignment Sunday, Dec 6'] },
+      { key: 'news', label: 'News', items: ['Florida 26, FSU 10'] },
+      {
+        key: 'season',
+        label: 'Season',
+        items: ['1.0.35 is live in the App Store', '8-4 heading into the bowl'],
+      },
+    ]);
+    assert.ok(!shipped.test(rows[2].items[0]));
+    assert.equal(rows[2].items[0], '1.0.35 is live in the App Store');
   });
 });
 
@@ -576,7 +593,7 @@ describe('applyHomeNowWeekPack', () => {
     assert.equal(remount[0].items[0], 'Bowl — assignment Sunday, Dec 6');
     assert.equal(remount[1].label, 'News');
     assert.equal(remount[1].items[0], 'Florida 26, FSU 10');
-    assert.deepEqual(remount[2].items, ['1.0.35 is live — update in the App Store', '8-4 heading into the bowl']);
+    assert.deepEqual(remount[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!remount.some((row) => row.items.some((s) => /bailey/i.test(s))));
   });
 });

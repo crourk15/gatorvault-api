@@ -22,7 +22,7 @@ const FOOTPRINT_CACHE_REV = 'fp8';
 const COMMITS_CACHE_REV = 'c12';
 
 /** Bump when Home NOW locked-commit ticker line must invalidate. */
-const TICKER_CACHE_REV = 't23';
+const TICKER_CACHE_REV = 't24';
 
 function hubFootprintCacheKey(year) {
   return `hub:elite:footprint:${FOOTPRINT_CACHE_REV}:${year}`;
@@ -301,7 +301,7 @@ function parseHubSnapshotDoc(endpoint, doc, year) {
     const scrubbed = rawItems ? scrubHubTickerLines(rawItems) : null;
     if (!scrubbed || !scrubbed.length) return null;
     const rev = meta?.cacheRev || doc.cacheRev || null;
-    // t23 = Season extra tick (1.0.35 App Store line). Reject t22 plates.
+    // t24 = Season extra tick (1.0.35 is live in the App Store). Reject t23 plates.
     if (rev && rev !== TICKER_CACHE_REV) return null;
     return scrubbed;
   }

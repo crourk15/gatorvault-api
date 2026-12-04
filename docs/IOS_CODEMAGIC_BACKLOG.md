@@ -7,7 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
-- [x] Home NOW Season extra tick **1.0.35 is live — update in the App Store** (then 8-4 heading into the bowl). Live `/api/recruiting/hub/ticker` after Render + Netlify. Edge leftover / 502 fallback carry the same line. One-shot `gv-now-bust=ios-1035-up`. Cache rev `t23`. No Codemagic. Force-quit and reopen Home once so Season rotates onto the update.
+- [x] Home NOW Season extra tick **1.0.35 is live in the App Store** (then 8-4 heading into the bowl). Copy avoids “update in the App Store” so shipped 1.0.33/1.0.34 JS does not strip it. Live `/api/recruiting/hub/ticker` after Render + Netlify. Edge leftover / 502 fallback carry the same line. One-shot `gv-now-bust=ios-1035-live`. Cache rev `t24`. No Codemagic. Force-quit and reopen Home once so Season shows the update.
 - [x] Terrance Grant Vault Scouting is who he is (compact downhill finisher), not a DeMatha-reel recap. Live `/api/player/full-profile/terrance-grant` after Render — no Codemagic. Reopen Grant once.
 - [x] Fisher Player Comp drops the desk aside “not a Florida-alum default.” Live `/api/player/full-profile/moreno-fisher` after Render — no Codemagic. Reopen Fisher once.
 - [x] Portal transfer wire now polls @On3 / @PeteNakos / @Hayesfawcett3 plus @TransferPortal (retweets included). A hunt-fit confirmed entry that was off the five — Stokes-class, not a Hold-room body — is stamped CONFIRMED ENTRY, takes a hunt slot, and gets a production-pending GatorVault call without waiting on a screenshot. Hayes “starting Safety” wording parses; 5-11 S (Tae Harris) stays on the wire and off Must add. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room once.
