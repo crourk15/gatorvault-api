@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-01T22:19:14.051Z",
-  "playerCount": 102,
+  "generatedAt": "2026-12-05T23:52:02.017Z",
+  "playerCount": 103,
   "players": [
     {
       "slug": "aaron-clark",
@@ -255,6 +255,35 @@
       "beatTake": "Bynum has 7 sacks in 12 games for Georgia Southern and made PFF's national Team of the Week at interior in Week 7.",
       "lastGame": "7 sacks · PFF Team of the Week Week 7",
       "beatTakeAt": "2026-11-30"
+    },
+    {
+      "slug": "antione-jackson",
+      "name": "Antione Jackson",
+      "position": "CB",
+      "room": "CB",
+      "category": "portal_scan",
+      "status": "portal",
+      "school": "UCF Knights",
+      "previousSchool": "UCF Knights",
+      "committedTo": null,
+      "height": "6' 1\"",
+      "weight": 185,
+      "jersey": null,
+      "conference": "Big 12 Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 1,
+      "announcedPortal": true,
+      "portalStatus": "ENTERING",
+      "gvpsScore": 86.1,
+      "gvpsBand": "Strong",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "Big 12 corner. 6' 1 185. One year left. Entering the portal.",
+      "profileNote": "Big 12 corner. 6' 1 185. One year left. Entering the portal.",
+      "beatTake": "Hayes Fawcett / On3: UCF starting DB Antione Jackson is entering the portal. First-Team All-Big 12. Season: 47 tackles, 2 interceptions, 11 pass breakups, 2 forced fumbles, 1 fumble recovery. 6'1 185. One year left. Production-pending GatorVault call — no invented comp until film sit.",
+      "lastGame": "47 tackles · 2 INT · 11 PBU · First-Team All-Big 12",
+      "beatTakeAt": "2026-12-05"
     },
     {
       "slug": "asher-cunningham",

@@ -1,6 +1,6 @@
 {
   "id": "winter-2027-portal-research",
-  "updatedAt": "2026-12-04T18:35:00Z",
+  "updatedAt": "2026-12-05T23:47:00.000Z",
   "fanShip": false,
   "status": "desk-only",
   "fanPrepLive": true,
@@ -132,7 +132,7 @@
       "rank": 4,
       "room": "CB",
       "tier": "high",
-      "why": "Staff/beat (SI, Gainesville Sun) named the secondary as a portal shop. Hayes Fawcett / @TransferPortal Dec 1: rotation CB Dijon Johnson plans to enter. Jordy Lowery and Javion Toombs are on one year. Hanks / Flowers / McClain are the live room. Four 2027 CB commits (Floyd, Fountain, Nugent, Whitfield) are incoming freshmen. Quality starter snaps still look thin.",
+      "why": "Staff/beat (SI, Gainesville Sun) named the secondary as a portal shop. Hayes Fawcett / @TransferPortal Dec 1: rotation CB Dijon Johnson plans to enter. Hayes/On3 Dec 5: UCF starting DB Antione Jackson (First-Team All-Big 12, 47-2-11) is entering — stamped CONFIRMED ENTRY on the CB hunt. Jordy Lowery and Javion Toombs are on one year. Hanks / Flowers / McClain are the live room. Four 2027 CB commits (Floyd, Fountain, Nugent, Whitfield) are incoming freshmen. Quality starter snaps still look thin.",
       "schemeMin": 5,
       "departingLikely": [
         "Dijon Johnson",
@@ -146,7 +146,9 @@
         "Kamauri Whitfield"
       ],
       "hunt": "Press-man corner with starter snaps. Not a backup.",
-      "namedCandidates": []
+      "namedCandidates": [
+        "Antione Jackson"
+      ]
     },
     {
       "rank": 5,

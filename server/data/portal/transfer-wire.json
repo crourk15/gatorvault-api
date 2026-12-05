@@ -1,8 +1,31 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-04T18:33:00.000Z",
+  "updatedAt": "2026-12-05T23:51:32.098Z",
   "handle": "TransferPortal",
+  "handles": [
+    "TransferPortal",
+    "On3",
+    "PeteNakos",
+    "Hayesfawcett3"
+  ],
   "events": [
+    {
+      "id": "antione-jackson-enter",
+      "kind": "enter",
+      "name": "Antione Jackson",
+      "slug": "antione-jackson",
+      "position": "CB",
+      "listedPosition": "DB",
+      "room": "CB",
+      "school": "UCF",
+      "reporter": "On3",
+      "text": "NEWS: UCF starting DB Antione Jackson is entering the @TransferPortal, he tells @On3\n\n47 tackles, 2 INTs, 11 PBUs, 2 FF, 1 FR this season\n\nHe earned First-Team All-Big 12 honors",
+      "source": "transferportal",
+      "handle": "Hayesfawcett3",
+      "sourceUrl": "https://x.com/Hayesfawcett3",
+      "announcedAt": "2026-12-05T23:47:00.000Z",
+      "note": "Hayes/On3 Dec 5. UCF starting DB, First-Team All-Big 12. 47-2-11 / 2 FF / 1 FR. 6-1 185, one year left. Hunt-fit CB — takes a CB hunt slot. Fan incoming stays empty."
+    },
     {
       "id": "caden-jones-florida-out",
       "kind": "florida_out",
