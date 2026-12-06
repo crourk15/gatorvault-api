@@ -32,6 +32,7 @@ export function MatchupHeroWidget({ bundle }: Props): React.ReactElement {
         <img
           src={awayLogoUrl(game.id, game.opp)}
           alt={game.opp}
+          data-opp={game.opp}
           className="gv-gw-team-logo-img gv-gw-matchup-hero__logo gv-gw-matchup-hero__logo--opp"
           width={56}
           height={56}

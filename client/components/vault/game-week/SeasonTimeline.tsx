@@ -34,7 +34,8 @@ export function SeasonTimeline({ activeGameId, onSelect, games }: Props): React.
             >
               <img
                 src={opponentLogoUrl(g.id, g.opp)}
-                alt=""
+                alt={g.opp}
+                data-opp={g.opp}
                 className="gv-gw-team-logo-img gv-gw-timeline__logo"
                 width={36}
                 height={36}

@@ -326,6 +326,12 @@
   animation: gv-gw-slide-right 0.65s ease-out;
 }
 
+/* ReliaQuest: leftover bowl→Florida src in the opponent slot is Nebraska. */
+img.gv-gw-matchup-hero__logo--opp[src*='/ncaa/500/57.png'],
+.gv-gw-timeline__card:last-child img.gv-gw-timeline__logo[src*='/ncaa/500/57.png'] {
+  content: url('https://a.espncdn.com/i/teamlogos/ncaa/500/158.png');
+}
+
 .gv-gw-matchup-hero__center {
   text-align: center;
 }
