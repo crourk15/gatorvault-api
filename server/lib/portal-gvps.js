@@ -5,7 +5,9 @@
  *   PPG 0.45 + SFT 0.20 + URN 0.15 + PHY 0.10 + EXP 0.05 + ELG 0.05
  *
  * Missing pillars are NULL. Their weight is dropped and the rest is
- * redistributed. Do not fill zeros. SFT stays NULL without a film sit.
+ * redistributed. Do not fill zeros. SFT stays NULL without a film sit
+ * (`filmWatched: true` + numeric `schemeFitScore` / `sft`, 0–100).
+ * Prose `schemeFit` is narrative only — it does not fill the pillar.
  * Eligibility follows the June 2026 5-for-5 clock (five seasons in five
  * years). Class map is leftover years after this season: FR 4, SO 3,
  * JR 2, SR 1, GR 0. Explicit yearsLeft still wins. Do not invent a 6th
@@ -268,17 +270,72 @@ function expPillar(player, room, roomPool) {
   return { score: meanPresent(Object.values(metrics)), metrics, missing: missingKeys(metrics) };
 }
 
+/**
+ * Numeric scheme fit only. Prose War Room `schemeFit` strings must not
+ * coerce through num() into a fake grade.
+ */
+function schemeFitScoreOf(player) {
+  const explicit = num(player?.schemeFitScore ?? player?.scheme_fit_score ?? player?.sft);
+  if (explicit != null) return clamp(explicit, 0, 100);
+  // Legacy: only accept schemeFit when it is already a bare number.
+  const raw = player?.schemeFit;
+  if (typeof raw === 'number' && Number.isFinite(raw)) return clamp(raw, 0, 100);
+  if (typeof raw === 'string' && /^\s*\d+(\.\d+)?\s*$/.test(raw)) {
+    return clamp(Number(raw), 0, 100);
+  }
+  return null;
+}
+
 function sftPillar(player) {
   const film = player.filmWatched === true;
-  const scheme = num(player.schemeFit ?? player.sft);
+  const scheme = schemeFitScoreOf(player);
   if (!film || scheme == null) {
     return {
       score: null,
-      metrics: { SCHEME_FIT: null, filmWatched: false },
+      metrics: { SCHEME_FIT: null, filmWatched: !!film, schemeFitScore: scheme },
       missing: ['SCHEME_FIT'],
     };
   }
-  return { score: clamp(scheme, 0, 100), metrics: { SCHEME_FIT: scheme, filmWatched: true }, missing: [] };
+  return {
+    score: scheme,
+    metrics: { SCHEME_FIT: scheme, filmWatched: true, schemeFitScore: scheme },
+    missing: [],
+  };
+}
+
+/**
+ * Remix a compact GVPS chip after a true film sit lands a numeric SFT.
+ * Uses stored confidence as the prior present-weight sum so we do not need
+ * a full ESPN room rescan.
+ */
+function remixGvpsWithSft(chip, sftScore) {
+  const score = num(sftScore);
+  if (chip == null || score == null) return chip;
+  const prior = num(chip.gvps);
+  const conf = num(chip.confidence);
+  if (prior == null || conf == null || conf <= 0) return chip;
+  const dropped = Array.isArray(chip.dropped) ? chip.dropped.filter((key) => key !== 'sft') : [];
+  if (!Array.isArray(chip.dropped) || !chip.dropped.includes('sft')) {
+    return {
+      ...chip,
+      filmWatched: true,
+      schemeFitScore: clamp(score, 0, 100),
+      dropped,
+    };
+  }
+  const wOld = conf / 100;
+  const wSft = WEIGHTS.sft;
+  const gvps = round1((prior * wOld + clamp(score, 0, 100) * wSft) / (wOld + wSft));
+  return {
+    ...chip,
+    gvps,
+    band: bandFor(gvps),
+    confidence: round1((wOld + wSft) * 100),
+    dropped,
+    filmWatched: true,
+    schemeFitScore: clamp(score, 0, 100),
+    hasPpg: chip.hasPpg,
+  };
 }
 
 function weightedScore(pillars) {
@@ -380,6 +437,9 @@ module.exports = {
   invertRate,
   phyPillar,
   ppgPillar,
+  sftPillar,
+  schemeFitScoreOf,
+  remixGvpsWithSft,
   computeGvps,
   scoreRoom,
   portalStatusOf,

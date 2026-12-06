@@ -177,6 +177,13 @@ function normalizeBreakdown(raw, slug) {
   // Film-desk provenance — fan Vault Scouting hides when filmWatched === false.
   if (typeof raw.filmWatched === 'boolean') entry.filmWatched = raw.filmWatched;
   if (typeof raw.provisional === 'boolean') entry.provisional = raw.provisional;
+  // Numeric GVPS SFT pillar (0–100). Prose schemeFit stays narrative-only.
+  const schemeFitScore = Number(
+    raw.schemeFitScore ?? raw.scheme_fit_score ?? raw.sftScore ?? raw.sft
+  );
+  if (Number.isFinite(schemeFitScore)) {
+    entry.schemeFitScore = Math.max(0, Math.min(100, Math.round(schemeFitScore * 10) / 10));
+  }
 
   if (!hasScoutingContent(entry)) {
     throw new Error('Breakdown must include at least one scouting field');

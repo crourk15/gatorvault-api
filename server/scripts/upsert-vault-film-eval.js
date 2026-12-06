@@ -102,6 +102,12 @@ function buildPayload(raw) {
     comparison: ensureIdentityInText(raw.comparison, raw.name || raw.playerName || slug),
     projection: ensureIdentityInText(raw.projection, raw.name || raw.playerName || slug),
     schemeFit: String(raw.schemeFit || '').trim() || null,
+    schemeFitScore:
+      raw.schemeFitScore != null && Number.isFinite(Number(raw.schemeFitScore))
+        ? Number(raw.schemeFitScore)
+        : raw.sft != null && Number.isFinite(Number(raw.sft))
+          ? Number(raw.sft)
+          : undefined,
     // Film-desk provenance belongs in staffNotes — never insiderNotes (corrupt-gate).
     insiderNotes: (() => {
       const note = ensureIdentityInText(
@@ -147,6 +153,7 @@ function main() {
         strengths: argValue('--strengths'),
         weaknesses: argValue('--weaknesses'),
         schemeFit: argValue('--schemeFit'),
+        schemeFitScore: argValue('--schemeFitScore') || argValue('--sft'),
         insiderNotes: argValue('--insiderNotes') || argValue('--eval'),
         staffNotes: argValue('--staffNotes'),
         recruitingStory: argValue('--recruitingStory'),
@@ -194,6 +201,7 @@ function main() {
     featured: false,
     ...(typeof payload.filmWatched === 'boolean' ? { filmWatched: payload.filmWatched } : {}),
     ...(typeof payload.provisional === 'boolean' ? { provisional: payload.provisional } : {}),
+    ...(payload.schemeFitScore != null ? { schemeFitScore: payload.schemeFitScore } : {}),
   });
 
   let film = null;
