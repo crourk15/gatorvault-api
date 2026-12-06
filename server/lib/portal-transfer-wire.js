@@ -5,9 +5,11 @@
  * @Hayesfawcett3 so a Nakos BREAKING does not wait on a retweet. Not a GNL
  * writer. National portal tweets would flood Live. This feed is Portal Room
  * only: Florida-outs bump the hole; confirmed entries that fit the hunt
- * formula stamp CONFIRMED ENTRY, unlock stay lock, and take a hunt slot.
- * Names that do not fit (Hold room, no production, frame miss) stay on the
- * wire only. Do not invent names. Fan incoming stays empty.
+ * formula stamp CONFIRMED ENTRY and unlock stay lock. They do not jump the
+ * GatorVault Call. The five stay in GVPS order until the window is close
+ * enough to shift to available names. Names that do not fit (Hold room, no
+ * production, frame miss) stay on the wire only. Do not invent names. Fan
+ * incoming stays empty.
  */
 const fs = require('fs');
 const path = require('path');
@@ -360,6 +362,33 @@ function shouldPromoteEnteredHunt(chip, room, roomTier) {
   return !!(chip.hasPpg && chip.frameOk && Number.isFinite(gvps) && gvps >= 60);
 }
 
+function gvpsValue(row) {
+  const n = Number(row && (row.gvps ?? row.gvpsScore));
+  return Number.isFinite(n) ? n : -1;
+}
+
+function huntRankValue(row) {
+  const n = gvpsValue(row);
+  // Incomplete OT fillers cannot outrank a real production hunt name.
+  if (row && row.incomplete) return n >= 0 ? n / 1000 : -1;
+  return n;
+}
+
+function rankHuntChips(rows) {
+  return [...(rows || [])].sort(
+    (a, b) => huntRankValue(b) - huntRankValue(a) || String(a.name || '').localeCompare(String(b.name || ''))
+  );
+}
+
+function stampChipEntry(row, compact) {
+  return {
+    ...row,
+    ...compact,
+    announcedPortal: true,
+    portalStatus: 'CONFIRMED ENTRY',
+  };
+}
+
 function persistEnteredHuntChip(event, chip, opts = {}) {
   if (!event || event.kind !== 'enter') return { promoted: false, reason: 'not-enter' };
   if (!chip) return { promoted: false, reason: 'unresolved' };
@@ -386,13 +415,22 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
     return { promoted: false, reason: 'not-hunt-fit', chip: stamped };
   }
   if (!universe.hunt) universe.hunt = {};
-  const hunt = [...(universe.hunt[room] || [])];
+  if (!universe.next) universe.next = {};
   const compact = scan.compactChip({ ...stamped, huntEligible: true });
-  universe.hunt[room] = [compact, ...hunt.filter((row) => !sameWirePlayer(row, event))].slice(0, 5);
-  for (const bucket of ['next', 'watch']) {
-    if (universe[bucket] && Array.isArray(universe[bucket][room])) {
-      universe[bucket][room] = universe[bucket][room].filter((row) => !sameWirePlayer(row, event));
-    }
+  let found = false;
+  for (const bucket of ['hunt', 'next', 'watch']) {
+    if (!universe[bucket] || !Array.isArray(universe[bucket][room])) continue;
+    universe[bucket][room] = universe[bucket][room].map((row) => {
+      if (!sameWirePlayer(row, event)) return row;
+      found = true;
+      return stampChipEntry(row, compact);
+    });
+  }
+  if (Array.isArray(universe.hunt[room])) {
+    universe.hunt[room] = rankHuntChips(universe.hunt[room]).slice(0, 5);
+  }
+  if (!found) {
+    universe.next[room] = [compact, ...((universe.next[room] || []).filter((row) => !sameWirePlayer(row, event)))];
   }
   if (!opts.dryRun) {
     scan.writeUniverseReport(universe, opts.universeFile || scan.OUT_FILE);
@@ -575,35 +613,11 @@ function promoteEnteredChips(rooms, universe, entries = portalEntries()) {
     const room = String(event.room || '').trim();
     if (!room) continue;
     const existing = next[room] || [];
-    if (existing.some((row) => sameWirePlayer(row, event))) {
-      next[room] = existing.map((row) => applyEntriesToChip(row, [event]));
-      continue;
-    }
-    const found = findUniversePlayer(universe, event) || findPffPlayer(event);
-    if (!found) continue;
-    const foundRoom = String(found.room || room).trim();
-    const meta = roomMetaOf(universe, foundRoom) || {};
-    const tier = found.roomTier || meta.tier;
-    if (
-      !shouldPromoteEnteredHunt(
-        { ...found, room: foundRoom, roomTier: tier },
-        foundRoom,
-        tier
-      )
-    ) {
-      continue;
-    }
-    const chip = applyEntriesToChip(
-      {
-        ...found,
-        announcedPortal: true,
-        portalStatus: 'CONFIRMED ENTRY',
-        source: found.source || 'transferportal',
-      },
-      [event]
-    );
-    const board = next[foundRoom] || existing;
-    next[foundRoom] = [chip, ...board.filter((row) => !sameWirePlayer(row, event))].slice(0, 5);
+    if (!existing.some((row) => sameWirePlayer(row, event))) continue;
+    next[room] = rankHuntChips(existing.map((row) => applyEntriesToChip(row, [event])));
+  }
+  for (const room of Object.keys(next)) {
+    next[room] = rankHuntChips(next[room] || []).slice(0, 5);
   }
   return next;
 }
@@ -629,5 +643,6 @@ module.exports = {
   resolveAndPromoteEntered,
   bumpTierForOut,
   normalizeSchool,
+  rankHuntChips,
   TIER_RANK,
 };
