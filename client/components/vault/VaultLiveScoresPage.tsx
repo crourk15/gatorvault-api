@@ -191,7 +191,7 @@ function GatorsLiveHero({
             <span className="gv-gl-elite__vs" aria-hidden="true">
               vs
             </span>
-            <img src={awayLogoUrl(game.id)} alt={opp} className="gv-gl-elite__logo" width={56} height={56} />
+            <img src={awayLogoUrl(game.id, opp)} alt={opp} className="gv-gl-elite__logo" width={56} height={56} />
           </div>
         ) : null}
         <h1 className="gv-gl-elite__title">Florida vs {opp}</h1>

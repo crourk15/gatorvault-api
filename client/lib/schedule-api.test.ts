@@ -259,6 +259,28 @@ describe('schedule-api uniforms', () => {
     assert.match(String(row?.howUFWins?.[0] || ''), /137th nationally in rush EPA/);
   });
 
+  it('peekScheduleBoard replaces empty ReliaQuest last-good keys with the live seed', () => {
+    const bowl = SCHEDULE_GAMES.find((g) => g.id === 'bowl');
+    assert.ok(bowl);
+    __scheduleApiTest.clearLastGood(2026);
+    __scheduleApiTest.writeLastGood(2026, {
+      games: [{ ...bowl, keys: [], howUFWins: [], swing: [] }],
+      currentGameId: 'bowl',
+    });
+    const peeked = peekScheduleBoard(2026);
+    const row = peeked.games.find((g) => g.id === 'bowl');
+    assert.deepEqual(row?.keys, [
+      'Make Them Drive It',
+      "Don't Let Him Buy the Down",
+      "When It's Short, Run It",
+    ]);
+    assert.equal(row?.swing?.[0]?.name, 'Myles Graham');
+    assert.equal(row?.swing?.[1]?.name, 'Jayden Woods');
+    assert.equal(row?.swing?.[2]?.name, 'Jadan Baugh');
+    assert.match(String(row?.howUFWins?.[0] || ''), /96th in explosive-play rate/);
+    assert.equal(row?.predPending, true);
+  });
+
   it('peekScheduleBoard first-paints the sat FSU card and drops a closed Vanderbilt pointer', () => {
     const vandy = SCHEDULE_GAMES.find((g) => g.id === 'vandy');
     const fsu = SCHEDULE_GAMES.find((g) => g.id === 'fsu');

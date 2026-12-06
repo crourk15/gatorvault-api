@@ -144,7 +144,7 @@ function isPingPath(pathname) {
 }
 
 const NOW_BUST_COOKIE = 'gv-now-bust';
-const NOW_BUST_VALUE = 'reliaquest-neb';
+const NOW_BUST_VALUE = 'reliaquest-this';
 
 function lockAbcOnlyString(value) {
   return String(value ?? '').replace(/ABC or ESPN/gi, 'ABC');
@@ -242,6 +242,30 @@ const BOWL_OPP = 'Nebraska';
 const BOWL_TV = 'ESPN';
 const BOWL_VENUE = 'Raymond James Stadium, Tampa FL';
 const BOWL_LABEL = 'ReliaQuest Bowl';
+const BOWL_KEY_TITLES = [
+  'Make Them Drive It',
+  'Don\'t Let Him Buy the Down',
+  'When It\'s Short, Run It',
+];
+const BOWL_HOW_UF_WINS = [
+  'Nebraska does not beat you over the top.\n\nThat is this offense. The Huskers rank 96th in explosive-play rate at 11.2 percent. Anthony Colandrea throws it 6.9 yards per attempt. They keep the ball: 72.1 plays a game, 15th nationally, and 32:41 of possession, 10th.\n\nThey live on first down.\n\nAdjusted rush EPA is 9th. Adjusted line yards are 3.21 a carry, 10th. Jamal Rule has 151 carries for 811 yards and six touchdowns. Colandrea has 110 for 498 and six more, and he has thrown for 2,649 yards. This is not a team that only hands it off. It is a team that stays on the field.\n\nFlorida can play this game. The Gators rank 25th in adjusted rush EPA allowed.\n\nDo not play them for the highlight. Win first down. Make it 2nd-and-7. Make them drive it.',
+  'When they get behind the chains, they do not throw you open. They buy the stick.\n\nNebraska ranks 6th nationally in adjusted passing-down success at 35.7 percent. They convert 48.2 percent of third downs, 13th in the country.\n\nThat is Colandrea leaving the pocket.\n\nHis passing success is 44.7 percent. His rushing success is 58.3 percent. He has 498 rushing yards. The conversion is the scramble.\n\nFlorida is 121st at getting off the field, allowing 44.1 percent. If the scramble is live, that number decides the game.\n\nJayden Woods has 10 sacks and 14 tackles for loss. Florida sacks on 8.3 percent of dropbacks, 19th nationally.\n\nKeep the rush in his lap. Do not let the contain lane become the first down.',
+  'Do not hunt shots on Thursday. Nebraska ranks 12th nationally in success rate allowed at 36.0 percent. Opponents convert 27.2 percent of third downs against them, 2nd in the country.\n\nThe hole is the short one.\n\nThey rank 88th in power success allowed at 74.2 percent. Opponents have converted 15 of 21 fourth downs, 71.4 percent, 128th nationally.\n\nJadan Baugh has carried it 216 times for 1,057 yards and 17 touchdowns. Florida stays on schedule at a 46.2 percent adjusted success rate, 23rd nationally.\n\nStay out of third-and-long against the second-best third-down defense in the country. When it is 3rd-and-1 or 4th-and-1, that is the snap they give you.\n\nHand it to Baugh. Finish it.',
+];
+const BOWL_SWING = [
+  { name: 'Myles Graham', role: BOWL_HOW_UF_WINS[0] },
+  { name: 'Jayden Woods', role: BOWL_HOW_UF_WINS[1] },
+  { name: 'Jadan Baugh', role: BOWL_HOW_UF_WINS[2] },
+];
+const BOWL_FILM =
+  'Make Them Drive It. Explosive rate 96th at 11.2 percent. 72.1 plays a game, 15th. 32:41 of possession, 10th. 9th adj rush EPA, 10th adj line yards at 3.21. Rule 151-811-6. Colandrea 110-498-6 and 2,649 passing yards. Florida 25th rush EPA allowed. Don\'t Let Him Buy the Down. 6th passing-down success at 35.7 percent. 13th on third at 48.2 percent. Colandrea pass success 44.7, rush success 58.3, 498 rushing yards. Woods 10 sacks, 14 tackles for loss. Florida 19th sack rate, 121st getting off the field at 44.1 percent. When It\'s Short, Run It. 12th success allowed at 36.0 percent. 2nd third downs allowed at 27.2 percent. 88th power allowed at 74.2 percent. 15-of-21 fourth downs, 128th. Baugh 216-1,057-17. Raymond James. Thursday 12:00 PM ET. ESPN.';
+const BOWL_SCOUT =
+  'Make Them Drive It. Explosive 96th at 11.2. 72.1 plays, 15th. 32:41 TOP, 10th. 9th adj rush EPA, 10th adj line yards at 3.21. Rule 151-811-6. Colandrea 110-498-6, 2,649 pass. Don\'t Let Him Buy the Down. 6th passing-down success 35.7. 13th on third at 48.2. Colandrea 44.7 pass / 58.3 rush. Woods 10 sacks, 14 TFL. Florida 19th sack rate, 121st getting off the field. When It\'s Short, Run It. 12th success allowed 36.0. 2nd third downs allowed 27.2. 88th power allowed 74.2. 15-of-21 fourth downs, 128th. Baugh 216-1,057-17. Raymond James. Thursday 12:00 PM ET. ESPN.';
+const BOWL_TENDENCIES = [
+  '96th explosive-play rate at 11.2 percent — 72.1 plays a game, 32:41 of possession',
+  '6th passing-down success, 13th on third down at 48.2 percent — the scramble is the conversion',
+  '2nd in third downs allowed at 27.2 percent — 88th in power, 15-of-21 on fourth down',
+];
 const BOWL_EDGE_GAME = {
   id: 'bowl',
   label: BOWL_LABEL,
@@ -250,9 +274,12 @@ const BOWL_EDGE_GAME = {
   venue: BOWL_VENUE,
   ufPct: 0,
   tv: BOWL_TV,
-  keys: [],
-  swing: [],
-  film: 'ReliaQuest Bowl vs Nebraska. Raymond James Stadium, Tampa. Thursday, December 31, 12:00 PM ET, ESPN. 3 Keys after Charles signs off.',
+  keys: BOWL_KEY_TITLES.slice(),
+  howUFWins: BOWL_HOW_UF_WINS.slice(),
+  swing: BOWL_SWING.map((row) => ({ ...row })),
+  film: BOWL_FILM,
+  scoutingReport: BOWL_SCOUT,
+  opponentTendencies: BOWL_TENDENCIES.slice(),
   pred: '',
   predUF: 0,
   predOpp: 0,
@@ -584,13 +611,35 @@ function bowlOppIsOfficial(game) {
 
 function bowlNeedPin(game) {
   if (!game || typeof game !== 'object') return true;
-  return (
+  if (
     String(game.opp || '').trim() !== BOWL_OPP ||
     String(game.date || '') !== BOWL_DATE ||
     String(game.tv || '').trim() !== BOWL_TV ||
     String(game.venue || '').trim() !== BOWL_VENUE ||
     String(game.label || '').trim() !== BOWL_LABEL
-  );
+  ) {
+    return true;
+  }
+  const keys = Array.isArray(game.keys) ? game.keys.map((k) => String(k || '').trim()) : [];
+  if (
+    keys.length !== 3 ||
+    keys[0] !== BOWL_KEY_TITLES[0] ||
+    keys[1] !== BOWL_KEY_TITLES[1] ||
+    keys[2] !== BOWL_KEY_TITLES[2]
+  ) {
+    return true;
+  }
+  const how = Array.isArray(game.howUFWins) ? game.howUFWins.map((n) => String(n || '')) : [];
+  if (how.length < 3) return true;
+  if (!/96th in explosive-play rate/.test(how[0])) return true;
+  if (!/contain lane become the first down/.test(how[1])) return true;
+  if (!/15 of 21 fourth downs/.test(how[2])) return true;
+  const swing = Array.isArray(game.swing) ? game.swing : [];
+  if (swing[0]?.name !== 'Myles Graham' || swing[1]?.name !== 'Jayden Woods' || swing[2]?.name !== 'Jadan Baugh') {
+    return true;
+  }
+  if (String(game.film || '') !== BOWL_FILM) return true;
+  return false;
 }
 
 /** Installed radar still first-word splits opponentName — "Florida State" became UF / Florida. */

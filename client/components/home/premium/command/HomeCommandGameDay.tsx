@@ -32,7 +32,7 @@ export function HomeCommandGameDay({ game }: Props): React.ReactElement {
   const [clock, setClock] = useState<KickClock>(() => computeKickoffProgress(game.kickoffIso));
   const [badge, setBadge] = useState<string | null>(null);
   const ufLogo = ufLogoUrl();
-  const oppLogo = opponentLogoUrl(game.gameId);
+  const oppLogo = opponentLogoUrl(game.gameId, game.opponent);
 
   useEffect(() => {
     const update = () => {

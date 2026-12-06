@@ -38,6 +38,19 @@ describe('schedule-board', () => {
     assert.equal(bowl.date, 'December 31, 2026 · 12:00 PM ET');
     assert.equal(bowl.tv, 'ESPN');
     assert.equal(bowl.venue, 'Raymond James Stadium, Tampa FL');
+    assert.deepEqual(bowl.keys, [
+      'Make Them Drive It',
+      "Don't Let Him Buy the Down",
+      "When It's Short, Run It",
+    ]);
+    assert.equal(bowl.swing[0].name, 'Myles Graham');
+    assert.equal(bowl.swing[1].name, 'Jayden Woods');
+    assert.equal(bowl.swing[2].name, 'Jadan Baugh');
+    assert.match(bowl.howUFWins[0], /96th in explosive-play rate/);
+    assert.match(bowl.howUFWins[1], /contain lane become the first down/);
+    assert.match(bowl.howUFWins[2], /15 of 21 fourth downs/);
+    assert.equal(bowl.predPending, true);
+    assert.equal(bowl.pred, '');
     const campbell = payload.games.find((g) => g.id === 'campbell');
     assert.equal(campbell.finalUF, 52);
     assert.equal(campbell.finalOpp, 3);
@@ -635,6 +648,28 @@ describe('schedule-board', () => {
     assert.equal(fsu.radar.find((a) => a.label === 'Run Game')?.opp, 66);
     assert.equal(fsu.radar.find((a) => a.label === 'Front 7')?.uf, 68);
     assert.equal(fsu.radar.find((a) => a.label === 'Coaching Edge')?.opp, 58);
+    const bowl = board.games.find((g) => g.id === 'bowl');
+    assert.deepEqual(bowl.keys, [
+      'Make Them Drive It',
+      "Don't Let Him Buy the Down",
+      "When It's Short, Run It",
+    ]);
+    assert.equal(bowl.howUFWins[0], bowl.swing[0].role);
+    assert.equal(bowl.howUFWins[1], bowl.swing[1].role);
+    assert.equal(bowl.howUFWins[2], bowl.swing[2].role);
+    assert.equal(bowl.swing[0].name, 'Myles Graham');
+    assert.equal(bowl.swing[1].name, 'Jayden Woods');
+    assert.equal(bowl.swing[2].name, 'Jadan Baugh');
+    assert.match(bowl.howUFWins[0], /96th in explosive-play rate/);
+    assert.match(bowl.howUFWins[1], /contain lane become the first down/);
+    assert.match(bowl.howUFWins[2], /Hand it to Baugh/);
+    assert.match(bowl.film, /Make Them Drive It/);
+    assert.ok(!bowl.keys.some((k) => /Take Away the Run|Keep Him in the Pocket|Stay Ahead of the Chains/i.test(k)));
+    assert.equal(bowl.predPending, true);
+    assert.equal(bowl.pred, '');
+    assert.equal(bowl.predUF, 0);
+    assert.equal(bowl.predOpp, 0);
+    assert.ok(!bowl.radar);
   });
 
   it('Swing Impact restamps from official box form + this opponent', () => {

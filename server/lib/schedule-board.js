@@ -129,6 +129,7 @@ const BUNDLE_INTEL_KEYS = [
   'predUF',
   'predOpp',
   'predSat',
+  'predPending',
   'film',
   'filmNotes',
   'keys',
@@ -325,6 +326,7 @@ function normalizeGame(row) {
     predUF: Number.isFinite(Number(row.predUF)) ? Number(row.predUF) : 0,
     predOpp: Number.isFinite(Number(row.predOpp)) ? Number(row.predOpp) : 0,
     ...(row.predSat === true ? { predSat: true } : {}),
+    ...(row.predPending === true ? { predPending: true } : {}),
     ...(Number.isFinite(Number(row.predConfidence))
       ? { predConfidence: Math.max(0, Math.min(100, Math.round(Number(row.predConfidence)))) }
       : {}),

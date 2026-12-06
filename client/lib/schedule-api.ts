@@ -178,11 +178,15 @@ function normalizeGames(raw: ScheduleGame[] | undefined | null): ScheduleGame[] 
       const predMovement = g.predMovement || seed?.predMovement;
       const ufPctDelta = Number(g.ufPctDelta ?? seed?.ufPctDelta);
       const stampedIntel =
-        id === 'oklahoma' || id === 'fsu' ? preferOklahomaIntel(g, seed) : null;
+        id === 'oklahoma' || id === 'fsu' || id === 'bowl' ? preferOklahomaIntel(g, seed) : null;
       const livePct = Number(g.ufPct);
       const seedPct = Number(seed?.ufPct);
-      const ufPct =
-        Number.isFinite(livePct) && livePct > 0
+      const predPending = g.predPending === true || seed?.predPending === true;
+      const ufPct = predPending
+        ? Number.isFinite(livePct)
+          ? livePct
+          : 0
+        : Number.isFinite(livePct) && livePct > 0
           ? livePct
           : Number.isFinite(seedPct) && seedPct > 0
             ? seedPct
@@ -203,6 +207,7 @@ function normalizeGames(raw: ScheduleGame[] | undefined | null): ScheduleGame[] 
         venue: String(g.venue || '').trim(),
         ufPct,
         ...(predSat ? { predSat: true } : {}),
+        ...(predPending ? { predPending: true } : {}),
         keys: stampedIntel ? stampedIntel.keys : Array.isArray(g.keys) ? g.keys : [],
         swing: stampedIntel ? stampedIntel.swing : Array.isArray(g.swing) ? g.swing : [],
         ...(stampedIntel?.howUFWins ? { howUFWins: stampedIntel.howUFWins } : {}),
