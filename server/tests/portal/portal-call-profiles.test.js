@@ -34,6 +34,32 @@ test('portal call chips become PORTAL profiles without hitting the incoming boar
   assert.equal(player.room, 'OT');
 });
 
+test('Antione Jackson has a production-pending GatorVault call profile off incoming', async () => {
+  const { buildPortalCallVaultScouting, getPortalCallProfileBySlug } = require('../../lib/portal-call-profiles');
+  const row = getPortalCallProfileBySlug('antione-jackson');
+  assert.ok(row);
+  assert.equal(row.category, 'portal_scan');
+  assert.equal(row.lifecycle, 'PORTAL');
+  assert.equal(row.announcedPortal, true);
+  assert.equal(row.portalStatus, 'ENTERING');
+  assert.equal(row.room, 'CB');
+  assert.equal(row.gvpsScore, 86.1);
+  assert.match(String(row.skinny), /Entering the portal/);
+  assert.match(String(row.beatTake), /Hayes/);
+  assert.match(String(row.beatTake), /All-Big 12/);
+  assert.equal(row.comparison == null || row.comparison === undefined, true);
+  const scouting = buildPortalCallVaultScouting(row);
+  assert.equal(scouting.tapeVerified, false);
+  assert.equal(scouting.source, 'production');
+  assert.equal(scouting.comparison, null);
+  assert.match(String(scouting.projection), /Jackson/);
+  const board = await getPortalBoard();
+  assert.equal(
+    board.incoming.some((item) => String(item.slug || '').toLowerCase() === 'antione-jackson'),
+    false
+  );
+});
+
 test('Marcus Stokes has a production-pending GatorVault call profile off incoming', async () => {
   const { buildPortalCallVaultScouting, getPortalCallProfileBySlug } = require('../../lib/portal-call-profiles');
   const row = getPortalCallProfileBySlug('marcus-stokes');

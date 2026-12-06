@@ -348,6 +348,63 @@ test('Hold-room / no-production entries stay on the wire and off the hunt', () =
   assert.equal((universe.hunt.IOL || []).length, 0);
 });
 
+test('Hayes UCF DB Antione Jackson parses and takes a CB hunt slot', () => {
+  const event = parseTransferPortalText(
+    'NEWS: UCF starting DB Antione Jackson is entering the @TransferPortal, he tells @On3\n\n47 tackles, 2 INTs, 11 PBUs, 2 FF, 1 FR this season\n\nHe earned First-Team All-Big 12 honors'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'antione-jackson');
+  assert.equal(event.room, 'CB');
+  assert.equal(event.school, 'UCF');
+  assert.equal(event.reporter, 'On3');
+  const chip = {
+    name: 'Antione Jackson',
+    slug: 'antione-jackson',
+    room: 'CB',
+    roomTier: 'high',
+    fromSchool: 'UCF Knights',
+    conference: 'Big 12 Conference',
+    conferenceTier: 'p4',
+    ht: '6\' 1"',
+    heightInches: 73,
+    wt: 185,
+    yearsLeft: 1,
+    gvps: 86.1,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  assert.equal(shouldPromoteEnteredHunt(chip, 'CB', 'high'), true);
+  const universe = {
+    rooms: [{ room: 'CB', tier: 'high', rank: 4, urn: 88 }],
+    hunt: {
+      CB: [
+        { name: 'Davien Kerr', slug: 'davien-kerr', gvps: 92.1 },
+        { name: 'Charlie Comella', slug: 'charlie-comella', gvps: 90.6 },
+        { name: "D'Angelo Mayes", slug: 'dangelo-mayes', gvps: 90.3 },
+        { name: 'Brent Gordon Jr.', slug: 'brent-gordon-jr', gvps: 89.9 },
+        { name: 'Ashton Hampton', slug: 'ashton-hampton', gvps: 89.7 },
+      ],
+    },
+    next: { CB: [{ ...chip }] },
+    watch: { CB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(universe.hunt.CB[0].slug, 'antione-jackson');
+  assert.equal(universe.hunt.CB[0].portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(universe.hunt.CB.length, 5);
+  assert.equal(
+    (universe.hunt.CB || []).some((row) => row.slug === 'ashton-hampton'),
+    false
+  );
+  assert.equal(
+    (universe.next.CB || []).some((row) => row.slug === 'antione-jackson'),
+    false
+  );
+});
+
 test('On3 Nakos post promotes a hunt-fit enter without a screenshot', async () => {
   const eventText =
     'BREAKING: Memphis star QB Marcus Stokes plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nStokes totaled 3,307 passing yards and 35 total touchdowns this season.';
