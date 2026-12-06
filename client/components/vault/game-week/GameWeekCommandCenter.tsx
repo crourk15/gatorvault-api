@@ -12,6 +12,7 @@ import { fetchBettingLines } from '@/lib/betting-api';
 import { fetchScheduleBoard, peekScheduleBoard } from '@/lib/schedule-api';
 import { SCHEDULE_GAMES, type ScheduleGame } from '@/lib/schedule-data';
 import { InsiderPaywall } from '@/components/futurecast/InsiderPaywall';
+import { patchBowlOpponentLogos } from '@/lib/team-logos';
 import { MatchupHeroWidget } from './MatchupHeroWidget';
 import { SeasonTimeline } from './SeasonTimeline';
 import { WinProbabilityGaugeWidget } from './WinProbabilityGaugeWidget';
@@ -112,6 +113,10 @@ export function GameWeekCommandCenter({
     () => getGameWeekBundle(gameId, games, betting),
     [gameId, games, betting]
   );
+
+  useEffect(() => {
+    patchBowlOpponentLogos();
+  }, [gameId, games, bundle.game.opp]);
 
   const handleGameSelect = useCallback(
     (id: string) => {

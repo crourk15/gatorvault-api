@@ -500,6 +500,11 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
+/* ReliaQuest: leftover bowl→Florida src on the Home Game Week card is Nebraska. */
+.home-wow-gameday-elite__matchup .home-wow-gameday-elite__team:last-of-type img.home-wow-gameday-elite__logo[src*='/ncaa/500/57.png'] {
+  content: url('https://a.espncdn.com/i/teamlogos/ncaa/500/158.png');
+}
+
 .home-wow-gameday-elite__tbd {
   display: flex;
   align-items: center;

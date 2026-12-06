@@ -7,7 +7,7 @@ import {
   gameDayBadge,
 } from '@/components/home/premium/command/home-command-utils';
 import { isFootballSeason } from '@/lib/recruiting-cycle';
-import { opponentLogoUrl, ufLogoUrl } from '@/lib/team-logos';
+import { opponentLogoUrl, patchBowlOpponentLogos, ufLogoUrl } from '@/lib/team-logos';
 
 type Props = {
   game: HomeGameDayView;
@@ -44,6 +44,10 @@ export function HomeCommandGameDay({ game }: Props): React.ReactElement {
     const id = setInterval(update, 1000);
     return () => clearInterval(id);
   }, [game.kickoffIso, game.isRival]);
+
+  useEffect(() => {
+    patchBowlOpponentLogos();
+  }, [game.gameId, game.opponent, oppLogo]);
 
   return (
     <>
@@ -95,6 +99,7 @@ export function HomeCommandGameDay({ game }: Props): React.ReactElement {
                 className="home-wow-gameday-elite__logo"
                 src={oppLogo}
                 alt={game.opponent}
+                data-opp={game.opponent}
                 width={52}
                 height={52}
                 loading="lazy"

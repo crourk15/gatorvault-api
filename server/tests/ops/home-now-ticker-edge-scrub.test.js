@@ -125,6 +125,36 @@ test('recruiting page edge drops a cached 8th or 5th and stamps 6th', () => {
   assert.match(toml, /path = "\/api\/recruiting\/class-metrics"/);
 });
 
+test('Home / Game Week HTML edge pins Nebraska over leftover Florida opponent logos', () => {
+  const htmlEdge = fs.readFileSync(
+    path.join(__dirname, '../../../netlify/edge-functions/bowl-opp-logo.js'),
+    'utf8'
+  );
+  assert.equal(htmlEdge.includes('\u0000'), false);
+  assert.match(htmlEdge, /a\.espncdn\.com\/i\/teamlogos\/ncaa\/500\/158\.png/);
+  assert.match(htmlEdge, /gv-gw-matchup-hero__logo--opp/);
+  assert.match(htmlEdge, /home-wow-gameday-elite__logo/);
+  assert.match(htmlEdge, /headers\.delete\('clear-site-data'\)/);
+  assert.doesNotMatch(htmlEdge, /headers\.set\('clear-site-data'/);
+  const start = htmlEdge.indexOf('const NEB_LOGO');
+  const end = htmlEdge.indexOf('export default');
+  assert.ok(start >= 0 && end > start);
+  const { stampBowlOppLogo } = new Function(
+    htmlEdge.slice(start, end) + '; return { stampBowlOppLogo };'
+  )();
+  const leftover =
+    '<html><head></head><body>' +
+    '<img class="gv-gw-matchup-hero__logo--opp" src="https://a.espncdn.com/i/teamlogos/ncaa/500/57.png" alt="Nebraska">' +
+    '</body></html>';
+  const stamped = stampBowlOppLogo(leftover);
+  assert.match(stamped, /data-gv-bowl-opp-logo/);
+  assert.match(stamped, /500\/158\.png/);
+  assert.equal(stampBowlOppLogo(stamped), stamped);
+  const toml = fs.readFileSync(path.join(__dirname, '../../../netlify.toml'), 'utf8');
+  assert.match(toml, /function = "bowl-opp-logo"/);
+  assert.match(toml, /path = "\/vault\/game-week"/);
+});
+
 test('2027 hub edge keeps the commit list and leaves the live class line alone', () => {
   const start = src.indexOf('const EASTON_ROYAL_HUB_SUBTITLE');
   const end = src.indexOf('function needsHubCacheBust');
