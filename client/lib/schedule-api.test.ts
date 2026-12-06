@@ -270,14 +270,14 @@ describe('schedule-api uniforms', () => {
     const peeked = peekScheduleBoard(2026);
     const row = peeked.games.find((g) => g.id === 'bowl');
     assert.deepEqual(row?.keys, [
-      'Take Away the Run',
-      'Keep Him in the Pocket',
-      'Stay Ahead of the Chains',
+      'Make Them Drive It',
+      "Don't Let Him Buy the Down",
+      "When It's Short, Run It",
     ]);
     assert.equal(row?.swing?.[0]?.name, 'Myles Graham');
     assert.equal(row?.swing?.[1]?.name, 'Jayden Woods');
     assert.equal(row?.swing?.[2]?.name, 'Jadan Baugh');
-    assert.match(String(row?.howUFWins?.[0] || ''), /9th nationally in adjusted rush EPA/);
+    assert.match(String(row?.howUFWins?.[0] || ''), /96th in explosive-play rate/);
     assert.equal(row?.predPending, true);
   });
 

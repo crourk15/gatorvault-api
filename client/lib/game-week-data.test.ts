@@ -349,15 +349,16 @@ describe('Game Week Film Notes', () => {
     const bowl = SCHEDULE_GAMES.find((g) => g.id === 'bowl');
     assert.ok(bowl);
     assert.deepEqual(bowl.keys, [
-      'Take Away the Run',
-      'Keep Him in the Pocket',
-      'Stay Ahead of the Chains',
+      'Make Them Drive It',
+      "Don't Let Him Buy the Down",
+      "When It's Short, Run It",
     ]);
     const bundle = getGameWeekBundle('bowl');
-    assert.equal(bundle.keys[0].title, 'Take Away the Run');
-    assert.match(bundle.keys[0].body, /9th nationally in adjusted rush EPA/);
-    assert.match(bundle.keys[1].body, /58\.3 percent/);
-    assert.match(bundle.keys[2].body, /27\.2 percent/);
+    assert.equal(bundle.keys[0].title, 'Make Them Drive It');
+    assert.match(bundle.keys[0].body, /96th in explosive-play rate/);
+    assert.match(bundle.keys[1].body, /contain lane become the first down/);
+    assert.match(bundle.keys[2].body, /15 of 21 fourth downs/);
+    assert.ok(!bowl.keys.some((k) => /Take Away the Run|Keep Him in the Pocket|Stay Ahead of the Chains/i.test(k)));
     assert.equal(bundle.swingPlayers[0].name, 'Myles Graham');
     assert.equal(bundle.swingPlayers[1].name, 'Jayden Woods');
     assert.equal(bundle.swingPlayers[2].name, 'Jadan Baugh');

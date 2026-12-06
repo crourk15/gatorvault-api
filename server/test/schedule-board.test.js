@@ -39,16 +39,16 @@ describe('schedule-board', () => {
     assert.equal(bowl.tv, 'ESPN');
     assert.equal(bowl.venue, 'Raymond James Stadium, Tampa FL');
     assert.deepEqual(bowl.keys, [
-      'Take Away the Run',
-      'Keep Him in the Pocket',
-      'Stay Ahead of the Chains',
+      'Make Them Drive It',
+      "Don't Let Him Buy the Down",
+      "When It's Short, Run It",
     ]);
     assert.equal(bowl.swing[0].name, 'Myles Graham');
     assert.equal(bowl.swing[1].name, 'Jayden Woods');
     assert.equal(bowl.swing[2].name, 'Jadan Baugh');
-    assert.match(bowl.howUFWins[0], /9th nationally in adjusted rush EPA/);
-    assert.match(bowl.howUFWins[1], /58\.3 percent/);
-    assert.match(bowl.howUFWins[2], /27\.2 percent/);
+    assert.match(bowl.howUFWins[0], /96th in explosive-play rate/);
+    assert.match(bowl.howUFWins[1], /contain lane become the first down/);
+    assert.match(bowl.howUFWins[2], /15 of 21 fourth downs/);
     assert.equal(bowl.predPending, true);
     assert.equal(bowl.pred, '');
     const campbell = payload.games.find((g) => g.id === 'campbell');
@@ -650,9 +650,9 @@ describe('schedule-board', () => {
     assert.equal(fsu.radar.find((a) => a.label === 'Coaching Edge')?.opp, 58);
     const bowl = board.games.find((g) => g.id === 'bowl');
     assert.deepEqual(bowl.keys, [
-      'Take Away the Run',
-      'Keep Him in the Pocket',
-      'Stay Ahead of the Chains',
+      'Make Them Drive It',
+      "Don't Let Him Buy the Down",
+      "When It's Short, Run It",
     ]);
     assert.equal(bowl.howUFWins[0], bowl.swing[0].role);
     assert.equal(bowl.howUFWins[1], bowl.swing[1].role);
@@ -660,10 +660,11 @@ describe('schedule-board', () => {
     assert.equal(bowl.swing[0].name, 'Myles Graham');
     assert.equal(bowl.swing[1].name, 'Jayden Woods');
     assert.equal(bowl.swing[2].name, 'Jadan Baugh');
-    assert.match(bowl.howUFWins[0], /9th nationally in adjusted rush EPA/);
-    assert.match(bowl.howUFWins[1], /Keep him in the pocket/);
-    assert.match(bowl.howUFWins[2], /hand it to Baugh/);
-    assert.match(bowl.film, /Take Away the Run/);
+    assert.match(bowl.howUFWins[0], /96th in explosive-play rate/);
+    assert.match(bowl.howUFWins[1], /contain lane become the first down/);
+    assert.match(bowl.howUFWins[2], /Hand it to Baugh/);
+    assert.match(bowl.film, /Make Them Drive It/);
+    assert.ok(!bowl.keys.some((k) => /Take Away the Run|Keep Him in the Pocket|Stay Ahead of the Chains/i.test(k)));
     assert.equal(bowl.predPending, true);
     assert.equal(bowl.pred, '');
     assert.equal(bowl.predUF, 0);
