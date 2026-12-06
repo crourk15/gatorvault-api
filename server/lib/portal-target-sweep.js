@@ -73,9 +73,9 @@ function overlayEmptyRoomsFromGvps(report) {
     const universe = readJson(require('./portal-gvps-scan').OUT_FILE);
     nextRooms = wire.promoteEnteredChips(rooms, universe, wire.portalEntries());
     for (const room of Object.keys(nextRooms)) {
-      nextRooms[room] = (nextRooms[room] || []).map((chip) =>
-        wire.applyEntriesToChip(chip, wire.portalEntries())
-      );
+      nextRooms[room] = wire.rankHuntChips(
+        (nextRooms[room] || []).map((chip) => wire.applyEntriesToChip(chip, wire.portalEntries()))
+      ).slice(0, 5);
     }
   } catch (err) {
     console.warn('[portal-target-sweep] transfer-wire overlay failed', err && err.message);
