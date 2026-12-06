@@ -5,7 +5,8 @@
  * Stay lock: AP 1–10 unannounced, plus AP 11–25 Power 4 featured starters.
  * G5/FCS starters stay hunt-eligible (NIL exception — no invented dollars).
  * D2/D3 bodies can show on a below-FCS watch list when the frame fits — they
- * do not take a January slot. SFT is NULL without film. Eligibility is the
+ * do not take a January slot. SFT is NULL without film (`filmWatched` +
+ * numeric `schemeFitScore` from War Room). Eligibility is the
  * 5-for-5 leftover (SR 1, GR 0). Portal status is NOT IN PORTAL unless
  * announced.
  *
@@ -209,6 +210,32 @@ function overlayTransferEntry(player) {
   }
 }
 
+/**
+ * Pull a true film sit's numeric SFT onto the ESPN/PFF chip before GVPS.
+ * Prose schemeFit alone never fills the pillar.
+ */
+function overlayWarRoomFilm(player) {
+  if (!player) return player;
+  const slug = String(player.slug || slugify(player.name) || '')
+    .trim()
+    .toLowerCase();
+  if (!slug) return player;
+  try {
+    const wr = require('./war-room-store');
+    const row = wr.getBreakdownBySlug(slug);
+    if (!row || row.filmWatched !== true) return player;
+    const score = Number(row.schemeFitScore);
+    if (!Number.isFinite(score)) return player;
+    return {
+      ...player,
+      filmWatched: true,
+      schemeFitScore: Math.max(0, Math.min(100, score)),
+    };
+  } catch {
+    return player;
+  }
+}
+
 function applyPffOverlay(player, index) {
   if (!index) return player;
   const hit = findPffHit(player, index);
@@ -276,7 +303,7 @@ function mergeUnmatchedPff(players, pffRows) {
 
 function compactChip(row) {
   const incomplete = !!row.incomplete;
-  return {
+  const chip = {
     name: row.name,
     slug: row.slug || slugify(row.name),
     espnId: row.espnId || null,
@@ -308,6 +335,12 @@ function compactChip(row) {
     source: row.pffOverlay || row.pffOnly ? 'espn+pff' : 'espn-universe',
     sourceUrl: row.sourceUrl || null,
   };
+  if (row.filmWatched === true) chip.filmWatched = true;
+  if (row.schemeFitScore != null && Number.isFinite(Number(row.schemeFitScore))) {
+    chip.schemeFitScore = Number(row.schemeFitScore);
+  }
+  if (row.announcedPortal) chip.announcedPortal = true;
+  return chip;
 }
 
 function pickIncompleteOt(scored, huntRows, blocked) {
@@ -347,7 +380,7 @@ function scoreUniverse(universe, opts = {}) {
       skippedFlorida += 1;
       continue;
     }
-    const player = overlayTransferEntry(applyPffOverlay(raw, pff));
+    const player = overlayWarRoomFilm(overlayTransferEntry(applyPffOverlay(raw, pff)));
     const listed = roomsForPlayer(player);
     for (const room of listed) {
       if (!byRoom.has(room)) continue;
@@ -474,6 +507,7 @@ module.exports = {
   roomsForListedPos,
   roomsForPlayer,
   applyPffOverlay,
+  overlayWarRoomFilm,
   mergeUnmatchedPff,
   pffIndex,
   scoreUniverse,
