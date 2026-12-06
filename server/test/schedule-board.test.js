@@ -38,6 +38,19 @@ describe('schedule-board', () => {
     assert.equal(bowl.date, 'December 31, 2026 · 12:00 PM ET');
     assert.equal(bowl.tv, 'ESPN');
     assert.equal(bowl.venue, 'Raymond James Stadium, Tampa FL');
+    assert.deepEqual(bowl.keys, [
+      'Take Away the Run',
+      'Keep Him in the Pocket',
+      'Stay Ahead of the Chains',
+    ]);
+    assert.equal(bowl.swing[0].name, 'Myles Graham');
+    assert.equal(bowl.swing[1].name, 'Jayden Woods');
+    assert.equal(bowl.swing[2].name, 'Jadan Baugh');
+    assert.match(bowl.howUFWins[0], /9th nationally in adjusted rush EPA/);
+    assert.match(bowl.howUFWins[1], /58\.3 percent/);
+    assert.match(bowl.howUFWins[2], /27\.2 percent/);
+    assert.equal(bowl.predPending, true);
+    assert.equal(bowl.pred, '');
     const campbell = payload.games.find((g) => g.id === 'campbell');
     assert.equal(campbell.finalUF, 52);
     assert.equal(campbell.finalOpp, 3);
@@ -635,6 +648,27 @@ describe('schedule-board', () => {
     assert.equal(fsu.radar.find((a) => a.label === 'Run Game')?.opp, 66);
     assert.equal(fsu.radar.find((a) => a.label === 'Front 7')?.uf, 68);
     assert.equal(fsu.radar.find((a) => a.label === 'Coaching Edge')?.opp, 58);
+    const bowl = board.games.find((g) => g.id === 'bowl');
+    assert.deepEqual(bowl.keys, [
+      'Take Away the Run',
+      'Keep Him in the Pocket',
+      'Stay Ahead of the Chains',
+    ]);
+    assert.equal(bowl.howUFWins[0], bowl.swing[0].role);
+    assert.equal(bowl.howUFWins[1], bowl.swing[1].role);
+    assert.equal(bowl.howUFWins[2], bowl.swing[2].role);
+    assert.equal(bowl.swing[0].name, 'Myles Graham');
+    assert.equal(bowl.swing[1].name, 'Jayden Woods');
+    assert.equal(bowl.swing[2].name, 'Jadan Baugh');
+    assert.match(bowl.howUFWins[0], /9th nationally in adjusted rush EPA/);
+    assert.match(bowl.howUFWins[1], /Keep him in the pocket/);
+    assert.match(bowl.howUFWins[2], /hand it to Baugh/);
+    assert.match(bowl.film, /Take Away the Run/);
+    assert.equal(bowl.predPending, true);
+    assert.equal(bowl.pred, '');
+    assert.equal(bowl.predUF, 0);
+    assert.equal(bowl.predOpp, 0);
+    assert.ok(!bowl.radar);
   });
 
   it('Swing Impact restamps from official box form + this opponent', () => {

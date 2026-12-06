@@ -345,6 +345,27 @@ describe('Game Week Film Notes', () => {
     assert.equal(SCHEDULE_GAMES.find((g) => g.id === 'vandy')?.finalOpp, 27);
   });
 
+  it('ReliaQuest 3 Keys are this bowl, not an empty shell', () => {
+    const bowl = SCHEDULE_GAMES.find((g) => g.id === 'bowl');
+    assert.ok(bowl);
+    assert.deepEqual(bowl.keys, [
+      'Take Away the Run',
+      'Keep Him in the Pocket',
+      'Stay Ahead of the Chains',
+    ]);
+    const bundle = getGameWeekBundle('bowl');
+    assert.equal(bundle.keys[0].title, 'Take Away the Run');
+    assert.match(bundle.keys[0].body, /9th nationally in adjusted rush EPA/);
+    assert.match(bundle.keys[1].body, /58\.3 percent/);
+    assert.match(bundle.keys[2].body, /27\.2 percent/);
+    assert.equal(bundle.swingPlayers[0].name, 'Myles Graham');
+    assert.equal(bundle.swingPlayers[1].name, 'Jayden Woods');
+    assert.equal(bundle.swingPlayers[2].name, 'Jadan Baugh');
+    assert.equal(bowl.predPending, true);
+    assert.equal(bowl.pred, '');
+    assert.ok(!bowl.keys.some((k) => /Win field position|Avoid penalties|Win turnover margin/i.test(k)));
+  });
+
   it('Oklahoma Matchup Edge is the sat stamp, not the 50% formula', () => {
     const oklahoma = SCHEDULE_GAMES.find((g) => g.id === 'oklahoma');
     assert.ok(oklahoma);

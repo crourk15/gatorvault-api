@@ -47,7 +47,7 @@ export function PredictedScoreBlock({
           <span className="gv-sched-scoreboard__abbr">{oppShort}</span>
         </span>
         <img
-          src={opponentLogoUrl(gameId)}
+          src={opponentLogoUrl(gameId, oppName)}
           alt=""
           className="gv-sched-scoreboard__logo-img"
           width={28}

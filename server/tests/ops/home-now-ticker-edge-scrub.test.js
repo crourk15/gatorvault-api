@@ -57,7 +57,7 @@ test('ticker edge one-shot busts iOS URLCache and pins the Vanderbilt week pack'
   assert.match(src, /pinVanderbiltWeek/);
   assert.match(src, /applyNowCacheBust/);
   assert.match(src, /NOW_BUST_COOKIE = 'gv-now-bust'/);
-  assert.match(src, /NOW_BUST_VALUE = 'reliaquest-neb'/);
+  assert.match(src, /NOW_BUST_VALUE = 'reliaquest-keys'/);
   assert.match(src, /lockScheduleBroadcast/);
   assert.match(src, /pinTexasJonesCard/);
   assert.match(src, /Tramell Jones starts/);
@@ -80,7 +80,7 @@ test('ticker edge rewrites leftover Cyion / Bailey NOW News to the Texas road li
   assert.match(src, /samuel\\s\+bailey/);
   assert.match(src, /florida 7,\\s\*oklahoma 23/);
   assert.match(src, /News — \$\{BOWL_NOW_NEWS\}/);
-  assert.match(src, /NOW_BUST_VALUE = 'reliaquest-neb'/);
+  assert.match(src, /NOW_BUST_VALUE = 'reliaquest-keys'/);
   assert.match(src, /lockScheduleBroadcast/);
   assert.match(src, /lockAbcOnlyString/);
   assert.match(src, /pinEastonRoyalHub/);
@@ -98,7 +98,7 @@ test('iOS launch edge does not clear the cache while the vault page opens', () =
     path.join(__dirname, '../../../netlify/edge-functions/now-ios-bust.js'),
     'utf8'
   );
-  assert.match(bust, /NOW_BUST_VALUE = 'reliaquest-neb'/);
+  assert.match(bust, /NOW_BUST_VALUE = 'reliaquest-keys'/);
   assert.match(bust, /context\.next\(\)/);
   assert.match(bust, /headers\.delete\('clear-site-data'\)/);
   assert.doesNotMatch(bust, /headers\.set\('clear-site-data'/);
@@ -356,12 +356,46 @@ test('schedule edge pins bowl week over an empty iOS last-good board', () => {
   assert.equal(bowl.tv, 'ESPN');
   assert.equal(bowl.venue, 'Raymond James Stadium, Tampa FL');
   assert.equal(bowl.label, 'ReliaQuest Bowl');
+  assert.deepEqual(bowl.keys, [
+    'Take Away the Run',
+    'Keep Him in the Pocket',
+    'Stay Ahead of the Chains',
+  ]);
+  assert.equal(bowl.swing[0].name, 'Myles Graham');
+  assert.equal(bowl.swing[1].name, 'Jayden Woods');
+  assert.equal(bowl.swing[2].name, 'Jadan Baugh');
+  assert.match(bowl.howUFWins[0], /9th nationally in adjusted rush EPA/);
+  assert.match(bowl.howUFWins[1], /58\.3 percent/);
+  assert.match(bowl.howUFWins[2], /27\.2 percent/);
+  assert.match(bowl.film, /Take Away the Run/);
+  assert.equal(bowl.predPending, true);
+  assert.equal(bowl.pred, '');
 
   const live = pinVanderbiltWeek({
     currentGameId: 'bowl',
     games: [{ ...ou }, { ...ky }, { ...vu }, { ...fsu }, { ...bowl }],
   });
   assert.equal(live.changed, false);
+
+  const leftoverEmptyKeys = pinVanderbiltWeek({
+    currentGameId: 'bowl',
+    games: [
+      {
+        ...bowl,
+        keys: [],
+        howUFWins: [],
+        swing: [],
+        film: 'ReliaQuest Bowl vs Nebraska. Raymond James Stadium, Tampa. Thursday, December 31, 12:00 PM ET, ESPN. 3 Keys after Charles signs off.',
+      },
+    ],
+  });
+  assert.equal(leftoverEmptyKeys.changed, true);
+  assert.deepEqual(leftoverEmptyKeys.data.games[0].keys, [
+    'Take Away the Run',
+    'Keep Him in the Pocket',
+    'Stay Ahead of the Chains',
+  ]);
+  assert.equal(leftoverEmptyKeys.data.games[0].swing[0].name, 'Myles Graham');
 
   const leftoverFlorida = pinVanderbiltWeek({
     currentGameId: 'fsu',

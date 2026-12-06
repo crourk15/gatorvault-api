@@ -46,7 +46,7 @@ export function NextUpMatchup({ game }: Props): React.ReactElement {
               {game.homeOrAway === '@' ? '@' : 'vs'}
             </span>
             <img
-              src={opponentLogoUrl(game.id)}
+              src={opponentLogoUrl(game.id, game.opponentName)}
               alt={game.opponentName}
               className="gv-sched-next__logo gv-sched-next__logo--opp"
               width={72}

@@ -26,16 +26,18 @@ export function ufLogoUrl(): string {
   return espnTeamLogoUrl(UF_ESPN_TEAM_ID);
 }
 
-export function opponentLogoUrl(gameId: string): string {
+export function opponentLogoUrl(gameId: string, opponentName?: string): string {
   const id = OPPONENT_ESPN_IDS[gameId];
-  if (!id) return espnTeamLogoUrl(UF_ESPN_TEAM_ID);
-  return espnTeamLogoUrl(id);
+  if (id) return espnTeamLogoUrl(id);
+  const n = String(opponentName || '').trim();
+  if (/\bnebraska\b|\bcornhuskers\b|\bhuskers\b/i.test(n)) return espnTeamLogoUrl(158);
+  return espnTeamLogoUrl(UF_ESPN_TEAM_ID);
 }
 
 export function homeLogoUrl(): string {
   return ufLogoUrl();
 }
 
-export function awayLogoUrl(gameId: string): string {
-  return opponentLogoUrl(gameId);
+export function awayLogoUrl(gameId: string, opponentName?: string): string {
+  return opponentLogoUrl(gameId, opponentName);
 }

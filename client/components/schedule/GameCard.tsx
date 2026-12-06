@@ -87,7 +87,7 @@ export function GameCard(props: Props): React.ReactElement {
           <div className="gv-sched-game-card__identity">
             {!isBye ? (
               <img
-                src={opponentLogoUrl(id)}
+                src={opponentLogoUrl(id, opponentName)}
                 alt=""
                 className="gv-sched-game-card__opp-logo-img"
                 width={48}
