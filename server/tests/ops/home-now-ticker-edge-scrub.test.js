@@ -15,7 +15,9 @@ test('ticker edge strips the 1.0.29 App Store line and falls back when origin 50
   assert.match(src, /now-edge-fallback/);
   assert.match(src, /8-4 heading into the bowl/);
   assert.match(src, /1\.0\.35 is live in the App Store/);
-  assert.match(src, /Bowl — assignment Sunday, Dec 6/);
+  assert.match(src, /Nebraska at Raymond James Stadium — 12:00 PM · ESPN/);
+  assert.match(src, /Raymond James Stadium this Thursday/);
+  assert.match(src, /Road — \$\{BOWL_NOW_ROAD\}/);
   assert.match(src, /Florida 26, FSU 10/);
   assert.match(src, /Florida State at Doak Campbell Stadium — 3:30 PM · ABC/);
   assert.match(src, /Vanderbilt in the Swamp — 12:00 PM/);
@@ -55,7 +57,7 @@ test('ticker edge one-shot busts iOS URLCache and pins the Vanderbilt week pack'
   assert.match(src, /pinVanderbiltWeek/);
   assert.match(src, /applyNowCacheBust/);
   assert.match(src, /NOW_BUST_COOKIE = 'gv-now-bust'/);
-  assert.match(src, /NOW_BUST_VALUE = 'ios-1035-live'/);
+  assert.match(src, /NOW_BUST_VALUE = 'reliaquest-neb'/);
   assert.match(src, /lockScheduleBroadcast/);
   assert.match(src, /pinTexasJonesCard/);
   assert.match(src, /Tramell Jones starts/);
@@ -78,7 +80,7 @@ test('ticker edge rewrites leftover Cyion / Bailey NOW News to the Texas road li
   assert.match(src, /samuel\\s\+bailey/);
   assert.match(src, /florida 7,\\s\*oklahoma 23/);
   assert.match(src, /News — \$\{BOWL_NOW_NEWS\}/);
-  assert.match(src, /NOW_BUST_VALUE = 'ios-1035-live'/);
+  assert.match(src, /NOW_BUST_VALUE = 'reliaquest-neb'/);
   assert.match(src, /lockScheduleBroadcast/);
   assert.match(src, /lockAbcOnlyString/);
   assert.match(src, /pinEastonRoyalHub/);
@@ -96,7 +98,7 @@ test('iOS launch edge does not clear the cache while the vault page opens', () =
     path.join(__dirname, '../../../netlify/edge-functions/now-ios-bust.js'),
     'utf8'
   );
-  assert.match(bust, /NOW_BUST_VALUE = 'ios-1035-live'/);
+  assert.match(bust, /NOW_BUST_VALUE = 'reliaquest-neb'/);
   assert.match(bust, /context\.next\(\)/);
   assert.match(bust, /headers\.delete\('clear-site-data'\)/);
   assert.doesNotMatch(bust, /headers\.set\('clear-site-data'/);
@@ -349,8 +351,11 @@ test('schedule edge pins bowl week over an empty iOS last-good board', () => {
   assert.equal(fsu.finalSource, 'official');
   const bowl = pinned.data.games.find((g) => g.id === 'bowl');
   assert.ok(bowl);
-  assert.equal(bowl.opp, 'TBD');
-  assert.equal(bowl.date, 'December 6, 2026 · Assignment');
+  assert.equal(bowl.opp, 'Nebraska');
+  assert.equal(bowl.date, 'December 31, 2026 · 12:00 PM ET');
+  assert.equal(bowl.tv, 'ESPN');
+  assert.equal(bowl.venue, 'Raymond James Stadium, Tampa FL');
+  assert.equal(bowl.label, 'ReliaQuest Bowl');
 
   const live = pinVanderbiltWeek({
     currentGameId: 'bowl',

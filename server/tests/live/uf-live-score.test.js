@@ -158,11 +158,12 @@ describe('uf-live-score', () => {
     assert.equal(isUfGameLiveWindow(asOf), false);
   });
 
-  it('leaves FSU after the final and points at bowl assignment without polling TBD', () => {
-    const asOf = new Date('2026-11-30T16:00:00.000Z');
+  it('leaves FSU after the final and points at ReliaQuest vs Nebraska', () => {
+    const asOf = new Date('2026-12-06T19:00:00.000Z');
     const featured = featuredUfGame(asOf);
     assert.equal(featured.id, 'bowl');
-    assert.equal(featured.opp, 'TBD');
+    assert.equal(featured.opp, 'Nebraska');
+    assert.equal(featured.kickoffIso, '2026-12-31T17:00:00.000Z');
     assert.equal(isUfGameLiveWindow(asOf), false);
   });
 

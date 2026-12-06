@@ -10,7 +10,8 @@ const APP_STORE_UPDATE_RE = /1\.0\.29/i;
 /** Do not use "update in the App Store" — shipped 1.0.33/1.0.34 JS still strips that phrase. */
 const IOS_UPDATE_TICK = '1.0.35 is live in the App Store';
 const SEASON_STANDING = '8-4 heading into the bowl';
-const BOWL_NOW_GAME = 'Bowl — assignment Sunday, Dec 6';
+const BOWL_NOW_GAME = 'Nebraska at Raymond James Stadium — 12:00 PM · ESPN';
+const BOWL_NOW_ROAD = 'Raymond James Stadium this Thursday';
 const BOWL_NOW_NEWS = 'Florida 26, FSU 10';
 const BOWL_SEASON_ITEMS = [IOS_UPDATE_TICK, SEASON_STANDING];
 const BOWL_SEASON_LINES = BOWL_SEASON_ITEMS.map((s) => `Season — ${s}`);
@@ -28,7 +29,7 @@ const STALE_NOW_NEWS_RE =
  * Vanderbilt week. Older leftover boards stay in the same rewrite.
  */
 const LEFTOVER_MISSOURI_NOW_RE =
-  /missouri|faurot|4-0 heading into saturday|abc or sec network|12:00\s*[–-]\s*1:00|samuel\s+bailey|south carolina|4-1\s*·\s*sec home|12:45|visitors\s*[—–-]\s*easton royal|texas at dkr|dkr-texas|4-2 heading into saturday|12:00\s*pm\s*·\s*abc|georgia at mercedes|mercedes-benz|5-2 heading into saturday|florida 27,\s*texas 24|oklahoma in the swamp|7:45 pm · sec network|5-3\s*·\s*sec home saturday|florida 8,\s*georgia 27|moreno fisher|kentucky at kroger|kroger field|6:15 pm · espn|5-4 heading into saturday|florida 7,\s*oklahoma 23|vanderbilt|live — florida vs|6-4 heading|6-4\s*·\s*sec home saturday|florida 21,\s*kentucky 14|florida state at doak|doak campbell|7-4 heading into friday/i;
+  /missouri|faurot|4-0 heading into saturday|abc or sec network|12:00\s*[–-]\s*1:00|samuel\s+bailey|south carolina|4-1\s*·\s*sec home|12:45|visitors\s*[—–-]\s*easton royal|texas at dkr|dkr-texas|4-2 heading into saturday|12:00\s*pm\s*·\s*abc|georgia at mercedes|mercedes-benz|5-2 heading into saturday|florida 27,\s*texas 24|oklahoma in the swamp|7:45 pm · sec network|5-3\s*·\s*sec home saturday|florida 8,\s*georgia 27|moreno fisher|kentucky at kroger|kroger field|6:15 pm · espn|5-4 heading into saturday|florida 7,\s*oklahoma 23|vanderbilt|live — florida vs|6-4 heading|6-4\s*·\s*sec home saturday|florida 21,\s*kentucky 14|florida state at doak|doak campbell|7-4 heading into friday|assignment sunday|bowl — assignment|florida 26,\s*fsu 10/i;
 /** Sep 21 was ABC-or-ESPN. SEC locked ABC Sep 27. Git ESPN overlay snapped NOW back. */
 const MISSOURI_ESPN_NOW_RE = /missouri[\s\S]{0,80}espn|espn[\s\S]{0,80}missouri/i;
 
@@ -65,14 +66,14 @@ function pinLeftoverMissouriNow(data) {
   return {
     data: {
       ...data,
-      items: [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, ...BOWL_SEASON_LINES],
+      items: [`Game — ${BOWL_NOW_GAME}`, `Road — ${BOWL_NOW_ROAD}`, ...BOWL_SEASON_LINES],
       nowWeek: [
         { key: 'game', label: 'Game', items: [BOWL_NOW_GAME] },
-        { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] },
+        { key: 'road', label: 'Road', items: [BOWL_NOW_ROAD] },
         { key: 'season', label: 'Season', items: BOWL_SEASON_ITEMS.slice() },
       ],
       ...(Array.isArray(data.ticker)
-        ? { ticker: [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, ...BOWL_SEASON_LINES] }
+        ? { ticker: [`Game — ${BOWL_NOW_GAME}`, `Road — ${BOWL_NOW_ROAD}`, ...BOWL_SEASON_LINES] }
         : {}),
     },
     changed: true,
@@ -118,12 +119,12 @@ const TICKER_FALLBACK = {
   status: 'ready',
   items: [
     `Game — ${BOWL_NOW_GAME}`,
-    `News — ${BOWL_NOW_NEWS}`,
+    `Road — ${BOWL_NOW_ROAD}`,
     ...BOWL_SEASON_LINES,
   ],
   nowWeek: [
     { key: 'game', label: 'Game', items: [BOWL_NOW_GAME] },
-    { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] },
+    { key: 'road', label: 'Road', items: [BOWL_NOW_ROAD] },
     { key: 'season', label: 'Season', items: BOWL_SEASON_ITEMS.slice() },
   ],
   meta: { endpoint: 'ticker', cacheReason: 'now-edge-fallback' },
@@ -143,7 +144,7 @@ function isPingPath(pathname) {
 }
 
 const NOW_BUST_COOKIE = 'gv-now-bust';
-const NOW_BUST_VALUE = 'ios-1035-live';
+const NOW_BUST_VALUE = 'reliaquest-neb';
 
 function lockAbcOnlyString(value) {
   return String(value ?? '').replace(/ABC or ESPN/gi, 'ABC');
@@ -236,18 +237,22 @@ const OKLAHOMA_BOX = 'https://floridagators.com/sports/football/stats/2026/oklah
 const KENTUCKY_BOX = 'https://floridagators.com/sports/football/stats/2026/kentucky/boxscore/27912';
 const VANDY_BOX = 'https://floridagators.com/sports/football/stats/2026/vanderbilt/boxscore/27913';
 const FSU_BOX = 'https://floridagators.com/sports/football/stats/2026/florida-state/boxscore/27914';
-const BOWL_DATE = 'December 6, 2026 · Assignment';
+const BOWL_DATE = 'December 31, 2026 · 12:00 PM ET';
+const BOWL_OPP = 'Nebraska';
+const BOWL_TV = 'ESPN';
+const BOWL_VENUE = 'Raymond James Stadium, Tampa FL';
+const BOWL_LABEL = 'ReliaQuest Bowl';
 const BOWL_EDGE_GAME = {
   id: 'bowl',
-  label: 'Bowl',
-  opp: 'TBD',
+  label: BOWL_LABEL,
+  opp: BOWL_OPP,
   date: BOWL_DATE,
-  venue: 'TBD',
+  venue: BOWL_VENUE,
   ufPct: 0,
-  tv: 'TBD',
+  tv: BOWL_TV,
   keys: [],
   swing: [],
-  film: 'Bowl assignment is Sunday, December 6. Opponent, site, and kickoff are not official yet.',
+  film: 'ReliaQuest Bowl vs Nebraska. Raymond James Stadium, Tampa. Thursday, December 31, 12:00 PM ET, ESPN. 3 Keys after Charles signs off.',
   pred: '',
   predUF: 0,
   predOpp: 0,
@@ -579,8 +584,13 @@ function bowlOppIsOfficial(game) {
 
 function bowlNeedPin(game) {
   if (!game || typeof game !== 'object') return true;
-  if (bowlOppIsOfficial(game)) return false;
-  return String(game.opp || '').trim() !== 'TBD' || String(game.date || '') !== BOWL_DATE;
+  return (
+    String(game.opp || '').trim() !== BOWL_OPP ||
+    String(game.date || '') !== BOWL_DATE ||
+    String(game.tv || '').trim() !== BOWL_TV ||
+    String(game.venue || '').trim() !== BOWL_VENUE ||
+    String(game.label || '').trim() !== BOWL_LABEL
+  );
 }
 
 /** Installed radar still first-word splits opponentName — "Florida State" became UF / Florida. */

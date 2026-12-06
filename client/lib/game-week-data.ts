@@ -158,7 +158,7 @@ export function daysUntilKickoff(dateStr: string): number {
 
 export function isNeutralSite(game: ScheduleGame): boolean {
   const blob = `${game.venue || ''} ${game.label || ''}`;
-  return /mercedes|atlanta|neutral/i.test(blob);
+  return /mercedes|atlanta|neutral|raymond james|tampa|reliaquest/i.test(blob);
 }
 
 export function isHomeGame(game: ScheduleGame): boolean {

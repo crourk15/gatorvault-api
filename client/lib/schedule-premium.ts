@@ -101,7 +101,7 @@ const OPPONENT_META: Record<string, { short: string; logo: string }> = {
   vandy: { short: 'VAN', logo: 'VU' },
   scar: { short: 'SC', logo: 'SC' },
   fsu: { short: 'FSU', logo: 'FSU' },
-  bowl: { short: 'TBD', logo: 'TBD' },
+  bowl: { short: 'NEB', logo: 'NEB' },
 };
 
 /**
@@ -117,6 +117,7 @@ export function radarOpponentShort(gameId?: string, opponentName?: string): stri
   if (/\bflorida\s+atlantic\b|\bfau\b/i.test(n)) return 'FAU';
   if (/\bsouth\s+carolina\b|\bgamecocks\b/i.test(n)) return 'SC';
   if (/\bole\s+miss\b|\brebels\b/i.test(n)) return 'MISS';
+  if (/\bnebraska\b|\bcornhuskers\b|\bhuskers\b/i.test(n)) return 'NEB';
   return n.split(/\s+/)[0] || 'OPP';
 }
 
@@ -131,12 +132,15 @@ export function isByeGame(game: Pick<ScheduleGame, 'kind' | 'id' | 'opp'>): bool
 
 function homeOrAwayFromLabel(label: string, venue: string): HomeOrAway {
   if (label.includes('@')) return '@';
-  const v = venue.toLowerCase();
-  // Cocktail Party + other true neutrals (2026 UGA is Atlanta / Mercedes-Benz).
+  const blob = `${label} ${venue}`.toLowerCase();
+  // Cocktail Party, Atlanta, ReliaQuest / Raymond James.
   if (
-    v.includes('jacksonville') ||
-    v.includes('mercedes') ||
-    v.includes('atlanta')
+    blob.includes('jacksonville') ||
+    blob.includes('mercedes') ||
+    blob.includes('atlanta') ||
+    blob.includes('raymond james') ||
+    blob.includes('tampa') ||
+    blob.includes('reliaquest')
   ) {
     return 'neutral';
   }

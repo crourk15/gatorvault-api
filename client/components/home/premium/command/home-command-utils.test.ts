@@ -59,12 +59,13 @@ describe('home Game Week badge', () => {
     assert.equal(/3:30\s*[-–]\s*8:00/.test(view.dateLabel), false);
   });
 
-  it('advances the home card to bowl assignment after the FSU final', () => {
-    const view = buildGameDayView(new Date('2026-11-30T16:00:00-05:00'));
+  it('advances the home card to ReliaQuest vs Nebraska after the FSU final', () => {
+    const view = buildGameDayView(new Date('2026-12-06T14:00:00-05:00'));
     assert.equal(view.gameId, 'bowl');
-    assert.equal(view.pendingBowl, true);
-    assert.equal(view.opponent, 'TBD');
-    assert.equal(view.dateLabel, 'Assignment Sunday, December 6');
-    assert.equal(view.venue, '');
+    assert.equal(view.pendingBowl, false);
+    assert.equal(view.opponent, 'Nebraska');
+    assert.equal(view.opponentShort, 'NEB');
+    assert.equal(view.dateLabel, 'December 31, 2026 · 12:00 PM ET');
+    assert.match(view.venue, /Raymond James/);
   });
 });
