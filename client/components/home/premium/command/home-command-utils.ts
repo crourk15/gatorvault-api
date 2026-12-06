@@ -10,6 +10,7 @@ import type { MovementIntelResponse } from '@/lib/movement-intel-types';
 import { movementDelta7d } from '@/lib/movement-intel-types';
 import { getFeaturedUfGame, parseScheduleKickoff } from '@/lib/gators-live';
 import { isBowlPending, lockBroadcastWindow, SCHEDULE_GAMES, type ScheduleGame } from '@/lib/schedule-data';
+import { radarOpponentShort } from '@/lib/schedule-premium';
 
 /** Same as the schedule board — Cocktail Party + Doak. Not every SEC road game. */
 const RIVAL_OPPONENT_IDS = new Set(['fsu', 'uga']);
@@ -182,7 +183,7 @@ export function buildGameDayView(now = new Date(), games?: ScheduleGame[]): Home
   return {
     gameId: game.id,
     opponent: pendingBowl ? 'TBD' : game.opp,
-    opponentShort: pendingBowl ? 'TBD' : opponentInitials(game.opp),
+    opponentShort: pendingBowl ? 'TBD' : radarOpponentShort(game.id, game.opp),
     dateLabel: pendingBowl ? 'Assignment Sunday, December 6' : game.date,
     venue: pendingBowl ? '' : game.venue,
     kickoffIso: kickoffIsoForGame(game.date),
@@ -325,7 +326,7 @@ const WEEKLY_NOW_VISITORS_BY_GAME: Record<string, string[]> = {
 
 function isWeeklyNowNeutral(game: { venue?: string; label?: string } | null | undefined): boolean {
   const blob = `${game?.venue || ''} ${game?.label || ''}`;
-  return /mercedes|atlanta|neutral/i.test(blob);
+  return /mercedes|atlanta|neutral|raymond james|tampa|reliaquest/i.test(blob);
 }
 
 function isWeeklyNowHomeGame(game: { venue?: string; label?: string } | null | undefined): boolean {
@@ -441,7 +442,7 @@ export function buildLocalWeeklyNowWeek(now = new Date()): HomeNowWeekPillar[] {
     });
   }
   const { wins, losses } = weeklyNowSeasonRecord(now);
-  const standing = isBowlPending(game)
+  const standing = String(game.id || '') === 'bowl'
     ? `${wins}-${losses} heading into the bowl`
     : weeklyNowFirstSecHome(now, game)
       ? `${wins}-${losses} first SEC home ${weekday}`
@@ -491,8 +492,9 @@ const LEFTOVER_KENTUCKY_NOW_RE =
 const LEFTOVER_VANDERBILT_NOW_RE =
   /vanderbilt|live — florida vs|6-4 heading|6-4\s*·\s*sec home saturday|florida 21,\s*kentucky 14/i;
 const LEFTOVER_FSU_NOW_RE =
-  /florida state at doak|doak campbell|7-4 heading into friday/i;
-const BOWL_NOW_GAME = 'Bowl — assignment Sunday, Dec 6';
+  /florida state at doak|doak campbell|7-4 heading into friday|assignment sunday|bowl — assignment|florida 26,\s*fsu 10/i;
+const BOWL_NOW_GAME = 'Nebraska at Raymond James Stadium — 12:00 PM · ESPN';
+const BOWL_NOW_ROAD = 'Raymond James Stadium this Thursday';
 /** Do not use "update in the App Store" — shipped 1.0.33/1.0.34 JS still strips that phrase. */
 const IOS_UPDATE_TICK = '1.0.35 is live in the App Store';
 const BOWL_NOW_SEASON = '8-4 heading into the bowl';
@@ -527,7 +529,7 @@ function isLeftoverNowBlob(blob: string): boolean {
 function bowlNowWeek(): HomeNowWeekPillar[] {
   return [
     { key: 'game', label: 'Game', items: [BOWL_NOW_GAME] },
-    { key: 'news', label: 'News', items: [BOWL_NOW_NEWS] },
+    { key: 'road', label: 'Road', items: [BOWL_NOW_ROAD] },
     { key: 'season', label: 'Season', items: BOWL_SEASON_ITEMS.slice() },
   ];
 }
@@ -542,7 +544,7 @@ function pinLeftoverMissouriTickerLines(lines: string[]): string[] {
   const next = (Array.isArray(lines) ? lines : []).map((s) => String(s || '').trim()).filter(Boolean);
   const text = next.join(' ');
   if (!next.length || !isLeftoverNowBlob(text)) return next;
-  return [`Game — ${BOWL_NOW_GAME}`, `News — ${BOWL_NOW_NEWS}`, ...BOWL_SEASON_ITEMS.map((s) => `Season — ${s}`)];
+  return [`Game — ${BOWL_NOW_GAME}`, `Road — ${BOWL_NOW_ROAD}`, ...BOWL_SEASON_ITEMS.map((s) => `Season — ${s}`)];
 }
 
 let lastGoodNowWeekMemory: HomeNowWeekPillar[] | null = null;
@@ -690,6 +692,20 @@ export function buildHomeNowGameStory(now = new Date()): string | null {
   if (!game || game.kind === 'bye' || String(game.id || '').startsWith('bye')) return null;
   if (isBowlPending(game)) {
     return 'Bowl — assignment Sunday, Dec 6';
+  }
+  if (String(game.id || '') === 'bowl') {
+    const bowlOpp = shortenOpponentName(game.opp) || 'the opponent';
+    const bowlVenue = String(game.venue || '').split(',')[0].trim();
+    const clock = (() => {
+      const m = String(game.date || '').match(/(\d{1,2}:\d{2})\s*(AM|PM)/i);
+      return m ? `${m[1]} ${m[2].toUpperCase()}` : '';
+    })();
+    const tvRaw = lockBroadcastWindow(game.tv);
+    const tv = tvRaw && !/^(TBD|—|-)$/i.test(tvRaw) ? tvRaw : '';
+    let line = bowlVenue ? `${bowlOpp} at ${bowlVenue}` : `ReliaQuest Bowl vs ${bowlOpp}`;
+    if (clock) line += ` — ${clock}`;
+    if (tv) line += ` · ${tv}`;
+    return line;
   }
   const kick = parseScheduleKickoff(game.date);
   if (!kick) return null;

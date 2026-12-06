@@ -58,13 +58,14 @@ describe('schedule-premium finals', () => {
     assert.equal(hasPostedFinal(game), true);
   });
 
-  it('leaves Texas without a posted final', () => {
+  it('maps the official Texas final onto the schedule card', () => {
     const raw = SCHEDULE_GAMES.find((g) => g.id === 'texas');
     assert.ok(raw);
     const game = toPremiumScheduleGame(raw);
-    assert.equal(game.finalUF, undefined);
-    assert.equal(game.finalOpp, undefined);
-    assert.equal(hasPostedFinal(game), false);
+    assert.equal(game.finalUF, 27);
+    assert.equal(game.finalOpp, 24);
+    assert.equal(game.finalSource, 'official');
+    assert.equal(hasPostedFinal(game), true);
   });
 
   it('maps the official Missouri final onto the schedule card', () => {
@@ -110,6 +111,11 @@ describe('schedule-premium finals', () => {
     assert.equal(radarOpponentShort('fau', 'FAU Owls'), 'FAU');
     assert.equal(radarOpponentShort('scar', 'South Carolina Gamecocks'), 'SC');
     assert.equal(radarOpponentShort('olemiss', 'Ole Miss Rebels'), 'MISS');
+    assert.equal(radarOpponentShort('bowl', 'Nebraska'), 'NEB');
+    const bowl = SCHEDULE_GAMES.find((g) => g.id === 'bowl');
+    assert.equal(bowl?.opp, 'Nebraska');
+    assert.equal(toPremiumScheduleGame(bowl!).homeOrAway, 'neutral');
+    assert.equal(toPremiumScheduleGame(bowl!).opponentShort, 'NEB');
     const fsu = SCHEDULE_GAMES.find((g) => g.id === 'fsu');
     assert.equal(fsu?.opp, 'FSU');
     assert.equal(String(fsu?.opp || '').split(/\s+/)[0], 'FSU');

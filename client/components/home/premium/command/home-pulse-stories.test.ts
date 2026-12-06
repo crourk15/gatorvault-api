@@ -427,8 +427,9 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'news', label: 'News', items: ['Terrance Grant flips to Florida'] },
       { key: 'season', label: 'Season', items: ['7-4 heading into Friday'] },
     ]);
-    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
-    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[0].items[0], 'Nebraska at Raymond James Stadium — 12:00 PM · ESPN');
+    assert.equal(rows[1].label, 'Road');
+    assert.equal(rows[1].items[0], 'Raymond James Stadium this Thursday');
     assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /doak|7-4 heading|terrance grant/i.test(s))));
   });
@@ -439,8 +440,9 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'news', label: 'News', items: ['Terrance Grant flips to Florida'] },
       { key: 'season', label: 'Season', items: ['6-4 heading into Saturday'] },
     ]);
-    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
-    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[0].items[0], 'Nebraska at Raymond James Stadium — 12:00 PM · ESPN');
+    assert.equal(rows[1].label, 'Road');
+    assert.equal(rows[1].items[0], 'Raymond James Stadium this Thursday');
     assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /vanderbilt|6-4 heading/i.test(s))));
   });
@@ -450,9 +452,9 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'game', label: 'Game', items: ['Missouri at Faurot Field — 3:30 PM · ESPN'] },
       { key: 'season', label: 'Season', items: ['4-0 heading into Saturday'] },
     ]);
-    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
-    assert.equal(rows[1].label, 'News');
-    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[0].items[0], 'Nebraska at Raymond James Stadium — 12:00 PM · ESPN');
+    assert.equal(rows[1].label, 'Road');
+    assert.equal(rows[1].items[0], 'Raymond James Stadium this Thursday');
     assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /missouri|faurot|4-0 heading/i.test(s))));
   });
@@ -463,8 +465,9 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'news', label: 'News', items: ['Easton Royal flips to Florida · No. 5'] },
       { key: 'season', label: 'Season', items: ['4-2 heading into Saturday'] },
     ]);
-    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
-    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[0].items[0], 'Nebraska at Raymond James Stadium — 12:00 PM · ESPN');
+    assert.equal(rows[1].label, 'Road');
+    assert.equal(rows[1].items[0], 'Raymond James Stadium this Thursday');
     assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /ABC or ESPN|dkr|4-2 heading/i.test(s))));
   });
@@ -475,9 +478,9 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'news', label: 'News', items: ['Samuel Bailey commits to Florida · No. 36'] },
       { key: 'season', label: 'Season', items: ['4-1 · SEC home Saturday'] },
     ]);
-    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
-    assert.equal(rows[1].label, 'News');
-    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[0].items[0], 'Nebraska at Raymond James Stadium — 12:00 PM · ESPN');
+    assert.equal(rows[1].label, 'Road');
+    assert.equal(rows[1].items[0], 'Raymond James Stadium this Thursday');
     assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!rows.some((row) => row.items.some((s) => /bailey|abc or sec network|south carolina|4-1/i.test(s))));
   });
@@ -489,9 +492,9 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'season', label: 'Season', items: ['4-0 heading into Saturday'] },
     ]);
     assert.equal(rows.length, 3);
-    assert.equal(rows[0].items[0], 'Bowl — assignment Sunday, Dec 6');
-    assert.equal(rows[1].label, 'News');
-    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[0].items[0], 'Nebraska at Raymond James Stadium — 12:00 PM · ESPN');
+    assert.equal(rows[1].label, 'Road');
+    assert.equal(rows[1].items[0], 'Raymond James Stadium this Thursday');
     assert.ok(!rows.some((row) => row.items.some((s) => /cyion|bailey/i.test(s))));
   });
 
@@ -501,8 +504,8 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
       { key: 'news', label: 'News', items: ['Lorenzo McMullen Jr. commits to Florida · No. 25'] },
       { key: 'season', label: 'Season', items: ['4-0 heading into Saturday'] },
     ]);
-    assert.equal(rows[1].label, 'News');
-    assert.equal(rows[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(rows[1].label, 'Road');
+    assert.equal(rows[1].items[0], 'Raymond James Stadium this Thursday');
     assert.ok(!rows.some((row) => row.items.some((s) => /mcmullen|bailey/i.test(s))));
   });
 
@@ -522,14 +525,15 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
 
   it('keeps the 1.0.35 Season tick on bowl week', () => {
     const rows = usableHomeNowWeek([
-      { key: 'game', label: 'Game', items: ['Bowl — assignment Sunday, Dec 6'] },
-      { key: 'news', label: 'News', items: ['Florida 26, FSU 10'] },
+      { key: 'game', label: 'Game', items: ['Nebraska at Raymond James Stadium — 12:00 PM · ESPN'] },
+      { key: 'road', label: 'Road', items: ['Raymond James Stadium this Thursday'] },
       {
         key: 'season',
         label: 'Season',
         items: ['1.0.35 is live in the App Store', '8-4 heading into the bowl'],
       },
     ]);
+    assert.equal(rows[1].label, 'Road');
     assert.equal(rows[2].label, 'Season');
     assert.deepEqual(rows[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
   });
@@ -539,8 +543,8 @@ describe('usableHomeNowWeek drops the retired App Store tick', () => {
     assert.ok(shipped.test('1.0.35 is live — update in the App Store'));
     assert.ok(!shipped.test('1.0.35 is live in the App Store'));
     const rows = usableHomeNowWeek([
-      { key: 'game', label: 'Game', items: ['Bowl — assignment Sunday, Dec 6'] },
-      { key: 'news', label: 'News', items: ['Florida 26, FSU 10'] },
+      { key: 'game', label: 'Game', items: ['Nebraska at Raymond James Stadium — 12:00 PM · ESPN'] },
+      { key: 'road', label: 'Road', items: ['Raymond James Stadium this Thursday'] },
       {
         key: 'season',
         label: 'Season',
@@ -590,9 +594,9 @@ describe('applyHomeNowWeekPack', () => {
       []
     );
     const remount = applyHomeNowWeekPack([], []);
-    assert.equal(remount[0].items[0], 'Bowl — assignment Sunday, Dec 6');
-    assert.equal(remount[1].label, 'News');
-    assert.equal(remount[1].items[0], 'Florida 26, FSU 10');
+    assert.equal(remount[0].items[0], 'Nebraska at Raymond James Stadium — 12:00 PM · ESPN');
+    assert.equal(remount[1].label, 'Road');
+    assert.equal(remount[1].items[0], 'Raymond James Stadium this Thursday');
     assert.deepEqual(remount[2].items, ['1.0.35 is live in the App Store', '8-4 heading into the bowl']);
     assert.ok(!remount.some((row) => row.items.some((s) => /bailey/i.test(s))));
   });
@@ -621,9 +625,9 @@ describe('applyHomeNowTickerPack', () => {
       ],
       []
     );
-    assert.ok(next.some((line) => /News — Florida 26, FSU 10/i.test(line)));
-    assert.ok(!next.some((line) => /mcmullen|bailey/i.test(line)));
-    assert.ok(next.some((line) => /Bowl — assignment Sunday, Dec 6/i.test(line)));
+    assert.ok(next.some((line) => /Road — Raymond James Stadium this Thursday/i.test(line)));
+    assert.ok(!next.some((line) => /mcmullen|bailey|News — Florida 26, FSU 10/i.test(line)));
+    assert.ok(next.some((line) => /Nebraska at Raymond James Stadium — 12:00 PM · ESPN/i.test(line)));
     assert.ok(!next.some((line) => /missouri|faurot|4-0 heading|abc or sec network/i.test(line)));
   });
 });

@@ -28,7 +28,7 @@ function loadWeeklyOverride() {
 
 function isNeutralSite(game) {
   const blob = `${game?.venue || ''} ${game?.label || ''} ${game?.site || ''}`;
-  return /mercedes|atlanta|neutral/i.test(blob);
+  return /mercedes|atlanta|neutral|raymond james|tampa|reliaquest/i.test(blob);
 }
 
 function isHomeGame(game) {

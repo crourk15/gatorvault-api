@@ -33,7 +33,11 @@ describe('schedule-board', () => {
     assert.equal(fsu.finalUF, 26);
     assert.equal(fsu.finalOpp, 10);
     const bowl = payload.games.find((g) => g.id === 'bowl');
-    assert.equal(bowl.opp, 'TBD');
+    assert.equal(bowl.opp, 'Nebraska');
+    assert.equal(bowl.label, 'ReliaQuest Bowl');
+    assert.equal(bowl.date, 'December 31, 2026 · 12:00 PM ET');
+    assert.equal(bowl.tv, 'ESPN');
+    assert.equal(bowl.venue, 'Raymond James Stadium, Tampa FL');
     const campbell = payload.games.find((g) => g.id === 'campbell');
     assert.equal(campbell.finalUF, 52);
     assert.equal(campbell.finalOpp, 3);

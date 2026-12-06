@@ -15,6 +15,7 @@ export const OPPONENT_ESPN_IDS: Record<string, number> = {
   vandy: 238,
   scar: 2579,
   fsu: 52,
+  bowl: 158,
 };
 
 export function espnTeamLogoUrl(teamId: number): string {

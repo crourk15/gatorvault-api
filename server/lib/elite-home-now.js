@@ -457,6 +457,17 @@ function buildHomeNowGameStory(now = new Date(), games) {
   if (isBowlPending(game)) {
     return 'Bowl — assignment Sunday, Dec 6';
   }
+  if (String(game.id || '') === 'bowl') {
+    const bowlOpp = shortenOpponentName(game.opp) || 'the opponent';
+    const bowlVenue = String(game.venue || '').split(',')[0].trim();
+    const bowlClock = formatKickClock(game.date);
+    const bowlTvRaw = String(game.tv || '').trim();
+    const bowlTv = bowlTvRaw && !/^(TBD|—|-)$/i.test(bowlTvRaw) ? bowlTvRaw : '';
+    let bowlLine = bowlVenue ? `${bowlOpp} at ${bowlVenue}` : `ReliaQuest Bowl vs ${bowlOpp}`;
+    if (bowlClock) bowlLine += ` — ${bowlClock}`;
+    if (bowlTv) bowlLine += ` · ${bowlTv}`;
+    return bowlLine;
+  }
   const opp = shortenOpponentName(game.opp) || 'the opponent';
   const venue = String(game.venue || '');
   const home = /gainesville|swamp|hill griffin/i.test(venue);

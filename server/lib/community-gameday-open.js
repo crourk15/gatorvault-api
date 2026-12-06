@@ -30,7 +30,7 @@ function opponentShort(raw) {
 
 function isNeutralSite(game) {
   const blob = `${game?.label || ''} ${game?.venue || ''} ${game?.site || ''}`;
-  return /atlanta|mercedes-benz|neutral/i.test(blob);
+  return /atlanta|mercedes-benz|neutral|raymond james|tampa|reliaquest/i.test(blob);
 }
 
 function isHomeGame(game) {
