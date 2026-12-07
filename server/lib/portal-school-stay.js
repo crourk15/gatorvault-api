@@ -8,7 +8,9 @@
  *   Power 4 true freshman already playing — same kind of program as
  *   Florida, already getting snaps, peer NIL. LSU will pay Deuce Geralds;
  *   we do not pretend UF can double it. If they were not playing, they
- *   stay hunt-eligible.
+ *   stay hunt-eligible. TransferPortal / Nakos / Hayes enter stamps unlock
+ *   the lock — a high name like Geralds then competes for the Call in
+ *   GVPS order. They do not stay buried in watch.
  *
  * NIL exception without invented dollars:
  *   G5 / FCS starters stay hunt-eligible even when the school is ranked.
@@ -204,8 +206,16 @@ function isGettingPlayingTime(player) {
  * Peer program, peer snaps, peer NIL — formula production is not a reason
  * they leave for Florida. G5/FCS stay hunt-eligible (NIL exception).
  */
+/** Wire stamp or compact chip — CONFIRMED ENTRY is the same as announcedPortal. */
+function isAnnouncedEnter(player) {
+  if (!player) return false;
+  if (player.announcedPortal === true) return true;
+  const status = String(player.portalStatus || '').toUpperCase();
+  return status.includes('CONFIRMED') || status === 'ENTERING';
+}
+
 function isPeerFreshmanStay(player) {
-  if (!player || player.announcedPortal) return false;
+  if (!player || isAnnouncedEnter(player)) return false;
   if (!isPowerFour(player) || !isTrueFreshman(player)) return false;
   return isGettingPlayingTime(player);
 }
@@ -217,7 +227,7 @@ function isPeerFreshmanStay(player) {
  */
 function isLockedStay(player, list = ranks()) {
   if (!player) return false;
-  if (player.announcedPortal) return false;
+  if (isAnnouncedEnter(player)) return false;
   if (isPeerFreshmanStay(player)) return true;
   const rank = apRankForSchool(fromSchoolOf(player), list);
   if (rank == null) return false;
@@ -231,7 +241,7 @@ function isLockedStay(player, list = ranks()) {
  * 11–15: 14. 16–25: 8. Announced portal: 0.
  */
 function stayTax(player, list = ranks()) {
-  if (!player || player.announcedPortal) return 0;
+  if (!player || isAnnouncedEnter(player)) return 0;
   const rank = apRankForSchool(fromSchoolOf(player), list);
   if (rank == null) return 0;
   if (rank <= 10) return 24;
@@ -251,6 +261,7 @@ module.exports = {
   isTrueFreshman,
   isGettingPlayingTime,
   isPeerFreshmanStay,
+  isAnnouncedEnter,
   isLockedStay,
   stayTax,
 };

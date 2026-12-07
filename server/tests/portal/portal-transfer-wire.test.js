@@ -239,12 +239,107 @@ test('CB GatorVault Call is formula order, not who entered', async () => {
   assert.equal(!!kerr.announcedPortal, false);
 });
 
+const GERALDS_CHIP = {
+  name: 'Deuce Geralds',
+  slug: 'deuce-geralds',
+  room: 'IDL',
+  roomTier: 'high',
+  fromSchool: 'LSU Tigers',
+  conference: 'Southeastern Conference',
+  conferenceTier: 'p4',
+  position: 'DT',
+  ht: '6\'1"',
+  heightInches: 73,
+  wt: 279,
+  yearsLeft: 4,
+  hasPpg: true,
+  frameOk: true,
+  huntEligible: true,
+  incomplete: false,
+  gvps: 88.6,
+  stats: { gamesPlayed: 12, sacks: 6, totalTackles: 37 },
+};
+
+const IDL_HUNT_WITHOUT_GERALDS = [
+  { name: 'Kenyatta Hardge', slug: 'kenyatta-hardge', gvps: 87.9, huntEligible: true },
+  { name: 'Jaiden Grimes', slug: 'jaiden-grimes', gvps: 87.6, huntEligible: true },
+  { name: 'Jaray Bledsoe', slug: 'jaray-bledsoe', gvps: 86.9, huntEligible: true },
+  { name: 'Nissi Ogbebor', slug: 'nissi-ogbebor', gvps: 86.3, huntEligible: true },
+  { name: 'Mario Landino', slug: 'mario-landino', gvps: 85.2, huntEligible: true },
+];
+
 test('IDL GatorVault Call does not list a Power 4 true freshman already playing', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-07T14:00:00Z'));
   const idl = prep.rooms.find((row) => row.room === 'IDL');
   const names = (idl.scanTargets || []).map((row) => row.name);
   assert.equal(names.includes('Deuce Geralds'), false, `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.length >= 3, 'IDL should still carry GatorVault calls');
+});
+
+test('Hayes LSU DT enter puts a stay-locked high name on the IDL Call in GVPS order', () => {
+  const event = parseTransferPortalText(
+    'NEWS: LSU DT Deuce Geralds plans to enter the NCAA transfer portal, @Hayesfawcett3 reports.\n\nGeralds had 37 tackles and 6 sacks as a true freshman.'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'deuce-geralds');
+  assert.equal(event.room, 'IDL');
+  assert.equal(event.school, 'LSU');
+  assert.equal(event.reporter, 'Hayesfawcett3');
+  assert.equal(isLockedStay(GERALDS_CHIP), true);
+  const universe = {
+    rooms: [{ room: 'IDL', tier: 'high', rank: 5, urn: 80 }],
+    hunt: { IDL: IDL_HUNT_WITHOUT_GERALDS.map((row) => ({ ...row })) },
+    next: { IDL: [] },
+    watch: { IDL: [{ ...GERALDS_CHIP }] },
+  };
+  const result = persistEnteredHuntChip(event, GERALDS_CHIP, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  const hunt = (universe.hunt.IDL || []).map((row) => row.slug);
+  assert.equal(hunt[0], 'deuce-geralds');
+  assert.equal(universe.hunt.IDL[0].portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(universe.hunt.IDL[0].announcedPortal, true);
+  assert.equal(hunt.includes('mario-landino'), false);
+  assert.equal(hunt.length, 5);
+  const painted = promoteEnteredChips(
+    { IDL: IDL_HUNT_WITHOUT_GERALDS.map((row) => ({ ...row })) },
+    {
+      rooms: universe.rooms,
+      hunt: { IDL: IDL_HUNT_WITHOUT_GERALDS.map((row) => ({ ...row })) },
+      next: { IDL: [] },
+      watch: { IDL: [{ ...GERALDS_CHIP }] },
+    },
+    [event]
+  );
+  assert.equal(painted.IDL[0].slug, 'deuce-geralds');
+  assert.equal(painted.IDL[0].portalStatus, 'CONFIRMED ENTRY');
+});
+
+test('On3 Nakos post for a stay-locked high name does not wait on a TransferPortal retweet', async () => {
+  const eventText =
+    'BREAKING: LSU DT Deuce Geralds plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nGeralds had 37 tackles and 6 sacks as a true freshman.';
+  const universe = {
+    rooms: [{ room: 'IDL', tier: 'high', rank: 5, urn: 80 }],
+    hunt: { IDL: IDL_HUNT_WITHOUT_GERALDS.map((row) => ({ ...row })) },
+    next: { IDL: [] },
+    watch: { IDL: [{ ...GERALDS_CHIP }] },
+  };
+  const result = await runTransferWireSweep({
+    skipFetch: true,
+    posts: [
+      {
+        handle: 'PeteNakos',
+        text: eventText,
+        url: 'https://x.com/PeteNakos',
+        publishedAt: '2026-12-07T14:20:00Z',
+      },
+    ],
+    dryRun: true,
+    skipEspnLookup: true,
+    universe,
+  });
+  assert.equal(result.parsed, 1);
+  assert.equal(result.promoted.includes('deuce-geralds'), true);
+  assert.equal(universe.hunt.IDL[0].slug, 'deuce-geralds');
 });
 
 test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock', () => {

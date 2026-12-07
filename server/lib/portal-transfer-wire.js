@@ -5,11 +5,13 @@
  * @Hayesfawcett3 so a Nakos BREAKING does not wait on a retweet. Not a GNL
  * writer. National portal tweets would flood Live. This feed is Portal Room
  * only: Florida-outs bump the hole; confirmed entries that fit the hunt
- * formula stamp CONFIRMED ENTRY and unlock stay lock. They do not jump the
- * GatorVault Call. The five stay in GVPS order until the window is close
- * enough to shift to available names. Names that do not fit (Hold room, no
- * production, frame miss) stay on the wire only. Do not invent names. Fan
- * incoming stays empty.
+ * formula stamp CONFIRMED ENTRY and unlock stay lock. A stay-locked name
+ * we were high on (Geralds / LSU) then competes for the GatorVault Call in
+ * GVPS order — they do not stay buried in watch. They do not jump over a
+ * higher formula name. Already-eligible names sitting in next (Jackson)
+ * stay off the five until the window is close enough to shift to available
+ * names. Names that do not fit (Hold room, no production, frame miss) stay
+ * on the wire only. Do not invent names. Fan incoming stays empty.
  */
 const fs = require('fs');
 const path = require('path');
@@ -389,6 +391,49 @@ function stampChipEntry(row, compact) {
   };
 }
 
+function chipSlug(row) {
+  return String(row?.slug || slugify(row?.name || '')).toLowerCase();
+}
+
+/** Stay lock as if they had not stamped entering yet. */
+function wasStayLocked(player) {
+  try {
+    const { isLockedStay } = require('./portal-school-stay');
+    return isLockedStay({
+      ...player,
+      announcedPortal: false,
+      portalStatus: 'NOT IN PORTAL',
+    });
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Stay-locked hunt-fit names compete for the five in GVPS order once they
+ * enter. Higher formula names stay ahead. Dropped #5 lands in next.
+ */
+function competeStayUnlockIntoHunt(universe, room, compact) {
+  if (!universe || !room || !compact) return;
+  const key = chipSlug(compact);
+  if (!key) return;
+  if (!universe.hunt) universe.hunt = {};
+  if (!universe.next) universe.next = {};
+  const ranked = rankHuntChips([
+    ...((universe.hunt[room] || []).filter((row) => chipSlug(row) !== key)),
+    compact,
+  ]);
+  universe.hunt[room] = ranked.slice(0, 5);
+  const dropped = ranked.slice(5);
+  universe.next[room] = rankHuntChips([
+    ...dropped,
+    ...((universe.next[room] || []).filter((row) => chipSlug(row) !== key)),
+  ]).slice(0, 5);
+  if (universe.watch && Array.isArray(universe.watch[room])) {
+    universe.watch[room] = universe.watch[room].filter((row) => chipSlug(row) !== key);
+  }
+}
+
 function persistEnteredHuntChip(event, chip, opts = {}) {
   if (!event || event.kind !== 'enter') return { promoted: false, reason: 'not-enter' };
   if (!chip) return { promoted: false, reason: 'unresolved' };
@@ -416,7 +461,7 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
   }
   if (!universe.hunt) universe.hunt = {};
   if (!universe.next) universe.next = {};
-  const compact = scan.compactChip({ ...stamped, huntEligible: true });
+  const compact = scan.compactChip({ ...stamped, huntEligible: true, announcedPortal: true });
   let found = false;
   for (const bucket of ['hunt', 'next', 'watch']) {
     if (!universe[bucket] || !Array.isArray(universe[bucket][room])) continue;
@@ -426,11 +471,15 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
       return stampChipEntry(row, compact);
     });
   }
-  if (Array.isArray(universe.hunt[room])) {
-    universe.hunt[room] = rankHuntChips(universe.hunt[room]).slice(0, 5);
-  }
-  if (!found) {
-    universe.next[room] = [compact, ...((universe.next[room] || []).filter((row) => !sameWirePlayer(row, event)))];
+  if (wasStayLocked(chip) || wasStayLocked(stamped)) {
+    competeStayUnlockIntoHunt(universe, room, stampChipEntry(compact, compact));
+  } else {
+    if (Array.isArray(universe.hunt[room])) {
+      universe.hunt[room] = rankHuntChips(universe.hunt[room]).slice(0, 5);
+    }
+    if (!found) {
+      universe.next[room] = [compact, ...((universe.next[room] || []).filter((row) => !sameWirePlayer(row, event)))];
+    }
   }
   if (!opts.dryRun) {
     scan.writeUniverseReport(universe, opts.universeFile || scan.OUT_FILE);
@@ -613,8 +662,16 @@ function promoteEnteredChips(rooms, universe, entries = portalEntries()) {
     const room = String(event.room || '').trim();
     if (!room) continue;
     const existing = next[room] || [];
-    if (!existing.some((row) => sameWirePlayer(row, event))) continue;
-    next[room] = rankHuntChips(existing.map((row) => applyEntriesToChip(row, [event])));
+    if (existing.some((row) => sameWirePlayer(row, event))) {
+      next[room] = rankHuntChips(existing.map((row) => applyEntriesToChip(row, [event])));
+      continue;
+    }
+    const chip = findUniversePlayer(universe, event);
+    if (!chip || !wasStayLocked(chip)) continue;
+    const stamped = applyEntriesToChip({ ...chip, announcedPortal: true, portalStatus: 'CONFIRMED ENTRY' }, [event]);
+    if (!shouldPromoteEnteredHunt(stamped, room, stamped.roomTier)) continue;
+    const ranked = rankHuntChips([...existing, stamped]);
+    next[room] = ranked.slice(0, 5);
   }
   for (const room of Object.keys(next)) {
     next[room] = rankHuntChips(next[room] || []).slice(0, 5);
@@ -644,5 +701,7 @@ module.exports = {
   bumpTierForOut,
   normalizeSchool,
   rankHuntChips,
+  wasStayLocked,
+  competeStayUnlockIntoHunt,
   TIER_RANK,
 };
