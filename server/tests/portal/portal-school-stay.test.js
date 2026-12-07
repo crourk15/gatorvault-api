@@ -87,6 +87,11 @@ test('Power 4 true freshman already playing stays put — G5 freshman does not',
   };
   assert.equal(isLockedStay(lsuFr), true);
   assert.equal(isLockedStay({ ...lsuFr, announcedPortal: true }), false);
+  assert.equal(
+    isLockedStay({ ...lsuFr, portalStatus: 'CONFIRMED ENTRY' }),
+    false,
+    'wire stamp without announcedPortal still unlocks'
+  );
   assert.equal(isLockedStay(lsuFrBench), false);
   assert.equal(isLockedStay(marshallFr), false);
 });

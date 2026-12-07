@@ -304,6 +304,7 @@ function compactChip(row) {
     hasPpg: row.hasPpg,
     frameOk: row.frameOk,
     portalStatus: row.portalStatus,
+    announcedPortal: !!row.announcedPortal || String(row.portalStatus || '').toUpperCase().includes('CONFIRMED'),
     huntEligible: incomplete ? false : row.huntEligible,
     incomplete,
     note: incomplete ? OT_INCOMPLETE_NOTE : row.note || null,
