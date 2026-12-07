@@ -3,6 +3,8 @@
  *
  * Hunt (Must add / High) requires: real PPG, hunt frame, not D2/D3, GVPS ≥ 60.
  * Stay lock: AP 1–10 unannounced, plus AP 11–25 Power 4 featured starters.
+ * Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus
+ * median inside the top 96) are not portal buys.
  * G5/FCS starters stay hunt-eligible (NIL exception — no invented dollars).
  * D2/D3 bodies can show on a below-FCS watch list when the frame fits — they
  * do not take a January slot. SFT is NULL without film. Eligibility is the
@@ -310,14 +312,18 @@ function compactChip(row) {
   };
 }
 
+function offPortalBoard(row, blocked) {
+  if (isNflBound(row) || isLockedStay(row)) return true;
+  const name = String(row.name || '').trim().toLowerCase();
+  return !!(name && blocked.has(name));
+}
+
 function pickIncompleteOt(scored, huntRows, blocked) {
   const taken = new Set(huntRows.map((row) => String(row.slug || slugify(row.name))));
   return scored
     .filter((row) => {
       if (row.hasPpg || !row.frameOk || row.belowFcs) return false;
-      if (isNflBound(row) || isLockedStay(row)) return false;
-      const name = String(row.name || '').trim().toLowerCase();
-      if (name && blocked.has(name)) return false;
+      if (offPortalBoard(row, blocked)) return false;
       const slug = row.slug || slugify(row.name);
       return slug && !taken.has(slug);
     })
@@ -367,13 +373,7 @@ function scoreUniverse(universe, opts = {}) {
   for (const room of rooms) {
     const pool = byRoom.get(room.room) || [];
     const scored = scoreRoom(pool, { room: room.room, roomTier: room.tier, urn: room.urn });
-    const huntFits = scored.filter((row) => {
-      if (!row.huntEligible) return false;
-      if (isNflBound(row) || isLockedStay(row)) return false;
-      const name = String(row.name || '').trim().toLowerCase();
-      if (name && blocked.has(name)) return false;
-      return true;
-    });
+    const huntFits = scored.filter((row) => row.huntEligible && !offPortalBoard(row, blocked));
     let huntRows = pickHuntBoard(huntFits, ROOM_CAP).map(compactChip);
     if (room.room === 'OT' && String(room.tier).toLowerCase() === 'must-add' && huntRows.length < ROOM_CAP) {
       huntRows = huntRows.concat(pickIncompleteOt(scored, huntRows, blocked));
@@ -386,11 +386,11 @@ function scoreUniverse(universe, opts = {}) {
     hunt[room.room] = huntRows;
     next[room.room] = nextRows;
     watch[room.room] = scored
-      .filter((row) => row.hasPpg && row.frameOk && !row.belowFcs)
+      .filter((row) => row.hasPpg && row.frameOk && !row.belowFcs && !offPortalBoard(row, blocked))
       .slice(0, 12)
       .map(compactChip);
     belowFcs[room.room] = scored
-      .filter((row) => row.belowFcs && row.frameOk)
+      .filter((row) => row.belowFcs && row.frameOk && !offPortalBoard(row, blocked))
       .slice(0, BELOW_CAP)
       .map(compactChip);
     coverage[room.room] = {
@@ -413,7 +413,7 @@ function scoreUniverse(universe, opts = {}) {
     generatedAt: new Date().toISOString(),
     season: universe.season || 2026,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
     universe: {
       teamCount: universe.teamCount,
       fbs: universe.fbs,

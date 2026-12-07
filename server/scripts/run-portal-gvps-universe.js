@@ -17,6 +17,14 @@ function arg(name, fallback = null) {
 }
 
 async function main() {
+  try {
+    const { refreshDraftBoards } = require('../lib/nfl-draft-boards');
+    const boards = await refreshDraftBoards();
+    const counts = (boards.sources || []).map((row) => `${row.id}=${row.playerCount}`).join(' ');
+    console.log(`[gvps-universe] draft boards ${counts}`);
+  } catch (err) {
+    console.warn('[gvps-universe] draft board refresh failed; using last snapshot', err && err.message);
+  }
   const maxTeams = Number(arg('--maxTeams', '0')) || 0;
   const includeStats = !process.argv.includes('--skip-stats');
   const concurrency = Number(arg('--concurrency', '8')) || 8;

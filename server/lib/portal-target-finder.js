@@ -63,7 +63,14 @@ function isNflBound(row) {
   const round = Number(row.nflDraftRound ?? row.draftRound);
   if (Number.isFinite(round) && round >= 1 && round <= 3) return true;
   const band = String(row.nflProjection || row.draftProjection || '').toLowerCase();
-  return /\b(r1|r2|r3|1st round|2nd round|3rd round|first round|second round|third round)\b/.test(band);
+  if (/\b(r1|r2|r3|1st round|2nd round|3rd round|first round|second round|third round)\b/.test(band)) {
+    return true;
+  }
+  try {
+    return !!require('./nfl-draft-boards').earlyDraftProjection(row);
+  } catch {
+    return false;
+  }
 }
 
 /** Hard gate: verified college transfer who fills a live hole. */

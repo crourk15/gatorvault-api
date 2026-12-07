@@ -1,0 +1,2080 @@
+{
+  "capturedAt": "2026-12-07T09:43:21.369Z",
+  "earlyRankMax": 96,
+  "clearSourceMin": 10,
+  "rule": "Clear Day 1–2 (overall 1–96): Kiper or Reid rank inside the window, or consensus median inside the window with at least 10 sources and not thin.",
+  "sources": [
+    {
+      "id": "kiper",
+      "label": "Mel Kiper",
+      "url": "https://www.espn.com/nfl/draft2027/story/_/id/50182998/2027-nfl-draft-rankings-kiper-big-board-top-prospects",
+      "capturedAt": "2026-12-07T09:43:21.369Z",
+      "playerCount": 25,
+      "players": [
+        {
+          "rank": 1,
+          "name": "Jeremiah Smith",
+          "position": "WR",
+          "school": "Ohio State"
+        },
+        {
+          "rank": 2,
+          "name": "Drew Mestemaker",
+          "position": "QB",
+          "school": "Oklahoma State"
+        },
+        {
+          "rank": 3,
+          "name": "CJ Carr",
+          "position": "QB",
+          "school": "Notre Dame"
+        },
+        {
+          "rank": 4,
+          "name": "Leonard Moore",
+          "position": "CB",
+          "school": "Notre Dame"
+        },
+        {
+          "rank": 5,
+          "name": "Colin Simmons",
+          "position": "Edge",
+          "school": "Texas"
+        },
+        {
+          "rank": 6,
+          "name": "Charlie Becker",
+          "position": "WR",
+          "school": "Indiana"
+        },
+        {
+          "rank": 7,
+          "name": "Darian Mensah",
+          "position": "QB",
+          "school": "Miami (Fla.)"
+        },
+        {
+          "rank": 8,
+          "name": "Ashton Hampton",
+          "position": "CB",
+          "school": "Clemson"
+        },
+        {
+          "rank": 9,
+          "name": "Jordan Seaton",
+          "position": "OT",
+          "school": "LSU"
+        },
+        {
+          "rank": 10,
+          "name": "Chris Cole",
+          "position": "LB",
+          "school": "Georgia"
+        },
+        {
+          "rank": 11,
+          "name": "Trevor Lauck",
+          "position": "OT",
+          "school": "Iowa"
+        },
+        {
+          "rank": 12,
+          "name": "Xavier Gilliam",
+          "position": "DT",
+          "school": "Tennessee"
+        },
+        {
+          "rank": 13,
+          "name": "A.J. Holmes Jr.",
+          "position": "DT",
+          "school": "Texas Tech"
+        },
+        {
+          "rank": 14,
+          "name": "Dylan Stewart",
+          "position": "Edge",
+          "school": "South Carolina"
+        },
+        {
+          "rank": 15,
+          "name": "Austin Simmons",
+          "position": "QB",
+          "school": "Missouri"
+        },
+        {
+          "rank": 16,
+          "name": "Boubacar Traore",
+          "position": "Edge",
+          "school": "Notre Dame"
+        },
+        {
+          "rank": 17,
+          "name": "Ellis Robinson IV",
+          "position": "CB",
+          "school": "Georgia"
+        },
+        {
+          "rank": 18,
+          "name": "Reed Harris",
+          "position": "WR",
+          "school": "Arizona State"
+        },
+        {
+          "rank": 19,
+          "name": "Ty Benefield",
+          "position": "S",
+          "school": "LSU"
+        },
+        {
+          "rank": 20,
+          "name": "Will Echoles",
+          "position": "DT",
+          "school": "Ole Miss"
+        },
+        {
+          "rank": 21,
+          "name": "Jackson Harris",
+          "position": "WR",
+          "school": "LSU"
+        },
+        {
+          "rank": 22,
+          "name": "Kade Pieper",
+          "position": "G",
+          "school": "Iowa"
+        },
+        {
+          "rank": 23,
+          "name": "Nick Marsh",
+          "position": "WR",
+          "school": "Indiana"
+        },
+        {
+          "rank": 24,
+          "name": "Zereoue Williams",
+          "position": "OT",
+          "school": "Utah"
+        },
+        {
+          "rank": 25,
+          "name": "KJ Duff",
+          "position": "WR",
+          "school": "Rutgers"
+        }
+      ]
+    },
+    {
+      "id": "reid",
+      "label": "Jordan Reid",
+      "url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions",
+      "capturedAt": "2026-12-07T09:43:21.369Z",
+      "playerCount": 50,
+      "players": [
+        {
+          "rank": 1,
+          "name": "Jeremiah Smith",
+          "position": "WR",
+          "school": "Ohio State"
+        },
+        {
+          "rank": 2,
+          "name": "Leonard Moore",
+          "position": "CB",
+          "school": "Notre Dame"
+        },
+        {
+          "rank": 3,
+          "name": "Colin Simmons",
+          "position": "Edge",
+          "school": "Texas"
+        },
+        {
+          "rank": 4,
+          "name": "Chris Cole",
+          "position": "LB",
+          "school": "Georgia"
+        },
+        {
+          "rank": 5,
+          "name": "Drew Mestemaker",
+          "position": "QB",
+          "school": "Oklahoma State"
+        },
+        {
+          "rank": 6,
+          "name": "Charlie Becker",
+          "position": "WR",
+          "school": "Indiana"
+        },
+        {
+          "rank": 7,
+          "name": "Xavier Gilliam",
+          "position": "DT",
+          "school": "Tennessee"
+        },
+        {
+          "rank": 8,
+          "name": "Dylan Stewart",
+          "position": "Edge",
+          "school": "South Carolina"
+        },
+        {
+          "rank": 9,
+          "name": "Ellis Robinson IV",
+          "position": "CB",
+          "school": "Georgia"
+        },
+        {
+          "rank": 10,
+          "name": "Ashton Hampton",
+          "position": "CB",
+          "school": "Clemson"
+        },
+        {
+          "rank": 11,
+          "name": "Austin Simmons",
+          "position": "QB",
+          "school": "Missouri"
+        },
+        {
+          "rank": 12,
+          "name": "CJ Carr",
+          "position": "QB",
+          "school": "Notre Dame"
+        },
+        {
+          "rank": 13,
+          "name": "Zereoue Williams",
+          "position": "OT",
+          "school": "Utah"
+        },
+        {
+          "rank": 14,
+          "name": "Boubacar Traore",
+          "position": "Edge",
+          "school": "Notre Dame"
+        },
+        {
+          "rank": 15,
+          "name": "Jackson Harris",
+          "position": "WR",
+          "school": "LSU"
+        },
+        {
+          "rank": 16,
+          "name": "Jordan Seaton",
+          "position": "OT",
+          "school": "LSU"
+        },
+        {
+          "rank": 17,
+          "name": "Will Echoles",
+          "position": "DT",
+          "school": "Ole Miss"
+        },
+        {
+          "rank": 18,
+          "name": "Darian Mensah",
+          "position": "QB",
+          "school": "Miami"
+        },
+        {
+          "rank": 19,
+          "name": "Trevor Lauck",
+          "position": "G",
+          "school": "Iowa"
+        },
+        {
+          "rank": 20,
+          "name": "Greg Johnson",
+          "position": "C",
+          "school": "Minnesota"
+        },
+        {
+          "rank": 21,
+          "name": "Nick Marsh",
+          "position": "WR",
+          "school": "Indiana"
+        },
+        {
+          "rank": 22,
+          "name": "Reed Harris",
+          "position": "WR",
+          "school": "Arizona State"
+        },
+        {
+          "rank": 23,
+          "name": "Ty Benefield",
+          "position": "S",
+          "school": "LSU"
+        },
+        {
+          "rank": 24,
+          "name": "Devan Thompkins",
+          "position": "DT",
+          "school": "Alabama"
+        },
+        {
+          "rank": 25,
+          "name": "A.J. Holmes Jr.",
+          "position": "DT",
+          "school": "Texas Tech"
+        },
+        {
+          "rank": 26,
+          "name": "KJ Bolden",
+          "position": "S",
+          "school": "Georgia"
+        },
+        {
+          "rank": 27,
+          "name": "Jadan Baugh",
+          "position": "RB",
+          "school": "Florida"
+        },
+        {
+          "rank": 28,
+          "name": "Jelani McDonald",
+          "position": "S",
+          "school": "Texas"
+        },
+        {
+          "rank": 29,
+          "name": "Kelley Jones",
+          "position": "CB",
+          "school": "Mississippi State"
+        },
+        {
+          "rank": 30,
+          "name": "KJ Duff",
+          "position": "WR",
+          "school": "Rutgers"
+        },
+        {
+          "rank": 31,
+          "name": "Jamari Johnson",
+          "position": "TE",
+          "school": "Oregon"
+        },
+        {
+          "rank": 32,
+          "name": "Arch Manning",
+          "position": "QB",
+          "school": "Texas"
+        },
+        {
+          "rank": 33,
+          "name": "Kade Pieper",
+          "position": "C",
+          "school": "Iowa"
+        },
+        {
+          "rank": 34,
+          "name": "Dante Moore",
+          "position": "QB",
+          "school": "Oregon"
+        },
+        {
+          "rank": 35,
+          "name": "Kyngstonn Viliamu-Asa",
+          "position": "LB",
+          "school": "Notre Dame"
+        },
+        {
+          "rank": 36,
+          "name": "David Stone",
+          "position": "DT",
+          "school": "Oklahoma"
+        },
+        {
+          "rank": 37,
+          "name": "Yhonzae Pierre",
+          "position": "Edge",
+          "school": "Alabama"
+        },
+        {
+          "rank": 38,
+          "name": "Lance Heard",
+          "position": "OT",
+          "school": "Kentucky"
+        },
+        {
+          "rank": 39,
+          "name": "Anthonie Knapp",
+          "position": "G",
+          "school": "Notre Dame"
+        },
+        {
+          "rank": 40,
+          "name": "Trey'Dez Green",
+          "position": "TE",
+          "school": "LSU"
+        },
+        {
+          "rank": 41,
+          "name": "Will Heldt",
+          "position": "Edge",
+          "school": "Clemson"
+        },
+        {
+          "rank": 42,
+          "name": "Brauntae Johnson",
+          "position": "S",
+          "school": "Notre Dame"
+        },
+        {
+          "rank": 43,
+          "name": "Elijah Paige",
+          "position": "OT",
+          "school": "USC"
+        },
+        {
+          "rank": 44,
+          "name": "Trinidad Chambliss",
+          "position": "QB",
+          "school": "Ole Miss"
+        },
+        {
+          "rank": 45,
+          "name": "Trevor Goosby",
+          "position": "OT",
+          "school": "Texas"
+        },
+        {
+          "rank": 46,
+          "name": "Clev Lubin",
+          "position": "Edge",
+          "school": "Louisville"
+        },
+        {
+          "rank": 47,
+          "name": "Luke Reynolds",
+          "position": "TE",
+          "school": "Virginia Tech"
+        },
+        {
+          "rank": 48,
+          "name": "Audavion Collins",
+          "position": "CB",
+          "school": "Penn State"
+        },
+        {
+          "rank": 49,
+          "name": "Cam Coleman",
+          "position": "WR",
+          "school": "Texas"
+        },
+        {
+          "rank": 50,
+          "name": "Princewill Umanmielen",
+          "position": "Edge",
+          "school": "LSU"
+        }
+      ]
+    },
+    {
+      "id": "consensus",
+      "label": "Draftanomics public consensus",
+      "url": "https://draftanomics.com/consensus-board",
+      "capturedAt": "2026-12-07T09:43:21.369Z",
+      "playerCount": 145,
+      "players": [
+        {
+          "rank": 1,
+          "name": "Jeremiah Smith",
+          "school": "Ohio State",
+          "position": "WR",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 1,
+          "low": 1,
+          "high": 2
+        },
+        {
+          "rank": 2,
+          "name": "Leonard Moore",
+          "school": "Notre Dame",
+          "position": "CB",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 3,
+          "low": 1,
+          "high": 5
+        },
+        {
+          "rank": 3,
+          "name": "Colin Simmons",
+          "school": "Texas",
+          "position": "EDGE",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 4,
+          "low": 2,
+          "high": 15
+        },
+        {
+          "rank": 4,
+          "name": "Dylan Stewart",
+          "school": "South Carolina",
+          "position": "EDGE",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 4,
+          "low": 1,
+          "high": 11
+        },
+        {
+          "rank": 5,
+          "name": "Charlie Becker",
+          "school": "Indiana",
+          "position": "WR",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 9,
+          "low": 4,
+          "high": 51
+        },
+        {
+          "rank": 6,
+          "name": "Jordan Seaton",
+          "school": "LSU",
+          "position": "OT",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 9,
+          "low": 4,
+          "high": 51
+        },
+        {
+          "rank": 7,
+          "name": "Drew Mestemaker",
+          "school": "Oklahoma State",
+          "position": "QB",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 11,
+          "low": 2,
+          "high": 101
+        },
+        {
+          "rank": 8,
+          "name": "Cam Coleman",
+          "school": "Texas",
+          "position": "WR",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 12,
+          "low": 3,
+          "high": 44
+        },
+        {
+          "rank": 9,
+          "name": "William Echoles",
+          "school": "Ole Miss",
+          "position": "DL",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 13,
+          "low": 4,
+          "high": 37
+        },
+        {
+          "rank": 10,
+          "name": "Ashton Hampton",
+          "school": "Clemson",
+          "position": "S",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 13,
+          "low": 7,
+          "high": 86
+        },
+        {
+          "rank": 11,
+          "name": "Jadan Baugh",
+          "school": "Florida",
+          "position": "RB",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 14,
+          "low": 10,
+          "high": 89
+        },
+        {
+          "rank": 12,
+          "name": "Ellis Robinson IV",
+          "school": "Georgia",
+          "position": "CB",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 15,
+          "low": 7,
+          "high": 25
+        },
+        {
+          "rank": 13,
+          "name": "Chris Cole",
+          "school": "Georgia",
+          "position": "LB",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 16,
+          "low": 5,
+          "high": 100
+        },
+        {
+          "rank": 14,
+          "name": "Dante Moore",
+          "school": "Oregon",
+          "position": "QB",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 16,
+          "low": 1,
+          "high": 101
+        },
+        {
+          "rank": 15,
+          "name": "Arch Manning",
+          "school": "Texas",
+          "position": "QB",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 18,
+          "low": 1,
+          "high": 101
+        },
+        {
+          "rank": 16,
+          "name": "Trevor Goosby",
+          "school": "Texas",
+          "position": "OT",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 20,
+          "low": 5,
+          "high": 71
+        },
+        {
+          "rank": 17,
+          "name": "CJ Carr",
+          "school": "Notre Dame",
+          "position": "QB",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 21,
+          "low": 7,
+          "high": 99
+        },
+        {
+          "rank": 18,
+          "name": "Greg Johnson",
+          "school": "Minnesota",
+          "position": "G",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 22,
+          "low": 5,
+          "high": 54
+        },
+        {
+          "rank": 19,
+          "name": "Trey'Dez Green",
+          "school": "LSU",
+          "position": "TE",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 23,
+          "low": 8,
+          "high": 85
+        },
+        {
+          "rank": 20,
+          "name": "KJ Bolden",
+          "school": "Georgia",
+          "position": "S",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 24,
+          "low": 6,
+          "high": 100
+        },
+        {
+          "rank": 21,
+          "name": "Nick Marsh",
+          "school": "Indiana",
+          "position": "WR",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 24,
+          "low": 5,
+          "high": 73
+        },
+        {
+          "rank": 22,
+          "name": "Yhonzae Pierre",
+          "school": "Alabama",
+          "position": "EDGE",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 25,
+          "low": 7,
+          "high": 55
+        },
+        {
+          "rank": 23,
+          "name": "Jamari Johnson",
+          "school": "Oregon",
+          "position": "TE",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 26,
+          "low": 6,
+          "high": 66
+        },
+        {
+          "rank": 24,
+          "name": "Darian Mensah",
+          "school": "Miami",
+          "position": "QB",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 26,
+          "low": 3,
+          "high": 82
+        },
+        {
+          "rank": 25,
+          "name": "Trinidad Chambliss",
+          "school": "Ole Miss",
+          "position": "QB",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 26,
+          "low": 6,
+          "high": 104
+        },
+        {
+          "rank": 26,
+          "name": "Trevor Lauck",
+          "school": "Iowa",
+          "position": "OT",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 29,
+          "low": 15,
+          "high": 100
+        },
+        {
+          "rank": 27,
+          "name": "Kelley Jones",
+          "school": "Mississippi State",
+          "position": "S",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 29,
+          "low": 8,
+          "high": 72
+        },
+        {
+          "rank": 28,
+          "name": "David Stone",
+          "school": "Oklahoma",
+          "position": "DL",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 30,
+          "low": 7,
+          "high": 76
+        },
+        {
+          "rank": 29,
+          "name": "Brauntae Johnson",
+          "school": "Notre Dame",
+          "position": "S",
+          "sourceCount": 29,
+          "thin": false,
+          "median": 30,
+          "low": 10,
+          "high": 104
+        },
+        {
+          "rank": 30,
+          "name": "Kade Pieper",
+          "school": "Iowa",
+          "position": "C",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 31,
+          "low": 6,
+          "high": 103
+        },
+        {
+          "rank": 31,
+          "name": "Kewan Lacy",
+          "school": "Ole Miss",
+          "position": "RB",
+          "sourceCount": 25,
+          "thin": false,
+          "median": 35,
+          "low": 14,
+          "high": 90
+        },
+        {
+          "rank": 32,
+          "name": "A'Mauri Washington",
+          "school": "Oregon",
+          "position": "DL",
+          "sourceCount": 29,
+          "thin": false,
+          "median": 36,
+          "low": 8,
+          "high": 69
+        },
+        {
+          "rank": 33,
+          "name": "Kyngstonn Viliamu-Asa",
+          "school": "Notre Dame",
+          "position": "LB",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 36,
+          "low": 13,
+          "high": 74
+        },
+        {
+          "rank": 34,
+          "name": "Xavier Gilliam",
+          "school": "Tennessee",
+          "position": "EDGE",
+          "sourceCount": 31,
+          "thin": false,
+          "median": 39,
+          "low": 6,
+          "high": 102
+        },
+        {
+          "rank": 35,
+          "name": "Ryan Coleman-Williams",
+          "school": "Alabama",
+          "position": "WR",
+          "sourceCount": 29,
+          "thin": false,
+          "median": 40.5,
+          "low": 1,
+          "high": 105
+        },
+        {
+          "rank": 36,
+          "name": "Justin Scott",
+          "school": "Miami",
+          "position": "DL",
+          "sourceCount": 23,
+          "thin": false,
+          "median": 44,
+          "low": 7,
+          "high": 90
+        },
+        {
+          "rank": 37,
+          "name": "Boubacar Traore",
+          "school": "Notre Dame",
+          "position": "DL",
+          "sourceCount": 29,
+          "thin": false,
+          "median": 44,
+          "low": 12,
+          "high": 104
+        },
+        {
+          "rank": 38,
+          "name": "KJ Duff",
+          "school": "Rutgers",
+          "position": "TE",
+          "sourceCount": 28,
+          "thin": false,
+          "median": 44,
+          "low": 18,
+          "high": 107
+        },
+        {
+          "rank": 39,
+          "name": "Lance Heard",
+          "school": "Kentucky",
+          "position": "OT",
+          "sourceCount": 28,
+          "thin": false,
+          "median": 45,
+          "low": 19,
+          "high": 106
+        },
+        {
+          "rank": 40,
+          "name": "Cayden Green",
+          "school": "Missouri",
+          "position": "OT",
+          "sourceCount": 30,
+          "thin": false,
+          "median": 47,
+          "low": 10,
+          "high": 104
+        },
+        {
+          "rank": 41,
+          "name": "Austin Simmons",
+          "school": "Missouri",
+          "position": "QB",
+          "sourceCount": 28,
+          "thin": false,
+          "median": 47,
+          "low": 10,
+          "high": 135
+        },
+        {
+          "rank": 42,
+          "name": "Ahmad Moten Sr.",
+          "school": "Miami",
+          "position": "DL",
+          "sourceCount": 21,
+          "thin": false,
+          "median": 47.5,
+          "low": 11,
+          "high": 87
+        },
+        {
+          "rank": 43,
+          "name": "Kingston Lopa",
+          "school": "California",
+          "position": "S",
+          "sourceCount": 27,
+          "thin": false,
+          "median": 50,
+          "low": 19,
+          "high": 110
+        },
+        {
+          "rank": 44,
+          "name": "Zabien Brown",
+          "school": "Alabama",
+          "position": "CB",
+          "sourceCount": 25,
+          "thin": false,
+          "median": 50.5,
+          "low": 15,
+          "high": 105
+        },
+        {
+          "rank": 45,
+          "name": "Carter Smith",
+          "school": "Indiana",
+          "position": "OT",
+          "sourceCount": 25,
+          "thin": false,
+          "median": 51.5,
+          "low": 18,
+          "high": 105
+        },
+        {
+          "rank": 46,
+          "name": "Will Heldt",
+          "school": "Clemson",
+          "position": "EDGE",
+          "sourceCount": 26,
+          "thin": false,
+          "median": 52,
+          "low": 18,
+          "high": 113
+        },
+        {
+          "rank": 47,
+          "name": "Matayo Uiagalelei",
+          "school": "Oregon",
+          "position": "EDGE",
+          "sourceCount": 22,
+          "thin": false,
+          "median": 52,
+          "low": 14,
+          "high": 117
+        },
+        {
+          "rank": 48,
+          "name": "LaNorris Sellers",
+          "school": "South Carolina",
+          "position": "QB",
+          "sourceCount": 28,
+          "thin": false,
+          "median": 53,
+          "low": 6,
+          "high": 101
+        },
+        {
+          "rank": 49,
+          "name": "Reed Harris",
+          "school": "Arizona State",
+          "position": "ATH",
+          "sourceCount": 26,
+          "thin": false,
+          "median": 53,
+          "low": 24,
+          "high": 111
+        },
+        {
+          "rank": 50,
+          "name": "Clev Lubin",
+          "school": "Louisville",
+          "position": "EDGE",
+          "sourceCount": 20,
+          "thin": false,
+          "median": 55,
+          "low": 21,
+          "high": 87
+        },
+        {
+          "rank": 51,
+          "name": "Anthonie Knapp",
+          "school": "Notre Dame",
+          "position": "OT",
+          "sourceCount": 23,
+          "thin": false,
+          "median": 56,
+          "low": 16,
+          "high": 108
+        },
+        {
+          "rank": 52,
+          "name": "Jaylen McClain",
+          "school": "Ohio State",
+          "position": "S",
+          "sourceCount": 21,
+          "thin": false,
+          "median": 57,
+          "low": 27,
+          "high": 76
+        },
+        {
+          "rank": 53,
+          "name": "Jelani McDonald",
+          "school": "Texas",
+          "position": "CB",
+          "sourceCount": 23,
+          "thin": false,
+          "median": 57,
+          "low": 9,
+          "high": 108
+        },
+        {
+          "rank": 54,
+          "name": "Devan Thompkins",
+          "school": "Alabama",
+          "position": "EDGE",
+          "sourceCount": 27,
+          "thin": false,
+          "median": 57,
+          "low": 15,
+          "high": 108
+        },
+        {
+          "rank": 55,
+          "name": "Melvin Siani",
+          "school": "Texas",
+          "position": "OT",
+          "sourceCount": 17,
+          "thin": false,
+          "median": 58,
+          "low": 9,
+          "high": 110
+        },
+        {
+          "rank": 56,
+          "name": "Deuce Alexander",
+          "school": "Ole Miss",
+          "position": "WR",
+          "sourceCount": 21,
+          "thin": false,
+          "median": 58,
+          "low": 20,
+          "high": 115
+        },
+        {
+          "rank": 57,
+          "name": "Ahmad Hardy",
+          "school": "Missouri",
+          "position": "RB",
+          "sourceCount": 17,
+          "thin": false,
+          "median": 59,
+          "low": 17,
+          "high": 131
+        },
+        {
+          "rank": 58,
+          "name": "Jackson Harris",
+          "school": "LSU",
+          "position": "ATH",
+          "sourceCount": 24,
+          "thin": false,
+          "median": 59,
+          "low": 15,
+          "high": 132
+        },
+        {
+          "rank": 59,
+          "name": "Kenyatta Jackson Jr.",
+          "school": "Ohio State",
+          "position": "EDGE",
+          "sourceCount": 18,
+          "thin": false,
+          "median": 60,
+          "low": 18,
+          "high": 118
+        },
+        {
+          "rank": 60,
+          "name": "Jayden Maiava",
+          "school": "USC",
+          "position": "QB",
+          "sourceCount": 17,
+          "thin": false,
+          "median": 60,
+          "low": 11,
+          "high": 113
+        },
+        {
+          "rank": 61,
+          "name": "A.J. Holmes Jr.",
+          "school": "Houston",
+          "position": "DL",
+          "sourceCount": 23,
+          "thin": false,
+          "median": 60,
+          "low": 28,
+          "high": 125
+        },
+        {
+          "rank": 62,
+          "name": "Bear Alexander",
+          "school": "Oregon",
+          "position": "DL",
+          "sourceCount": 17,
+          "thin": false,
+          "median": 60.5,
+          "low": 33,
+          "high": 119
+        },
+        {
+          "rank": 63,
+          "name": "Sammy Brown",
+          "school": "Clemson",
+          "position": "LB",
+          "sourceCount": 19,
+          "thin": false,
+          "median": 61,
+          "low": 16,
+          "high": 109
+        },
+        {
+          "rank": 64,
+          "name": "Ty Benefield",
+          "school": "LSU",
+          "position": "ATH",
+          "sourceCount": 18,
+          "thin": false,
+          "median": 61,
+          "low": 12,
+          "high": 122
+        },
+        {
+          "rank": 65,
+          "name": "Damon Wilson II",
+          "school": "Miami",
+          "position": "EDGE",
+          "sourceCount": 13,
+          "thin": false,
+          "median": 61,
+          "low": 22,
+          "high": 132
+        },
+        {
+          "rank": 66,
+          "name": "Luke Reynolds",
+          "school": "Virginia Tech",
+          "position": "TE",
+          "sourceCount": 17,
+          "thin": false,
+          "median": 62.5,
+          "low": 39,
+          "high": 108
+        },
+        {
+          "rank": 67,
+          "name": "Quincy Rhodes Jr.",
+          "school": "Arkansas",
+          "position": "DL",
+          "sourceCount": 16,
+          "thin": false,
+          "median": 62.5,
+          "low": 21,
+          "high": 114
+        },
+        {
+          "rank": 68,
+          "name": "Austin Siereveld",
+          "school": "Ohio State",
+          "position": "G",
+          "sourceCount": 17,
+          "thin": false,
+          "median": 63,
+          "low": 15,
+          "high": 119
+        },
+        {
+          "rank": 69,
+          "name": "Zach Lutmer",
+          "school": "Iowa",
+          "position": "ATH",
+          "sourceCount": 11,
+          "thin": false,
+          "median": 63,
+          "low": 31,
+          "high": 132
+        },
+        {
+          "rank": 70,
+          "name": "Vicari Swain",
+          "school": "South Carolina",
+          "position": "CB",
+          "sourceCount": 17,
+          "thin": false,
+          "median": 64.5,
+          "low": 41,
+          "high": 116
+        },
+        {
+          "rank": 71,
+          "name": "PJ Williams",
+          "school": "SMU",
+          "position": "OT",
+          "sourceCount": 6,
+          "thin": false,
+          "median": 64.5,
+          "low": 26,
+          "high": 132
+        },
+        {
+          "rank": 72,
+          "name": "Jordan Ross",
+          "school": "LSU",
+          "position": "EDGE",
+          "sourceCount": 16,
+          "thin": false,
+          "median": 65,
+          "low": 14,
+          "high": 86
+        },
+        {
+          "rank": 73,
+          "name": "Ryan Wingo",
+          "school": "Texas",
+          "position": "WR",
+          "sourceCount": 16,
+          "thin": false,
+          "median": 65,
+          "low": 17,
+          "high": 110
+        },
+        {
+          "rank": 74,
+          "name": "Elijah Paige",
+          "school": "USC",
+          "position": "OT",
+          "sourceCount": 24,
+          "thin": false,
+          "median": 65,
+          "low": 8,
+          "high": 115
+        },
+        {
+          "rank": 75,
+          "name": "Jamari Sharpe",
+          "school": "Indiana",
+          "position": "CB",
+          "sourceCount": 6,
+          "thin": false,
+          "median": 65,
+          "low": 27,
+          "high": 135
+        },
+        {
+          "rank": 76,
+          "name": "Sahir West",
+          "school": "UCLA",
+          "position": "LB",
+          "sourceCount": 4,
+          "thin": false,
+          "median": 65,
+          "low": 26,
+          "high": 135
+        },
+        {
+          "rank": 77,
+          "name": "Drake Lindsey",
+          "school": "Minnesota",
+          "position": "QB",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 65.5,
+          "low": 11,
+          "high": 132
+        },
+        {
+          "rank": 78,
+          "name": "Chris Peal",
+          "school": "Syracuse",
+          "position": "CB",
+          "sourceCount": 6,
+          "thin": false,
+          "median": 65.5,
+          "low": 23,
+          "high": 135
+        },
+        {
+          "rank": 79,
+          "name": "Zeke Berry",
+          "school": "Michigan",
+          "position": "S",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 65.5,
+          "low": 32,
+          "high": 132
+        },
+        {
+          "rank": 80,
+          "name": "Whit Weeks",
+          "school": "LSU",
+          "position": "LB",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 67,
+          "low": 41,
+          "high": 135
+        },
+        {
+          "rank": 81,
+          "name": "Tavion Gadson",
+          "school": "Kentucky",
+          "position": "DL",
+          "sourceCount": 16,
+          "thin": false,
+          "median": 68,
+          "low": 32,
+          "high": 121
+        },
+        {
+          "rank": 82,
+          "name": "Nate Frazier",
+          "school": "Georgia",
+          "position": "RB",
+          "sourceCount": 8,
+          "thin": false,
+          "median": 68,
+          "low": 34,
+          "high": 132
+        },
+        {
+          "rank": 83,
+          "name": "Evan Tengesdahl",
+          "school": "Cincinnati",
+          "position": "G",
+          "sourceCount": 14,
+          "thin": false,
+          "median": 72,
+          "low": 38,
+          "high": 125
+        },
+        {
+          "rank": 84,
+          "name": "Mario Craver",
+          "school": "Texas A\\u0026M",
+          "position": "WR",
+          "sourceCount": 18,
+          "thin": false,
+          "median": 73,
+          "low": 15,
+          "high": 118
+        },
+        {
+          "rank": 85,
+          "name": "Princewill Umanmielen",
+          "school": "LSU",
+          "position": "EDGE",
+          "sourceCount": 18,
+          "thin": false,
+          "median": 73,
+          "low": 27,
+          "high": 124
+        },
+        {
+          "rank": 86,
+          "name": "Bryant Wesco Jr.",
+          "school": "Clemson",
+          "position": "WR",
+          "sourceCount": 11,
+          "thin": false,
+          "median": 76,
+          "low": 22,
+          "high": 126
+        },
+        {
+          "rank": 87,
+          "name": "Ben Roberts",
+          "school": "Michigan State",
+          "position": "DL",
+          "sourceCount": 6,
+          "thin": false,
+          "median": 79,
+          "low": 46,
+          "high": 135
+        },
+        {
+          "rank": 88,
+          "name": "Samson Okunlola",
+          "school": "Miami",
+          "position": "OT",
+          "sourceCount": 17,
+          "thin": false,
+          "median": 80,
+          "low": 26,
+          "high": 115
+        },
+        {
+          "rank": 89,
+          "name": "Jacarrius Peak",
+          "school": "South Carolina",
+          "position": "G",
+          "sourceCount": 13,
+          "thin": false,
+          "median": 82,
+          "low": 53,
+          "high": 128
+        },
+        {
+          "rank": 90,
+          "name": "John Henry Daley",
+          "school": "Michigan",
+          "position": "EDGE",
+          "sourceCount": 15,
+          "thin": false,
+          "median": 84,
+          "low": 14,
+          "high": 126
+        },
+        {
+          "rank": 91,
+          "name": "Bray Hubbard",
+          "school": "Alabama",
+          "position": "CB",
+          "sourceCount": 13,
+          "thin": false,
+          "median": 86,
+          "low": 53,
+          "high": 124
+        },
+        {
+          "rank": 92,
+          "name": "Koi Perich",
+          "school": "Oregon",
+          "position": "S",
+          "sourceCount": 6,
+          "thin": false,
+          "median": 87,
+          "low": 34,
+          "high": 132
+        },
+        {
+          "rank": 93,
+          "name": "Brice Pollock",
+          "school": "Texas Tech",
+          "position": "CB",
+          "sourceCount": 8,
+          "thin": false,
+          "median": 90,
+          "low": 21,
+          "high": 122
+        },
+        {
+          "rank": 94,
+          "name": "Niki Prongos",
+          "school": "Stanford",
+          "position": "G",
+          "sourceCount": 12,
+          "thin": false,
+          "median": 91.5,
+          "low": 35,
+          "high": 133
+        },
+        {
+          "rank": 95,
+          "name": "Terrance Carter Jr.",
+          "school": "Texas Tech",
+          "position": "TE",
+          "sourceCount": 4,
+          "thin": false,
+          "median": 91.5,
+          "low": 43,
+          "high": 135
+        },
+        {
+          "rank": 96,
+          "name": "Wyatt Young",
+          "school": "Oklahoma State",
+          "position": "WR",
+          "sourceCount": 13,
+          "thin": false,
+          "median": 92,
+          "low": 42,
+          "high": 129
+        },
+        {
+          "rank": 97,
+          "name": "Isaac Brown",
+          "school": "Louisville",
+          "position": "RB",
+          "sourceCount": 9,
+          "thin": false,
+          "median": 92,
+          "low": 24,
+          "high": 124
+        },
+        {
+          "rank": 98,
+          "name": "Tony Rojas",
+          "school": "Penn State",
+          "position": "LB",
+          "sourceCount": 13,
+          "thin": false,
+          "median": 93,
+          "low": 57,
+          "high": 126
+        },
+        {
+          "rank": 99,
+          "name": "Rasheem Biles",
+          "school": "Texas",
+          "position": "LB",
+          "sourceCount": 15,
+          "thin": false,
+          "median": 96,
+          "low": 37,
+          "high": 120
+        },
+        {
+          "rank": 100,
+          "name": "Anthony Boswell",
+          "school": "Houston",
+          "position": "G",
+          "sourceCount": 12,
+          "thin": false,
+          "median": 97,
+          "low": 28,
+          "high": 129
+        },
+        {
+          "rank": 101,
+          "name": "Amare Thomas",
+          "school": "Houston",
+          "position": "WR",
+          "sourceCount": 12,
+          "thin": false,
+          "median": 98,
+          "low": 31,
+          "high": 130
+        },
+        {
+          "rank": 102,
+          "name": "Junior Sherrill",
+          "school": "Vanderbilt",
+          "position": "WR",
+          "sourceCount": 13,
+          "thin": false,
+          "median": 99,
+          "low": 20,
+          "high": 128
+        },
+        {
+          "rank": 103,
+          "name": "Jyaire Hill",
+          "school": "Michigan",
+          "position": "CB",
+          "sourceCount": 14,
+          "thin": false,
+          "median": 102,
+          "low": 20,
+          "high": 125
+        },
+        {
+          "rank": 104,
+          "name": "Omarion Miller",
+          "school": "Arizona State",
+          "position": "WR",
+          "sourceCount": 7,
+          "thin": false,
+          "median": 102.5,
+          "low": 45,
+          "high": 132
+        },
+        {
+          "rank": 105,
+          "name": "Samuel Omosigho",
+          "school": "Oklahoma",
+          "position": "LB",
+          "sourceCount": 15,
+          "thin": false,
+          "median": 105,
+          "low": 26,
+          "high": 132
+        },
+        {
+          "rank": 106,
+          "name": "Mike Matthews",
+          "school": "Tennessee",
+          "position": "WR",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 107,
+          "low": 33,
+          "high": 132
+        },
+        {
+          "rank": 107,
+          "name": "Peyton Bowen",
+          "school": "Oklahoma",
+          "position": "S",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 107,
+          "low": 42,
+          "high": 135
+        },
+        {
+          "rank": 108,
+          "name": "Keon Sabb",
+          "school": "Alabama",
+          "position": "S",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 107,
+          "low": 63,
+          "high": 135
+        },
+        {
+          "rank": 109,
+          "name": "DJ McKinney",
+          "school": "Notre Dame",
+          "position": "CB",
+          "sourceCount": 8,
+          "thin": false,
+          "median": 107,
+          "low": 42,
+          "high": 134
+        },
+        {
+          "rank": 110,
+          "name": "Mark Fletcher Jr.",
+          "school": "Miami",
+          "position": "RB",
+          "sourceCount": 6,
+          "thin": false,
+          "median": 107,
+          "low": 57,
+          "high": 135
+        },
+        {
+          "rank": 111,
+          "name": "Jordan Hall",
+          "school": "Georgia",
+          "position": "DL",
+          "sourceCount": 11,
+          "thin": false,
+          "median": 107,
+          "low": 17,
+          "high": 135
+        },
+        {
+          "rank": 112,
+          "name": "Sebastian Cheeks",
+          "school": "Wisconsin",
+          "position": "LB",
+          "sourceCount": 12,
+          "thin": false,
+          "median": 108,
+          "low": 28,
+          "high": 132
+        },
+        {
+          "rank": 113,
+          "name": "Ify Obidegwu",
+          "school": "Oregon",
+          "position": "CB",
+          "sourceCount": 9,
+          "thin": false,
+          "median": 109,
+          "low": 15,
+          "high": 135
+        },
+        {
+          "rank": 114,
+          "name": "Audavion Collins",
+          "school": "Penn State",
+          "position": "CB",
+          "sourceCount": 13,
+          "thin": false,
+          "median": 110,
+          "low": 44,
+          "high": 123
+        },
+        {
+          "rank": 115,
+          "name": "Sam Leavitt",
+          "school": "LSU",
+          "position": "QB",
+          "sourceCount": 4,
+          "thin": false,
+          "median": 110,
+          "low": 34,
+          "high": 135
+        },
+        {
+          "rank": 116,
+          "name": "Cooper Barkate",
+          "school": "Miami",
+          "position": "WR",
+          "sourceCount": 5,
+          "thin": false,
+          "median": 110,
+          "low": 41,
+          "high": 132
+        },
+        {
+          "rank": 117,
+          "name": "Iapani Laloulu",
+          "school": "Oregon",
+          "position": "G",
+          "sourceCount": 6,
+          "thin": false,
+          "median": 110,
+          "low": 72,
+          "high": 135
+        },
+        {
+          "rank": 118,
+          "name": "LJ Martin",
+          "school": "BYU",
+          "position": "RB",
+          "sourceCount": 5,
+          "thin": false,
+          "median": 110,
+          "low": 64,
+          "high": 135
+        },
+        {
+          "rank": 119,
+          "name": "Howard Sampson",
+          "school": "Texas Tech",
+          "position": "OT",
+          "sourceCount": 9,
+          "thin": false,
+          "median": 111,
+          "low": 30,
+          "high": 135
+        },
+        {
+          "rank": 120,
+          "name": "OJ Frederique Jr.",
+          "school": "Miami",
+          "position": "CB",
+          "sourceCount": 7,
+          "thin": false,
+          "median": 113,
+          "low": 28,
+          "high": 132
+        },
+        {
+          "rank": 121,
+          "name": "Wayshawn Parker",
+          "school": "Utah",
+          "position": "RB",
+          "sourceCount": 12,
+          "thin": false,
+          "median": 115,
+          "low": 50,
+          "high": 135
+        },
+        {
+          "rank": 122,
+          "name": "Jordan Faison",
+          "school": "Notre Dame",
+          "position": "WR",
+          "sourceCount": 10,
+          "thin": false,
+          "median": 116,
+          "low": 36,
+          "high": 135
+        },
+        {
+          "rank": 123,
+          "name": "Conner Weigman",
+          "school": "Houston",
+          "position": "QB",
+          "sourceCount": 11,
+          "thin": false,
+          "median": 116,
+          "low": 29,
+          "high": 135
+        },
+        {
+          "rank": 124,
+          "name": "DJ Vonnahme",
+          "school": "Iowa",
+          "position": "ATH",
+          "sourceCount": 12,
+          "thin": false,
+          "median": 116.5,
+          "low": 50,
+          "high": 132
+        },
+        {
+          "rank": 125,
+          "name": "Teitum Tuioti",
+          "school": "Oregon",
+          "position": "EDGE",
+          "sourceCount": 7,
+          "thin": false,
+          "median": 118,
+          "low": 58,
+          "high": 132
+        },
+        {
+          "rank": 126,
+          "name": "Hollywood Smothers",
+          "school": "Texas",
+          "position": "RB",
+          "sourceCount": 4,
+          "thin": false,
+          "median": 118,
+          "low": 43,
+          "high": 135
+        },
+        {
+          "rank": 127,
+          "name": "Benjamin Brahmer",
+          "school": "Penn State",
+          "position": "WR",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 118,
+          "low": 58,
+          "high": 132
+        },
+        {
+          "rank": 128,
+          "name": "Adon Shuler",
+          "school": "Notre Dame",
+          "position": "S",
+          "sourceCount": 4,
+          "thin": false,
+          "median": 118,
+          "low": 75,
+          "high": 132
+        },
+        {
+          "rank": 129,
+          "name": "Ian Moore",
+          "school": "Ohio State",
+          "position": "G",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 118.5,
+          "low": 54,
+          "high": 132
+        },
+        {
+          "rank": 130,
+          "name": "Duce Robinson",
+          "school": "Florida State",
+          "position": "TE",
+          "sourceCount": 5,
+          "thin": false,
+          "median": 119,
+          "low": 66,
+          "high": 135
+        },
+        {
+          "rank": 131,
+          "name": "Luke Montgomery",
+          "school": "Ohio State",
+          "position": "G",
+          "sourceCount": 4,
+          "thin": false,
+          "median": 119,
+          "low": 64,
+          "high": 135
+        },
+        {
+          "rank": 132,
+          "name": "Anto Saka",
+          "school": "Texas A\\u0026M",
+          "position": "EDGE",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 119,
+          "low": 54,
+          "high": 132
+        },
+        {
+          "rank": 133,
+          "name": "Suntarine Perkins",
+          "school": "Ole Miss",
+          "position": "LB",
+          "sourceCount": 4,
+          "thin": false,
+          "median": 119,
+          "low": 72,
+          "high": 135
+        },
+        {
+          "rank": 134,
+          "name": "Christian Gray",
+          "school": "Notre Dame",
+          "position": "CB",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 119,
+          "low": 91,
+          "high": 135
+        },
+        {
+          "rank": 135,
+          "name": "Brendan Sorsby",
+          "school": "Texas Tech",
+          "position": "QB",
+          "sourceCount": 4,
+          "thin": false,
+          "median": 120,
+          "low": 29,
+          "high": 132
+        },
+        {
+          "rank": 136,
+          "name": "Kayin Lee",
+          "school": "Tennessee",
+          "position": "CB",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 120.5,
+          "low": 41,
+          "high": 132
+        },
+        {
+          "rank": 137,
+          "name": "Jide Abasiri",
+          "school": "USC",
+          "position": "DL",
+          "sourceCount": 4,
+          "thin": false,
+          "median": 120.5,
+          "low": 50,
+          "high": 135
+        },
+        {
+          "rank": 138,
+          "name": "Earnest Greene III",
+          "school": "Georgia",
+          "position": "G",
+          "sourceCount": 9,
+          "thin": false,
+          "median": 121,
+          "low": 37,
+          "high": 135
+        },
+        {
+          "rank": 139,
+          "name": "Tobi Osunsanmi",
+          "school": "Indiana",
+          "position": "LB",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 121,
+          "low": 47,
+          "high": 135
+        },
+        {
+          "rank": 140,
+          "name": "Carlos Hernandez",
+          "school": "Wake Forest",
+          "position": "WR",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 121,
+          "low": 45,
+          "high": 135
+        },
+        {
+          "rank": 141,
+          "name": "Blake Frazier",
+          "school": "Michigan",
+          "position": "OT",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 121,
+          "low": 78,
+          "high": 135
+        },
+        {
+          "rank": 142,
+          "name": "Justice Haynes",
+          "school": "Georgia Tech",
+          "position": "RB",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 121.5,
+          "low": 50,
+          "high": 135
+        },
+        {
+          "rank": 143,
+          "name": "Fred Johnson",
+          "school": "South Carolina",
+          "position": "LB",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 121.5,
+          "low": 46,
+          "high": 135
+        },
+        {
+          "rank": 144,
+          "name": "Dylan Riley",
+          "school": "Boise State",
+          "position": "RB",
+          "sourceCount": 10,
+          "thin": false,
+          "median": 123,
+          "low": 105,
+          "high": 135
+        },
+        {
+          "rank": 145,
+          "name": "Andrew Marshall",
+          "school": "Ohio",
+          "position": "LB",
+          "sourceCount": 3,
+          "thin": false,
+          "median": 124,
+          "low": 76,
+          "high": 135
+        }
+      ]
+    }
+  ]
+}
