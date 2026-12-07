@@ -8,9 +8,10 @@
  * redistributed. Do not fill zeros. SFT stays NULL without a film sit.
  * Eligibility follows the June 2026 5-for-5 clock (five seasons in five
  * years). Class map is leftover years after this season: FR 4, SO 3,
- * JR 2, SR 1, GR 0. Explicit yearsLeft still wins. Do not invent a 6th
- * year for graduates. Portal status is factual only: CONFIRMED ENTRY
- * or NOT IN PORTAL.
+ * JR 2, SR 1, GR 0. Fifth-year / redshirt seniors who already used the
+ * five-year window get 0 — 5-for-5 is not a sixth year. ESPN "Senior"
+ * on those bodies is a class label, not leftover 1. Portal status is
+ * factual only: CONFIRMED ENTRY or NOT IN PORTAL.
  */
 const { fitsHuntFrame, frameFitPoints, heightInches, weightLbs, conferenceTier } =
   require('./portal-buy-score');
@@ -109,6 +110,9 @@ function bandFor(score) {
   return 'Pass';
 }
 
+/** Official fifth-year clocks ESPN still labels Senior. 5-for-5 is not a 6th year. */
+const EXHAUSTED_CLOCK = new Set(['jaray-bledsoe']);
+
 function yearsLeftFromClass(experience) {
   const raw = String(
     (experience && (experience.abbreviation || experience.displayValue || experience.name)) ||
@@ -118,13 +122,34 @@ function yearsLeftFromClass(experience) {
     .trim()
     .toUpperCase();
   if (!raw) return null;
-  // 5-for-5 leftover after this season. Graduate is already in the last year.
-  if (/\b(GR|GRAD|5TH|FIFTH)/.test(raw)) return 0;
+  // 5-for-5 leftover after this season. Fifth-year / RS-SR already used the window.
+  if (/\b(GR|GRADUATE|GRAD|5TH|FIFTH-YEAR|FIFTH|RS[\s.-]?SR|R[\s.-]?SR|REDSHIRT\s+SENIOR)\b/.test(raw)) return 0;
   if (/\b(SR|SENIOR)/.test(raw)) return 1;
   if (/\b(JR|JUNIOR)/.test(raw)) return 2;
   if (/\b(SO|SOPH)/.test(raw)) return 3;
   if (/\b(FR|FROSH|FRESH)/.test(raw)) return 4;
   return null;
+}
+
+function playerSlug(player) {
+  return String(player?.slug || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function clockExhausted(player) {
+  if (!player) return false;
+  if (num(player.yearsLeft) === 0) return true;
+  const slug = playerSlug(player) || String(player.name || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  if (slug && EXHAUSTED_CLOCK.has(slug)) return true;
+  const fromClass = yearsLeftFromClass(player.experience || player.classYear || player.class);
+  return fromClass === 0;
 }
 
 function elgScore(yearsLeft) {
@@ -316,7 +341,8 @@ function computeGvps(player = {}, opts = {}) {
     .toUpperCase()
     .replace(/[^A-Z]/g, '');
   const pool = opts.roomPool || [];
-  const yearsLeft = player.yearsLeft != null ? num(player.yearsLeft) : yearsLeftFromClass(player.experience);
+  let yearsLeft = player.yearsLeft != null ? num(player.yearsLeft) : yearsLeftFromClass(player.experience);
+  if (clockExhausted(player)) yearsLeft = 0;
   const pillars = {
     ppg: ppgPillar(player, room, pool),
     sft: sftPillar(player),
@@ -337,7 +363,7 @@ function computeGvps(player = {}, opts = {}) {
   const conf = conferenceTier(player);
   const belowFcs = conf === 'd2' || conf === 'd3' || conf === 'd2d3';
   const huntEligible =
-    Boolean(mix.gvps != null && hasPpg && frameOk && !belowFcs && mix.gvps >= 60);
+    Boolean(mix.gvps != null && hasPpg && frameOk && !belowFcs && mix.gvps >= 60 && yearsLeft !== 0);
   return {
     gvps: mix.gvps,
     band: bandFor(mix.gvps),
@@ -375,6 +401,8 @@ module.exports = {
   meetsSampleFloor,
   COMPETITION,
   yearsLeftFromClass,
+  clockExhausted,
+  EXHAUSTED_CLOCK,
   elgScore,
   percentileAmong,
   invertRate,
