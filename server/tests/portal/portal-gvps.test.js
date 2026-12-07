@@ -427,6 +427,49 @@ test('AP 11-25 Power 4 featured starters do not take a hunt chip; G5 starters st
   assert.ok(safeties.includes('Wyoming Range'), `S hunt was ${safeties.join(', ')}`);
 });
 
+test('Power 4 true freshman already playing does not take a hunt chip; G5 freshman still does', () => {
+  const report = scoreUniverse(
+    {
+      teamCount: 2,
+      fbs: 2,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 2,
+      playerCount: 2,
+      players: [
+        {
+          name: 'Deuce Geralds',
+          position: 'DT',
+          fromSchool: 'LSU Tigers',
+          conference: 'Southeastern Conference',
+          conferenceTier: 'p4',
+          ht: '6\'1"',
+          heightInches: 73,
+          wt: 279,
+          yearsLeft: 4,
+          stats: { totalTackles: 37, sacks: 6, gamesPlayed: 12 },
+        },
+        {
+          name: 'Sun Belt Freshman',
+          position: 'DT',
+          fromSchool: 'Marshall Thundering Herd',
+          conference: 'Sun Belt Conference',
+          conferenceTier: 'g5',
+          ht: '6\'1"',
+          heightInches: 73,
+          wt: 293,
+          yearsLeft: 4,
+          stats: { totalTackles: 40, sacks: 4, gamesPlayed: 12 },
+        },
+      ],
+    },
+    { skipPff: true }
+  );
+  const idl = (report.hunt.IDL || []).map((row) => row.name);
+  assert.equal(idl.includes('Deuce Geralds'), false, `IDL hunt was ${idl.join(', ')}`);
+  assert.ok(idl.includes('Sun Belt Freshman'), `IDL hunt was ${idl.join(', ')}`);
+});
+
 test('AP top-10 unannounced names do not take a hunt chip', () => {
   const report = scoreUniverse(
     {

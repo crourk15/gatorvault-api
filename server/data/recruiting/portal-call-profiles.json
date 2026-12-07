@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T09:44:40.490Z",
-  "playerCount": 100,
+  "generatedAt": "2026-12-07T14:08:06.291Z",
+  "playerCount": 101,
   "players": [
     {
       "slug": "aaron-clark",
@@ -1825,6 +1825,32 @@
       "beatTakeAt": "2026-12-01",
       "hometown": "St. Augustine, Fla.",
       "highSchool": "Nease HS"
+    },
+    {
+      "slug": "mario-landino",
+      "name": "Mario Landino",
+      "position": "IDL",
+      "room": "IDL",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "Indiana Hoosiers",
+      "previousSchool": "Indiana Hoosiers",
+      "committedTo": null,
+      "height": "6' 4\"",
+      "weight": 290,
+      "jersey": null,
+      "conference": "Big Ten Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 2,
+      "announcedPortal": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 85.2,
+      "gvpsBand": "Strong",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "Big Ten interior defensive line. 6' 4 290. Two years left. Not in the portal yet.",
+      "profileNote": "Big Ten interior defensive line. 6' 4 290. Two years left. Not in the portal yet."
     },
     {
       "slug": "mason-heintschel",

@@ -59,6 +59,38 @@ test('featured starter is snaps/starts or ESPN featured counting stats', () => {
   assert.equal(isPowerFour({ conferenceTier: 'g5' }), false);
 });
 
+test('Power 4 true freshman already playing stays put — G5 freshman does not', () => {
+  const lsuFr = {
+    name: 'Deuce Geralds',
+    fromSchool: 'LSU Tigers',
+    conference: 'Southeastern Conference',
+    conferenceTier: 'p4',
+    yearsLeft: 4,
+    hasPpg: true,
+    stats: { sacks: 6, totalTackles: 37 },
+  };
+  const lsuFrBench = {
+    name: 'LSU Bench FR',
+    fromSchool: 'LSU Tigers',
+    conferenceTier: 'p4',
+    yearsLeft: 4,
+    hasPpg: false,
+    stats: { totalTackles: 2, sacks: 0 },
+  };
+  const marshallFr = {
+    name: 'Kenyatta Hardge',
+    fromSchool: 'Marshall Thundering Herd',
+    conference: 'Sun Belt Conference',
+    conferenceTier: 'g5',
+    yearsLeft: 4,
+    hasPpg: true,
+  };
+  assert.equal(isLockedStay(lsuFr), true);
+  assert.equal(isLockedStay({ ...lsuFr, announcedPortal: true }), false);
+  assert.equal(isLockedStay(lsuFrBench), false);
+  assert.equal(isLockedStay(marshallFr), false);
+});
+
 test('AP 11-25 Power 4 featured starters lock — G5/FCS do not (NIL exception)', () => {
   const osuStarter = {
     name: 'Bo Jackson',
