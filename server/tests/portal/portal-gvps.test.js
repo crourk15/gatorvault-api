@@ -4,6 +4,7 @@ const {
   computeGvps,
   percentileAmong,
   yearsLeftFromClass,
+  clockExhausted,
   portalStatusOf,
   scoreRoom,
   weightedScore,
@@ -60,7 +61,8 @@ test('5-for-5 class map gives seniors a leftover year, not a dropped pillar', ()
   assert.equal(yearsLeftFromClass({ abbreviation: 'SO' }), 3);
   assert.equal(yearsLeftFromClass({ abbreviation: 'JR' }), 2);
   assert.equal(yearsLeftFromClass({ abbreviation: 'SR' }), 1);
-  assert.equal(yearsLeftFromClass({ displayValue: 'Redshirt Senior' }), 1);
+  assert.equal(yearsLeftFromClass({ displayValue: 'Redshirt Senior' }), 0);
+  assert.equal(yearsLeftFromClass({ displayValue: 'Fifth-Year' }), 0);
   assert.equal(yearsLeftFromClass('Graduate'), 0);
   const senior = computeGvps(
     { experience: { abbreviation: 'SR' }, conferenceTier: 'p4', ht: '6\'5"', wt: 310 },
@@ -76,6 +78,36 @@ test('5-for-5 class map gives seniors a leftover year, not a dropped pillar', ()
   assert.equal(grad.yearsLeft, 0);
   assert.equal(grad.pillars.elg.score, 0);
   assert.equal(grad.dropped.includes('elg'), false);
+});
+
+test('5-for-5 does not give a sixth year to a fifth-year already on the clock', () => {
+  const bledsoe = {
+    name: 'Jaray Bledsoe',
+    slug: 'jaray-bledsoe',
+    yearsLeft: 1,
+    experience: { displayValue: 'Senior' },
+    conferenceTier: 'p4',
+    ht: '6\'4"',
+    wt: 315,
+    stats: { totalTackles: 34, sacks: 5.5, gamesPlayed: 12 },
+  };
+  assert.equal(clockExhausted(bledsoe), true);
+  const row = computeGvps(bledsoe, { room: 'IDL', urn: 80, roomTier: 'high' });
+  assert.equal(row.yearsLeft, 0);
+  assert.equal(row.huntEligible, false);
+  const report = scoreUniverse(
+    {
+      teamCount: 1,
+      fbs: 1,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 1,
+      playerCount: 1,
+      players: [bledsoe],
+    },
+    { skipPff: true }
+  );
+  assert.equal((report.hunt.IDL || []).some((chip) => chip.slug === 'jaray-bledsoe'), false);
 });
 
 test('portal status is NOT IN PORTAL unless announced', () => {
@@ -493,7 +525,7 @@ test('6-1 under 300 is not an IDL two-gap hunt chip even at G5', () => {
           stats: { totalTackles: 50, sacks: 3.5, gamesPlayed: 12 },
         },
         {
-          name: 'Jaray Bledsoe',
+          name: 'Two Gap DT',
           position: 'DT',
           fromSchool: 'Mississippi State Bulldogs',
           conference: 'Southeastern Conference',
@@ -510,7 +542,7 @@ test('6-1 under 300 is not an IDL two-gap hunt chip even at G5', () => {
   );
   const idl = (report.hunt.IDL || []).map((row) => row.name);
   assert.equal(idl.includes('Kenyatta Hardge'), false, `IDL hunt was ${idl.join(', ')}`);
-  assert.ok(idl.includes('Jaray Bledsoe'), `IDL hunt was ${idl.join(', ')}`);
+  assert.ok(idl.includes('Two Gap DT'), `IDL hunt was ${idl.join(', ')}`);
 });
 
 test('AP top-10 unannounced names do not take a hunt chip', () => {

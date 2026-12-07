@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T14:40:55.455Z",
-  "playerCount": 102,
+  "generatedAt": "2026-12-07T15:21:54.225Z",
+  "playerCount": 103,
   "players": [
     {
       "slug": "aaron-clark",
@@ -691,6 +691,32 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "room": "WR"
+    },
+    {
+      "slug": "cody-sigler",
+      "name": "Cody Sigler",
+      "position": "IDL",
+      "room": "IDL",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "Auburn Tigers",
+      "previousSchool": "Auburn Tigers",
+      "committedTo": null,
+      "height": "6' 2\"",
+      "weight": 308,
+      "jersey": null,
+      "conference": "Southeastern Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 1,
+      "announcedPortal": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 82.2,
+      "gvpsBand": "Strong",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "SEC interior defensive line. 6' 2 308. One year left. Not in the portal yet.",
+      "profileNote": "SEC interior defensive line. 6' 2 308. One year left. Not in the portal yet."
     },
     {
       "slug": "cole-keller",

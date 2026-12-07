@@ -23,7 +23,7 @@ const { portalRoomForPos, isFloridaSchoolName } = require('./portal-fan-prep');
 const { loadPffScanBoard, pickHuntBoard, looksLikePersonName, isNflBound } = require('./portal-target-finder');
 const { heightInches, weightLbs, fitsHuntFrame } = require('./portal-buy-score');
 const { isLockedStay } = require('./portal-school-stay');
-const { scoreRoom, yearsLeftFromClass } = require('./portal-gvps');
+const { scoreRoom, yearsLeftFromClass, clockExhausted } = require('./portal-gvps');
 
 const RESEARCH = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-research.json');
 const SCAN_BOARD = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-scan.json');
@@ -471,7 +471,7 @@ function huntRowsForRoom(data, room) {
   const out = [];
   const tier = roomTierOf(data, room);
   for (const row of [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])]) {
-    if (!row || isNflBound(row) || isLockedStay(row)) continue;
+    if (!row || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) continue;
     if (!fitsHuntFrame(row, room, tier)) continue;
     const key = chipKey(row);
     if (!key || seen.has(key)) continue;
@@ -508,7 +508,7 @@ function restampStayLocksOnReport(data) {
     const eligible = [];
     const tier = roomTierOf(data, room);
     for (const row of [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])]) {
-      if (!row || isNflBound(row) || isLockedStay(row)) continue;
+      if (!row || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) continue;
       if (!fitsHuntFrame(row, room, tier)) continue;
       const key = chipKey(row);
       if (!key || seen.has(key)) continue;
