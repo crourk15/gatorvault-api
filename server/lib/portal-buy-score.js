@@ -10,6 +10,8 @@
  * Stay tax: AP top-25 looking-good schools. Finder/hunt also gate AP 1–10
  * unannounced and AP 11–25 Power 4 featured starters. G5/FCS stay gettable.
  * Frame fit is the hunt: length at OT, press at CB, two-gap mass at IDL, range body at S.
+ * IDL two-gap is SEC interior: 6'2"+ / 295+, 6'4"+ / 290+, or a 6'0–6'1 300+ squat
+ * nose. 6'1 under 300 (Hardge) is a G5 3-tech, not a Year-1 two-gap Call.
  */
 
 const { stayTax } = require('./portal-school-stay');
@@ -112,8 +114,13 @@ function frameFitPoints(player, room) {
     return 0;
   }
   if (pos === 'IDL' || pos === 'DT' || pos === 'NT' || pos === 'DL') {
-    if (wt != null && wt >= 295) return 8;
-    if (wt != null && wt >= 275) return 3;
+    if (inches == null || wt == null) return 0;
+    // Length two-gap: 6'4"+ / 290+.
+    if (inches >= 76 && wt >= 290) return 8;
+    // Standard two-gap: 6'2"+ / 295+.
+    if (inches >= 74 && wt >= 295) return 8;
+    // Squat nose only: 6'0–6'1 at 300+. 6'1 / 293 is not that.
+    if (inches >= 72 && inches < 74 && wt >= 300) return 8;
     return 0;
   }
   if (pos === 'QB') {

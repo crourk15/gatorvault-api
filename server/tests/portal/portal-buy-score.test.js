@@ -269,6 +269,9 @@ test('hunt frame scores length at OT and two-gap mass at IDL', () => {
   assert.equal(frameFitPoints({ ht: '6\'5"', wt: 288 }, 'OT'), 4);
   assert.equal(frameFitPoints({ ht: '6\'3"', wt: 255 }, 'IDL'), 0);
   assert.equal(frameFitPoints({ ht: '6\'1"', wt: 304 }, 'IDL'), 8);
+  assert.equal(frameFitPoints({ ht: '6\'1"', wt: 293 }, 'IDL'), 0);
+  assert.equal(frameFitPoints({ ht: '6\'2"', wt: 300 }, 'IDL'), 8);
+  assert.equal(frameFitPoints({ ht: '6\'4"', wt: 290 }, 'IDL'), 8);
   assert.equal(frameFitPoints({ ht: '6\'2"', wt: 195 }, 'CB'), 8);
   assert.equal(frameFitPoints({ ht: '6\'4"', wt: 218 }, 'QB'), 8);
   assert.equal(frameFitPoints({ ht: '5\'10"', wt: 210 }, 'QB'), 0);
@@ -281,4 +284,5 @@ test('Must add and High rooms require hunt frame; Hold rooms do not', () => {
   assert.equal(fitsHuntFrame(smallS, 'S', 'watch'), true);
   assert.equal(fitsHuntFrame(massIdl, 'IDL', 'high'), true);
   assert.equal(fitsHuntFrame({ ht: '6\'3"', wt: 255 }, 'IDL', 'high'), false);
+  assert.equal(fitsHuntFrame({ ht: '6\'1"', wt: 293 }, 'IDL', 'high'), false);
 });

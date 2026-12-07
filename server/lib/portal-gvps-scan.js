@@ -2,6 +2,7 @@
  * Score the ESPN universe with GVPS and keep a desk hunt board per room.
  *
  * Hunt (Must add / High) requires: real PPG, hunt frame, not D2/D3, GVPS ≥ 60.
+ * IDL hunt frame is two-gap SEC interior — 6'1 under 300 does not take a chip.
  * Stay lock: AP 1–10 unannounced, AP 11–25 Power 4 featured starters, and
  * Power 4 true freshmen already playing (peer snaps / peer NIL).
  * Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus
@@ -20,7 +21,7 @@ const path = require('path');
 const { slugify } = require('./slug');
 const { portalRoomForPos, isFloridaSchoolName } = require('./portal-fan-prep');
 const { loadPffScanBoard, pickHuntBoard, looksLikePersonName, isNflBound } = require('./portal-target-finder');
-const { heightInches, weightLbs } = require('./portal-buy-score');
+const { heightInches, weightLbs, fitsHuntFrame } = require('./portal-buy-score');
 const { isLockedStay } = require('./portal-school-stay');
 const { scoreRoom, yearsLeftFromClass } = require('./portal-gvps');
 
@@ -313,6 +314,11 @@ function compactChip(row) {
   };
 }
 
+function roomTierOf(data, room) {
+  const meta = (data?.rooms || []).find((row) => String(row.room || '') === String(room || ''));
+  return meta && meta.tier;
+}
+
 function offPortalBoard(row, blocked) {
   if (isNflBound(row) || isLockedStay(row)) return true;
   const name = String(row.name || '').trim().toLowerCase();
@@ -459,12 +465,14 @@ function asHuntChip(row) {
   };
 }
 
-/** Hunt first, then next — skip stay-locks so a leftover board cannot keep a peer freshman. */
+/** Hunt first, then next — skip stay-locks and undersized IDL so leftover boards cannot keep them. */
 function huntRowsForRoom(data, room) {
   const seen = new Set();
   const out = [];
+  const tier = roomTierOf(data, room);
   for (const row of [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])]) {
     if (!row || isNflBound(row) || isLockedStay(row)) continue;
+    if (!fitsHuntFrame(row, room, tier)) continue;
     const key = chipKey(row);
     if (!key || seen.has(key)) continue;
     seen.add(key);
@@ -498,8 +506,10 @@ function restampStayLocksOnReport(data) {
   for (const room of rooms) {
     const seen = new Set();
     const eligible = [];
+    const tier = roomTierOf(data, room);
     for (const row of [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])]) {
       if (!row || isNflBound(row) || isLockedStay(row)) continue;
+      if (!fitsHuntFrame(row, room, tier)) continue;
       const key = chipKey(row);
       if (!key || seen.has(key)) continue;
       seen.add(key);

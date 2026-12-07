@@ -455,9 +455,9 @@ test('Power 4 true freshman already playing does not take a hunt chip; G5 freshm
           fromSchool: 'Marshall Thundering Herd',
           conference: 'Sun Belt Conference',
           conferenceTier: 'g5',
-          ht: '6\'1"',
-          heightInches: 73,
-          wt: 293,
+          ht: '6\'3"',
+          heightInches: 75,
+          wt: 310,
           yearsLeft: 4,
           stats: { totalTackles: 40, sacks: 4, gamesPlayed: 12 },
         },
@@ -468,6 +468,49 @@ test('Power 4 true freshman already playing does not take a hunt chip; G5 freshm
   const idl = (report.hunt.IDL || []).map((row) => row.name);
   assert.equal(idl.includes('Deuce Geralds'), false, `IDL hunt was ${idl.join(', ')}`);
   assert.ok(idl.includes('Sun Belt Freshman'), `IDL hunt was ${idl.join(', ')}`);
+});
+
+test('6-1 under 300 is not an IDL two-gap hunt chip even at G5', () => {
+  const report = scoreUniverse(
+    {
+      teamCount: 2,
+      fbs: 2,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 2,
+      playerCount: 2,
+      players: [
+        {
+          name: 'Kenyatta Hardge',
+          position: 'DT',
+          fromSchool: 'Marshall Thundering Herd',
+          conference: 'Sun Belt Conference',
+          conferenceTier: 'g5',
+          ht: '6\'1"',
+          heightInches: 73,
+          wt: 293,
+          yearsLeft: 3,
+          stats: { totalTackles: 50, sacks: 3.5, gamesPlayed: 12 },
+        },
+        {
+          name: 'Jaray Bledsoe',
+          position: 'DT',
+          fromSchool: 'Mississippi State Bulldogs',
+          conference: 'Southeastern Conference',
+          conferenceTier: 'p4',
+          ht: '6\'4"',
+          heightInches: 76,
+          wt: 315,
+          yearsLeft: 1,
+          stats: { totalTackles: 30, sacks: 4, gamesPlayed: 12 },
+        },
+      ],
+    },
+    { skipPff: true }
+  );
+  const idl = (report.hunt.IDL || []).map((row) => row.name);
+  assert.equal(idl.includes('Kenyatta Hardge'), false, `IDL hunt was ${idl.join(', ')}`);
+  assert.ok(idl.includes('Jaray Bledsoe'), `IDL hunt was ${idl.join(', ')}`);
 });
 
 test('AP top-10 unannounced names do not take a hunt chip', () => {
