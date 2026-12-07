@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T14:08:06.291Z",
-  "playerCount": 101,
+  "generatedAt": "2026-12-07T14:40:55.455Z",
+  "playerCount": 102,
   "players": [
     {
       "slug": "aaron-clark",
@@ -2327,12 +2327,15 @@
       "conference": "Atlantic Coast Conference",
       "pffGrade": null,
       "snaps": null,
-      "yearsLeft": null,
-      "skinny": "ACC interior defensive line. 6' 4 315. No leftover years. Not in the portal yet.",
-      "profileNote": "ACC interior defensive line. 6' 4 315. No leftover years. Not in the portal yet.",
+      "yearsLeft": 1,
+      "skinny": "ACC interior defensive line. 6' 4 315. One year left. Not in the portal yet.",
+      "profileNote": "ACC interior defensive line. 6' 4 315. One year left. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
-      "lifecycle": "PORTAL"
+      "lifecycle": "PORTAL",
+      "portalStatus": "WATCH",
+      "gvpsScore": 85.2,
+      "gvpsBand": "Strong"
     },
     {
       "slug": "tayven-jackson",
@@ -2440,6 +2443,32 @@
       "portalStatus": "WATCH",
       "gvpsScore": 66.7,
       "gvpsBand": "Depth"
+    },
+    {
+      "slug": "tyree-morris",
+      "name": "Tyree Morris",
+      "position": "IDL",
+      "room": "IDL",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "Utah State Aggies",
+      "previousSchool": "Utah State Aggies",
+      "committedTo": null,
+      "height": "6' 5\"",
+      "weight": 305,
+      "jersey": null,
+      "conference": "Pac-12 Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 1,
+      "announcedPortal": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 82.4,
+      "gvpsBand": "Strong",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "Pac-12 interior defensive line. 6' 5 305. One year left. Not in the portal yet.",
+      "profileNote": "Pac-12 interior defensive line. 6' 5 305. One year left. Not in the portal yet."
     },
     {
       "slug": "umari-hatcher",
