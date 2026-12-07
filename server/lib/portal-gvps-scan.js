@@ -2,7 +2,8 @@
  * Score the ESPN universe with GVPS and keep a desk hunt board per room.
  *
  * Hunt (Must add / High) requires: real PPG, hunt frame, not D2/D3, GVPS ≥ 60.
- * Stay lock: AP 1–10 unannounced, plus AP 11–25 Power 4 featured starters.
+ * Stay lock: AP 1–10 unannounced, AP 11–25 Power 4 featured starters, and
+ * Power 4 true freshmen already playing (peer snaps / peer NIL).
  * Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus
  * median inside the top 96) are not portal buys.
  * G5/FCS starters stay hunt-eligible (NIL exception — no invented dollars).
@@ -413,7 +414,7 @@ function scoreUniverse(universe, opts = {}) {
     generatedAt: new Date().toISOString(),
     season: universe.season || 2026,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
     universe: {
       teamCount: universe.teamCount,
       fbs: universe.fbs,
@@ -444,27 +445,76 @@ function writeUniverseReport(report, dest = OUT_FILE) {
   return dest;
 }
 
+function chipKey(row) {
+  return String(row?.slug || slugify(row?.name || '')).toLowerCase();
+}
+
+function asHuntChip(row) {
+  return {
+    ...row,
+    position: row.room || row.position,
+    listedPosition: row.listedPosition || row.position,
+    source: row.source || 'gvps',
+    gvpsScore: row.gvps,
+  };
+}
+
+/** Hunt first, then next — skip stay-locks so a leftover board cannot keep a peer freshman. */
+function huntRowsForRoom(data, room) {
+  const seen = new Set();
+  const out = [];
+  for (const row of [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])]) {
+    if (!row || isNflBound(row) || isLockedStay(row)) continue;
+    const key = chipKey(row);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(asHuntChip(row));
+    if (out.length >= ROOM_CAP) break;
+  }
+  return out;
+}
+
 function loadGvpsUniverseBoard(file = OUT_FILE) {
   try {
     const data = readJson(file);
     if (!data || data.fanShip) return [];
-    const out = [];
     const hunt = data.hunt || {};
-    for (const room of Object.keys(hunt)) {
-      for (const row of hunt[room] || []) {
-        out.push({
-          ...row,
-          position: row.room || row.position,
-          listedPosition: row.listedPosition || row.position,
-          source: 'gvps',
-          gvpsScore: row.gvps,
-        });
-      }
+    const rooms = Object.keys(hunt);
+    const out = [];
+    for (const room of rooms) {
+      out.push(...huntRowsForRoom(data, room));
     }
     return out;
   } catch {
     return [];
   }
+}
+
+function restampStayLocksOnReport(data) {
+  if (!data || typeof data !== 'object') return data;
+  const hunt = {};
+  const next = {};
+  const rooms = new Set([...Object.keys(data.hunt || {}), ...Object.keys(data.next || {})]);
+  for (const room of rooms) {
+    const seen = new Set();
+    const eligible = [];
+    for (const row of [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])]) {
+      if (!row || isNflBound(row) || isLockedStay(row)) continue;
+      const key = chipKey(row);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      eligible.push(row);
+    }
+    hunt[room] = eligible.slice(0, ROOM_CAP);
+    next[room] = eligible.slice(ROOM_CAP, ROOM_CAP * 2);
+  }
+  return {
+    ...data,
+    source:
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+    hunt,
+    next,
+  };
 }
 
 module.exports = {
@@ -479,6 +529,7 @@ module.exports = {
   scoreUniverse,
   writeUniverseReport,
   loadGvpsUniverseBoard,
+  restampStayLocksOnReport,
   compactChip,
   schoolsLooselyMatch,
 };

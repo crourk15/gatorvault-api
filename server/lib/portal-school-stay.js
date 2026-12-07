@@ -5,6 +5,10 @@
  *   AP 1–10 unannounced — anyone. Those rooms do not shop UF.
  *   AP 11–25 Power 4 + featured starter — a legit starter at a
  *   top-15/20-ish P4 school is not a Florida portal buy.
+ *   Power 4 true freshman already playing — same kind of program as
+ *   Florida, already getting snaps, peer NIL. LSU will pay Deuce Geralds;
+ *   we do not pretend UF can double it. If they were not playing, they
+ *   stay hunt-eligible.
  *
  * NIL exception without invented dollars:
  *   G5 / FCS starters stay hunt-eligible even when the school is ranked.
@@ -169,13 +173,52 @@ function isFeaturedStarter(player) {
   return false;
 }
 
+function isTrueFreshman(player) {
+  const years = num(player?.yearsLeft);
+  if (years != null && years >= 4) return true;
+  const raw = String(
+    player?.experience?.abbreviation ||
+      player?.experience?.displayValue ||
+      player?.experience ||
+      player?.classYear ||
+      player?.class ||
+      ''
+  ).toLowerCase();
+  return /\bfresh|frosh|\bfr\b/.test(raw) && !/\bsoph|so\b|junior|jr\b|senior|sr\b/.test(raw);
+}
+
+/** Real rotation — not a 0-snap true freshman who might actually want out. */
+function isGettingPlayingTime(player) {
+  if (!player) return false;
+  if (player.hasPpg === true) return true;
+  if (isFeaturedStarter(player)) return true;
+  const gp = statNum(player, ['gamesPlayed', 'games']);
+  if (gp != null && gp >= 6) return true;
+  const snaps = statNum(player, ['snaps', 'offenseSnaps', 'defenseSnaps']);
+  if (snaps != null && snaps >= 150) return true;
+  return false;
+}
+
+/**
+ * Unannounced true freshman already playing at a Power 4 school.
+ * Peer program, peer snaps, peer NIL — formula production is not a reason
+ * they leave for Florida. G5/FCS stay hunt-eligible (NIL exception).
+ */
+function isPeerFreshmanStay(player) {
+  if (!player || player.announcedPortal) return false;
+  if (!isPowerFour(player) || !isTrueFreshman(player)) return false;
+  return isGettingPlayingTime(player);
+}
+
 /**
  * Unannounced AP 1–10 stay put. Unannounced P4 featured starters at
- * AP 11–25 stay put. G5/FCS never lock here — that is the NIL exception.
+ * AP 11–25 stay put. Unannounced P4 true freshmen already playing stay put.
+ * G5/FCS never lock here — that is the NIL exception.
  */
 function isLockedStay(player, list = ranks()) {
   if (!player) return false;
   if (player.announcedPortal) return false;
+  if (isPeerFreshmanStay(player)) return true;
   const rank = apRankForSchool(fromSchoolOf(player), list);
   if (rank == null) return false;
   if (rank <= 10) return true;
@@ -205,6 +248,9 @@ module.exports = {
   apRankForSchool,
   isPowerFour,
   isFeaturedStarter,
+  isTrueFreshman,
+  isGettingPlayingTime,
+  isPeerFreshmanStay,
   isLockedStay,
   stayTax,
 };

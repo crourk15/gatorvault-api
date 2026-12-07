@@ -239,6 +239,14 @@ test('CB GatorVault Call is formula order, not who entered', async () => {
   assert.equal(!!kerr.announcedPortal, false);
 });
 
+test('IDL GatorVault Call does not list a Power 4 true freshman already playing', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-07T14:00:00Z'));
+  const idl = prep.rooms.find((row) => row.room === 'IDL');
+  const names = (idl.scanTargets || []).map((row) => row.name);
+  assert.equal(names.includes('Deuce Geralds'), false, `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.length >= 3, 'IDL should still carry GatorVault calls');
+});
+
 test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock', () => {
   const locked = isLockedStay({
     fromSchool: 'Ohio State Buckeyes',
