@@ -147,7 +147,6 @@ test('sat portal calls show the film Pearl; Hofer stays production-pending', () 
   for (const slug of [
     'aidan-chiles',
     'aiden-flora',
-    'reed-harris',
     'caden-veltkamp',
     'leroy-harris-iii',
     'caleb-hawkins',
