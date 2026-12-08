@@ -8,6 +8,7 @@ const {
   portalStatusOf,
   scoreRoom,
   weightedScore,
+  EXHAUSTED_CLOCK,
 } = require('../../lib/portal-gvps');
 const { scoreUniverse, roomsForListedPos } = require('../../lib/portal-gvps-scan');
 const { statsFromTeamPage } = require('../../lib/portal-universe-espn');
@@ -154,6 +155,47 @@ test('LB Call fifth-years ESPN still labels Senior are clock-exhausted', () => {
   assert.equal(huntSlugs.includes('aiden-sullivan'), false);
   assert.equal(huntSlugs.includes('michael-molnar'), false);
   assert.equal(huntSlugs.includes('jonathan-thompson'), false);
+});
+
+test('Call leftovers ESPN still labels Senior are clock-exhausted across rooms', () => {
+  const { restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
+  assert.ok(EXHAUSTED_CLOCK.has('william-boone'));
+  assert.ok(EXHAUSTED_CLOCK.has('umari-hatcher'));
+  assert.ok(EXHAUSTED_CLOCK.has('makilan-thomas'));
+  for (const slug of EXHAUSTED_CLOCK) {
+    assert.equal(
+      clockExhausted({
+        slug,
+        yearsLeft: 1,
+        experience: { abbreviation: 'SR', displayValue: 'Senior' },
+      }),
+      true
+    );
+  }
+  const stamped = restampStayLocksOnReport({
+    rooms: [
+      { room: 'OT', tier: 'must-add' },
+      { room: 'WR', tier: 'watch' },
+    ],
+    hunt: {
+      OT: [
+        { name: 'Matt Hofer', slug: 'matt-hofer', yearsLeft: 3, gvps: 92.2, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'6"', wt: 315 },
+        { name: 'William Boone', slug: 'william-boone', yearsLeft: 1, gvps: 77.2, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'6"', wt: 351 },
+        { name: 'Devon Manuel', slug: 'devon-manuel', yearsLeft: 1, gvps: 66.5, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'7"', wt: 325 },
+      ],
+      WR: [
+        { name: 'Umari Hatcher', slug: 'umari-hatcher', yearsLeft: 1, gvps: 82.1, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'3"', wt: 185 },
+        { name: 'Rasean Jones', slug: 'rasean-jones', yearsLeft: 4, gvps: 83, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 185 },
+      ],
+    },
+    next: {
+      OT: [
+        { name: 'Moshood Giwa', slug: 'moshood-giwa', yearsLeft: 1, gvps: 60.6, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'6"', wt: 320 },
+      ],
+    },
+  });
+  assert.deepEqual((stamped.hunt.OT || []).map((row) => row.slug), ['matt-hofer', 'moshood-giwa']);
+  assert.deepEqual((stamped.hunt.WR || []).map((row) => row.slug), ['rasean-jones']);
 });
 
 test('portal status is NOT IN PORTAL unless announced', () => {
