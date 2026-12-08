@@ -111,7 +111,12 @@ function bandFor(score) {
 }
 
 /** Official fifth-year clocks ESPN still labels Senior. 5-for-5 is not a 6th year. */
-const EXHAUSTED_CLOCK = new Set(['jaray-bledsoe']);
+const EXHAUSTED_CLOCK = new Set([
+  'jaray-bledsoe', // Texas 2022–24, Mississippi State 2025–26
+  'aiden-sullivan', // HS 2021, Butte 2022–23, Oregon State 2024–26
+  'michael-molnar', // Ohio redshirt 2022 through 2026 (R-Sr)
+  'jonathan-thompson', // Cincinnati 2022–26; school class is Fifth Year
+]);
 
 function yearsLeftFromClass(experience) {
   const raw = String(

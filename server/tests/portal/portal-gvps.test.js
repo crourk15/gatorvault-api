@@ -110,6 +110,52 @@ test('5-for-5 does not give a sixth year to a fifth-year already on the clock', 
   assert.equal((report.hunt.IDL || []).some((chip) => chip.slug === 'jaray-bledsoe'), false);
 });
 
+test('LB Call fifth-years ESPN still labels Senior are clock-exhausted', () => {
+  const { restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
+  const exhausted = [
+    { name: 'Aiden Sullivan', slug: 'aiden-sullivan', fromSchool: 'Oregon State Beavers' },
+    { name: 'Michael Molnar', slug: 'michael-molnar', fromSchool: 'Ohio Bobcats' },
+    { name: 'Jonathan Thompson', slug: 'jonathan-thompson', fromSchool: 'Cincinnati Bearcats' },
+  ];
+  for (const row of exhausted) {
+    const player = {
+      ...row,
+      yearsLeft: 1,
+      experience: { abbreviation: 'SR', displayValue: 'Senior' },
+      conferenceTier: 'p4',
+      ht: '6\'2"',
+      wt: 230,
+      stats: { totalTackles: 70, tacklesForLoss: 8, sacks: 2, gamesPlayed: 12 },
+    };
+    assert.equal(yearsLeftFromClass(player.experience), 1);
+    assert.equal(clockExhausted(player), true);
+    const scored = computeGvps(player, { room: 'LB', urn: 72, roomTier: 'watch' });
+    assert.equal(scored.yearsLeft, 0);
+    assert.equal(scored.huntEligible, false);
+  }
+  const stamped = restampStayLocksOnReport({
+    rooms: [{ room: 'LB', tier: 'watch' }],
+    hunt: {
+      LB: [
+        { name: 'Peyton Seelmann', slug: 'peyton-seelmann', yearsLeft: 2, gvps: 85.3, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 230 },
+        { name: 'Aiden Sullivan', slug: 'aiden-sullivan', yearsLeft: 1, gvps: 83.5, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 230 },
+        { name: 'Michael Molnar', slug: 'michael-molnar', yearsLeft: 1, gvps: 82.1, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'3"', wt: 227 },
+        { name: 'Jonathan Thompson', slug: 'jonathan-thompson', yearsLeft: 1, gvps: 81.4, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'2"', wt: 228 },
+      ],
+    },
+    next: {
+      LB: [
+        { name: 'Alonzo Jackson Jr.', slug: 'alonzo-jackson-jr', yearsLeft: 3, gvps: 81.3, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 227 },
+      ],
+    },
+  });
+  const huntSlugs = (stamped.hunt.LB || []).map((row) => row.slug);
+  assert.deepEqual(huntSlugs, ['peyton-seelmann', 'alonzo-jackson-jr']);
+  assert.equal(huntSlugs.includes('aiden-sullivan'), false);
+  assert.equal(huntSlugs.includes('michael-molnar'), false);
+  assert.equal(huntSlugs.includes('jonathan-thompson'), false);
+});
+
 test('portal status is NOT IN PORTAL unless announced', () => {
   assert.equal(portalStatusOf({}), 'NOT IN PORTAL');
   assert.equal(portalStatusOf({ announcedPortal: true }), 'CONFIRMED ENTRY');

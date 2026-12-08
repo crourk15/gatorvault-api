@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] LB Call 5-for-5: Aiden Sullivan (OSU, HS 2021 / JUCO 2022–23), Michael Molnar (Ohio R-Sr, 2022–26), and Jonathan Thompson (Cincinnati Fifth Year, 2022–26) are clock-exhausted. ESPN "Senior" leftover-1 is not a sixth year. Seelmann (true JR, 2 left) and Cunningham (JR, leftover) stay. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room LB once.
 - [x] Jaray Bledsoe is a **fifth-year** (Texas 2022–24, MSU 2025–26). 5-for-5 is not a sixth year. ESPN "Senior" leftover-1 is wrong — clock exhausted, off the IDL Call. Hail State class: Fifth-Year / RS-SR. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room IDL once.
 - [x] IDL GatorVault Call is a two-gap SEC interior, not 6'1 / 293. Hardge / Grimes drop; Bledsoe 6'4 315 leads. Frame: 6'2"+ / 295+, 6'4"+ / 290+, or 6'0–6'1 at 300+ squat. G5 still hunt-eligible when the body is two-gap. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room IDL once.
 - [x] Portal stay lock now covers **Power 4 true freshmen already playing** (Deuce Geralds / LSU). Peer program, peer snaps, peer NIL — formula 88.6 does not put him on the GatorVault Call. G5/FCS freshmen stay hunt-eligible. Announced entries still unlock. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room IDL once.
