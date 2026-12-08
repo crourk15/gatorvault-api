@@ -111,7 +111,31 @@ function bandFor(score) {
 }
 
 /** Official fifth-year clocks ESPN still labels Senior. 5-for-5 is not a 6th year. */
-const EXHAUSTED_CLOCK = new Set(['jaray-bledsoe']);
+const EXHAUSTED_CLOCK = new Set([
+  'jaray-bledsoe', // Texas 2022–24, Mississippi State 2025–26
+  'aiden-sullivan', // HS 2021, Butte 2022–23, Oregon State 2024–26
+  'michael-molnar', // Ohio redshirt 2022 through 2026 (R-Sr)
+  'jonathan-thompson', // Cincinnati 2022–26; school class is Fifth Year
+  'william-boone', // Texas State R-Sr. Class of 2022. UNC / PVAMU / JUCO
+  'devon-manuel', // App State 5th Year (Thru 2026). Arkansas 2021 RS
+  'justin-powe', // Troy 5th. Redshirted 2022
+  'tayven-jackson', // North Texas 5th Year. Tennessee 2022
+  'tawfiq-thomas', // Georgia Tech 5th / r-Sr. Louisville 2022
+  'tyree-morris', // Lafayette true FR 2022 through Utah State 2026
+  'cody-sigler', // Auburn Fifth Year. West Alabama 2022–24
+  'toby-anene', // Colorado 5th. NDSU transfer, one year to play one
+  'umari-hatcher', // Syracuse Sixth Year. Redshirted 2021
+  'justin-bowick', // Oklahoma State R-Sr. Eastern Illinois 2022
+  'isaiah-myers', // Missouri State 5th. JUCO redshirt 2022
+  'cole-keller', // James Madison 6th Year. Class of 2021
+  'hunter-tipton', // Memphis R-Sr. Tyler JC 2022
+  'trent-fraley', // Michigan State R-Sr / Gr.5. Marshall 2022
+  'makilan-thomas', // Virginia 6th Year. Arkansas State 2021
+  'mj-cannon', // Cincinnati Fifth Year. Illinois State 2022
+  'miquise-humphrey-grace', // Kentucky Fifth Year. South Dakota
+  'eric-olsen', // Oregon State. Utah Tech 2022–25
+  'gabe-peterson', // New Mexico State Fifth Year. True FR 2022
+]);
 
 function yearsLeftFromClass(experience) {
   const raw = String(

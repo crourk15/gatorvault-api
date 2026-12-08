@@ -8,6 +8,7 @@ const {
   portalStatusOf,
   scoreRoom,
   weightedScore,
+  EXHAUSTED_CLOCK,
 } = require('../../lib/portal-gvps');
 const { scoreUniverse, roomsForListedPos } = require('../../lib/portal-gvps-scan');
 const { statsFromTeamPage } = require('../../lib/portal-universe-espn');
@@ -108,6 +109,93 @@ test('5-for-5 does not give a sixth year to a fifth-year already on the clock', 
     { skipPff: true }
   );
   assert.equal((report.hunt.IDL || []).some((chip) => chip.slug === 'jaray-bledsoe'), false);
+});
+
+test('LB Call fifth-years ESPN still labels Senior are clock-exhausted', () => {
+  const { restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
+  const exhausted = [
+    { name: 'Aiden Sullivan', slug: 'aiden-sullivan', fromSchool: 'Oregon State Beavers' },
+    { name: 'Michael Molnar', slug: 'michael-molnar', fromSchool: 'Ohio Bobcats' },
+    { name: 'Jonathan Thompson', slug: 'jonathan-thompson', fromSchool: 'Cincinnati Bearcats' },
+  ];
+  for (const row of exhausted) {
+    const player = {
+      ...row,
+      yearsLeft: 1,
+      experience: { abbreviation: 'SR', displayValue: 'Senior' },
+      conferenceTier: 'p4',
+      ht: '6\'2"',
+      wt: 230,
+      stats: { totalTackles: 70, tacklesForLoss: 8, sacks: 2, gamesPlayed: 12 },
+    };
+    assert.equal(yearsLeftFromClass(player.experience), 1);
+    assert.equal(clockExhausted(player), true);
+    const scored = computeGvps(player, { room: 'LB', urn: 72, roomTier: 'watch' });
+    assert.equal(scored.yearsLeft, 0);
+    assert.equal(scored.huntEligible, false);
+  }
+  const stamped = restampStayLocksOnReport({
+    rooms: [{ room: 'LB', tier: 'watch' }],
+    hunt: {
+      LB: [
+        { name: 'Peyton Seelmann', slug: 'peyton-seelmann', yearsLeft: 2, gvps: 85.3, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 230 },
+        { name: 'Aiden Sullivan', slug: 'aiden-sullivan', yearsLeft: 1, gvps: 83.5, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 230 },
+        { name: 'Michael Molnar', slug: 'michael-molnar', yearsLeft: 1, gvps: 82.1, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'3"', wt: 227 },
+        { name: 'Jonathan Thompson', slug: 'jonathan-thompson', yearsLeft: 1, gvps: 81.4, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'2"', wt: 228 },
+      ],
+    },
+    next: {
+      LB: [
+        { name: 'Alonzo Jackson Jr.', slug: 'alonzo-jackson-jr', yearsLeft: 3, gvps: 81.3, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 227 },
+      ],
+    },
+  });
+  const huntSlugs = (stamped.hunt.LB || []).map((row) => row.slug);
+  assert.deepEqual(huntSlugs, ['peyton-seelmann', 'alonzo-jackson-jr']);
+  assert.equal(huntSlugs.includes('aiden-sullivan'), false);
+  assert.equal(huntSlugs.includes('michael-molnar'), false);
+  assert.equal(huntSlugs.includes('jonathan-thompson'), false);
+});
+
+test('Call leftovers ESPN still labels Senior are clock-exhausted across rooms', () => {
+  const { restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
+  assert.ok(EXHAUSTED_CLOCK.has('william-boone'));
+  assert.ok(EXHAUSTED_CLOCK.has('umari-hatcher'));
+  assert.ok(EXHAUSTED_CLOCK.has('makilan-thomas'));
+  for (const slug of EXHAUSTED_CLOCK) {
+    assert.equal(
+      clockExhausted({
+        slug,
+        yearsLeft: 1,
+        experience: { abbreviation: 'SR', displayValue: 'Senior' },
+      }),
+      true
+    );
+  }
+  const stamped = restampStayLocksOnReport({
+    rooms: [
+      { room: 'OT', tier: 'must-add' },
+      { room: 'WR', tier: 'watch' },
+    ],
+    hunt: {
+      OT: [
+        { name: 'Matt Hofer', slug: 'matt-hofer', yearsLeft: 3, gvps: 92.2, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'6"', wt: 315 },
+        { name: 'William Boone', slug: 'william-boone', yearsLeft: 1, gvps: 77.2, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'6"', wt: 351 },
+        { name: 'Devon Manuel', slug: 'devon-manuel', yearsLeft: 1, gvps: 66.5, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'7"', wt: 325 },
+      ],
+      WR: [
+        { name: 'Umari Hatcher', slug: 'umari-hatcher', yearsLeft: 1, gvps: 82.1, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'3"', wt: 185 },
+        { name: 'Rasean Jones', slug: 'rasean-jones', yearsLeft: 4, gvps: 83, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 185 },
+      ],
+    },
+    next: {
+      OT: [
+        { name: 'Moshood Giwa', slug: 'moshood-giwa', yearsLeft: 1, gvps: 60.6, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'6"', wt: 320 },
+      ],
+    },
+  });
+  assert.deepEqual((stamped.hunt.OT || []).map((row) => row.slug), ['matt-hofer', 'moshood-giwa']);
+  assert.deepEqual((stamped.hunt.WR || []).map((row) => row.slug), ['rasean-jones']);
 });
 
 test('portal status is NOT IN PORTAL unless announced', () => {
