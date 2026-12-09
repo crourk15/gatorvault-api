@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:30:00.000Z",
+  "generatedAt": "2026-12-09T12:20:00.000Z",
   "prep": {
     "ok": true,
     "fanShip": false,
@@ -57,54 +57,10 @@
       },
       {
         "rank": 2,
-        "room": "S",
-        "tier": "must-add",
-        "tierLabel": "Must add",
-        "dek": "The hunt stays live if the starters take another year or if they go. The 2027 commit is a freshman.",
-        "hunt": "Range-and-tackle safety who can play SS or STAR in Year 1. Two years preferred.",
-        "alreadySigned": [
-          {
-            "name": "Kailib Dillard",
-            "slug": "kailib-dillard",
-            "position": "S",
-            "stars": 3,
-            "natlRank": 461,
-            "status": "commit",
-            "committedTo": "Florida"
-          }
-        ],
-        "stillRecruiting": [],
-        "gapFillers": [],
-        "scanTargets": []
-      },
-      {
-        "rank": 3,
-        "room": "QB",
-        "tier": "must-add",
-        "tierLabel": "Must add",
-        "dek": "If a 2026 quarterback leaves, Florida is in the market. A portal QB still taxes the tackle budget.",
-        "hunt": "Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.",
-        "alreadySigned": [
-          {
-            "name": "Davin Davidson",
-            "slug": "davin-davidson",
-            "position": "QB",
-            "stars": 4,
-            "natlRank": 144,
-            "status": "commit",
-            "committedTo": "Florida"
-          }
-        ],
-        "stillRecruiting": [],
-        "gapFillers": [],
-        "scanTargets": []
-      },
-      {
-        "rank": 4,
         "room": "CB",
-        "tier": "high",
-        "tierLabel": "High",
-        "dek": "Secondary is a portal shop. Quality starter snaps still look thin.",
+        "tier": "must-add",
+        "tierLabel": "Must add",
+        "dek": "Press-man starter snaps are thin. Rotation is already walking. Four 2027 corners are freshmen.",
         "hunt": "Press-man corner with starter snaps. Not a backup.",
         "alreadySigned": [
           {
@@ -149,7 +105,29 @@
         "scanTargets": []
       },
       {
-        "rank": 5,
+        "rank": 3,
+        "room": "QB",
+        "tier": "high",
+        "tierLabel": "High",
+        "dek": "Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.",
+        "hunt": "Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.",
+        "alreadySigned": [
+          {
+            "name": "Davin Davidson",
+            "slug": "davin-davidson",
+            "position": "QB",
+            "stars": 4,
+            "natlRank": 144,
+            "status": "commit",
+            "committedTo": "Florida"
+          }
+        ],
+        "stillRecruiting": [],
+        "gapFillers": [],
+        "scanTargets": []
+      },
+      {
+        "rank": 4,
         "room": "IDL",
         "tier": "high",
         "tierLabel": "High",
@@ -171,6 +149,28 @@
             "position": "DL",
             "stars": 3,
             "natlRank": 656,
+            "status": "commit",
+            "committedTo": "Florida"
+          }
+        ],
+        "stillRecruiting": [],
+        "gapFillers": [],
+        "scanTargets": []
+      },
+      {
+        "rank": 5,
+        "room": "S",
+        "tier": "watch",
+        "tierLabel": "Watch",
+        "dek": "Starting safeties have a leftover year. If they take it, this is depth — not the first January slot. The 2027 commit is a freshman.",
+        "hunt": "A Year-1 range piece only if a starter leaves, or a difference-maker falls. Not a depth add.",
+        "alreadySigned": [
+          {
+            "name": "Kailib Dillard",
+            "slug": "kailib-dillard",
+            "position": "S",
+            "stars": 3,
+            "natlRank": 461,
             "status": "commit",
             "committedTo": "Florida"
           }
@@ -386,8 +386,7 @@
     ],
     "mustAdd": [
       "OT",
-      "S",
-      "QB"
+      "CB"
     ],
     "incomingCount": 0,
     "classYear": 2027

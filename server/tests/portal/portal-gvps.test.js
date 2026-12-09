@@ -429,7 +429,10 @@ test('hunt-eligible names cut by the cap-5 land in next', () => {
         },
       })),
     },
-    { skipPff: true }
+    {
+      skipPff: true,
+      rooms: [{ room: 'S', tier: 'must-add', rank: 2, urn: 90, hunt: '' }],
+    }
   );
   assert.equal((report.hunt.S || []).length, 5);
   assert.ok((report.next.S || []).length >= 1, 'sixth hunt-eligible safety should be in next');
