@@ -4,9 +4,11 @@
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
-    "On3",
     "PeteNakos",
-    "Hayesfawcett3"
+    "Hayesfawcett3",
+    "SWiltfong_",
+    "On3",
+    "RivalsPortal"
   ],
   "events": [
     {

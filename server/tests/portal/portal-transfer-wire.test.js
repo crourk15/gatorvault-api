@@ -10,6 +10,7 @@ const {
   promoteEnteredChips,
   persistEnteredHuntChip,
   shouldPromoteEnteredHunt,
+  shouldKeepEnteredWatch,
   runTransferWireSweep,
 } = require('../../lib/portal-transfer-wire');
 const { getFanPortalPrep, getFanPortalPrepLive, isFloridaSchoolName } = require('../../lib/portal-fan-prep');
@@ -263,9 +264,16 @@ test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock'
   assert.equal(unlocked, false);
 });
 
-test('wire polls On3, Nakos, and Hayes — not only TransferPortal', () => {
+test('wire polls Nakos circle portal desks, not only TransferPortal', () => {
   const handles = WIRE_HANDLES.map((row) => row.handle);
-  assert.deepEqual(handles, ['TransferPortal', 'On3', 'PeteNakos', 'Hayesfawcett3']);
+  assert.deepEqual(handles, [
+    'TransferPortal',
+    'PeteNakos',
+    'Hayesfawcett3',
+    'SWiltfong_',
+    'On3',
+    'RivalsPortal',
+  ]);
 });
 
 const STOKES_CHIP = {
@@ -468,4 +476,84 @@ test('On3 Nakos post promotes a hunt-fit enter without a screenshot', async () =
   assert.equal(universe.hunt.QB[0].slug, 'braden-atkinson');
   const nextStokes = (universe.next.QB || []).find((row) => row.slug === 'marcus-stokes');
   assert.equal(nextStokes.portalStatus, 'CONFIRMED ENTRY');
+});
+
+test('TransferPortal lowercase copy without NEWS still parses', () => {
+  const row = parseTransferPortalText(
+    'UT-Martin safety Trey Cotton plans to enter the transfer portal, his rep @impactsportsent tells @PeteNakos .'
+  );
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Trey Cotton');
+  assert.equal(row.school, 'UT-Martin');
+  assert.equal(row.position, 'S');
+  assert.equal(row.room, 'S');
+  const hampshire = parseTransferPortalText(
+    'New Hampshire EDGE Mason Smith plans to enter the transfer portal with three years of eligibility remaining, his reps @EMGSportsAgents tell @SWiltfong_ and @PeteNakos .'
+  );
+  assert.equal(hampshire.name, 'Mason Smith');
+  assert.equal(hampshire.school, 'New Hampshire');
+  assert.equal(hampshire.room, 'EDGE');
+});
+
+test('Hayes slash-position and starting-CB copy parse', () => {
+  const edge = parseTransferPortalText(
+    'Wagner LB/EDGE Eli Hiscock plans to enter the transfer portal, his reps @EMGSportsAgents tell @SWiltfong_ and @PeteNakos .'
+  );
+  assert.equal(edge.kind, 'enter');
+  assert.equal(edge.name, 'Eli Hiscock');
+  assert.equal(edge.school, 'Wagner');
+  assert.equal(edge.room, 'LB');
+  const hight = parseTransferPortalText(
+    'NEWS: Vanderbilt starting CB Martel Hight is entering the @TransferPortal, his rep tells @On3\n\nThe 4 year starter totaled 125 tackles, 10 PD, 8 INTs, and 1 FF in his time with the Commodores'
+  );
+  assert.equal(hight.kind, 'enter');
+  assert.equal(hight.name, 'Martel Hight');
+  assert.equal(hight.school, 'Vanderbilt');
+  assert.equal(hight.room, 'CB');
+});
+
+test('Nakos name-only headed-to tweet still stamps an enter', () => {
+  const row = parseTransferPortalText('Andrew Marsh is headed to the transfer portal.');
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Andrew Marsh');
+  assert.equal(row.slug, 'andrew-marsh');
+});
+
+test('formula-pass Watch-room enter lands on watch, not the Call', () => {
+  const event = parseTransferPortalText(
+    'BREAKING: Michigan WR Andrew Marsh is entering the @TransferPortal, a source tells @On3\n\nHe’s totaled 1,146 yards and 6 TDs in his 2 seasons with the Wolverines'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.room, 'WR');
+  const chip = {
+    name: 'Andrew Marsh',
+    slug: 'andrew-marsh',
+    room: 'WR',
+    roomTier: 'watch',
+    fromSchool: 'Michigan Wolverines',
+    conferenceTier: 'p4',
+    ht: '6\'3"',
+    heightInches: 75,
+    wt: 205,
+    yearsLeft: 2,
+    gvps: 78,
+    huntEligible: false,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  assert.equal(shouldPromoteEnteredHunt(chip, 'WR', 'watch'), false);
+  assert.equal(shouldKeepEnteredWatch(chip), true);
+  const universe = {
+    rooms: [{ room: 'WR', tier: 'watch', rank: 8, urn: 50 }],
+    hunt: { WR: [] },
+    next: { WR: [] },
+    watch: { WR: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'watch');
+  assert.equal(universe.watch.WR[0].slug, 'andrew-marsh');
+  assert.equal(universe.watch.WR[0].portalStatus, 'CONFIRMED ENTRY');
+  assert.equal((universe.hunt.WR || []).length, 0);
 });

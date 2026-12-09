@@ -1,15 +1,16 @@
 /**
- * Portal transfer wire — who entered, who left Florida.
+ * Portal transfer wire — every enter, then the formula.
  *
- * Poll @TransferPortal (including retweets), plus @On3 / @PeteNakos /
- * @Hayesfawcett3 so a Nakos BREAKING does not wait on a retweet. Not a GNL
- * writer. National portal tweets would flood Live. This feed is Portal Room
- * only: Florida-outs bump the hole; confirmed entries that fit the hunt
- * formula stamp CONFIRMED ENTRY and unlock stay lock. They do not jump the
- * GatorVault Call. The five stay in GVPS order until the window is close
- * enough to shift to available names. Names that do not fit (Hold room, no
- * production, frame miss) stay on the wire only. Do not invent names. Fan
- * incoming stays empty.
+ * Poll the portal desks (@TransferPortal, @RivalsPortal) and Nakos's circle
+ * (@PeteNakos, @Hayesfawcett3, @SWiltfong_, @On3), retweets included, so a
+ * Wiltfong / Hayes NEWS does not wait on a TransferPortal RT. Not a GNL
+ * writer. National portal tweets would flood Live.
+ *
+ * Every parsed enter is scored (GVPS). Hunt-fit Must add / High names stamp
+ * CONFIRMED ENTRY onto hunt/next without jumping the Call. Formula-pass
+ * names that miss the Call (Watch room, or not yet in the five) land on
+ * watch. Frame / production misses stay on the wire only. Fan incoming
+ * stays empty. Do not invent names.
  */
 const fs = require('fs');
 const path = require('path');
@@ -20,19 +21,33 @@ const { fitsHuntFrame } = require('./portal-buy-score');
 const WIRE_FILE = path.join(__dirname, '..', 'data', 'portal', 'transfer-wire.json');
 const DURABLE_WIRE = '/var/data/portal/transfer-wire.json';
 const HANDLE = 'TransferPortal';
-const MAX_POSTS = 20;
+const MAX_POSTS = 40;
+const WATCH_CAP = 12;
 const WIRE_HANDLES = [
   { handle: 'TransferPortal', name: 'Transfer Portal', outlet: 'On3' },
-  { handle: 'On3', name: 'On3', outlet: 'On3' },
   { handle: 'PeteNakos', name: 'Pete Nakos', outlet: 'On3' },
   { handle: 'Hayesfawcett3', name: 'Hayes Fawcett', outlet: 'On3 / Rivals' },
+  { handle: 'SWiltfong_', name: 'Steve Wiltfong', outlet: 'On3 / Rivals' },
+  { handle: 'On3', name: 'On3', outlet: 'On3' },
+  { handle: 'RivalsPortal', name: 'Rivals Portal', outlet: 'Rivals' },
 ];
 
-const POS_RE =
-  'Safety|Cornerback|Linebacker|Quarterback|Corner|SAFETY|CB|DB|SS|FS|STAR|QB|RB|HB|WR|TE|OT|OG|IOL|OL|C|OC|G|LB|ILB|OLB|EDGE|DE|DT|DL|IDL|NT|ATH|P|K|LS|S';
+const POS_ALTS =
+  'Cornerback|Linebacker|Quarterback|Safety|Corner|cornerback|linebacker|quarterback|safety|corner|' +
+  'SAFETY|EDGE|Edge|edge|CB|DB|SS|FS|STAR|QB|RB|HB|WR|TE|OT|OG|IOL|OL|ILB|OLB|DE|DT|DL|IDL|NT|ATH|' +
+  'OC|LB|LS|C|G|P|K|S';
 
-const ENTER_RE = new RegExp(
-  `\\b(?:NEW|NEWS|BREAKING|New|News|Breaking)[:\\s]+(.+?)\\s+(${POS_RE})\\s+([A-Z][A-Za-z.'-]+(?:\\s+(?:[A-Z][A-Za-z.'-]+|Jr\\.?|Sr\\.?|II|III|IV|V))+)\\s+(?:plans to enter|has entered|enters|intends to enter|is entering|will enter|to enter)`,
+const NAME_ALTS = "[A-Z][A-Za-z.'-]+(?:\\s+(?:[A-Z][A-Za-z.'-]+|Jr\\.?|Sr\\.?|II|III|IV|V))+";
+
+const ENTER_VERB =
+  '(?:plans to enter|has entered|intends to enter|is entering|will enter|is headed to|enters|to enter)';
+
+const SCHOOL_POS_NAME_RE = new RegExp(
+  `(?:(?:NEW|NEWS|BREAKING|New|News|Breaking):\\s*)?(.+?)\\s+(${POS_ALTS})(?:\\s*/\\s*(${POS_ALTS}))?\\s+(${NAME_ALTS})\\s+${ENTER_VERB}`
+);
+
+const NAME_ONLY_RE = new RegExp(
+  `\\b(${NAME_ALTS})\\s+(?:is headed to|is entering|plans to enter|has entered|will enter|enters)\\s+(?:the\\s+)?(?:NCAA\\s+)?(?:@TransferPortal\\s+|transfer\\s+)?portal`,
   ''
 );
 
@@ -141,11 +156,20 @@ function normalizeSchool(raw) {
 function parseTransferPortalText(text, meta = {}) {
   const raw = String(text || '').replace(/\s+/g, ' ').trim();
   if (!raw) return null;
-  const hit = raw.match(ENTER_RE);
-  if (!hit) return null;
-  const school = normalizeSchool(hit[1]);
-  const listedPos = String(hit[2] || '').toUpperCase();
-  const name = String(hit[3] || '').replace(/\s+/g, ' ').trim();
+  if (!/(?:transfer\s+portal|@TransferPortal|\bportal\b)/i.test(raw)) return null;
+  const hit = raw.match(SCHOOL_POS_NAME_RE);
+  let school = '';
+  let listedPos = '';
+  let name = '';
+  if (hit) {
+    school = normalizeSchool(hit[1]);
+    listedPos = String(hit[2] || '').toUpperCase();
+    name = String(hit[4] || '').replace(/\s+/g, ' ').trim();
+  } else {
+    const named = raw.match(NAME_ONLY_RE);
+    if (!named) return null;
+    name = String(named[1] || '').replace(/\s+/g, ' ').trim();
+  }
   if (!name || name.split(/\s+/).length < 2) return null;
   const position = mapPos(listedPos);
   const room = portalRoomForPos(position) || portalRoomForPos(listedPos);
@@ -155,8 +179,8 @@ function parseTransferPortalText(text, meta = {}) {
     kind: floridaOut ? 'florida_out' : 'enter',
     name,
     slug: slugify(name),
-    position: position || listedPos,
-    listedPosition: listedPos,
+    position: position || listedPos || null,
+    listedPosition: listedPos || null,
     room: room || null,
     school,
     reporter: reporterOf(raw) || meta.reporter || meta.handle || null,
@@ -232,13 +256,28 @@ function enrichFloridaOut(event, roster = loadUfRosterIndex()) {
 }
 
 function mergeEvents(existing, incoming) {
+  const existingById = new Map();
+  for (const row of existing || []) {
+    if (row && row.id) existingById.set(row.id, row);
+  }
   const out = [];
   const seen = new Set();
   for (const row of [...(incoming || []), ...(existing || [])]) {
     if (!row || !row.id) continue;
     if (seen.has(row.id)) continue;
     seen.add(row.id);
-    out.push(row);
+    const prev = existingById.get(row.id);
+    if (prev && prev !== row) {
+      out.push({
+        ...prev,
+        ...row,
+        note: prev.note || row.note,
+        announcedAt: row.announcedAt || prev.announcedAt,
+        formula: row.formula || prev.formula,
+      });
+    } else {
+      out.push(row);
+    }
   }
   return out;
 }
@@ -254,7 +293,7 @@ async function fetchWirePosts({ maxPosts = MAX_POSTS } = {}) {
     try {
       const posts = await fetchWriterPosts(writer, {
         maxPosts,
-        includeRetweets: writer.handle === HANDLE,
+        includeRetweets: true,
       });
       for (const post of posts || []) {
         all.push({ ...post, handle: post.handle || writer.handle });
@@ -362,6 +401,24 @@ function shouldPromoteEnteredHunt(chip, room, roomTier) {
   return !!(chip.hasPpg && chip.frameOk && Number.isFinite(gvps) && gvps >= 60);
 }
 
+/** Formula pass that does not take a Call slot — Watch room, or not yet in the five. */
+function shouldKeepEnteredWatch(chip) {
+  if (!chip || chip.incomplete) return false;
+  if (chip.belowFcs) return false;
+  return !!(chip.hasPpg && chip.frameOk);
+}
+
+function formulaOf(result) {
+  const chip = result && result.chip;
+  const gvps = chip ? Number(chip.gvps ?? chip.gvpsScore) : NaN;
+  return {
+    list: result && result.list ? result.list : result && result.promoted ? 'next' : 'wire',
+    reason: (result && result.reason) || null,
+    gvps: Number.isFinite(gvps) ? gvps : null,
+    huntEligible: !!(chip && chip.huntEligible),
+  };
+}
+
 function gvpsValue(row) {
   const n = Number(row && (row.gvps ?? row.gvpsScore));
   return Number.isFinite(n) ? n : -1;
@@ -412,17 +469,31 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
     [event]
   );
   if (!shouldPromoteEnteredHunt(stamped, room, roomTier)) {
-    return { promoted: false, reason: 'not-hunt-fit', chip: stamped };
+    if (!shouldKeepEnteredWatch(stamped)) {
+      return { promoted: false, reason: 'not-hunt-fit', list: 'wire', chip: stamped };
+    }
+    if (!universe.watch) universe.watch = {};
+    const compact = scan.compactChip(stamped);
+    universe.watch[room] = [
+      stampChipEntry(compact, compact),
+      ...((universe.watch[room] || []).filter((row) => !sameWirePlayer(row, event))),
+    ].slice(0, WATCH_CAP);
+    if (!opts.dryRun) {
+      scan.writeUniverseReport(universe, opts.universeFile || scan.OUT_FILE);
+    }
+    return { promoted: true, list: 'watch', chip: stamped, room };
   }
   if (!universe.hunt) universe.hunt = {};
   if (!universe.next) universe.next = {};
   const compact = scan.compactChip({ ...stamped, huntEligible: true });
   let found = false;
+  let foundList = 'next';
   for (const bucket of ['hunt', 'next', 'watch']) {
     if (!universe[bucket] || !Array.isArray(universe[bucket][room])) continue;
     universe[bucket][room] = universe[bucket][room].map((row) => {
       if (!sameWirePlayer(row, event)) return row;
       found = true;
+      foundList = bucket;
       return stampChipEntry(row, compact);
     });
   }
@@ -431,6 +502,7 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
   }
   if (!found) {
     universe.next[room] = [compact, ...((universe.next[room] || []).filter((row) => !sameWirePlayer(row, event)))];
+    foundList = 'next';
   }
   if (!opts.dryRun) {
     scan.writeUniverseReport(universe, opts.universeFile || scan.OUT_FILE);
@@ -446,7 +518,7 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
       /* production-pending profile lands on the next sweep */
     }
   }
-  return { promoted: true, chip: stamped, room };
+  return { promoted: true, list: foundList === 'hunt' ? 'hunt' : 'next', chip: stamped, room };
 }
 
 async function resolveAndPromoteEntered(event, opts = {}) {
@@ -489,8 +561,8 @@ async function runTransferWireSweep(opts = {}) {
     )
     .filter(Boolean)
     .map((row) => enrichFloridaOut(row));
-  const events = mergeEvents(current.events, parsed);
   const promoted = [];
+  const watched = [];
   const skipped = [];
   if (opts.skipPromote !== true) {
     for (const event of parsed.filter((row) => row && row.kind === 'enter')) {
@@ -501,13 +573,16 @@ async function runTransferWireSweep(opts = {}) {
           universeFile: opts.universeFile,
           universe: opts.universe,
         });
-        if (result.promoted) promoted.push(event.slug);
+        event.formula = formulaOf(result);
+        if (result.promoted && result.list === 'watch') watched.push(event.slug);
+        else if (result.promoted) promoted.push(event.slug);
         else skipped.push({ slug: event.slug, reason: result.reason || 'skipped' });
       } catch (err) {
         skipped.push({ slug: event.slug, reason: err && err.message ? err.message : 'promote-failed' });
       }
     }
   }
+  const events = mergeEvents(current.events, parsed);
   const next = {
     ok: true,
     updatedAt: new Date().toISOString(),
@@ -517,6 +592,7 @@ async function runTransferWireSweep(opts = {}) {
     fetched: fetched.length,
     parsed: parsed.length,
     promoted,
+    watched,
     skipped,
     events,
   };
@@ -639,6 +715,7 @@ module.exports = {
   promoteEnteredChips,
   findUniversePlayer,
   shouldPromoteEnteredHunt,
+  shouldKeepEnteredWatch,
   persistEnteredHuntChip,
   resolveAndPromoteEntered,
   bumpTierForOut,
