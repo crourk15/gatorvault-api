@@ -1,0 +1,56 @@
+{
+  "updatedAt": "2026-12-09T16:00:00.000Z",
+  "note": "Announced return / re-sign. Off the GatorVault Call unless they later enter the portal.",
+  "players": [
+    {
+      "slug": "leroy-harris-iii",
+      "name": "Leroy Harris III",
+      "school": "Kansas",
+      "room": "EDGE",
+      "announcedAt": "2026-11-27",
+      "source": "On3 / 247Sports",
+      "sourceUrl": "https://www.on3.com/news/kansas-defensive-end-leroy-harris-iii-set-to-return-to-program-for-2027-season/",
+      "note": "Locked In For 2027. Not in the transfer portal."
+    },
+    {
+      "slug": "david-santiago",
+      "name": "David Santiago",
+      "school": "Kansas",
+      "room": "EDGE",
+      "announcedAt": "2026-11-22",
+      "source": "KU Sports / On3",
+      "sourceUrl": "https://www2.kusports.com/sports/college/football/2026/nov/22/santiago-to-return-to-ku-in-2027/",
+      "note": "Agent announced re-sign for 2027."
+    },
+    {
+      "slug": "aiden-flora",
+      "name": "Aiden Flora",
+      "school": "Iowa State",
+      "room": "RB",
+      "announcedAt": "2026-11-23",
+      "source": "On3",
+      "sourceUrl": "https://www.on3.com/news/aiden-flora-signs-deal-to-return-to-iowa-state-for-2027-season/",
+      "note": "LOYAL SON FOREVER TRUE. Staying at Iowa State."
+    },
+    {
+      "slug": "jesse-legree",
+      "name": "Jesse Legree",
+      "school": "Oregon State",
+      "room": "WR",
+      "announcedAt": "2026-10-23",
+      "source": "CBS Sports / ESPN",
+      "sourceUrl": "https://www.cbssports.com/college-football/news/jesse-legree-oregon-state-return-sophomore-season-2027/",
+      "note": "Re-signed live for 2027-28 during the bye week."
+    },
+    {
+      "slug": "elijah-melendez",
+      "name": "Elijah Melendez",
+      "school": "Auburn",
+      "room": "LB",
+      "announcedAt": "2026-12-07",
+      "source": "Auburn Football / Montgomery Advertiser",
+      "sourceUrl": "https://www.montgomeryadvertiser.com/story/sports/college/auburn/2026/12/07/elijah-melendez-auburn-football-linebacker-resigns/93131444007/",
+      "note": "First 2026 Auburn roster re-sign for 2027."
+    }
+  ]
+}

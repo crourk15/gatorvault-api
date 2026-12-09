@@ -3,8 +3,9 @@
  *
  * Hunt (Must add / High) requires: real PPG, hunt frame, not D2/D3, GVPS ≥ 60.
  * IDL hunt frame is two-gap SEC interior — 6'1 under 300 does not take a chip.
- * Stay lock: AP 1–10 unannounced, AP 11–25 Power 4 featured starters, and
- * Power 4 true freshmen already playing (peer snaps / peer NIL).
+ * Stay lock: announced return / re-sign, AP 1–10 unannounced, AP 11–25
+ * Power 4 featured starters, and Power 4 true freshmen already playing
+ * (peer snaps / peer NIL). Check a return announcement before adding.
  * Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus
  * median inside the top 96) are not portal buys.
  * G5/FCS starters stay hunt-eligible (NIL exception — no invented dollars).
@@ -22,7 +23,7 @@ const { slugify } = require('./slug');
 const { portalRoomForPos, isFloridaSchoolName } = require('./portal-fan-prep');
 const { loadPffScanBoard, pickHuntBoard, looksLikePersonName, isNflBound } = require('./portal-target-finder');
 const { heightInches, weightLbs, fitsHuntFrame } = require('./portal-buy-score');
-const { isLockedStay } = require('./portal-school-stay');
+const { isLockedStay, isAnnouncedReturn } = require('./portal-school-stay');
 const { scoreRoom, yearsLeftFromClass, clockExhausted } = require('./portal-gvps');
 
 const RESEARCH = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-research.json');
@@ -512,7 +513,12 @@ function restampStayLocksOnReport(data) {
   if (!data || typeof data !== 'object') return data;
   const hunt = {};
   const next = {};
-  const rooms = new Set([...Object.keys(data.hunt || {}), ...Object.keys(data.next || {})]);
+  const watch = {};
+  const rooms = new Set([
+    ...Object.keys(data.hunt || {}),
+    ...Object.keys(data.next || {}),
+    ...Object.keys(data.watch || {}),
+  ]);
   for (const room of rooms) {
     const seen = new Set();
     const eligible = [];
@@ -527,13 +533,15 @@ function restampStayLocksOnReport(data) {
     }
     hunt[room] = eligible.slice(0, ROOM_CAP);
     next[room] = eligible.slice(ROOM_CAP, ROOM_CAP * 2);
+    watch[room] = (data.watch?.[room] || []).filter((row) => row && !isAnnouncedReturn(row));
   }
   return {
     ...data,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
     hunt,
     next,
+    watch,
   };
 }
 
