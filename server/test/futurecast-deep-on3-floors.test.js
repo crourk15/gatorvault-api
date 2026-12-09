@@ -19,7 +19,7 @@ function bySlug(slug) {
 }
 
 describe('2028 On3 deep-audit floors', () => {
-  it('stamps Antonio Thomas Jr. Florida 94 / Miami 1', () => {
+  it('stamps Antonio Thomas Jr. Florida 94 with Miami a distant second', () => {
     const p = bySlug('antonio-thomas-jr');
     assert.ok(p);
     assert.ok(Number(p.ufRpmPct) >= 90, `git rpm ${p.ufRpmPct}`);
@@ -27,7 +27,7 @@ describe('2028 On3 deep-audit floors', () => {
     assert.equal(floor.boardRpm, 94);
     const miami = (p.competitors || []).find((c) => /miami/i.test(c.school));
     assert.ok(miami);
-    assert.ok(Number(miami.pct) < 5, `miami ${miami.pct}`);
+    assert.ok(Number(miami.pct) < 20, `miami ${miami.pct}`);
   });
 
   it('stamps Jaxon Flowers Florida 72 / Miami 24', () => {

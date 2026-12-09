@@ -15,7 +15,8 @@
       "stateRank": 4,
       "inState": false,
       "committedTo": null,
-      "ufProbability": 0.28
+      "ufProbability": 0.07,
+      "ufRpmPct": 7
     },
     {
       "slug": "asher-ghioto",
@@ -30,7 +31,8 @@
       "stateRank": 2,
       "inState": true,
       "committedTo": null,
-      "ufProbability": 0.30000000000000004
+      "ufProbability": 0.04,
+      "ufRpmPct": 4
     },
     {
       "slug": "antonio-thomas-jr",
@@ -46,8 +48,8 @@
       "inState": true,
       "committedTo": null,
       "notes": "Locked allowlist — closest-to-commit / Florida EDGE priority (Carrollwood). Live UF% from predictions/RPM.",
-      "ufProbability": 0.41,
-      "ufRpmPct": 41
+      "ufProbability": 0.94,
+      "ufRpmPct": 94
     },
     {
       "slug": "malakhi-dudley",
@@ -62,7 +64,8 @@
       "stateRank": 20,
       "inState": false,
       "committedTo": null,
-      "ufProbability": 0.38
+      "ufProbability": 0.07,
+      "ufRpmPct": 7
     },
     {
       "slug": "landon-dawson",
@@ -77,7 +80,8 @@
       "stateRank": 16,
       "inState": false,
       "committedTo": null,
-      "ufProbability": 0.42
+      "ufProbability": 0.09,
+      "ufRpmPct": 9
     },
     {
       "slug": "taihj-moore",
@@ -92,7 +96,8 @@
       "stateRank": 21,
       "inState": true,
       "committedTo": null,
-      "ufProbability": 0.4
+      "ufProbability": 0.14,
+      "ufRpmPct": 14
     },
     {
       "slug": "brady-quinn",
@@ -107,7 +112,8 @@
       "stateRank": 36,
       "inState": true,
       "committedTo": null,
-      "ufProbability": 0.45000000000000007
+      "ufProbability": 0.21,
+      "ufRpmPct": 21
     },
     {
       "slug": "bryce-willingham",
@@ -122,8 +128,8 @@
       "stateRank": 39,
       "inState": false,
       "committedTo": null,
-      "ufProbability": 0.19,
-      "ufRpmPct": 19
+      "ufProbability": 0.1,
+      "ufRpmPct": 10
     },
     {
       "slug": "quinton-rolle-jr",
@@ -138,7 +144,8 @@
       "stateRank": 41,
       "inState": true,
       "committedTo": null,
-      "ufProbability": 0.28
+      "ufProbability": 0.15,
+      "ufRpmPct": 15
     },
     {
       "slug": "jordon-gorham",
@@ -153,8 +160,8 @@
       "stateRank": 58,
       "inState": false,
       "committedTo": null,
-      "ufProbability": 0.21,
-      "ufRpmPct": 21
+      "ufProbability": 0.26,
+      "ufRpmPct": 26
     },
     {
       "slug": "kahmaree-crumity",
@@ -169,7 +176,8 @@
       "stateRank": 47,
       "inState": true,
       "committedTo": null,
-      "ufProbability": 0.30000000000000004
+      "ufProbability": 0.15,
+      "ufRpmPct": 15
     },
     {
       "slug": "pj-evans",
@@ -200,7 +208,8 @@
       "stateRank": 14,
       "inState": false,
       "committedTo": null,
-      "ufProbability": 0.02
+      "ufProbability": 0.08,
+      "ufRpmPct": 8
     },
     {
       "slug": "jermaine-cobbins",
@@ -215,7 +224,8 @@
       "stateRank": 1,
       "inState": false,
       "committedTo": null,
-      "ufProbability": 0.07
+      "ufProbability": 0.06,
+      "ufRpmPct": 6
     },
     {
       "slug": "ryan-drakeford",
@@ -230,7 +240,8 @@
       "stateRank": 11,
       "inState": false,
       "committedTo": null,
-      "ufProbability": 0.05
+      "ufProbability": 0.04,
+      "ufRpmPct": 4
     },
     {
       "slug": "prince-che",
@@ -244,7 +255,8 @@
       "natlRank": 19,
       "posRank": 3,
       "stateRank": 2,
-      "stars": 4
+      "stars": 4,
+      "ufRpmPct": 13
     },
     {
       "slug": "gabriel-player",
@@ -258,7 +270,8 @@
       "natlRank": 43,
       "posRank": 3,
       "stateRank": 5,
-      "stars": 4
+      "stars": 4,
+      "ufRpmPct": 1
     },
     {
       "slug": "andre-alexander",
@@ -272,7 +285,8 @@
       "natlRank": 78,
       "posRank": 5,
       "stateRank": 8,
-      "stars": 4
+      "stars": 4,
+      "ufRpmPct": 31
     },
     {
       "slug": "bubba-brown",
@@ -286,7 +300,8 @@
       "natlRank": 126,
       "posRank": 19,
       "stateRank": 15,
-      "stars": 4
+      "stars": 4,
+      "ufRpmPct": 98
     },
     {
       "slug": "izayah-vickers",
@@ -300,7 +315,8 @@
       "natlRank": 120,
       "posRank": 12,
       "stateRank": 16,
-      "stars": 4
+      "stars": 4,
+      "ufRpmPct": 95
     },
     {
       "slug": "braxton-rein",
@@ -314,7 +330,8 @@
       "natlRank": 139,
       "posRank": 6,
       "stateRank": 8,
-      "stars": 4
+      "stars": 4,
+      "ufRpmPct": 30
     },
     {
       "slug": "tristin-gaines",
@@ -342,7 +359,8 @@
       "natlRank": 269,
       "posRank": 30,
       "stateRank": 33,
-      "stars": 4
+      "stars": 4,
+      "ufRpmPct": 8
     },
     {
       "slug": "dominick-harris-payne",
@@ -356,7 +374,8 @@
       "natlRank": 272,
       "posRank": 27,
       "stateRank": 34,
-      "stars": 4
+      "stars": 4,
+      "ufRpmPct": 98
     },
     {
       "slug": "cassell-cruickshank",
@@ -372,7 +391,8 @@
       "stateRank": 2,
       "stars": 4,
       "htWt": "6-5 / 217",
-      "skinny": "4★ EDGE · #14 natl · E E Smith, NC"
+      "skinny": "4★ EDGE · #14 natl · E E Smith, NC",
+      "ufRpmPct": 21
     },
     {
       "slug": "john-matthews",
@@ -386,7 +406,8 @@
       "natlRank": 289,
       "posRank": 39,
       "stateRank": 36,
-      "stars": 4
+      "stars": 4,
+      "ufRpmPct": 60
     },
     {
       "slug": "anthony-howard-jr",
@@ -400,7 +421,8 @@
       "natlRank": 438,
       "posRank": 29,
       "stateRank": 57,
-      "stars": 3
+      "stars": 3,
+      "ufRpmPct": 8
     },
     {
       "slug": "xander-edwards",
@@ -416,7 +438,8 @@
       "stateRank": 13,
       "stars": 4,
       "htWt": "6-1 / 205",
-      "skinny": "4★ RB · #108 natl · The Bolles School, FL"
+      "skinny": "4★ RB · #108 natl · The Bolles School, FL",
+      "ufRpmPct": 13
     },
     {
       "slug": "merrick-ham",
@@ -432,7 +455,8 @@
       "stateRank": 12,
       "stars": 4,
       "htWt": "6-6 / 230",
-      "skinny": "4★ EDGE · #102 natl · Marietta, GA"
+      "skinny": "4★ EDGE · #102 natl · Marietta, GA",
+      "ufRpmPct": 8
     },
     {
       "slug": "joey-fleming",
@@ -448,7 +472,8 @@
       "stateRank": 1,
       "stars": 4,
       "htWt": "6-5 / 275",
-      "skinny": "4★ IOL · #22 natl · Huntsville, AL"
+      "skinny": "4★ IOL · #22 natl · Huntsville, AL",
+      "ufRpmPct": 1
     },
     {
       "slug": "lorenzo-mcmullen-jr",
@@ -464,9 +489,9 @@
       "stateRank": 1,
       "htWt": null,
       "skinny": "4★ WR · #11 Rivals · Princeton (OH) · major UF push",
-      "ufProbability": 0.06,
+      "ufProbability": 0.04,
       "rating": 93.82081580177653,
-      "ufRpmPct": 6
+      "ufRpmPct": 4
     },
     {
       "slug": "jordyn-murray",
@@ -516,8 +541,8 @@
       "stateRank": null,
       "htWt": "6-6 / 285",
       "skinny": "OT · 6-6 / 285 · East Lake · UF offer June 2026",
-      "ufProbability": 0.7,
-      "ufRpmPct": 70
+      "ufProbability": 0.81,
+      "ufRpmPct": 81
     },
     {
       "slug": "kaydan-whiteside",
@@ -545,7 +570,8 @@
       "rating": 91.1177536231884,
       "natlRank": 154,
       "posRank": 8,
-      "stateRank": 2
+      "stateRank": 2,
+      "ufRpmPct": 3
     },
     {
       "slug": "zaiden-jernigan",
@@ -580,7 +606,8 @@
       "natlRank": 177,
       "posRank": 18,
       "stateRank": 8,
-      "on3Slug": "nate-dollard-251092"
+      "on3Slug": "nate-dollard-251092",
+      "ufRpmPct": 4
     },
     {
       "slug": "phoenix-evans",
@@ -596,9 +623,9 @@
       "stateRank": 20,
       "htWt": "5-9.5 / 165",
       "skinny": "4★ CB · IMG Academy · UF among top options · loves coaches",
-      "ufProbability": 0.03,
+      "ufProbability": 0.04,
       "rating": 90.84601449275364,
-      "ufRpmPct": 3
+      "ufRpmPct": 4
     },
     {
       "slug": "jamarcus-johnson",
@@ -630,7 +657,8 @@
       "notes": "Alderman board lock.",
       "rating": 95.41344086021505,
       "posRank": 1,
-      "stateRank": 1
+      "stateRank": 1,
+      "ufRpmPct": 1
     },
     {
       "slug": "nehemiah-mccary",
@@ -645,7 +673,8 @@
       "rating": 93.24192379616643,
       "natlRank": 34,
       "posRank": 2,
-      "stateRank": 2
+      "stateRank": 2,
+      "ufRpmPct": 1
     },
     {
       "slug": "derrell-hines-jr",
@@ -677,7 +706,8 @@
       "rating": 91.23188405797102,
       "natlRank": 142,
       "posRank": 14,
-      "stateRank": 6
+      "stateRank": 6,
+      "ufRpmPct": 7
     },
     {
       "slug": "zylen-little",
@@ -722,7 +752,8 @@
       "stateRank": null,
       "inState": true,
       "committedTo": null,
-      "ufProbability": 0.72
+      "ufProbability": 0.72,
+      "ufRpmPct": 72
     },
     {
       "slug": "jaxon-flowers",
@@ -738,7 +769,8 @@
       "inState": true,
       "committedTo": null,
       "ufProbability": null,
-      "notes": "Bender 09/10 — Florida is his number one, pushing hardest, Ole Miss return. Close to a UF RPM pick, not posted."
+      "notes": "Bender 09/10 — Florida is his number one, pushing hardest, Ole Miss return. Close to a UF RPM pick, not posted.",
+      "ufRpmPct": 72
     },
     {
       "slug": "john-odwyer",
@@ -753,7 +785,8 @@
       "stateRank": null,
       "inState": true,
       "committedTo": null,
-      "ufProbability": null
+      "ufProbability": null,
+      "ufRpmPct": 76
     },
     {
       "slug": "ryquan-butler",
@@ -783,7 +816,8 @@
       "stateRank": 10,
       "inState": false,
       "committedTo": null,
-      "ufProbability": null
+      "ufProbability": null,
+      "ufRpmPct": 5
     }
   ],
   "updatedAt": "2026-08-14T00:21:32.154Z"

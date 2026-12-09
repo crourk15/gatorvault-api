@@ -1,27 +1,27 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-02T02:00:00.000Z",
-  "description": "Slim 2028 HP heal floors — UF boardRpm when full players.json warm is cold (HP_HEAL_BOOT=false).",
+  "updatedAt": "2026-12-09T19:22:35.463Z",
+  "description": "2028 HP heal floors — UF boardRpm from live HP + intel (Dec 2026 restamp). Poison 90%+ thin locks (no offer, no On3 peers) stay at 1.",
   "floors": {
     "kaleb-ballard": {
-      "boardRpm": 10,
-      "storeRpm": 10,
+      "boardRpm": 7,
+      "storeRpm": 7,
       "storeComps": [
         {
           "name": "Auburn",
-          "pct": 15.5
+          "pct": 30
         },
         {
           "name": "Alabama",
-          "pct": 13.6
+          "pct": 20
         },
         {
           "name": "Mississippi State",
-          "pct": 11.7
+          "pct": 9
         },
         {
-          "name": "Florida State",
-          "pct": 9.7
+          "name": "Georgia",
+          "pct": 7
         }
       ]
     },
@@ -48,16 +48,12 @@
       ]
     },
     "asher-ghioto": {
-      "boardRpm": 8,
-      "storeRpm": 8,
+      "boardRpm": 4,
+      "storeRpm": 4,
       "storeComps": [
         {
           "name": "Miami",
-          "pct": 67.1
-        },
-        {
-          "name": "Florida State",
-          "pct": 6.2
+          "pct": 85
         }
       ]
     },
@@ -67,11 +63,11 @@
       "storeComps": [
         {
           "name": "Miami",
-          "pct": 1
+          "pct": 13
         },
         {
           "name": "Auburn",
-          "pct": 1
+          "pct": 11
         }
       ]
     },
@@ -80,8 +76,20 @@
       "storeRpm": 21,
       "storeComps": [
         {
-          "name": "Alabama",
-          "pct": 18.6
+          "name": "Duke",
+          "pct": 13
+        },
+        {
+          "name": "Auburn",
+          "pct": 10
+        },
+        {
+          "name": "Ohio State",
+          "pct": 8
+        },
+        {
+          "name": "Oklahoma",
+          "pct": 8
         }
       ]
     },
@@ -90,31 +98,44 @@
       "storeRpm": 13,
       "storeComps": [
         {
-          "name": "Clemson",
-          "pct": 27.6
+          "name": "Texas A&M",
+          "pct": 60
         },
         {
           "name": "Georgia",
-          "pct": 11.3
-        },
-        {
-          "name": "Oklahoma",
-          "pct": 9.4
+          "pct": 36
         }
       ]
     },
     "gabriel-player": {
       "boardRpm": 1,
       "storeRpm": 1,
-      "storeComps": []
-    },
-    "andre-alexander": {
-      "boardRpm": 23,
-      "storeRpm": 23,
       "storeComps": [
         {
+          "name": "Miami",
+          "pct": 94
+        }
+      ]
+    },
+    "andre-alexander": {
+      "boardRpm": 31,
+      "storeRpm": 31,
+      "storeComps": [
+        {
+          "name": "Kentucky",
+          "pct": 10
+        },
+        {
+          "name": "Georgia Tech",
+          "pct": 9
+        },
+        {
           "name": "Alabama",
-          "pct": 20.4
+          "pct": 7
+        },
+        {
+          "name": "Texas A&M",
+          "pct": 7
         }
       ]
     },
@@ -129,30 +150,30 @@
       ]
     },
     "xander-edwards": {
-      "boardRpm": 12,
-      "storeRpm": 12,
+      "boardRpm": 13,
+      "storeRpm": 13,
       "storeComps": [
         {
           "name": "Notre Dame",
-          "pct": 38.1
+          "pct": 34
         },
         {
           "name": "Miami",
-          "pct": 20.5
+          "pct": 20
         },
         {
           "name": "Ohio State",
-          "pct": 5.5
+          "pct": 7
         },
         {
-          "name": "USF",
-          "pct": 5
+          "name": "Clemson",
+          "pct": 7
         }
       ]
     },
     "izayah-vickers": {
-      "boardRpm": 94,
-      "storeRpm": 94,
+      "boardRpm": 95,
+      "storeRpm": 95,
       "storeComps": []
     },
     "malakhi-dudley": {
@@ -161,77 +182,65 @@
       "storeComps": [
         {
           "name": "Georgia",
-          "pct": 10.5
+          "pct": 6
         },
         {
           "name": "Auburn",
-          "pct": 9.2
-        },
-        {
-          "name": "Tennessee",
-          "pct": 7.9
-        },
-        {
-          "name": "Arkansas",
-          "pct": 6.6
+          "pct": 5
         }
       ]
     },
     "merrick-ham": {
-      "boardRpm": 5,
-      "storeRpm": 5,
+      "boardRpm": 8,
+      "storeRpm": 8,
       "storeComps": [
         {
+          "name": "Ole Miss",
+          "pct": 19
+        },
+        {
           "name": "Georgia",
-          "pct": 15.6
+          "pct": 11
         },
         {
           "name": "Auburn",
-          "pct": 13.7
-        },
-        {
-          "name": "Vanderbilt",
-          "pct": 11.7
+          "pct": 10
         },
         {
           "name": "Notre Dame",
-          "pct": 5.3
+          "pct": 8
         }
       ]
     },
     "braxton-rein": {
       "boardRpm": 30,
-      "storeRpm": 29,
+      "storeRpm": 30,
       "storeComps": [
         {
-          "name": "Alabama",
-          "pct": 14.1
-        },
-        {
           "name": "Ole Miss",
-          "pct": 12.1
+          "pct": 90
         }
       ]
     },
     "landon-dawson": {
-      "boardRpm": 7,
-      "storeRpm": 7,
+      "boardRpm": 9,
+      "storeRpm": 9,
       "storeComps": [
         {
           "name": "Ohio State",
-          "pct": 27.9
+          "pct": 35
         },
         {
           "name": "Purdue",
-          "pct": 24.4
+          "pct": 19
         },
         {
           "name": "Pittsburgh",
-          "pct": 14.4
+          "pct": 11
         },
         {
           "name": "West Virginia",
-          "pct": 6.5
+          "pct": 5
         }
       ]
     },
@@ -241,15 +250,15 @@
       "storeComps": [
         {
           "name": "Miami",
-          "pct": 42.2
+          "pct": 42
         },
         {
           "name": "Florida State",
-          "pct": 11.9
+          "pct": 12
         },
         {
           "name": "Rutgers",
-          "pct": 9.9
+          "pct": 10
         }
       ]
     },
@@ -265,23 +274,23 @@
     },
     "tristian-henderson": {
       "boardRpm": 8,
-      "storeRpm": 7,
+      "storeRpm": 8,
       "storeComps": [
         {
           "name": "Florida State",
-          "pct": 21.9
+          "pct": 19
+        },
+        {
+          "name": "Georgia Tech",
+          "pct": 17
         },
         {
           "name": "Georgia",
-          "pct": 19.2
+          "pct": 12
         },
         {
           "name": "Auburn",
-          "pct": 9
-        },
-        {
-          "name": "LSU",
-          "pct": 7.5
+          "pct": 7
         }
       ]
     },
@@ -301,34 +310,47 @@
       "storeComps": [
         {
           "name": "Miami",
-          "pct": 24.4
+          "pct": 24
         },
         {
           "name": "UCF",
           "pct": 10
         },
         {
-          "name": "Syracuse",
-          "pct": 8.3
+          "name": "SMU Mustangs",
+          "pct": 8
         },
         {
-          "name": "Nebraska",
-          "pct": 8.3
+          "name": "Syracuse",
+          "pct": 8
         }
       ]
     },
     "john-matthews": {
       "boardRpm": 60,
       "storeRpm": 60,
-      "storeComps": []
-    },
-    "bryce-willingham": {
-      "boardRpm": 19,
-      "storeRpm": 19,
       "storeComps": [
         {
+          "name": "Ohio State",
+          "pct": 22
+        }
+      ]
+    },
+    "bryce-willingham": {
+      "boardRpm": 10,
+      "storeRpm": 10,
+      "storeComps": [
+        {
+          "name": "Georgia Tech",
+          "pct": 28
+        },
+        {
           "name": "Georgia",
-          "pct": 40.3
+          "pct": 25
+        },
+        {
+          "name": "Wake Forest",
+          "pct": 11
         }
       ]
     },
@@ -338,59 +360,63 @@
       "storeComps": [
         {
           "name": "Auburn",
-          "pct": 13.1
+          "pct": 7
         },
         {
           "name": "Kentucky",
-          "pct": 11.2
+          "pct": 6
         },
         {
-          "name": "SMU",
-          "pct": 9.3
+          "name": "SMU Mustangs",
+          "pct": 5
         },
         {
           "name": "Pittsburgh",
-          "pct": 9.3
+          "pct": 5
         }
       ]
     },
     "jordon-gorham": {
-      "boardRpm": 21,
-      "storeRpm": 21,
+      "boardRpm": 26,
+      "storeRpm": 26,
       "storeComps": [
         {
           "name": "South Carolina",
-          "pct": 45
+          "pct": 38
         },
         {
-          "name": "Georgia",
-          "pct": 9.6
-        },
-        {
-          "name": "Nebraska",
+          "name": "Wake Forest",
           "pct": 8
         },
         {
-          "name": "Coastal Carolina",
-          "pct": 7.4
+          "name": "Georgia",
+          "pct": 7
+        },
+        {
+          "name": "Nebraska",
+          "pct": 7
         }
       ]
     },
     "kahmaree-crumity": {
-      "boardRpm": 16,
-      "storeRpm": 16,
+      "boardRpm": 15,
+      "storeRpm": 15,
       "storeComps": [
         {
-          "name": "Clemson",
-          "pct": 13.8
+          "name": "Auburn",
+          "pct": 13
         },
         {
-          "name": "Ole Miss",
-          "pct": 11.9
+          "name": "Clemson",
+          "pct": 11
         },
         {
           "name": "Notre Dame",
-          "pct": 9.9
+          "pct": 9
+        },
+        {
+          "name": "Ole Miss",
+          "pct": 9
         }
       ]
     },
@@ -400,21 +426,29 @@
       "storeComps": [
         {
           "name": "Ole Miss",
-          "pct": 38.9
+          "pct": 27
+        },
+        {
+          "name": "Georgia Tech",
+          "pct": 23
+        },
+        {
+          "name": "Memphis",
+          "pct": 15
         }
       ]
     },
     "anthony-howard-jr": {
-      "boardRpm": 63,
-      "storeRpm": 63,
+      "boardRpm": 8,
+      "storeRpm": 8,
       "storeComps": [
         {
           "name": "Miami",
-          "pct": 19.7
+          "pct": 18
         },
         {
           "name": "Florida State",
-          "pct": 9.2
+          "pct": 8
         }
       ]
     },
@@ -424,29 +458,29 @@
       "storeComps": [
         {
           "name": "Alabama",
-          "pct": 93
+          "pct": 92
         }
       ]
     },
     "lorenzo-mcmullen-jr": {
-      "boardRpm": 6,
-      "storeRpm": 6,
+      "boardRpm": 4,
+      "storeRpm": 4,
       "storeComps": [
         {
           "name": "Ohio State",
-          "pct": 35.1
+          "pct": 27
+        },
+        {
+          "name": "Indiana Hoosiers",
+          "pct": 10
         },
         {
           "name": "Notre Dame",
-          "pct": 16.1
-        },
-        {
-          "name": "Cincinnati",
-          "pct": 7.5
+          "pct": 9
         },
         {
           "name": "Penn State",
-          "pct": 6.3
+          "pct": 7
         }
       ]
     },
@@ -461,33 +495,33 @@
       "storeComps": [
         {
           "name": "UCF",
-          "pct": 6
+          "pct": 10
         },
         {
           "name": "Georgia Tech",
-          "pct": 6
+          "pct": 9
         }
       ]
     },
     "phoenix-evans": {
-      "boardRpm": 3,
-      "storeRpm": 3,
+      "boardRpm": 4,
+      "storeRpm": 4,
       "storeComps": [
         {
           "name": "Rutgers",
-          "pct": 24.5
+          "pct": 24
         },
         {
           "name": "Penn State",
-          "pct": 13.8
+          "pct": 14
         },
         {
           "name": "Notre Dame",
-          "pct": 6.9
+          "pct": 7
         },
         {
           "name": "Texas A&M",
-          "pct": 5.7
+          "pct": 6
         }
       ]
     },
@@ -497,19 +531,19 @@
       "storeComps": [
         {
           "name": "Missouri",
-          "pct": 21.9
+          "pct": 25
         },
         {
           "name": "Purdue",
-          "pct": 8.7
+          "pct": 9
         },
         {
           "name": "Tennessee",
-          "pct": 7.5
+          "pct": 8
         },
         {
           "name": "Alabama",
-          "pct": 6.2
+          "pct": 6
         }
       ]
     },
@@ -536,35 +570,35 @@
       ]
     },
     "nate-dollard": {
-      "boardRpm": 1,
+      "boardRpm": 4,
       "storeRpm": 4,
       "storeComps": [
         {
           "name": "NC State",
-          "pct": 18.8
+          "pct": 16
         },
         {
           "name": "Tennessee",
-          "pct": 16.4
+          "pct": 14
         },
         {
           "name": "South Carolina",
-          "pct": 9.7
+          "pct": 8
         },
         {
           "name": "North Carolina",
-          "pct": 8.1
+          "pct": 7
         }
       ]
     },
     "tyree-mannings-jr": {
-      "boardRpm": 96,
-      "storeRpm": 96,
+      "boardRpm": 97,
+      "storeRpm": 97,
       "storeComps": []
     },
     "dion-edwards": {
       "boardRpm": 1,
-      "storeRpm": 5,
+      "storeRpm": 1,
       "storeComps": [
         {
           "name": "Tennessee",
@@ -590,15 +624,19 @@
       "storeComps": [
         {
           "name": "Michigan",
-          "pct": 29
+          "pct": 28
         },
         {
           "name": "Michigan State",
-          "pct": 26
+          "pct": 25
         },
         {
           "name": "Ohio State",
-          "pct": 12
+          "pct": 11
+        },
+        {
+          "name": "Missouri",
+          "pct": 5
         }
       ]
     },
@@ -607,8 +645,12 @@
       "storeRpm": 1,
       "storeComps": [
         {
+          "name": "Alabama",
+          "pct": 88
+        },
+        {
           "name": "Auburn",
-          "pct": 6.6
+          "pct": 9
         }
       ]
     },
@@ -640,11 +682,11 @@
       "storeComps": [
         {
           "name": "Auburn",
-          "pct": 15.5
+          "pct": 15
         },
         {
           "name": "Nebraska",
-          "pct": 13.3
+          "pct": 13
         }
       ]
     },
@@ -653,26 +695,42 @@
       "storeRpm": 49,
       "storeComps": [
         {
+          "name": "Clemson",
+          "pct": 22
+        },
+        {
           "name": "Georgia",
-          "pct": 23.2
+          "pct": 10
+        },
+        {
+          "name": "Ohio State",
+          "pct": 9
+        },
+        {
+          "name": "Auburn",
+          "pct": 9
         }
       ]
     },
     "denairo-girton-jr": {
-      "boardRpm": 9,
-      "storeRpm": 9,
+      "boardRpm": 7,
+      "storeRpm": 7,
       "storeComps": [
         {
           "name": "Penn State",
-          "pct": 37.8
+          "pct": 37
         },
         {
           "name": "Maryland",
-          "pct": 22.7
+          "pct": 17
         },
         {
-          "name": "Virginia Tech",
-          "pct": 10.6
+          "name": "Rutgers",
+          "pct": 8
+        },
+        {
+          "name": "South Carolina",
+          "pct": 7
         }
       ]
     },
@@ -682,11 +740,7 @@
       "storeComps": [
         {
           "name": "Miami",
-          "pct": 24
-        },
-        {
-          "name": "Florida State",
-          "pct": 3
+          "pct": 22
         }
       ]
     },
@@ -713,6 +767,235 @@
           "pct": 96
         }
       ]
+    },
+    "mikel-morgan": {
+      "boardRpm": 1,
+      "storeRpm": 1,
+      "storeComps": []
+    },
+    "ryan-drakeford": {
+      "boardRpm": 4,
+      "storeRpm": 4,
+      "storeComps": [
+        {
+          "name": "Penn State",
+          "pct": 23
+        },
+        {
+          "name": "Rutgers",
+          "pct": 15
+        }
+      ]
+    },
+    "josiah-taylor": {
+      "boardRpm": 72,
+      "storeRpm": 72,
+      "storeComps": []
+    },
+    "cooper-martenson": {
+      "boardRpm": 12,
+      "storeRpm": 12,
+      "storeComps": [
+        {
+          "name": "Georgia Tech",
+          "pct": 41
+        },
+        {
+          "name": "Georgia",
+          "pct": 14
+        },
+        {
+          "name": "Duke",
+          "pct": 10
+        }
+      ]
+    },
+    "jayden-bell": {
+      "boardRpm": 24,
+      "storeRpm": 24,
+      "storeComps": [
+        {
+          "name": "Michigan State",
+          "pct": 16
+        },
+        {
+          "name": "Michigan",
+          "pct": 9
+        },
+        {
+          "name": "Notre Dame",
+          "pct": 8
+        }
+      ]
+    },
+    "jermaine-cobbins": {
+      "boardRpm": 6,
+      "storeRpm": 6,
+      "storeComps": []
+    },
+    "domonic-williams-jr": {
+      "boardRpm": 5,
+      "storeRpm": 5,
+      "storeComps": [
+        {
+          "name": "NC State",
+          "pct": 22
+        },
+        {
+          "name": "Clemson",
+          "pct": 19
+        },
+        {
+          "name": "Duke",
+          "pct": 11
+        },
+        {
+          "name": "Ohio State",
+          "pct": 9
+        }
+      ]
+    },
+    "madoxx-davis": {
+      "boardRpm": 6,
+      "storeRpm": 6,
+      "storeComps": [
+        {
+          "name": "Ohio State",
+          "pct": 19
+        },
+        {
+          "name": "Clemson",
+          "pct": 12
+        },
+        {
+          "name": "Alabama",
+          "pct": 11
+        },
+        {
+          "name": "Georgia",
+          "pct": 6
+        }
+      ]
+    },
+    "jaxen-cepeda": {
+      "boardRpm": 10,
+      "storeRpm": 10,
+      "storeComps": [
+        {
+          "name": "Missouri",
+          "pct": 29
+        },
+        {
+          "name": "Alabama",
+          "pct": 25
+        },
+        {
+          "name": "Ole Miss",
+          "pct": 12
+        },
+        {
+          "name": "Nebraska",
+          "pct": 10
+        }
+      ]
+    },
+    "zyon-robinson": {
+      "boardRpm": 8,
+      "storeRpm": 8,
+      "storeComps": [
+        {
+          "name": "Tennessee",
+          "pct": 43
+        },
+        {
+          "name": "Ohio State",
+          "pct": 20
+        },
+        {
+          "name": "Ole Miss",
+          "pct": 9
+        },
+        {
+          "name": "Kentucky",
+          "pct": 8
+        }
+      ]
+    },
+    "ty-winn": {
+      "boardRpm": 8,
+      "storeRpm": 8,
+      "storeComps": [
+        {
+          "name": "Penn State",
+          "pct": 18
+        },
+        {
+          "name": "Syracuse",
+          "pct": 16
+        },
+        {
+          "name": "Ohio State",
+          "pct": 14
+        },
+        {
+          "name": "Temple Owls",
+          "pct": 11
+        }
+      ]
+    },
+    "reed-fowler": {
+      "boardRpm": 1,
+      "storeRpm": 1,
+      "storeComps": []
+    },
+    "jc-wessel": {
+      "boardRpm": 8,
+      "storeRpm": 8,
+      "storeComps": [
+        {
+          "name": "Georgia",
+          "pct": 16
+        },
+        {
+          "name": "Notre Dame",
+          "pct": 14
+        },
+        {
+          "name": "Ohio State",
+          "pct": 7
+        },
+        {
+          "name": "Florida State",
+          "pct": 7
+        }
+      ]
+    },
+    "cj-craig-james": {
+      "boardRpm": 3,
+      "storeRpm": 3,
+      "storeComps": [
+        {
+          "name": "Alabama",
+          "pct": 26
+        },
+        {
+          "name": "Auburn",
+          "pct": 13
+        },
+        {
+          "name": "Georgia Tech",
+          "pct": 11
+        },
+        {
+          "name": "Ole Miss",
+          "pct": 7
+        }
+      ]
+    },
+    "anthony-turner": {
+      "boardRpm": 1,
+      "storeRpm": 1,
+      "storeComps": []
     }
   }
 }

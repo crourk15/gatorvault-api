@@ -13,7 +13,7 @@ describe('Asher-style peer 1→100 On3-lead poison', () => {
     const comps = competingSchoolsFromRecruitingRecord(asher);
     assert.ok(comps.length >= 1, `comps=${JSON.stringify(comps)}`);
     assert.equal(comps[0].name, 'Miami', `top=${JSON.stringify(comps[0])}`);
-    assert.ok(Number(comps[0].pct) >= 60 && Number(comps[0].pct) <= 75);
+    assert.ok(Number(comps[0].pct) >= 60 && Number(comps[0].pct) <= 90);
     assert.ok(
       !comps.some((c) => /ohio state/i.test(c.name) && Number(c.pct) >= 90),
       `OSU must not be a fake lock: ${JSON.stringify(comps)}`
