@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const {
   apRankForSchool,
   isLockedStay,
+  isAnnouncedReturn,
   isFeaturedStarter,
   isPowerFour,
   stayTax,
@@ -139,4 +140,20 @@ test('AP 11-25 Power 4 featured starters lock — G5/FCS do not (NIL exception)'
   assert.equal(isLockedStay(boiseStarter), false);
   assert.equal(stayTax(osuStarter), 8);
   assert.equal(stayTax(boiseStarter), 8);
+});
+
+test('announced return / re-sign locks off the Call until they enter', () => {
+  const harris = {
+    name: 'Leroy Harris III',
+    slug: 'leroy-harris-iii',
+    fromSchool: 'Kansas Jayhawks',
+    conferenceTier: 'g5',
+  };
+  assert.equal(isAnnouncedReturn(harris), true);
+  assert.equal(isLockedStay(harris), true);
+  assert.equal(isLockedStay({ ...harris, announcedPortal: true }), false);
+  const flag = { name: 'Some Edge', slug: 'some-edge', announcedReturn: true };
+  assert.equal(isAnnouncedReturn(flag), true);
+  assert.equal(isLockedStay(flag), true);
+  assert.equal(isLockedStay({ name: 'Dylan Hampsten', slug: 'dylan-hampsten' }), false);
 });

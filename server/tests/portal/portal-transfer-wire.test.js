@@ -11,6 +11,7 @@ const {
   maxPostsForWireHandle,
   promoteEnteredChips,
   persistEnteredHuntChip,
+  persistReturnedStay,
   shouldPromoteEnteredHunt,
   shouldKeepEnteredWatch,
   runTransferWireSweep,
@@ -632,4 +633,108 @@ test('formula-pass Watch-room enter lands on watch, not the Call', () => {
   assert.equal(universe.watch.WR[0].slug, 'andrew-marsh');
   assert.equal(universe.watch.WR[0].portalStatus, 'CONFIRMED ENTRY');
   assert.equal((universe.hunt.WR || []).length, 0);
+});
+
+test('247Sports stay copy drops a Call name who re-signed', () => {
+  const row = parseTransferPortalText(
+    'Leroy Harris III is not in the transfer portal; the standout Kansas Jayhawks defensive end announced that he has re-signed to return to KU for the 2027 season.'
+  );
+  assert.equal(row.kind, 'return');
+  assert.equal(row.name, 'Leroy Harris III');
+  assert.equal(row.slug, 'leroy-harris-iii');
+  const desk = parseTransferPortalText(
+    'NEWS: Kansas EDGE Leroy Harris III is returning for the 2027 season'
+  );
+  assert.equal(desk.kind, 'return');
+  assert.equal(desk.name, 'Leroy Harris III');
+  assert.equal(desk.room, 'EDGE');
+  const enterStill = parseTransferPortalText(
+    'NEW: Toledo OT Matt Hofer has entered the NCAA transfer portal'
+  );
+  assert.equal(enterStill.kind, 'enter');
+});
+
+test('announced return is off the Call and the next name takes the slot', () => {
+  const event = parseTransferPortalText(
+    'NEWS: Kansas EDGE Leroy Harris III is returning for the 2027 season'
+  );
+  const universe = {
+    rooms: [{ room: 'EDGE', tier: 'watch', rank: 7, urn: 55 }],
+    hunt: {
+      EDGE: [
+        {
+          name: 'Leroy Harris III',
+          slug: 'leroy-harris-iii',
+          fromSchool: 'Kansas Jayhawks',
+          gvps: 88.5,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          ht: '6\'5"',
+          heightInches: 77,
+          wt: 270,
+        },
+        {
+          name: 'Dylan Hampsten',
+          slug: 'dylan-hampsten',
+          fromSchool: 'Fresno State Bulldogs',
+          gvps: 81.1,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          ht: '6\'4"',
+          heightInches: 76,
+          wt: 250,
+        },
+      ],
+    },
+    next: {
+      EDGE: [
+        {
+          name: 'Darren Agu',
+          slug: 'darren-agu',
+          fromSchool: 'New Mexico Lobos',
+          gvps: 78.4,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          ht: '6\'4"',
+          heightInches: 76,
+          wt: 250,
+        },
+      ],
+    },
+    watch: { EDGE: [] },
+  };
+  const result = persistReturnedStay(event, { universe, dryRun: true });
+  assert.equal(result.dropped, true);
+  assert.equal(
+    (universe.hunt.EDGE || []).some((row) => row.slug === 'leroy-harris-iii'),
+    false
+  );
+  assert.equal(universe.hunt.EDGE[0].slug, 'dylan-hampsten');
+  assert.equal(
+    (universe.hunt.EDGE || []).some((row) => row.slug === 'darren-agu'),
+    true
+  );
+});
+
+test('returned name cannot take a Call slot until they actually enter', () => {
+  const chip = {
+    name: 'Leroy Harris III',
+    slug: 'leroy-harris-iii',
+    room: 'EDGE',
+    roomTier: 'high',
+    fromSchool: 'Kansas Jayhawks',
+    gvps: 88.5,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    ht: '6\'5"',
+    heightInches: 77,
+    wt: 270,
+  };
+  assert.equal(shouldPromoteEnteredHunt(chip, 'EDGE', 'high'), false);
+  const entered = { ...chip, announcedPortal: true };
+  assert.equal(shouldPromoteEnteredHunt(entered, 'EDGE', 'high'), true);
 });

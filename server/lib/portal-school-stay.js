@@ -2,6 +2,8 @@
  * Likelihood a player actually leaves for Florida.
  *
  * Stay lock (off the hunt unless they already stamped entering):
+ *   Announced return / re-sign — they told the sport they are staying.
+ *   Check this before adding anyone to the Call.
  *   AP 1–10 unannounced — anyone. Those rooms do not shop UF.
  *   AP 11–25 Power 4 + featured starter — a legit starter at a
  *   top-15/20-ish P4 school is not a Florida portal buy.
@@ -23,6 +25,7 @@ const fs = require('fs');
 const path = require('path');
 
 const RANKS_FILE = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-ap-ranks.json');
+const RETURNS_FILE = path.join(__dirname, '..', 'data', 'portal', 'returning-stays.json');
 
 const MASCOT_JUNK =
   /\b(university|univ|the|of|football|demon deacons|bruins|longhorns|crimsons? tide|volunteers|utes|fighting irish|hurricanes|aggies|red raiders|hoosiers|ducks|trojans|cougars|hawkeyes|sooners|gators|tigers|rebels|bearcats|cardinals|wildcats|buckeyes|flames|broncos|utes)\b/g;
@@ -210,14 +213,98 @@ function isPeerFreshmanStay(player) {
   return isGettingPlayingTime(player);
 }
 
+function stayKey(raw) {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function loadReturningStays(file = RETURNS_FILE) {
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Array.isArray(data && data.players) ? data.players : [];
+  } catch {
+    return [];
+  }
+}
+
+let cachedReturns = null;
+function returningStays() {
+  if (!cachedReturns) cachedReturns = loadReturningStays();
+  return cachedReturns;
+}
+
+function resetReturningStayCache() {
+  cachedReturns = null;
+}
+
+function returningStayIndex(list = returningStays()) {
+  const bySlug = new Map();
+  for (const row of list || []) {
+    const slug = stayKey(row && (row.slug || row.name));
+    if (slug) bySlug.set(slug, row);
+  }
+  return bySlug;
+}
+
+/**
+ * They announced a return / re-sign. Off the Call until they enter.
+ */
+function isAnnouncedReturn(player, list = returningStays()) {
+  if (!player || player.announcedPortal) return false;
+  if (player.announcedReturn === true) return true;
+  const slug = stayKey(player.slug || player.name);
+  if (!slug) return false;
+  return returningStayIndex(list).has(slug);
+}
+
+function recordReturningStay(player, file = RETURNS_FILE) {
+  if (!player || !player.name) return null;
+  const slug = stayKey(player.slug || player.name);
+  if (!slug) return null;
+  const current = (() => {
+    try {
+      return JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+      return { players: [] };
+    }
+  })();
+  const players = Array.isArray(current.players) ? current.players : [];
+  const nextRow = {
+    slug,
+    name: String(player.name).trim(),
+    school: String(player.school || player.fromSchool || '').trim() || null,
+    room: player.room || null,
+    announcedAt: player.announcedAt || player.announcedAtDate || null,
+    source: player.source || player.handle || null,
+    sourceUrl: player.sourceUrl || null,
+    note: player.note || player.text || null,
+  };
+  const idx = players.findIndex((row) => stayKey(row && (row.slug || row.name)) === slug);
+  if (idx >= 0) players[idx] = { ...players[idx], ...nextRow };
+  else players.push(nextRow);
+  const payload = {
+    ...current,
+    updatedAt: new Date().toISOString(),
+    players,
+  };
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(payload, null, 2)}\n`);
+  resetReturningStayCache();
+  return nextRow;
+}
+
 /**
  * Unannounced AP 1–10 stay put. Unannounced P4 featured starters at
  * AP 11–25 stay put. Unannounced P4 true freshmen already playing stay put.
- * G5/FCS never lock here — that is the NIL exception.
+ * Announced return / re-sign stay put. G5/FCS never lock on rank —
+ * that is the NIL exception. A later portal enter unlocks.
  */
 function isLockedStay(player, list = ranks()) {
   if (!player) return false;
   if (player.announcedPortal) return false;
+  if (isAnnouncedReturn(player)) return true;
   if (isPeerFreshmanStay(player)) return true;
   const rank = apRankForSchool(fromSchoolOf(player), list);
   if (rank == null) return false;
@@ -242,6 +329,7 @@ function stayTax(player, list = ranks()) {
 
 module.exports = {
   RANKS_FILE,
+  RETURNS_FILE,
   schoolKey,
   loadApRanks,
   resetApRankCache,
@@ -251,6 +339,10 @@ module.exports = {
   isTrueFreshman,
   isGettingPlayingTime,
   isPeerFreshmanStay,
+  isAnnouncedReturn,
+  recordReturningStay,
+  resetReturningStayCache,
+  loadReturningStays,
   isLockedStay,
   stayTax,
 };
