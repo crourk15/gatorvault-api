@@ -470,7 +470,10 @@ function huntRowsForRoom(data, room) {
   const seen = new Set();
   const out = [];
   const tier = roomTierOf(data, room);
-  for (const row of [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])]) {
+  const stacked = [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])];
+  const rows =
+    stacked.length > 0 ? stacked : data.watch?.[room] || [];
+  for (const row of rows) {
     if (!row || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) continue;
     if (!fitsHuntFrame(row, room, tier)) continue;
     const key = chipKey(row);

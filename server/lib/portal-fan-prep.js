@@ -23,11 +23,11 @@ const FAN_COPY = {
     hunt: 'Power-conference tackle who can start in 2027. Length. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade.',
   },
   S: {
-    dek: 'The hunt stays live if the starters take another year or if they go. The 2027 commit is a freshman.',
-    hunt: 'Range-and-tackle safety who can play SS or STAR in Year 1. Two years preferred.',
+    dek: 'Starting safeties have a leftover year. If they take it, this is depth — not the first January slot. The 2027 commit is a freshman.',
+    hunt: 'A Year-1 range piece only if a starter leaves, or a difference-maker falls. Not a depth add.',
   },
   CB: {
-    dek: 'Secondary is a portal shop. Quality starter snaps still look thin.',
+    dek: 'Press-man starter snaps are thin. Rotation is already walking. Four 2027 corners are freshmen.',
     hunt: 'Press-man corner with starter snaps. Not a backup.',
   },
   IDL: {
@@ -35,7 +35,7 @@ const FAN_COPY = {
     hunt: 'Year-1 interior who can two-gap.',
   },
   QB: {
-    dek: 'If a 2026 quarterback leaves, Florida is in the market. A portal QB still taxes the tackle budget.',
+    dek: 'Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.',
     hunt: 'Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.',
   },
   LB: {

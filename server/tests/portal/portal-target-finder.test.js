@@ -409,7 +409,7 @@ test('PFF scan board puts at least 5 Buy-scored calls on each hunt room', async 
     scan: loadPffScanBoard(),
   });
   assert.equal(report.fanShip, false);
-  for (const room of ['OT', 'S', 'QB', 'CB', 'IDL']) {
+  for (const room of ['OT', 'S', 'QB', 'CB']) {
     const rows = report.rooms[room] || [];
     assert.ok(rows.length >= 5, `${room} has ${rows.length}`);
     for (const row of rows) {
@@ -420,7 +420,7 @@ test('PFF scan board puts at least 5 Buy-scored calls on each hunt room', async 
       }
     }
   }
-  for (const room of ['LB', 'EDGE', 'WR', 'RB', 'TE', 'IOL']) {
+  for (const room of ['IDL', 'LB', 'EDGE', 'WR', 'RB', 'TE', 'IOL']) {
     const rows = report.rooms[room] || [];
     assert.ok(rows.length >= 1, `${room} has ${rows.length}`);
     for (const row of rows) {

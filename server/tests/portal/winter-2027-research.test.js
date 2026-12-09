@@ -46,13 +46,23 @@ test('extra-year seniors are decision year, not departing', () => {
   const safety = research.needs.find((need) => need.room === 'S');
   assert.ok(safety);
   assert.deepEqual(safety.decisionYear, ['Bryce Thornton', 'DJ Coleman']);
-  assert.match(safety.ifStay, /Upgrade hunt/);
+  assert.equal(safety.tier, 'watch');
+  assert.equal(safety.rank, 5);
+  assert.match(safety.ifStay, /Watch/);
   assert.match(safety.ifLeave, /Both starting safety spots open/);
   assert.ok(safety.returning.includes('Cam Dooley'));
   assert.ok(safety.returning.includes('Kanye Clark'));
   assert.deepEqual(safety.departingLikely, ['Alfonzo Allen Jr.']);
-  assert.match(safety.why, /either way/);
+  assert.match(safety.why, /not a Must add/);
+  assert.doesNotMatch(safety.why, /either way/);
   assert.doesNotMatch(safety.why, /on one year/);
+  const cb = research.needs.find((need) => need.room === 'CB');
+  assert.equal(cb.tier, 'must-add');
+  assert.equal(cb.rank, 2);
+  const qb = research.needs.find((need) => need.room === 'QB');
+  assert.equal(qb.tier, 'high');
+  assert.equal(research.needs[0].room, 'OT');
+  assert.equal(research.needs[0].tier, 'must-add');
 });
 
 test('fan incoming portal board is still empty', async () => {
