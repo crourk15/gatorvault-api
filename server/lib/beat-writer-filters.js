@@ -16,7 +16,8 @@ const NATIONAL_UF_ONLY_HANDLES = new Set([
   'chadsimmons_',
   'hayesfawcett3',
   'charlespower',
-  'stevewiltfong'
+  'stevewiltfong',
+  'swiltfong_'
 ]);
 
 /** Multi-program / aggregate feeds — require UF context or a locked UF target name. */
@@ -130,7 +131,7 @@ function isNationalUfOnlyReporter(post) {
   if (/chad\s*simmons|chadsimmons/i.test(writer)) return true;
   if (/hayes\s*fawcett|hayesfawcett/i.test(writer)) return true;
   if (/charles\s*power|chuck\s*power|charlespower/i.test(writer)) return true;
-  if (/steve\s*wiltfong|stevewiltfong/i.test(writer)) return true;
+  if (/steve\s*wiltfong|stevewiltfong|swiltfong_/i.test(writer)) return true;
   return false;
 }
 
@@ -153,7 +154,11 @@ function isCharlesPowerPost(post) {
 function isSteveWiltfongPost(post) {
   const handle = String(post.handle || post.writerId || '').toLowerCase();
   const writer = String(post.writerName || '');
-  return handle === 'stevewiltfong' || /steve\s*wiltfong|stevewiltfong/i.test(writer);
+  return (
+    handle === 'stevewiltfong' ||
+    handle === 'swiltfong_' ||
+    /steve\s*wiltfong|stevewiltfong|swiltfong_/i.test(writer)
+  );
 }
 
 /** Explicit UF keyword gate — required for national reporters (post non-UF Florida strip). */

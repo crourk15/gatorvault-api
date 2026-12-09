@@ -7,9 +7,12 @@ const {
   applyEntriesToChip,
   bumpTierForOut,
   WIRE_HANDLES,
+  HIGH_ALERT_HANDLES,
+  maxPostsForWireHandle,
   promoteEnteredChips,
   persistEnteredHuntChip,
   shouldPromoteEnteredHunt,
+  shouldKeepEnteredWatch,
   runTransferWireSweep,
 } = require('../../lib/portal-transfer-wire');
 const { getFanPortalPrep, getFanPortalPrepLive, isFloridaSchoolName } = require('../../lib/portal-fan-prep');
@@ -263,9 +266,24 @@ test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock'
   assert.equal(unlocked, false);
 });
 
-test('wire polls On3, Nakos, and Hayes — not only TransferPortal', () => {
+test('wire polls high-alert portal desks plus Nakos and 247 circle', () => {
   const handles = WIRE_HANDLES.map((row) => row.handle);
-  assert.deepEqual(handles, ['TransferPortal', 'On3', 'PeteNakos', 'Hayesfawcett3']);
+  assert.deepEqual(handles, [
+    'TransferPortal',
+    '247SportsPortal',
+    'PeteNakos',
+    'Hayesfawcett3',
+    'SWiltfong_',
+    'chris_hummer',
+    'On3',
+    'RivalsPortal',
+  ]);
+  assert.equal(HIGH_ALERT_HANDLES.has('TransferPortal'), true);
+  assert.equal(HIGH_ALERT_HANDLES.has('247SportsPortal'), true);
+  assert.equal(HIGH_ALERT_HANDLES.has('PeteNakos'), false);
+  assert.equal(maxPostsForWireHandle('TransferPortal'), 100);
+  assert.equal(maxPostsForWireHandle('247SportsPortal'), 100);
+  assert.equal(maxPostsForWireHandle('PeteNakos'), 40);
 });
 
 const STOKES_CHIP = {
@@ -289,7 +307,7 @@ const STOKES_CHIP = {
   incomplete: false,
 };
 
-test('a hunt-fit confirmed entry off the five stays off the five', () => {
+test('a hunt-fit enter that does not outperform #1 stays ranked, not jumped', () => {
   const event = parseTransferPortalText(
     'BREAKING: Memphis star QB Marcus Stokes plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nStokes totaled 3,307 passing yards and 35 total touchdowns this season.'
   );
@@ -312,26 +330,18 @@ test('a hunt-fit confirmed entry off the five stays off the five', () => {
   const result = persistEnteredHuntChip(event, STOKES_CHIP, { universe, dryRun: true });
   assert.equal(result.promoted, true);
   assert.equal(universe.hunt.QB[0].slug, 'braden-atkinson');
-  assert.equal(
-    (universe.hunt.QB || []).some((row) => row.slug === 'marcus-stokes'),
-    false
-  );
-  const nextStokes = (universe.next.QB || []).find((row) => row.slug === 'marcus-stokes');
-  assert.equal(nextStokes.portalStatus, 'CONFIRMED ENTRY');
+  const stokes = (universe.hunt.QB || []).find((row) => row.slug === 'marcus-stokes');
+  assert.equal(stokes.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(stokes.gvps ?? stokes.gvpsScore, 84.4);
   const painted = promoteEnteredChips(
     { QB: [{ name: 'Braden Atkinson', slug: 'braden-atkinson', gvps: 85.3 }] },
-    {
-      rooms: universe.rooms,
-      hunt: universe.hunt,
-      next: { QB: [{ ...STOKES_CHIP }] },
-      watch: { QB: [] },
-    },
+    universe,
     [event]
   );
   assert.equal(painted.QB[0].slug, 'braden-atkinson');
   assert.equal(
     (painted.QB || []).some((row) => row.slug === 'marcus-stokes'),
-    false
+    true
   );
 });
 
@@ -430,6 +440,58 @@ test('Hayes UCF DB Antione Jackson parses and does not jump the CB formula five'
   assert.equal(nextJackson.portalStatus, 'CONFIRMED ENTRY');
 });
 
+test('a hunt-fit enter that outperforms the five takes the slot immediately', () => {
+  const event = parseTransferPortalText(
+    'NEWS: Vanderbilt starting CB Martel Hight is entering the @TransferPortal, his rep tells @On3'
+  );
+  const chip = {
+    name: 'Martel Hight',
+    slug: 'martel-hight',
+    room: 'CB',
+    roomTier: 'must-add',
+    fromSchool: 'Vanderbilt Commodores',
+    conferenceTier: 'p4',
+    ht: '6\'0"',
+    heightInches: 72,
+    wt: 190,
+    yearsLeft: 1,
+    gvps: 90.4,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'CB', tier: 'must-add', rank: 2, urn: 90 }],
+    hunt: {
+      CB: [
+        { name: 'Davien Kerr', slug: 'davien-kerr', gvps: 92.1 },
+        { name: 'Charlie Comella', slug: 'charlie-comella', gvps: 90.6 },
+        { name: "D'Angelo Mayes", slug: 'dangelo-mayes', gvps: 90.3 },
+        { name: 'Brent Gordon Jr.', slug: 'brent-gordon-jr', gvps: 89.9 },
+        { name: 'Ashton Hampton', slug: 'ashton-hampton', gvps: 89.7 },
+      ],
+    },
+    next: { CB: [] },
+    watch: { CB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.CB[0].slug, 'davien-kerr');
+  assert.equal(
+    (universe.hunt.CB || []).some((row) => row.slug === 'martel-hight'),
+    true
+  );
+  assert.equal(
+    (universe.hunt.CB || []).some((row) => row.slug === 'ashton-hampton'),
+    false
+  );
+  const hight = universe.hunt.CB.find((row) => row.slug === 'martel-hight');
+  assert.equal(hight.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(universe.hunt.CB.length, 5);
+});
+
 test('On3 Nakos post promotes a hunt-fit enter without a screenshot', async () => {
   const eventText =
     'BREAKING: Memphis star QB Marcus Stokes plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nStokes totaled 3,307 passing yards and 35 total touchdowns this season.';
@@ -466,6 +528,108 @@ test('On3 Nakos post promotes a hunt-fit enter without a screenshot', async () =
   assert.equal(result.parsed, 1);
   assert.equal(result.promoted.includes('marcus-stokes'), true);
   assert.equal(universe.hunt.QB[0].slug, 'braden-atkinson');
-  const nextStokes = (universe.next.QB || []).find((row) => row.slug === 'marcus-stokes');
-  assert.equal(nextStokes.portalStatus, 'CONFIRMED ENTRY');
+  const huntStokes = (universe.hunt.QB || []).find((row) => row.slug === 'marcus-stokes');
+  assert.equal(huntStokes.portalStatus, 'CONFIRMED ENTRY');
+});
+
+test('247SportsPortal Hummer copy with (@handle) still parses', () => {
+  const row = parseTransferPortalText(
+    'Campbell WR Chinua Ezeigbo (@ChinuaEzeigbo) is entering the portal, his rep @AlecEaston of @NilsonSports tells @chris_hummer'
+  );
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Chinua Ezeigbo');
+  assert.equal(row.school, 'Campbell');
+  assert.equal(row.room, 'WR');
+  assert.equal(row.reporter, 'chris_hummer');
+});
+
+test('On3 TransferPortal Lamar OL copy still parses', () => {
+  const row = parseTransferPortalText(
+    'Lamar OL Treaden Henry plans to enter the transfer portal, his rep @AthleteAsset tells @PeteNakos.'
+  );
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Treaden Henry');
+  assert.equal(row.school, 'Lamar');
+  assert.equal(row.room, 'OT');
+  assert.equal(row.reporter, 'PeteNakos');
+});
+
+test('TransferPortal lowercase copy without NEWS still parses', () => {
+  const row = parseTransferPortalText(
+    'UT-Martin safety Trey Cotton plans to enter the transfer portal, his rep @impactsportsent tells @PeteNakos .'
+  );
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Trey Cotton');
+  assert.equal(row.school, 'UT-Martin');
+  assert.equal(row.position, 'S');
+  assert.equal(row.room, 'S');
+  const hampshire = parseTransferPortalText(
+    'New Hampshire EDGE Mason Smith plans to enter the transfer portal with three years of eligibility remaining, his reps @EMGSportsAgents tell @SWiltfong_ and @PeteNakos .'
+  );
+  assert.equal(hampshire.name, 'Mason Smith');
+  assert.equal(hampshire.school, 'New Hampshire');
+  assert.equal(hampshire.room, 'EDGE');
+});
+
+test('Hayes slash-position and starting-CB copy parse', () => {
+  const edge = parseTransferPortalText(
+    'Wagner LB/EDGE Eli Hiscock plans to enter the transfer portal, his reps @EMGSportsAgents tell @SWiltfong_ and @PeteNakos .'
+  );
+  assert.equal(edge.kind, 'enter');
+  assert.equal(edge.name, 'Eli Hiscock');
+  assert.equal(edge.school, 'Wagner');
+  assert.equal(edge.room, 'LB');
+  const hight = parseTransferPortalText(
+    'NEWS: Vanderbilt starting CB Martel Hight is entering the @TransferPortal, his rep tells @On3\n\nThe 4 year starter totaled 125 tackles, 10 PD, 8 INTs, and 1 FF in his time with the Commodores'
+  );
+  assert.equal(hight.kind, 'enter');
+  assert.equal(hight.name, 'Martel Hight');
+  assert.equal(hight.school, 'Vanderbilt');
+  assert.equal(hight.room, 'CB');
+});
+
+test('Nakos name-only headed-to tweet still stamps an enter', () => {
+  const row = parseTransferPortalText('Andrew Marsh is headed to the transfer portal.');
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Andrew Marsh');
+  assert.equal(row.slug, 'andrew-marsh');
+});
+
+test('formula-pass Watch-room enter lands on watch, not the Call', () => {
+  const event = parseTransferPortalText(
+    'BREAKING: Michigan WR Andrew Marsh is entering the @TransferPortal, a source tells @On3\n\nHe’s totaled 1,146 yards and 6 TDs in his 2 seasons with the Wolverines'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.room, 'WR');
+  const chip = {
+    name: 'Andrew Marsh',
+    slug: 'andrew-marsh',
+    room: 'WR',
+    roomTier: 'watch',
+    fromSchool: 'Michigan Wolverines',
+    conferenceTier: 'p4',
+    ht: '6\'3"',
+    heightInches: 75,
+    wt: 205,
+    yearsLeft: 2,
+    gvps: 78,
+    huntEligible: false,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  assert.equal(shouldPromoteEnteredHunt(chip, 'WR', 'watch'), false);
+  assert.equal(shouldKeepEnteredWatch(chip), true);
+  const universe = {
+    rooms: [{ room: 'WR', tier: 'watch', rank: 8, urn: 50 }],
+    hunt: { WR: [] },
+    next: { WR: [] },
+    watch: { WR: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'watch');
+  assert.equal(universe.watch.WR[0].slug, 'andrew-marsh');
+  assert.equal(universe.watch.WR[0].portalStatus, 'CONFIRMED ENTRY');
+  assert.equal((universe.hunt.WR || []).length, 0);
 });

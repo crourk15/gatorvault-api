@@ -465,14 +465,21 @@ function asHuntChip(row) {
   };
 }
 
-/** Hunt first, then next — skip stay-locks and undersized IDL so leftover boards cannot keep them. */
+/** GVPS bake-off of hunt + next. An enter that outperforms the five takes the slot now. */
 function huntRowsForRoom(data, room) {
   const seen = new Set();
   const out = [];
   const tier = roomTierOf(data, room);
   const stacked = [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])];
-  const rows =
-    stacked.length > 0 ? stacked : data.watch?.[room] || [];
+  const rows = (stacked.length > 0 ? stacked : data.watch?.[room] || []).slice().sort((a, b) => {
+    const left = Number(a && (a.gvps ?? a.gvpsScore));
+    const right = Number(b && (b.gvps ?? b.gvpsScore));
+    const lv = Number.isFinite(left) ? left : -1;
+    const rv = Number.isFinite(right) ? right : -1;
+    if (a && a.incomplete) return 1;
+    if (b && b.incomplete) return -1;
+    return rv - lv || String(a && a.name ? a.name : '').localeCompare(String(b && b.name ? b.name : ''));
+  });
   for (const row of rows) {
     if (!row || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) continue;
     if (!fitsHuntFrame(row, room, tier)) continue;
