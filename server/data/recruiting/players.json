@@ -668,34 +668,38 @@
     "competitors": [
       {
         "school": "Auburn",
-        "score": 15.547703180212016,
-        "pct": 15.547703180212016,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:37.364Z",
+        "name": "Auburn",
+        "score": 30,
+        "pct": 30,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Alabama",
-        "score": 13.604240282685511,
-        "pct": 13.604240282685511,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:37.364Z",
+        "name": "Alabama",
+        "score": 20,
+        "pct": 20,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Mississippi State",
-        "score": 11.66077738515901,
-        "pct": 11.66077738515901,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:37.364Z",
+        "name": "Mississippi State",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Georgia",
-        "score": 9.717314487632509,
-        "pct": 9.717314487632509,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:37.364Z",
+        "name": "Georgia",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -4389,11 +4393,13 @@
     ],
     "height": "6-5",
     "weight": 215,
-    "ufRpmPct": 10,
+    "ufRpmPct": 7,
     "updatedAt": "2026-08-14T01:38:37.401Z",
     "state": "AL",
     "displayRating": 92.63442028985509,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "cain-van-norden",
@@ -8901,7 +8907,9 @@
     "updatedAt": "2026-08-14T00:14:11.073Z",
     "state": "TN",
     "displayRating": 93.86989247311828,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "kyren-caldwell",
@@ -23438,34 +23446,38 @@
     "competitors": [
       {
         "school": "Miami",
-        "score": 24.37673130193906,
-        "pct": 24.37673130193906,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:41.334Z",
+        "name": "Miami",
+        "score": 24,
+        "pct": 24,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "UCF",
-        "score": 9.972299168975068,
-        "pct": 9.972299168975068,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:41.334Z",
+        "name": "UCF",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "SMU Mustangs",
+        "name": "SMU Mustangs",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Syracuse",
-        "score": 8.310249307479225,
-        "pct": 8.310249307479225,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:41.334Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Nebraska",
-        "score": 8.310249307479225,
-        "pct": 8.310249307479225,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:41.334Z",
+        "name": "Syracuse",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -27051,7 +27063,9 @@
     "updatedAt": "2026-08-14T01:38:41.379Z",
     "state": "FL",
     "displayRating": 88.69746376811595,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "kendall-guervil",
@@ -27239,23 +27253,39 @@
     "competitors": [
       {
         "school": "South Carolina",
-        "score": 44.97991967871486,
-        "pct": 44.97991967871486
+        "name": "South Carolina",
+        "score": 38,
+        "pct": 38,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Wake Forest",
+        "name": "Wake Forest",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Georgia",
-        "score": 9.638554216867469,
-        "pct": 9.638554216867469
+        "name": "Georgia",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Nebraska",
-        "score": 8.032128514056225,
-        "pct": 8.032128514056225
-      },
-      {
-        "school": "Coastal Carolina Chanticleers",
-        "score": 7.362784471218206,
-        "pct": 7.362784471218206
+        "name": "Nebraska",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -29332,11 +29362,13 @@
     ],
     "height": "6-4",
     "weight": 180,
-    "ufRpmPct": 21,
+    "ufRpmPct": 26,
     "updatedAt": "2026-08-14T00:14:03.010Z",
     "state": "SC",
     "displayRating": 86.31702898550725,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "derrick-hooker",
@@ -30911,35 +30943,30 @@
     "nilSource": null,
     "competitors": [
       {
-        "school": "Georgia",
-        "score": 40.274599542334094,
-        "pct": 40.274599542334094,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:44.008Z",
-        "trend": "flat"
-      },
-      {
         "school": "Georgia Tech",
-        "score": 2.745995423340961,
-        "pct": 2.745995423340961,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:44.008Z",
+        "name": "Georgia Tech",
+        "score": 28,
+        "pct": 28,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Vanderbilt",
-        "score": 2.2883295194508007,
-        "pct": 2.2883295194508007,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:44.008Z",
+        "school": "Georgia",
+        "name": "Georgia",
+        "score": 25,
+        "pct": 25,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Indiana Hoosiers",
-        "score": 2.2883295194508007,
-        "pct": 2.2883295194508007,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:44.008Z",
+        "school": "Wake Forest",
+        "name": "Wake Forest",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -34217,11 +34244,13 @@
     ],
     "height": "5-11.5",
     "weight": 181,
-    "ufRpmPct": 19,
+    "ufRpmPct": 10,
     "updatedAt": "2026-08-14T01:38:44.054Z",
     "state": "GA",
     "displayRating": 86.46195652173914,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "ryan-drakeford",
@@ -34280,23 +34309,21 @@
     "competitors": [
       {
         "school": "Penn State",
-        "score": 23.23049001814882,
-        "pct": 23.23049001814882
+        "name": "Penn State",
+        "score": 23,
+        "pct": 23,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
-        "school": "Maryland",
-        "score": 7.62250453720508,
-        "pct": 7.62250453720508
-      },
-      {
-        "school": "Virginia",
-        "score": 6.533575317604355,
-        "pct": 6.533575317604355
-      },
-      {
-        "school": "Ohio State",
-        "score": 5.44464609800363,
-        "pct": 5.44464609800363
+        "school": "Rutgers",
+        "name": "Rutgers",
+        "score": 15,
+        "pct": 15,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -37941,11 +37968,13 @@
     ],
     "height": "6-1",
     "weight": 175,
-    "ufRpmPct": 5,
+    "ufRpmPct": 4,
     "updatedAt": "2026-08-14T00:14:15.575Z",
     "state": "MD",
     "displayRating": 86.04710144927536,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "justin-williams",
@@ -38328,34 +38357,38 @@
     "competitors": [
       {
         "school": "Tennessee",
-        "score": 61.99261992619927,
-        "pct": 61.99261992619927,
-        "source": "legacy",
-        "updatedAt": "2026-07-20T04:00:35.128Z",
+        "name": "Tennessee",
+        "score": 43,
+        "pct": 43,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Ohio State",
+        "name": "Ohio State",
+        "score": 20,
+        "pct": 20,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Ole Miss",
+        "name": "Ole Miss",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Kentucky",
-        "score": 15.498154981549812,
-        "pct": 15.498154981549812,
-        "source": "legacy",
-        "updatedAt": "2026-07-20T04:00:35.128Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Georgia Tech",
-        "score": 2.214022140221402,
-        "pct": 2.214022140221402,
-        "source": "legacy",
-        "updatedAt": "2026-07-20T04:00:35.128Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Mississippi State",
-        "score": 1.8450184501845017,
-        "pct": 1.8450184501845017,
-        "source": "legacy",
-        "updatedAt": "2026-07-20T04:00:35.128Z",
+        "name": "Kentucky",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -38375,11 +38408,13 @@
         "source": "on3"
       }
     ],
-    "ufRpmPct": 2,
+    "ufRpmPct": 8,
     "updatedAt": "2026-08-14T01:38:47.599Z",
     "state": "GA",
     "displayRating": 91.40978260869565,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "kahmaree-crumity",
@@ -38437,35 +38472,39 @@
     "nilSource": null,
     "competitors": [
       {
-        "school": "Clemson",
-        "score": 13.838550247116965,
-        "pct": 13.838550247116965,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:49.403Z",
+        "school": "Auburn",
+        "name": "Auburn",
+        "score": 13,
+        "pct": 13,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Ole Miss",
-        "score": 11.861614497528828,
-        "pct": 11.861614497528828,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:49.403Z",
+        "school": "Clemson",
+        "name": "Clemson",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Notre Dame",
-        "score": 9.884678747940692,
-        "pct": 9.884678747940692,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:49.403Z",
+        "name": "Notre Dame",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Houston",
-        "score": 1.6474464579901154,
-        "pct": 1.6474464579901154,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:49.403Z",
+        "school": "Ole Miss",
+        "name": "Ole Miss",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -42019,11 +42058,13 @@
     ],
     "height": "5-10",
     "weight": 175,
-    "ufRpmPct": 16,
+    "ufRpmPct": 15,
     "updatedAt": "2026-08-14T01:38:49.442Z",
     "state": "FL",
     "displayRating": 85.97101449275362,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "cj-hester",
@@ -50338,34 +50379,29 @@
     "competitors": [
       {
         "school": "Ole Miss",
-        "score": 38.86639676113361,
-        "pct": 38.86639676113361,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:51.810Z",
+        "name": "Ole Miss",
+        "score": 27,
+        "pct": 27,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Auburn",
-        "score": 4.8582995951417,
-        "pct": 4.8582995951417,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:51.810Z",
+        "school": "Georgia Tech",
+        "name": "Georgia Tech",
+        "score": 23,
+        "pct": 23,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Texas A&M",
-        "score": 4.048582995951417,
-        "pct": 4.048582995951417,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:51.810Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Georgia",
-        "score": 4.048582995951417,
-        "pct": 4.048582995951417,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:51.810Z",
+        "school": "Memphis",
+        "name": "Memphis",
+        "score": 15,
+        "pct": 15,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -51831,7 +51867,9 @@
     "updatedAt": "2026-08-14T01:38:51.855Z",
     "state": "MS",
     "displayRating": 85.75144927536232,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "will-griffin",
@@ -52019,34 +52057,11 @@
     "competitors": [
       {
         "school": "Miami",
-        "score": 67.09044273447084,
-        "pct": 67.09044273447084,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:35.929Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Notre Dame",
-        "score": 1.7843202854912457,
-        "pct": 1.7843202854912457,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:35.929Z",
-        "trend": "flat"
-      },
-      {
-        "school": "UCF",
-        "score": 1.7843202854912457,
-        "pct": 1.7843202854912457,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:35.929Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Georgia",
-        "score": 1.7843202854912457,
-        "pct": 1.7843202854912457,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:35.929Z",
+        "name": "Miami",
+        "score": 85,
+        "pct": 85,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -55962,11 +55977,13 @@
     ],
     "height": "6-5",
     "weight": 240,
-    "ufRpmPct": 8,
+    "ufRpmPct": 4,
     "updatedAt": "2026-08-14T01:38:35.986Z",
     "state": "FL",
     "displayRating": 96.54784946236558,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "davian-groce",
@@ -58226,34 +58243,38 @@
     "competitors": [
       {
         "school": "Auburn",
-        "score": 13.084112149532709,
-        "pct": 13.084112149532709,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:53.212Z",
+        "name": "Auburn",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Kentucky",
-        "score": 11.214953271028037,
-        "pct": 11.214953271028037,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:53.212Z",
+        "name": "Kentucky",
+        "score": 6,
+        "pct": 6,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "SMU Mustangs",
-        "score": 9.345794392523366,
-        "pct": 9.345794392523366,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:53.212Z",
+        "name": "SMU Mustangs",
+        "score": 5,
+        "pct": 5,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Pittsburgh",
-        "score": 9.345794392523366,
-        "pct": 9.345794392523366,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:53.212Z",
+        "name": "Pittsburgh",
+        "score": 5,
+        "pct": 5,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -59952,7 +59973,9 @@
     "updatedAt": "2026-08-14T01:38:53.247Z",
     "state": "FL",
     "displayRating": 86.41666666666667,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "man-robinson",
@@ -63640,35 +63663,39 @@
     "nilSource": null,
     "competitors": [
       {
+        "school": "Ole Miss",
+        "name": "Ole Miss",
+        "score": 19,
+        "pct": 19,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
         "school": "Georgia",
-        "score": 15.616681455190772,
-        "pct": 15.616681455190772,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:57.378Z",
+        "name": "Georgia",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Auburn",
-        "score": 13.664596273291924,
-        "pct": 13.664596273291924,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:57.378Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Vanderbilt",
-        "score": 11.712511091393079,
-        "pct": 11.712511091393079,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:57.378Z",
+        "name": "Auburn",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Notre Dame",
-        "score": 5.323868677905945,
-        "pct": 5.323868677905945,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:38:57.378Z",
+        "name": "Notre Dame",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -67310,11 +67337,13 @@
     ],
     "height": "6-6",
     "weight": 230,
-    "ufRpmPct": 5,
+    "ufRpmPct": 8,
     "updatedAt": "2026-08-14T01:38:57.422Z",
     "state": "GA",
     "displayRating": 91.76847826086956,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "raheem-floyd",
@@ -113114,7 +113143,9 @@
     "updatedAt": "2026-08-14T01:39:02.781Z",
     "state": "FL",
     "displayRating": 89.06847826086955,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "gregory-kirwan",
@@ -116433,18 +116464,20 @@
     "competitors": [
       {
         "school": "Miami",
-        "score": 1,
-        "pct": 1,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "name": "Miami",
+        "score": 13,
+        "pct": 13,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Auburn",
-        "score": 1,
-        "pct": 1,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "name": "Auburn",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -119945,7 +119978,9 @@
     "updatedAt": "2026-10-02T02:00:00.000Z",
     "state": "FL",
     "displayRating": 94.95618279569892,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "lorenzo-mcmullen-jr",
@@ -120004,34 +120039,38 @@
     "competitors": [
       {
         "school": "Ohio State",
-        "score": 35.10971786833856,
-        "pct": 35.10971786833856,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:11.768Z",
+        "name": "Ohio State",
+        "score": 27,
+        "pct": 27,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Indiana Hoosiers",
+        "name": "Indiana Hoosiers",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Notre Dame",
-        "score": 16.091954022988503,
-        "pct": 16.091954022988503,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:11.768Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Cincinnati",
-        "score": 7.523510971786833,
-        "pct": 7.523510971786833,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:11.768Z",
+        "name": "Notre Dame",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Penn State",
-        "score": 6.269592476489027,
-        "pct": 6.269592476489027,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:11.768Z",
+        "name": "Penn State",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -123549,11 +123588,13 @@
     ],
     "height": "6-2",
     "weight": 170,
-    "ufRpmPct": 6,
+    "ufRpmPct": 4,
     "updatedAt": "2026-08-14T01:39:11.812Z",
     "state": "OH",
     "displayRating": 93.82081580177653,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "tromon-isaac",
@@ -130202,11 +130243,13 @@
     ],
     "height": "6-0",
     "weight": 170,
-    "ufRpmPct": 96,
+    "ufRpmPct": 97,
     "updatedAt": "2026-08-14T00:12:12.597Z",
     "state": "FL",
     "displayRating": 92.04239130434782,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "izayah-vickers",
@@ -133230,11 +133273,13 @@
     ],
     "height": "5-11",
     "weight": 180,
-    "ufRpmPct": 94,
+    "ufRpmPct": 95,
     "updatedAt": "2026-08-14T01:39:18.792Z",
     "state": "FL",
     "displayRating": 91.5072463768116,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "phoenix-evans",
@@ -133293,23 +133338,39 @@
     "competitors": [
       {
         "school": "Rutgers",
-        "score": 24.46750409612234,
-        "pct": 24.46750409612234
+        "name": "Rutgers",
+        "score": 24,
+        "pct": 24,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Penn State",
-        "score": 13.762971054068815,
-        "pct": 13.762971054068815
+        "name": "Penn State",
+        "score": 14,
+        "pct": 14,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Notre Dame",
-        "score": 6.881485527034408,
-        "pct": 6.881485527034408
+        "name": "Notre Dame",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Texas A&M",
-        "score": 5.734571272528673,
-        "pct": 5.734571272528673
+        "name": "Texas A&M",
+        "score": 6,
+        "pct": 6,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -137282,11 +137343,13 @@
     ],
     "height": "5-9.5",
     "weight": 165,
-    "ufRpmPct": 3,
+    "ufRpmPct": 4,
     "updatedAt": "2026-08-14T00:14:49.621Z",
     "state": "FL",
     "displayRating": 90.84601449275364,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "braxton-rein",
@@ -137344,35 +137407,12 @@
     "nilSource": null,
     "competitors": [
       {
-        "school": "Alabama",
-        "score": 14.070351758793967,
-        "pct": 14.070351758793967,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:23.007Z",
-        "trend": "flat"
-      },
-      {
         "school": "Ole Miss",
-        "score": 12.060301507537687,
-        "pct": 12.060301507537687,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:23.007Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Ohio State",
-        "score": 1.675041876046901,
-        "pct": 1.675041876046901,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:23.007Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Penn State",
-        "score": 1.675041876046901,
-        "pct": 1.675041876046901,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:23.007Z",
+        "name": "Ole Miss",
+        "score": 90,
+        "pct": 90,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -140876,11 +140916,13 @@
     ],
     "height": "6-6",
     "weight": 235,
-    "ufRpmPct": 29,
+    "ufRpmPct": 30,
     "updatedAt": "2026-08-14T01:39:23.049Z",
     "state": "TN",
     "displayRating": 91.2572463768116,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "john-matthews",
@@ -140938,35 +140980,12 @@
     "nilSource": null,
     "competitors": [
       {
-        "school": "Georgia Tech",
-        "score": 4.794520547945205,
-        "pct": 4.794520547945205,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:24.869Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Auburn",
-        "score": 4.10958904109589,
-        "pct": 4.10958904109589,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:24.869Z",
-        "trend": "flat"
-      },
-      {
-        "school": "SMU Mustangs",
-        "score": 3.4246575342465753,
-        "pct": 3.4246575342465753,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:24.869Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Georgia",
-        "score": 3.4246575342465753,
-        "pct": 3.4246575342465753,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:24.869Z",
+        "school": "Ohio State",
+        "name": "Ohio State",
+        "score": 22,
+        "pct": 22,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -142918,7 +142937,9 @@
     "updatedAt": "2026-08-14T01:39:24.913Z",
     "state": "GA",
     "displayRating": 88.37463768115941,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "darryl-blackmon",
@@ -145984,7 +146005,9 @@
     "updatedAt": "2026-08-14T01:39:29.112Z",
     "state": "FL",
     "displayRating": 84.66666666666667,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "turner-wilkie",
@@ -150843,34 +150866,29 @@
     "competitors": [
       {
         "school": "Georgia Tech",
-        "score": 47.956403269754766,
-        "pct": 47.956403269754766,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:05.540Z",
+        "name": "Georgia Tech",
+        "score": 41,
+        "pct": 41,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Georgia",
-        "score": 3.2697547683923704,
-        "pct": 3.2697547683923704,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:05.540Z",
+        "name": "Georgia",
+        "score": 14,
+        "pct": 14,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Boston College",
-        "score": 2.7247956403269753,
-        "pct": 2.7247956403269753,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:05.540Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Tennessee",
-        "score": 2.7247956403269753,
-        "pct": 2.7247956403269753,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:05.540Z",
+        "school": "Duke",
+        "name": "Duke",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -153032,11 +153050,13 @@
     ],
     "height": "6-5",
     "weight": 285,
-    "ufRpmPct": 23,
+    "ufRpmPct": 12,
     "updatedAt": "2026-09-23T19:43:05.540Z",
     "state": "GA",
     "displayRating": 83.6,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "nikolay-petrushev",
@@ -153095,18 +153115,20 @@
     "competitors": [
       {
         "school": "UCF",
-        "score": 6,
-        "pct": 6,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "name": "UCF",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Georgia Tech",
-        "score": 6,
-        "pct": 6,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "name": "Georgia Tech",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -153974,7 +153996,9 @@
     "updatedAt": "2026-10-02T02:00:00.000Z",
     "state": "FL",
     "displayRating": null,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "john-odwyer",
@@ -154033,18 +154057,20 @@
     "competitors": [
       {
         "school": "Florida State",
+        "name": "Florida State",
         "score": 6,
         "pct": 6,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Pittsburgh",
+        "name": "Pittsburgh",
         "score": 5,
         "pct": 5,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -155204,7 +155230,9 @@
     "updatedAt": "2026-10-02T02:00:00.000Z",
     "state": "FL",
     "displayRating": null,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "jamarion-davis",
@@ -159062,35 +159090,39 @@
     "nilSource": null,
     "competitors": [
       {
-        "school": "Georgia",
-        "score": 19.201995012468824,
-        "pct": 19.201995012468824,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:42.188Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Auburn",
-        "score": 8.977556109725684,
-        "pct": 8.977556109725684,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:42.188Z",
-        "trend": "flat"
-      },
-      {
-        "school": "LSU",
-        "score": 7.4812967581047385,
-        "pct": 7.4812967581047385,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:42.188Z",
+        "school": "Florida State",
+        "name": "Florida State",
+        "score": 19,
+        "pct": 19,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Georgia Tech",
-        "score": 7.4812967581047385,
-        "pct": 7.4812967581047385,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:42.188Z",
+        "name": "Georgia Tech",
+        "score": 17,
+        "pct": 17,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Georgia",
+        "name": "Georgia",
+        "score": 12,
+        "pct": 12,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Auburn",
+        "name": "Auburn",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -162620,11 +162652,13 @@
     ],
     "height": "6-4",
     "weight": 217,
-    "ufRpmPct": 7,
+    "ufRpmPct": 8,
     "updatedAt": "2026-08-14T01:39:42.231Z",
     "state": "FL",
     "displayRating": 89.16811594202899,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "anthony-howard-jr",
@@ -162683,34 +162717,20 @@
     "competitors": [
       {
         "school": "Miami",
-        "score": 19.693094629156008,
-        "pct": 19.693094629156008,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:46:57.887Z",
+        "name": "Miami",
+        "score": 18,
+        "pct": 18,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Ohio State",
-        "score": 1.278772378516624,
-        "pct": 1.278772378516624,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:46:57.887Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Notre Dame",
-        "score": 1.278772378516624,
-        "pct": 1.278772378516624,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:46:57.887Z",
-        "trend": "flat"
-      },
-      {
-        "school": "UCF",
-        "score": 1.278772378516624,
-        "pct": 1.278772378516624,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:46:57.887Z",
+        "school": "Florida State",
+        "name": "Florida State",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -164162,11 +164182,13 @@
     ],
     "height": "5-10.5",
     "weight": 195,
-    "ufRpmPct": 63,
+    "ufRpmPct": 8,
     "updatedAt": "2026-08-14T01:46:57.926Z",
     "state": "FL",
     "displayRating": 85.09963768115941,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "ismael-schiefer",
@@ -177386,35 +177408,39 @@
     "nilSource": null,
     "competitors": [
       {
-        "school": "Georgia",
-        "score": 15.211754537597235,
-        "pct": 15.211754537597235,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:03.153Z",
+        "school": "Ohio State",
+        "name": "Ohio State",
+        "score": 19,
+        "pct": 19,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Vanderbilt",
-        "score": 13.310285220397578,
-        "pct": 13.310285220397578,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:03.155Z",
+        "school": "Clemson",
+        "name": "Clemson",
+        "score": 12,
+        "pct": 12,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Alabama",
-        "score": 11.408815903197924,
-        "pct": 11.408815903197924,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:03.155Z",
+        "name": "Alabama",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Ohio State",
-        "score": 9.50734658599827,
-        "pct": 9.50734658599827,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:03.155Z",
+        "school": "Georgia",
+        "name": "Georgia",
+        "score": 6,
+        "pct": 6,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -181382,11 +181408,13 @@
     ],
     "height": "5-10.5",
     "weight": 190,
-    "ufRpmPct": 5,
+    "ufRpmPct": 6,
     "updatedAt": "2026-09-23T19:43:03.155Z",
     "state": "GA",
     "displayRating": 94.36,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "jerome-larue",
@@ -185178,35 +185206,39 @@
     "nilSource": null,
     "competitors": [
       {
-        "school": "Alabama",
-        "score": 18.58407079646017,
-        "pct": 18.58407079646017,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:47.833Z",
+        "school": "Duke",
+        "name": "Duke",
+        "score": 13,
+        "pct": 13,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "NC State",
-        "score": 2.654867256637168,
-        "pct": 2.654867256637168,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:47.833Z",
+        "school": "Auburn",
+        "name": "Auburn",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Ohio State",
-        "score": 2.2123893805309733,
-        "pct": 2.2123893805309733,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:47.833Z",
+        "name": "Ohio State",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "Notre Dame",
-        "score": 2.2123893805309733,
-        "pct": 2.2123893805309733,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:47.833Z",
+        "school": "Oklahoma",
+        "name": "Oklahoma",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -188712,7 +188744,9 @@
     "updatedAt": "2026-08-14T01:39:47.879Z",
     "state": "NC",
     "displayRating": 95.22795698924732,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "tahj-gray",
@@ -192528,35 +192562,39 @@
     "nilSource": null,
     "competitors": [
       {
+        "school": "Kentucky",
+        "name": "Kentucky",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Georgia Tech",
+        "name": "Georgia Tech",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
         "school": "Alabama",
-        "score": 20.388349514563103,
-        "pct": 20.388349514563103,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:47:15.712Z",
+        "name": "Alabama",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "NC State",
-        "score": 2.9126213592233006,
-        "pct": 2.9126213592233006,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:47:15.712Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Ohio State",
-        "score": 2.4271844660194173,
-        "pct": 2.4271844660194173,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:47:15.712Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Notre Dame",
-        "score": 2.4271844660194173,
-        "pct": 2.4271844660194173,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:47:15.712Z",
+        "school": "Texas A&M",
+        "name": "Texas A&M",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -195962,11 +196000,13 @@
     ],
     "height": "6-0.5",
     "weight": 215,
-    "ufRpmPct": 23,
+    "ufRpmPct": 31,
     "updatedAt": "2026-08-14T01:47:15.753Z",
     "state": "VA",
     "displayRating": 92.22065217391304,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "carter-barrett",
@@ -218911,11 +218951,12 @@
     "competitors": [
       {
         "school": "Georgia",
+        "name": "Georgia",
         "score": 1,
         "pct": 1,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-01T17:30:00.000Z",
-        "trend": "down"
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -221168,7 +221209,9 @@
     "updatedAt": "2026-10-02T01:34:50.594Z",
     "state": "FL",
     "displayRating": 91.39891304347826,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "hunter-fujikawa",
@@ -221347,34 +221390,38 @@
     "competitors": [
       {
         "school": "Notre Dame",
-        "score": 38.095238095238095,
-        "pct": 38.095238095238095,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:47:38.342Z",
+        "name": "Notre Dame",
+        "score": 34,
+        "pct": 34,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Miami",
-        "score": 20.51282051282051,
-        "pct": 20.51282051282051,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:47:38.342Z",
+        "name": "Miami",
+        "score": 20,
+        "pct": 20,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Ohio State",
-        "score": 5.4945054945054945,
-        "pct": 5.4945054945054945,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:47:38.342Z",
+        "name": "Ohio State",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
-        "school": "USF Bulls",
-        "score": 5.0366300366300365,
-        "pct": 5.0366300366300365,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:47:38.342Z",
+        "school": "Clemson",
+        "name": "Clemson",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -224888,11 +224935,13 @@
     ],
     "height": "6-1",
     "weight": 205,
-    "ufRpmPct": 12,
+    "ufRpmPct": 13,
     "updatedAt": "2026-08-14T01:47:38.387Z",
     "state": "FL",
     "displayRating": 91.62427536231885,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "gabriel-player",
@@ -224951,34 +225000,11 @@
     "competitors": [
       {
         "school": "Miami",
-        "score": 93.98302660436731,
-        "pct": 93.98302660436731,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:56.904Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Ohio State",
-        "score": 0.6865643177267092,
-        "pct": 0.6865643177267092,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:56.904Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Texas",
-        "score": 0.5721369314389243,
-        "pct": 0.5721369314389243,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:56.904Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Texas A&M",
-        "score": 0.5721369314389243,
-        "pct": 0.5721369314389243,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:39:56.904Z",
+        "name": "Miami",
+        "score": 94,
+        "pct": 94,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -228568,7 +228594,9 @@
     "updatedAt": "2026-08-14T01:39:56.947Z",
     "state": "FL",
     "displayRating": 92.88009583917719,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "kingston-preyear",
@@ -236400,23 +236428,39 @@
     "competitors": [
       {
         "school": "Missouri",
-        "score": 21.89173111243308,
-        "pct": 21.89173111243308
+        "name": "Missouri",
+        "score": 25,
+        "pct": 25,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Purdue",
-        "score": 8.74479476502082,
-        "pct": 8.74479476502082
+        "name": "Purdue",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Tennessee",
-        "score": 7.495538370017847,
-        "pct": 7.495538370017847
+        "name": "Tennessee",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Alabama",
-        "score": 6.246281975014872,
-        "pct": 6.246281975014872
+        "name": "Alabama",
+        "score": 6,
+        "pct": 6,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -240853,7 +240897,9 @@
     "updatedAt": "2026-08-14T00:14:44.771Z",
     "state": "MO",
     "displayRating": 91.1177536231884,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "dracen-martin",
@@ -241734,35 +241780,21 @@
     "nilSource": null,
     "competitors": [
       {
-        "school": "Clemson",
-        "score": 27.62951334379906,
-        "pct": 27.62951334379906,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:40:03.187Z",
+        "school": "Texas A&M",
+        "name": "Texas A&M",
+        "score": 60,
+        "pct": 60,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Georgia",
-        "score": 11.302982731554158,
-        "pct": 11.302982731554158,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:40:03.187Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Oklahoma",
-        "score": 9.419152276295133,
-        "pct": 9.419152276295133,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:40:03.187Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Ohio State",
-        "score": 1.5698587127158554,
-        "pct": 1.5698587127158554,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:40:03.187Z",
+        "name": "Georgia",
+        "score": 36,
+        "pct": 36,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -245290,7 +245322,9 @@
     "updatedAt": "2026-08-14T01:40:03.232Z",
     "state": "GA",
     "displayRating": 94.71129032258065,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "skylar-alston",
@@ -261291,34 +261325,29 @@
     "competitors": [
       {
         "school": "Michigan State",
-        "score": 23.336371923427528,
-        "pct": 23.336371923427528,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:03.489Z",
+        "name": "Michigan State",
+        "score": 16,
+        "pct": 16,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Michigan",
-        "score": 14.038286235186872,
-        "pct": 14.038286235186872,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:03.489Z",
+        "name": "Michigan",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Notre Dame",
-        "score": 6.563354603463992,
-        "pct": 6.563354603463992,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:03.489Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Alabama",
-        "score": 5.469462169553327,
-        "pct": 5.469462169553327,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:03.489Z",
+        "name": "Notre Dame",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -265056,11 +265085,13 @@
     ],
     "height": "6-4",
     "weight": 210,
-    "ufRpmPct": 5,
+    "ufRpmPct": 24,
     "updatedAt": "2026-09-23T19:43:03.490Z",
     "state": "MI",
     "displayRating": 93.63,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "kameron-hollins",
@@ -266714,18 +266745,11 @@
     "competitors": [
       {
         "school": "Alabama",
-        "score": 93,
-        "pct": 93,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Clemson",
-        "score": 2,
-        "pct": 2,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "name": "Alabama",
+        "score": 92,
+        "pct": 92,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -269891,7 +269915,9 @@
     "updatedAt": "2026-10-02T02:00:00.000Z",
     "state": "AL",
     "displayRating": 93.98622019635343,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "nehemiah-mccary",
@@ -269950,34 +269976,20 @@
     "competitors": [
       {
         "school": "Alabama",
-        "score": 90.52210296525377,
-        "pct": 90.52210296525377,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:48:21.139Z",
+        "name": "Alabama",
+        "score": 88,
+        "pct": 88,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Auburn",
-        "score": 6.62179370565763,
-        "pct": 6.62179370565763,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:48:21.139Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Ohio State",
-        "score": 0.18191740949608876,
-        "pct": 0.18191740949608876,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:48:21.139Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Georgia",
-        "score": 0.18191740949608876,
-        "pct": 0.18191740949608876,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:48:21.139Z",
+        "name": "Auburn",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -271895,7 +271907,9 @@
     "updatedAt": "2026-08-14T01:48:21.184Z",
     "state": "AL",
     "displayRating": 93.24192379616643,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "jc-wessel",
@@ -271954,34 +271968,38 @@
     "competitors": [
       {
         "school": "Georgia",
-        "score": 18.130311614730882,
-        "pct": 18.130311614730882,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:04.435Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Vanderbilt",
-        "score": 9.34844192634561,
-        "pct": 9.34844192634561,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:04.435Z",
+        "name": "Georgia",
+        "score": 16,
+        "pct": 16,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Notre Dame",
-        "score": 7.790368271954675,
-        "pct": 7.790368271954675,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:04.435Z",
+        "name": "Notre Dame",
+        "score": 14,
+        "pct": 14,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Ohio State",
-        "score": 4.2492917847025495,
-        "pct": 4.2492917847025495,
-        "source": "legacy",
-        "updatedAt": "2026-09-23T19:43:04.435Z",
+        "name": "Ohio State",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Florida State",
+        "name": "Florida State",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -275843,11 +275861,13 @@
     ],
     "height": "6-6.5",
     "weight": 227,
-    "ufRpmPct": 11,
+    "ufRpmPct": 8,
     "updatedAt": "2026-09-23T19:43:04.435Z",
     "state": "FL",
     "displayRating": 91.53,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "kadyn-simon",
@@ -290912,34 +290932,20 @@
     "competitors": [
       {
         "school": "Georgia",
-        "score": 10.526315789473685,
-        "pct": 10.526315789473685,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:22.346Z",
+        "name": "Georgia",
+        "score": 6,
+        "pct": 6,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Auburn",
-        "score": 9.210526315789473,
-        "pct": 9.210526315789473,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:22.346Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Tennessee",
-        "score": 7.894736842105263,
-        "pct": 7.894736842105263,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:22.346Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Arkansas",
-        "score": 6.578947368421052,
-        "pct": 6.578947368421052,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:22.346Z",
+        "name": "Auburn",
+        "score": 5,
+        "pct": 5,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -292888,7 +292894,9 @@
     "updatedAt": "2026-08-14T01:49:22.388Z",
     "state": "GA",
     "displayRating": 91.18297101449275,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "landon-dawson",
@@ -292947,34 +292955,38 @@
     "competitors": [
       {
         "school": "Ohio State",
-        "score": 27.917121046892042,
-        "pct": 27.917121046892042,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:24.636Z",
+        "name": "Ohio State",
+        "score": 35,
+        "pct": 35,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Purdue",
-        "score": 24.427480916030532,
-        "pct": 24.427480916030532,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:24.636Z",
+        "name": "Purdue",
+        "score": 19,
+        "pct": 19,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Pittsburgh",
-        "score": 14.394765539803705,
-        "pct": 14.394765539803705,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:24.636Z",
+        "name": "Pittsburgh",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "West Virginia",
-        "score": 6.543075245365322,
-        "pct": 6.543075245365322,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:24.636Z",
+        "name": "West Virginia",
+        "score": 5,
+        "pct": 5,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -295730,11 +295742,13 @@
     ],
     "height": "6-3",
     "weight": 210,
-    "ufRpmPct": 7,
+    "ufRpmPct": 9,
     "updatedAt": "2026-08-14T01:49:24.681Z",
     "state": "OH",
     "displayRating": 84.66666666666667,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "taihj-moore",
@@ -295793,34 +295807,29 @@
     "competitors": [
       {
         "school": "Miami",
-        "score": 42.174629324546956,
-        "pct": 42.174629324546956,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:26.830Z",
+        "name": "Miami",
+        "score": 42,
+        "pct": 42,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Florida State",
+        "name": "Florida State",
+        "score": 12,
+        "pct": 12,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Rutgers",
-        "score": 9.884678747940692,
-        "pct": 9.884678747940692,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:26.830Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Penn State",
-        "score": 1.6474464579901154,
-        "pct": 1.6474464579901154,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:26.830Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Illinois Fighting Illini",
-        "score": 1.6474464579901154,
-        "pct": 1.6474464579901154,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:26.830Z",
+        "name": "Rutgers",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -298624,7 +298633,9 @@
     "updatedAt": "2026-08-14T01:49:26.871Z",
     "state": "FL",
     "displayRating": 90.50362318840578,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "monshun-sales",
@@ -304315,23 +304326,39 @@
     "competitors": [
       {
         "school": "NC State",
-        "score": 18.79588839941263,
-        "pct": 18.79588839941263
+        "name": "NC State",
+        "score": 16,
+        "pct": 16,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Tennessee",
-        "score": 16.44640234948605,
-        "pct": 16.44640234948605
+        "name": "Tennessee",
+        "score": 14,
+        "pct": 14,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "South Carolina",
-        "score": 9.691629955947137,
-        "pct": 9.691629955947137
+        "name": "South Carolina",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "North Carolina",
-        "score": 8.076358296622614,
-        "pct": 8.076358296622614
+        "name": "North Carolina",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -308092,7 +308119,9 @@
     "updatedAt": "2026-08-14T00:14:47.959Z",
     "state": "NC",
     "displayRating": 90.7427536231884,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "jaylyn-jones",
@@ -308211,23 +308240,39 @@
     "competitors": [
       {
         "school": "Tennessee",
-        "score": 32.70440251572327,
-        "pct": 32.70440251572327
+        "name": "Tennessee",
+        "score": 32.7,
+        "pct": 32.7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Vanderbilt",
-        "score": 12.106918238993709,
-        "pct": 12.106918238993709
+        "name": "Vanderbilt",
+        "score": 12.1,
+        "pct": 12.1,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Clemson",
-        "score": 10.377358490566037,
-        "pct": 10.377358490566037
+        "name": "Clemson",
+        "score": 10.4,
+        "pct": 10.4,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Kentucky",
-        "score": 8.647798742138365,
-        "pct": 8.647798742138365
+        "name": "Kentucky",
+        "score": 8.6,
+        "pct": 8.6,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -311823,11 +311868,13 @@
     ],
     "height": "6-1",
     "weight": 160,
-    "ufRpmPct": 5,
+    "ufRpmPct": 1,
     "updatedAt": "2026-08-14T00:19:09.010Z",
     "state": "TN",
     "displayRating": 91.89166666666667,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "antijuan-wilkes-jr",
@@ -311886,26 +311933,38 @@
     "competitors": [
       {
         "school": "Michigan",
-        "score": 29,
-        "pct": 29,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "name": "Michigan",
+        "score": 28,
+        "pct": 28,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Michigan State",
-        "score": 26,
-        "pct": 26,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "name": "Michigan State",
+        "score": 25,
+        "pct": 25,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Ohio State",
-        "score": 12,
-        "pct": 12,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "name": "Ohio State",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Missouri",
+        "name": "Missouri",
+        "score": 5,
+        "pct": 5,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -315477,7 +315536,9 @@
     "updatedAt": "2026-10-02T02:00:00.000Z",
     "state": "MI",
     "displayRating": 95.41344086021505,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "derrell-hines-jr",
@@ -315536,34 +315597,20 @@
     "competitors": [
       {
         "school": "Auburn",
-        "score": 15.498154981549812,
-        "pct": 15.498154981549812,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:35.196Z",
+        "name": "Auburn",
+        "score": 15,
+        "pct": 15,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       },
       {
         "school": "Nebraska",
-        "score": 13.284132841328411,
-        "pct": 13.284132841328411,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:35.196Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Penn State",
-        "score": 1.8450184501845017,
-        "pct": 1.8450184501845017,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:35.196Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Notre Dame",
-        "score": 1.8450184501845017,
-        "pct": 1.8450184501845017,
-        "source": "legacy",
-        "updatedAt": "2026-08-14T01:49:35.196Z",
+        "name": "Nebraska",
+        "score": 13,
+        "pct": 13,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -319059,7 +319106,9 @@
     "updatedAt": "2026-09-11T02:58:54.600Z",
     "state": "FL",
     "displayRating": 91.90072463768117,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "denairo-girton-jr",
@@ -319118,23 +319167,39 @@
     "competitors": [
       {
         "school": "Penn State",
-        "score": 37.813884785819795,
-        "pct": 37.813884785819795
+        "name": "Penn State",
+        "score": 37,
+        "pct": 37,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Maryland",
-        "score": 22.747415066469717,
-        "pct": 22.747415066469717
+        "name": "Maryland",
+        "score": 17,
+        "pct": 17,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
-        "school": "Virginia Tech",
-        "score": 10.635155096011815,
-        "pct": 10.635155096011815
+        "school": "Rutgers",
+        "name": "Rutgers",
+        "score": 8,
+        "pct": 8,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "South Carolina",
-        "score": 1.4771048744460855,
-        "pct": 1.4771048744460855
+        "name": "South Carolina",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -322045,11 +322110,13 @@
     ],
     "height": "6-1",
     "weight": 180,
-    "ufRpmPct": 9,
+    "ufRpmPct": 7,
     "updatedAt": "2026-08-14T00:14:56.389Z",
     "state": "MD",
     "displayRating": 91.23188405797102,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "jamarcus-johnson",
@@ -322107,24 +322174,40 @@
     "nilSource": null,
     "competitors": [
       {
+        "school": "Clemson",
+        "name": "Clemson",
+        "score": 22,
+        "pct": 22,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
         "school": "Georgia",
-        "score": 23.204419889502756,
-        "pct": 23.204419889502756
+        "name": "Georgia",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
-        "school": "Georgia Tech",
-        "score": 3.314917127071823,
-        "pct": 3.314917127071823
-      },
-      {
-        "school": "Tennessee",
-        "score": 2.7624309392265194,
-        "pct": 2.7624309392265194
+        "school": "Ohio State",
+        "name": "Ohio State",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       },
       {
         "school": "Auburn",
-        "score": 2.7624309392265194,
-        "pct": 2.7624309392265194
+        "name": "Auburn",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
       }
     ],
     "offers": [
@@ -324227,7 +324310,9 @@
     "updatedAt": "2026-08-14T00:14:50.809Z",
     "state": "GA",
     "displayRating": 92.79963768115941,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "jaxen-cepeda",
@@ -324283,14 +324368,53 @@
     "nilValue": null,
     "nilEstimate": null,
     "nilSource": null,
-    "competitors": [],
+    "competitors": [
+      {
+        "school": "Missouri",
+        "name": "Missouri",
+        "score": 29,
+        "pct": 29,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Alabama",
+        "name": "Alabama",
+        "score": 25,
+        "pct": 25,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Ole Miss",
+        "name": "Ole Miss",
+        "score": 12,
+        "pct": 12,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Nebraska",
+        "name": "Nebraska",
+        "score": 10,
+        "pct": 10,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      }
+    ],
     "height": "6-4.5",
     "weight": 290,
-    "ufRpmPct": null,
+    "ufRpmPct": 10,
     "updatedAt": "2026-08-18T01:23:15.339Z",
     "state": "AR",
     "displayRating": 86.37,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "sekou-toure",
@@ -325621,11 +325745,13 @@
     ],
     "height": "6-4",
     "weight": 313,
-    "ufRpmPct": null,
+    "ufRpmPct": 72,
     "updatedAt": "2026-09-10T17:04:28.825Z",
     "state": "FL",
     "displayRating": null,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "jaxon-flowers",
@@ -325684,18 +325810,11 @@
     "competitors": [
       {
         "school": "Miami",
-        "score": 24,
-        "pct": 24,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
-        "trend": "flat"
-      },
-      {
-        "school": "Florida State",
-        "score": 3,
-        "pct": 3,
-        "source": "on3-public-rpm",
-        "updatedAt": "2026-10-02T02:00:00.000Z",
+        "name": "Miami",
+        "score": 22,
+        "pct": 22,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
         "trend": "flat"
       }
     ],
@@ -325705,7 +325824,9 @@
     "updatedAt": "2026-10-02T02:00:00.000Z",
     "state": "FL",
     "displayRating": 88.46,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "ryquan-butler",
@@ -325897,14 +326018,53 @@
     "nilValue": null,
     "nilEstimate": null,
     "nilSource": null,
-    "competitors": [],
+    "competitors": [
+      {
+        "school": "NC State",
+        "name": "NC State",
+        "score": 22,
+        "pct": 22,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Clemson",
+        "name": "Clemson",
+        "score": 19,
+        "pct": 19,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Duke",
+        "name": "Duke",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Ohio State",
+        "name": "Ohio State",
+        "score": 9,
+        "pct": 9,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      }
+    ],
     "height": "5-11",
     "weight": 185,
-    "ufRpmPct": null,
+    "ufRpmPct": 5,
     "updatedAt": "2026-09-23T19:43:05.775Z",
     "state": "NC",
     "displayRating": 91.61,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "cj-craig-james",
@@ -325960,14 +326120,53 @@
     "nilValue": null,
     "nilEstimate": null,
     "nilSource": null,
-    "competitors": [],
+    "competitors": [
+      {
+        "school": "Alabama",
+        "name": "Alabama",
+        "score": 26,
+        "pct": 26,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Auburn",
+        "name": "Auburn",
+        "score": 13,
+        "pct": 13,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Georgia Tech",
+        "name": "Georgia Tech",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Ole Miss",
+        "name": "Ole Miss",
+        "score": 7,
+        "pct": 7,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      }
+    ],
     "height": "6-3",
     "weight": 185,
-    "ufRpmPct": null,
+    "ufRpmPct": 3,
     "updatedAt": "2026-09-23T19:43:03.987Z",
     "state": "AL",
     "displayRating": 92.29,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "omari-lawson",
@@ -326149,14 +326348,53 @@
     "nilValue": null,
     "nilEstimate": null,
     "nilSource": null,
-    "competitors": [],
+    "competitors": [
+      {
+        "school": "Penn State",
+        "name": "Penn State",
+        "score": 18,
+        "pct": 18,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Syracuse",
+        "name": "Syracuse",
+        "score": 16,
+        "pct": 16,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Ohio State",
+        "name": "Ohio State",
+        "score": 14,
+        "pct": 14,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      },
+      {
+        "school": "Temple Owls",
+        "name": "Temple Owls",
+        "score": 11,
+        "pct": 11,
+        "source": "on3_live_hp",
+        "updatedAt": "2026-12-09T19:22:35.463Z",
+        "trend": "flat"
+      }
+    ],
     "height": "6-7.5",
     "weight": 255,
-    "ufRpmPct": null,
+    "ufRpmPct": 8,
     "updatedAt": "2026-09-23T19:43:04.829Z",
     "state": "PA",
     "displayRating": 91.49,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "anthony-turner",
@@ -326215,11 +326453,13 @@
     "competitors": [],
     "height": "6-3",
     "weight": 185,
-    "ufRpmPct": null,
+    "ufRpmPct": 1,
     "updatedAt": "2026-09-23T19:43:05.306Z",
     "state": "VA",
     "displayRating": 87.19,
-    "ratingIsOverride": false
+    "ratingIsOverride": false,
+    "rpmHealAt": "2026-12-09T19:22:35.463Z",
+    "rpmHealReason": "restamp_2028_futurecast_intel"
   },
   {
     "id": "moreno-fisher",

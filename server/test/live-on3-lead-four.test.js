@@ -62,7 +62,7 @@ describe('live On3 lead four', () => {
     assert.equal(healed.on3Lead || resolveOn3LeadStamp(healed), 'UF');
   });
 
-  it('Anthony Howard Jr stamp is UF when ufRpm drifted to 9', () => {
+  it('Anthony Howard Jr stamp stays Miami-led when ufRpm is 8–9', () => {
     const healed = withOn3LeadStamp(
       healHighPriorityRpmPoisonRow({
         slug: 'anthony-howard-jr',
@@ -75,7 +75,7 @@ describe('live On3 lead four', () => {
         ],
       })
     );
-    assert.equal(healed.on3Lead || resolveOn3LeadStamp(healed), 'UF');
-    assert.ok(Number(healed.ufRpmPct) >= 55, healed.ufRpmPct);
+    assert.equal(healed.on3Lead || resolveOn3LeadStamp(healed), 'Miami');
+    assert.ok(Number(healed.ufRpmPct) <= 12, healed.ufRpmPct);
   });
 });

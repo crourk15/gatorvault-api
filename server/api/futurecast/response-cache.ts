@@ -645,6 +645,9 @@ function pickHealRpm(warm: number | null | undefined, floor: number | null | und
   if (f != null && w != null && w >= 70 && f + 40 < w) return f;
   // Durable warm lost a real Florida share (Antonio 41 → null/1).
   if (f != null && w != null && f >= 20 && w + 15 < f) return f;
+  // Stale high WARM must not block a restamped floor when the industry board
+  // dropped (Howard 63 → Miami-led 8). Poison 99→1 is already covered above.
+  if (f != null && w != null && w >= 40 && f + 25 < w) return f;
   return w ?? f;
 }
 
@@ -899,7 +902,8 @@ export function healHighPriorityRpmPoisonRow(row: Record<string, unknown>): Reco
     nextRpm = storeRpm;
     poisoned = true;
   }
-  // Drift vs On3 Florida row (Anthony 9 vs 63; Tristian FSU% stored as ufRpm 22 vs UF ~8).
+  // Drift vs On3 Florida row (Tristian FSU% stored as ufRpm 22 vs UF ~8).
+  // Howard 63 was the old lock — live Miami-led 8 must restamp via floors, not restore 63.
   if (
     boardRpm != null &&
     boardRpm > 0 &&
