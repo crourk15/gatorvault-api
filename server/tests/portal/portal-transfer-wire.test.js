@@ -307,7 +307,7 @@ const STOKES_CHIP = {
   incomplete: false,
 };
 
-test('a hunt-fit confirmed entry off the five stays off the five', () => {
+test('a hunt-fit enter that does not outperform #1 stays ranked, not jumped', () => {
   const event = parseTransferPortalText(
     'BREAKING: Memphis star QB Marcus Stokes plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nStokes totaled 3,307 passing yards and 35 total touchdowns this season.'
   );
@@ -330,26 +330,18 @@ test('a hunt-fit confirmed entry off the five stays off the five', () => {
   const result = persistEnteredHuntChip(event, STOKES_CHIP, { universe, dryRun: true });
   assert.equal(result.promoted, true);
   assert.equal(universe.hunt.QB[0].slug, 'braden-atkinson');
-  assert.equal(
-    (universe.hunt.QB || []).some((row) => row.slug === 'marcus-stokes'),
-    false
-  );
-  const nextStokes = (universe.next.QB || []).find((row) => row.slug === 'marcus-stokes');
-  assert.equal(nextStokes.portalStatus, 'CONFIRMED ENTRY');
+  const stokes = (universe.hunt.QB || []).find((row) => row.slug === 'marcus-stokes');
+  assert.equal(stokes.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(stokes.gvps ?? stokes.gvpsScore, 84.4);
   const painted = promoteEnteredChips(
     { QB: [{ name: 'Braden Atkinson', slug: 'braden-atkinson', gvps: 85.3 }] },
-    {
-      rooms: universe.rooms,
-      hunt: universe.hunt,
-      next: { QB: [{ ...STOKES_CHIP }] },
-      watch: { QB: [] },
-    },
+    universe,
     [event]
   );
   assert.equal(painted.QB[0].slug, 'braden-atkinson');
   assert.equal(
     (painted.QB || []).some((row) => row.slug === 'marcus-stokes'),
-    false
+    true
   );
 });
 
@@ -448,6 +440,58 @@ test('Hayes UCF DB Antione Jackson parses and does not jump the CB formula five'
   assert.equal(nextJackson.portalStatus, 'CONFIRMED ENTRY');
 });
 
+test('a hunt-fit enter that outperforms the five takes the slot immediately', () => {
+  const event = parseTransferPortalText(
+    'NEWS: Vanderbilt starting CB Martel Hight is entering the @TransferPortal, his rep tells @On3'
+  );
+  const chip = {
+    name: 'Martel Hight',
+    slug: 'martel-hight',
+    room: 'CB',
+    roomTier: 'must-add',
+    fromSchool: 'Vanderbilt Commodores',
+    conferenceTier: 'p4',
+    ht: '6\'0"',
+    heightInches: 72,
+    wt: 190,
+    yearsLeft: 1,
+    gvps: 90.4,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'CB', tier: 'must-add', rank: 2, urn: 90 }],
+    hunt: {
+      CB: [
+        { name: 'Davien Kerr', slug: 'davien-kerr', gvps: 92.1 },
+        { name: 'Charlie Comella', slug: 'charlie-comella', gvps: 90.6 },
+        { name: "D'Angelo Mayes", slug: 'dangelo-mayes', gvps: 90.3 },
+        { name: 'Brent Gordon Jr.', slug: 'brent-gordon-jr', gvps: 89.9 },
+        { name: 'Ashton Hampton', slug: 'ashton-hampton', gvps: 89.7 },
+      ],
+    },
+    next: { CB: [] },
+    watch: { CB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.CB[0].slug, 'davien-kerr');
+  assert.equal(
+    (universe.hunt.CB || []).some((row) => row.slug === 'martel-hight'),
+    true
+  );
+  assert.equal(
+    (universe.hunt.CB || []).some((row) => row.slug === 'ashton-hampton'),
+    false
+  );
+  const hight = universe.hunt.CB.find((row) => row.slug === 'martel-hight');
+  assert.equal(hight.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(universe.hunt.CB.length, 5);
+});
+
 test('On3 Nakos post promotes a hunt-fit enter without a screenshot', async () => {
   const eventText =
     'BREAKING: Memphis star QB Marcus Stokes plans to enter the NCAA transfer portal, @PeteNakos reports.\n\nStokes totaled 3,307 passing yards and 35 total touchdowns this season.';
@@ -484,8 +528,8 @@ test('On3 Nakos post promotes a hunt-fit enter without a screenshot', async () =
   assert.equal(result.parsed, 1);
   assert.equal(result.promoted.includes('marcus-stokes'), true);
   assert.equal(universe.hunt.QB[0].slug, 'braden-atkinson');
-  const nextStokes = (universe.next.QB || []).find((row) => row.slug === 'marcus-stokes');
-  assert.equal(nextStokes.portalStatus, 'CONFIRMED ENTRY');
+  const huntStokes = (universe.hunt.QB || []).find((row) => row.slug === 'marcus-stokes');
+  assert.equal(huntStokes.portalStatus, 'CONFIRMED ENTRY');
 });
 
 test('247SportsPortal Hummer copy with (@handle) still parses', () => {

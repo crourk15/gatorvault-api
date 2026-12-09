@@ -8,11 +8,12 @@
  * wait on a desk RT. Not a GNL writer. National portal tweets would flood
  * Live.
  *
- * Every parsed enter is scored (GVPS). Hunt-fit Must add / High names stamp
- * CONFIRMED ENTRY onto hunt/next without jumping the Call. Formula-pass
- * names that miss the Call (Watch room, or not yet in the five) land on
- * watch. Frame / production misses stay on the wire only. Fan incoming
- * stays empty. Do not invent names.
+ * Every parsed enter is scored immediately (GVPS) and baked off against
+ * the current Call. Hunt-fit Must add / High names stamp CONFIRMED ENTRY
+ * and take a slot if they outperform anyone on the five. They do not jump
+ * to #1 unless the formula says so. Formula-pass names that miss the Call
+ * land on watch / next. Frame / production misses stay on the wire only.
+ * Fan incoming stays empty. Do not invent names.
  */
 const fs = require('fs');
 const path = require('path');
@@ -460,6 +461,31 @@ function stampChipEntry(row, compact) {
   };
 }
 
+const HUNT_CAP = 5;
+
+function dropFromRoomBuckets(universe, room, event) {
+  for (const bucket of ['hunt', 'next', 'watch']) {
+    if (!universe[bucket] || !Array.isArray(universe[bucket][room])) continue;
+    universe[bucket][room] = universe[bucket][room].filter((row) => !sameWirePlayer(row, event));
+  }
+}
+
+/** Bake the enter off the current five. Higher GVPS takes the slot now. */
+function competeForCall(universe, room, compact) {
+  if (!universe.hunt) universe.hunt = {};
+  if (!universe.next) universe.next = {};
+  dropFromRoomBuckets(universe, room, compact);
+  const ranked = rankHuntChips([
+    ...((universe.hunt[room] || [])),
+    ...((universe.next[room] || [])),
+    compact,
+  ]);
+  universe.hunt[room] = ranked.slice(0, HUNT_CAP);
+  universe.next[room] = ranked.slice(HUNT_CAP, HUNT_CAP + WATCH_CAP);
+  const onHunt = (universe.hunt[room] || []).some((row) => sameWirePlayer(row, compact));
+  return onHunt ? 'hunt' : 'next';
+}
+
 function persistEnteredHuntChip(event, chip, opts = {}) {
   if (!event || event.kind !== 'enter') return { promoted: false, reason: 'not-enter' };
   if (!chip) return { promoted: false, reason: 'unresolved' };
@@ -497,27 +523,8 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
     }
     return { promoted: true, list: 'watch', chip: stamped, room };
   }
-  if (!universe.hunt) universe.hunt = {};
-  if (!universe.next) universe.next = {};
-  const compact = scan.compactChip({ ...stamped, huntEligible: true });
-  let found = false;
-  let foundList = 'next';
-  for (const bucket of ['hunt', 'next', 'watch']) {
-    if (!universe[bucket] || !Array.isArray(universe[bucket][room])) continue;
-    universe[bucket][room] = universe[bucket][room].map((row) => {
-      if (!sameWirePlayer(row, event)) return row;
-      found = true;
-      foundList = bucket;
-      return stampChipEntry(row, compact);
-    });
-  }
-  if (Array.isArray(universe.hunt[room])) {
-    universe.hunt[room] = rankHuntChips(universe.hunt[room]).slice(0, 5);
-  }
-  if (!found) {
-    universe.next[room] = [compact, ...((universe.next[room] || []).filter((row) => !sameWirePlayer(row, event)))];
-    foundList = 'next';
-  }
+  const compact = stampChipEntry(scan.compactChip({ ...stamped, huntEligible: true }), {});
+  const foundList = competeForCall(universe, room, compact);
   if (!opts.dryRun) {
     scan.writeUniverseReport(universe, opts.universeFile || scan.OUT_FILE);
     try {
@@ -532,7 +539,7 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
       /* production-pending profile lands on the next sweep */
     }
   }
-  return { promoted: true, list: foundList === 'hunt' ? 'hunt' : 'next', chip: stamped, room };
+  return { promoted: true, list: foundList, chip: stamped, room };
 }
 
 async function resolveAndPromoteEntered(event, opts = {}) {
@@ -540,8 +547,11 @@ async function resolveAndPromoteEntered(event, opts = {}) {
   const scan = require('./portal-gvps-scan');
   const universe = opts.universe || readJson(opts.universeFile || scan.OUT_FILE);
   let chip = findUniversePlayer(universe, event) || findPffPlayer(event);
-  if (chip && chip.huntEligible == null) {
-    chip = scoreEnteredChip(chip, event, universe) || chip;
+  if (chip) {
+    chip = { ...chip, announcedPortal: true };
+    if (chip.huntEligible == null || (chip.gvps == null && chip.gvpsScore == null)) {
+      chip = scoreEnteredChip(chip, event, universe) || chip;
+    }
   }
   if (!chip && opts.skipEspnLookup !== true) {
     try {
@@ -702,12 +712,22 @@ function promoteEnteredChips(rooms, universe, entries = portalEntries()) {
   for (const event of entries) {
     const room = String(event.room || '').trim();
     if (!room) continue;
-    const existing = next[room] || [];
-    if (!existing.some((row) => sameWirePlayer(row, event))) continue;
-    next[room] = rankHuntChips(existing.map((row) => applyEntriesToChip(row, [event])));
+    const existing = (next[room] || []).map((row) => applyEntriesToChip(row, [event]));
+    const extra = findUniversePlayer(universe, event);
+    const meta = roomMetaOf(universe, room) || {};
+    const roomTier = meta.tier || (extra && extra.roomTier);
+    const challenger = extra ? applyEntriesToChip(extra, [event]) : null;
+    if (
+      challenger &&
+      !existing.some((row) => sameWirePlayer(row, event)) &&
+      shouldPromoteEnteredHunt(challenger, room, roomTier)
+    ) {
+      existing.push(challenger);
+    }
+    next[room] = rankHuntChips(existing).slice(0, HUNT_CAP);
   }
   for (const room of Object.keys(next)) {
-    next[room] = rankHuntChips(next[room] || []).slice(0, 5);
+    next[room] = rankHuntChips(next[room] || []).slice(0, HUNT_CAP);
   }
   return next;
 }
