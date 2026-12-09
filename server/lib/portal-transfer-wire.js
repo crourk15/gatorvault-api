@@ -1,10 +1,12 @@
 /**
  * Portal transfer wire — every enter, then the formula.
  *
- * Poll the portal desks (@TransferPortal, @RivalsPortal) and Nakos's circle
- * (@PeteNakos, @Hayesfawcett3, @SWiltfong_, @On3), retweets included, so a
- * Wiltfong / Hayes NEWS does not wait on a TransferPortal RT. Not a GNL
- * writer. National portal tweets would flood Live.
+ * High-alert desks: @TransferPortal (On3) and @247SportsPortal (247/CBS).
+ * Those two get the deepest poll. Plus Nakos's circle (@PeteNakos,
+ * @Hayesfawcett3, @SWiltfong_, @On3, @RivalsPortal) and 247's Chris Hummer
+ * (@chris_hummer), retweets included, so a Hummer / Hayes NEWS does not
+ * wait on a desk RT. Not a GNL writer. National portal tweets would flood
+ * Live.
  *
  * Every parsed enter is scored (GVPS). Hunt-fit Must add / High names stamp
  * CONFIRMED ENTRY onto hunt/next without jumping the Call. Formula-pass
@@ -22,12 +24,16 @@ const WIRE_FILE = path.join(__dirname, '..', 'data', 'portal', 'transfer-wire.js
 const DURABLE_WIRE = '/var/data/portal/transfer-wire.json';
 const HANDLE = 'TransferPortal';
 const MAX_POSTS = 40;
+const HIGH_ALERT_MAX_POSTS = 100;
 const WATCH_CAP = 12;
+const HIGH_ALERT_HANDLES = new Set(['TransferPortal', '247SportsPortal']);
 const WIRE_HANDLES = [
-  { handle: 'TransferPortal', name: 'Transfer Portal', outlet: 'On3' },
+  { handle: 'TransferPortal', name: 'Transfer Portal', outlet: 'On3', alert: 'high' },
+  { handle: '247SportsPortal', name: '247Sports Transfer Portal', outlet: '247Sports', alert: 'high' },
   { handle: 'PeteNakos', name: 'Pete Nakos', outlet: 'On3' },
   { handle: 'Hayesfawcett3', name: 'Hayes Fawcett', outlet: 'On3 / Rivals' },
   { handle: 'SWiltfong_', name: 'Steve Wiltfong', outlet: 'On3 / Rivals' },
+  { handle: 'chris_hummer', name: 'Chris Hummer', outlet: '247Sports' },
   { handle: 'On3', name: 'On3', outlet: 'On3' },
   { handle: 'RivalsPortal', name: 'Rivals Portal', outlet: 'Rivals' },
 ];
@@ -42,12 +48,14 @@ const NAME_ALTS = "[A-Z][A-Za-z.'-]+(?:\\s+(?:[A-Z][A-Za-z.'-]+|Jr\\.?|Sr\\.?|II
 const ENTER_VERB =
   '(?:plans to enter|has entered|intends to enter|is entering|will enter|is headed to|enters|to enter)';
 
+const AT_HANDLE = '(?:\\s*\\(@[A-Za-z0-9_]+\\))?';
+
 const SCHOOL_POS_NAME_RE = new RegExp(
-  `(?:(?:NEW|NEWS|BREAKING|New|News|Breaking):\\s*)?(.+?)\\s+(${POS_ALTS})(?:\\s*/\\s*(${POS_ALTS}))?\\s+(${NAME_ALTS})\\s+${ENTER_VERB}`
+  `(?:(?:NEW|NEWS|BREAKING|New|News|Breaking):\\s*)?(.+?)\\s+(${POS_ALTS})(?:\\s*/\\s*(${POS_ALTS}))?\\s+(${NAME_ALTS})${AT_HANDLE}\\s+${ENTER_VERB}`
 );
 
 const NAME_ONLY_RE = new RegExp(
-  `\\b(${NAME_ALTS})\\s+(?:is headed to|is entering|plans to enter|has entered|will enter|enters)\\s+(?:the\\s+)?(?:NCAA\\s+)?(?:@TransferPortal\\s+|transfer\\s+)?portal`,
+  `\\b(${NAME_ALTS})${AT_HANDLE}\\s+(?:is headed to|is entering|plans to enter|has entered|will enter|enters)\\s+(?:the\\s+)?(?:NCAA\\s+)?(?:@TransferPortal\\s+|transfer\\s+)?portal`,
   ''
 );
 
@@ -286,13 +294,19 @@ async function fetchTransferPortalPosts({ maxPosts = MAX_POSTS } = {}) {
   return fetchWirePosts({ maxPosts });
 }
 
-async function fetchWirePosts({ maxPosts = MAX_POSTS } = {}) {
+function maxPostsForWireHandle(handle, opts = {}) {
+  const circleMax = opts.maxPosts || MAX_POSTS;
+  const alertMax = opts.highAlertMaxPosts || HIGH_ALERT_MAX_POSTS;
+  return HIGH_ALERT_HANDLES.has(String(handle || '')) ? alertMax : circleMax;
+}
+
+async function fetchWirePosts({ maxPosts = MAX_POSTS, highAlertMaxPosts = HIGH_ALERT_MAX_POSTS } = {}) {
   const { fetchWriterPosts } = require('./live-beat');
   const all = [];
   for (const writer of WIRE_HANDLES) {
     try {
       const posts = await fetchWriterPosts(writer, {
-        maxPosts,
+        maxPosts: maxPostsForWireHandle(writer.handle, { maxPosts, highAlertMaxPosts }),
         includeRetweets: true,
       });
       for (const post of posts || []) {
@@ -702,6 +716,9 @@ module.exports = {
   WIRE_FILE,
   HANDLE,
   WIRE_HANDLES,
+  HIGH_ALERT_HANDLES,
+  HIGH_ALERT_MAX_POSTS,
+  maxPostsForWireHandle,
   parseTransferPortalText,
   enrichFloridaOut,
   loadTransferWire,

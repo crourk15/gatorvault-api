@@ -7,6 +7,8 @@ const {
   applyEntriesToChip,
   bumpTierForOut,
   WIRE_HANDLES,
+  HIGH_ALERT_HANDLES,
+  maxPostsForWireHandle,
   promoteEnteredChips,
   persistEnteredHuntChip,
   shouldPromoteEnteredHunt,
@@ -264,16 +266,24 @@ test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock'
   assert.equal(unlocked, false);
 });
 
-test('wire polls Nakos circle portal desks, not only TransferPortal', () => {
+test('wire polls high-alert portal desks plus Nakos and 247 circle', () => {
   const handles = WIRE_HANDLES.map((row) => row.handle);
   assert.deepEqual(handles, [
     'TransferPortal',
+    '247SportsPortal',
     'PeteNakos',
     'Hayesfawcett3',
     'SWiltfong_',
+    'chris_hummer',
     'On3',
     'RivalsPortal',
   ]);
+  assert.equal(HIGH_ALERT_HANDLES.has('TransferPortal'), true);
+  assert.equal(HIGH_ALERT_HANDLES.has('247SportsPortal'), true);
+  assert.equal(HIGH_ALERT_HANDLES.has('PeteNakos'), false);
+  assert.equal(maxPostsForWireHandle('TransferPortal'), 100);
+  assert.equal(maxPostsForWireHandle('247SportsPortal'), 100);
+  assert.equal(maxPostsForWireHandle('PeteNakos'), 40);
 });
 
 const STOKES_CHIP = {
@@ -476,6 +486,28 @@ test('On3 Nakos post promotes a hunt-fit enter without a screenshot', async () =
   assert.equal(universe.hunt.QB[0].slug, 'braden-atkinson');
   const nextStokes = (universe.next.QB || []).find((row) => row.slug === 'marcus-stokes');
   assert.equal(nextStokes.portalStatus, 'CONFIRMED ENTRY');
+});
+
+test('247SportsPortal Hummer copy with (@handle) still parses', () => {
+  const row = parseTransferPortalText(
+    'Campbell WR Chinua Ezeigbo (@ChinuaEzeigbo) is entering the portal, his rep @AlecEaston of @NilsonSports tells @chris_hummer'
+  );
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Chinua Ezeigbo');
+  assert.equal(row.school, 'Campbell');
+  assert.equal(row.room, 'WR');
+  assert.equal(row.reporter, 'chris_hummer');
+});
+
+test('On3 TransferPortal Lamar OL copy still parses', () => {
+  const row = parseTransferPortalText(
+    'Lamar OL Treaden Henry plans to enter the transfer portal, his rep @AthleteAsset tells @PeteNakos.'
+  );
+  assert.equal(row.kind, 'enter');
+  assert.equal(row.name, 'Treaden Henry');
+  assert.equal(row.school, 'Lamar');
+  assert.equal(row.room, 'OT');
+  assert.equal(row.reporter, 'PeteNakos');
 });
 
 test('TransferPortal lowercase copy without NEWS still parses', () => {
