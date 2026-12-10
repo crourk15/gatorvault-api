@@ -460,6 +460,23 @@ QUOTE LINE
         <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digits" class="w-full bg-navy-900 border border-white/10 rounded-lg px-3 py-2 text-white min-h-[44px] mb-2"/>
         <button type="button" id="pin-save" class="px-3 py-2 rounded-lg bg-gold-500 text-navy-900 text-sm font-bold min-h-[44px]">Save PIN</button>
         <p id="pin-status" class="text-xs text-slate-500 mt-2"></p>
+        <div class="mt-6 pt-4 border-t border-white/10">
+          <h3 class="font-bold text-white mb-1">Charles OS</h3>
+          <p class="text-xs text-slate-400 mb-3">Send booked jobs to Charles OS on this computer. Keep Charles OS running at localhost:3000, then book from Calendar.</p>
+          <label class="flex items-center gap-2 text-sm text-slate-300 mb-3 min-h-[44px]">
+            <input id="charles-os-enabled" type="checkbox" class="h-4 w-4"/>
+            Send bookings to Charles OS
+          </label>
+          <label class="text-xs text-slate-400">Charles OS address</label>
+          <input id="charles-os-url" placeholder="http://localhost:3000" class="w-full bg-navy-900 border border-white/10 rounded-lg px-3 py-2 text-white min-h-[44px] mb-2"/>
+          <label class="text-xs text-slate-400">Optional token (leave blank for local)</label>
+          <input id="charles-os-token" type="password" placeholder="Only if you set PRIMESHINE_APP_SECRET" class="w-full bg-navy-900 border border-white/10 rounded-lg px-3 py-2 text-white min-h-[44px] mb-2"/>
+          <div class="flex flex-wrap gap-2 mb-2">
+            <button type="button" id="charles-os-save" class="px-3 py-2 rounded-lg bg-navy-700 text-white text-sm font-bold min-h-[44px]">Save Charles OS</button>
+            <button type="button" id="charles-os-test" class="px-3 py-2 rounded-lg bg-sky-500/20 text-sky-400 text-sm font-bold min-h-[44px]">Test connection</button>
+          </div>
+          <p id="charles-os-status" class="text-xs text-slate-500"></p>
+        </div>
       </div>
       <button id="reset-btn-w3x4" type="button" class="px-6 py-3 bg-red-900/30 hover:bg-red-900/50 text-red-400 rounded-xl text-sm font-semibold border border-red-500/20 transition min-h-[44px]">
         Reset All Progress
@@ -521,6 +538,7 @@ QUOTE LINE
   </div>
   <script src="plan-data.js"></script>
   <script src="store.js"></script>
+  <script src="charles-os.js"></script>
   <script src="app.js"></script>
   <script src="calendar.js"></script>
   <script src="os.js"></script>

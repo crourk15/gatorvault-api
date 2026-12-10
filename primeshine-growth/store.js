@@ -11,7 +11,7 @@ function defaultOs() {
     clients: [],
     expenses: [],
     leads: [],
-    settings: { pinHash: '', reviewUrl: '', ownerName: 'Charles' },
+    settings: { pinHash: '', reviewUrl: '', ownerName: 'Charles', charlesOsUrl: 'http://localhost:3000', charlesOsEnabled: false, charlesOsToken: '' },
   };
 }
 
@@ -48,7 +48,7 @@ function loadOs() {
   if (!Array.isArray(os.clients)) os.clients = [];
   if (!Array.isArray(os.expenses)) os.expenses = [];
   if (!Array.isArray(os.leads)) os.leads = [];
-  os.settings = { pinHash: '', reviewUrl: '', ownerName: 'Charles', ...(os.settings || {}) };
+  os.settings = { pinHash: '', reviewUrl: '', ownerName: 'Charles', charlesOsUrl: 'http://localhost:3000', charlesOsEnabled: false, charlesOsToken: '', ...(os.settings || {}) };
   return os;
 }
 

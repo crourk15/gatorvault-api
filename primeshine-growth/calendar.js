@@ -371,6 +371,11 @@ function addJobFromForm(event) {
     created.forEach((row) => { row.clientId = client ? client.id : null; });
   }
   saveJobs();
+  if (window.CharlesOsBridge) {
+    CharlesOsBridge.sendJob(job).catch((err) => {
+      console.warn('Charles OS sync skipped', err);
+    });
+  }
   selectedIso = date;
   const { y, m } = parseIso(date);
   calCursor = new Date(y, m - 1, 1);
