@@ -21,6 +21,16 @@ python3 -m http.server 4174 --directory primeshine-growth
 
 Download CSV or JSON from **Books** before clearing Safari.
 
+## Charles OS
+
+With Charles OS running locally (`npm run dev` at http://localhost:3000):
+
+1. Owner OS → **Books** → turn on **Send bookings to Charles OS**
+2. Book a job in **Calendar**
+3. Confirm it in Charles OS Approval Inbox (`/approval-inbox`)
+
+Both pages must be open on this computer. Charles OS stays local — this does not publish it.
+
 ## Deploy
 
 Second Netlify site on `primeshine-growth/` only. Never link it from the customer site.

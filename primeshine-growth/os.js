@@ -418,6 +418,36 @@ function bindOsChrome() {
     PrimeStore.persist();
     document.getElementById('pin-status').textContent = 'Review link saved.';
   });
+  document.getElementById('charles-os-save')?.addEventListener('click', () => {
+    const s = PrimeStore.os.settings;
+    s.charlesOsEnabled = document.getElementById('charles-os-enabled').checked;
+    s.charlesOsUrl = document.getElementById('charles-os-url').value.trim() || 'http://localhost:3000';
+    s.charlesOsToken = document.getElementById('charles-os-token').value.trim();
+    PrimeStore.persist();
+    document.getElementById('charles-os-status').textContent = s.charlesOsEnabled
+      ? 'Saved. New Calendar bookings will go to Charles OS.'
+      : 'Saved. Charles OS sending is off.';
+  });
+  document.getElementById('charles-os-test')?.addEventListener('click', async () => {
+    const status = document.getElementById('charles-os-status');
+    const s = PrimeStore.os.settings;
+    s.charlesOsUrl = document.getElementById('charles-os-url').value.trim() || 'http://localhost:3000';
+    s.charlesOsToken = document.getElementById('charles-os-token').value.trim();
+    PrimeStore.persist();
+    if (!window.CharlesOsBridge) {
+      status.textContent = 'Charles OS helper did not load.';
+      return;
+    }
+    status.textContent = 'Checking Charles OS…';
+    try {
+      const info = await CharlesOsBridge.health();
+      status.textContent = info.ok && info.primeshineAppIntake
+        ? `Connected to Charles OS (phase ${info.phase}). Book a job in Calendar next.`
+        : 'Reached Charles OS, but PrimeShine intake is not on. Update Charles OS.';
+    } catch (err) {
+      status.textContent = 'Could not reach Charles OS. Start it on this computer (npm run dev) at ' + (s.charlesOsUrl || 'http://localhost:3000') + '.';
+    }
+  });
   document.getElementById('copy-page-link')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     try { await navigator.clipboard.writeText(window.location.href); } catch (err) {
@@ -459,6 +489,12 @@ function initOs() {
       showRoom(start);
       const review = document.getElementById('review-url');
       if (review) review.value = PrimeStore.os.settings.reviewUrl || '';
+      const osUrl = document.getElementById('charles-os-url');
+      if (osUrl) osUrl.value = PrimeStore.os.settings.charlesOsUrl || 'http://localhost:3000';
+      const osToken = document.getElementById('charles-os-token');
+      if (osToken) osToken.value = PrimeStore.os.settings.charlesOsToken || '';
+      const osOn = document.getElementById('charles-os-enabled');
+      if (osOn) osOn.checked = !!PrimeStore.os.settings.charlesOsEnabled;
     }
   });
   PrimeStore.onChange(() => {
