@@ -1,7 +1,7 @@
 {
   "ok": true,
   "fanShip": false,
-  "updatedAt": "2026-12-13T21:10:51.885Z",
+  "updatedAt": "2026-12-13T21:19:00.000Z",
   "sources": {
     "gvps": 46,
     "gvpsFill": 10
@@ -396,11 +396,11 @@
         "jersey": null,
         "yearsLeft": 3,
         "note": null,
-        "announcedPortal": false,
+        "announcedPortal": true,
         "gvpsScore": 89.9,
         "gvpsBand": "Strong",
         "incomplete": false,
-        "portalStatus": "NOT IN PORTAL",
+        "portalStatus": "CONFIRMED ENTRY",
         "productionPath": null,
         "source": "espn+pff",
         "sourceUrl": "https://www.pff.com/grades/ncaa/cb"
@@ -2335,11 +2335,11 @@
       "jersey": null,
       "yearsLeft": 3,
       "note": null,
-      "announcedPortal": false,
+      "announcedPortal": true,
       "gvpsScore": 89.9,
       "gvpsBand": "Strong",
       "incomplete": false,
-      "portalStatus": "NOT IN PORTAL",
+      "portalStatus": "CONFIRMED ENTRY",
       "productionPath": null,
       "source": "espn+pff",
       "sourceUrl": "https://www.pff.com/grades/ncaa/cb"

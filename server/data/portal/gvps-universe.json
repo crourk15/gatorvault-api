@@ -4,7 +4,7 @@
   "formula": "GVPS",
   "generatedAt": "2026-12-01T11:51:16.512Z",
   "season": 2026,
-  "source": "ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).",
+  "source": "ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only \u2014 ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1\u201310 unannounced + AP 11\u201325 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1\u20132 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).",
   "universe": {
     "teamCount": 763,
     "fbs": 138,
@@ -306,7 +306,7 @@
         "portalStatus": "NOT IN PORTAL",
         "huntEligible": false,
         "incomplete": true,
-        "note": "INCOMPLETE — no OL production until PFF or film",
+        "note": "INCOMPLETE \u2014 no OL production until PFF or film",
         "pffOverlay": false,
         "source": "espn-universe",
         "sourceUrl": null
@@ -718,13 +718,14 @@
         ],
         "hasPpg": true,
         "frameOk": true,
-        "portalStatus": "NOT IN PORTAL",
+        "portalStatus": "CONFIRMED ENTRY",
         "huntEligible": true,
         "incomplete": false,
         "note": null,
         "pffOverlay": true,
         "source": "espn+pff",
-        "sourceUrl": "https://www.pff.com/grades/ncaa/cb"
+        "sourceUrl": "https://www.pff.com/grades/ncaa/cb",
+        "announcedPortal": true
       },
       {
         "name": "Charlie Comella",
@@ -2557,13 +2558,14 @@
         ],
         "hasPpg": true,
         "frameOk": true,
-        "portalStatus": "NOT IN PORTAL",
+        "portalStatus": "CONFIRMED ENTRY",
         "huntEligible": true,
         "incomplete": false,
         "note": null,
         "pffOverlay": true,
         "source": "espn+pff",
-        "sourceUrl": "https://www.pff.com/grades/ncaa/cb"
+        "sourceUrl": "https://www.pff.com/grades/ncaa/cb",
+        "announcedPortal": true
       },
       {
         "name": "LaDainian Fields",

@@ -654,6 +654,51 @@ test('247Sports stay copy drops a Call name who re-signed', () => {
   assert.equal(enterStill.kind, 'enter');
 });
 
+test('Louisiana CB Brent Gordon Jr. announced enter stamps ENTERING without jumping Kerr', () => {
+  const event = parseTransferPortalText(
+    'NEWS: Louisiana CB Brent Gordon Jr. plans to enter the NCAA transfer portal'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'brent-gordon-jr');
+  assert.equal(event.room, 'CB');
+  const chip = {
+    name: 'Brent Gordon Jr.',
+    slug: 'brent-gordon-jr',
+    room: 'CB',
+    roomTier: 'must-add',
+    fromSchool: 'Louisiana Ragin Cajuns',
+    conferenceTier: 'g5',
+    ht: '5\'11"',
+    heightInches: 71,
+    wt: 200,
+    yearsLeft: 3,
+    gvps: 89.9,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'CB', tier: 'must-add', rank: 2, urn: 90 }],
+    hunt: {
+      CB: [
+        { name: 'Davien Kerr', slug: 'davien-kerr', gvps: 92.1, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', wt: 190 },
+        { ...chip, gvps: 89.9 },
+        { name: 'Charlie Comella', slug: 'charlie-comella', gvps: 89.7, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', wt: 190 },
+      ],
+    },
+    next: { CB: [] },
+    watch: { CB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.CB[0].slug, 'davien-kerr');
+  const gordon = universe.hunt.CB.find((row) => row.slug === 'brent-gordon-jr');
+  assert.equal(gordon.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(gordon.announcedPortal, true);
+});
+
 test('announced return is off the Call and the next name takes the slot', () => {
   const event = parseTransferPortalText(
     'NEWS: Kansas EDGE Leroy Harris III is returning for the 2027 season'

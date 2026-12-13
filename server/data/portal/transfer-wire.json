@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-05T23:51:32.098Z",
+  "updatedAt": "2026-12-13T21:20:00.000Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,23 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "brent-gordon-jr-enter",
+      "kind": "enter",
+      "name": "Brent Gordon Jr.",
+      "slug": "brent-gordon-jr",
+      "position": "CB",
+      "listedPosition": "CB",
+      "room": "CB",
+      "school": "Louisiana",
+      "reporter": "The Advocate / Acadiana News First",
+      "text": "NEWS: Louisiana CB Brent Gordon Jr. plans to enter the NCAA transfer portal",
+      "source": "theadvocate",
+      "handle": "TransferPortal",
+      "sourceUrl": "https://www.theadvocate.com/acadiana/sports/ul_lafayette/cajuns-lose-star-cornerback-to-transfer-portal-going-into-new-orleans-bowl/article_125a5258-1dfa-4cd4-8cc2-6a837d9811bd.html",
+      "announcedAt": "2026-12-08T16:00:00.000Z",
+      "note": "Instagram Dec 8. All-Sun Belt first team. Window Jan 4-13. Already CB Call #2 — stamp ENTERING, do not jump GVPS. Fan incoming stays empty."
+    },
     {
       "id": "antione-jackson-enter",
       "kind": "enter",
