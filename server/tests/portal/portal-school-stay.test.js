@@ -156,4 +156,13 @@ test('announced return / re-sign locks off the Call until they enter', () => {
   assert.equal(isAnnouncedReturn(flag), true);
   assert.equal(isLockedStay(flag), true);
   assert.equal(isLockedStay({ name: 'Dylan Hampsten', slug: 'dylan-hampsten' }), false);
+  const mayes = {
+    name: "D'Angelo Mayes",
+    slug: 'dangelo-mayes',
+    fromSchool: 'Utah State Aggies',
+    conferenceTier: 'g5',
+  };
+  assert.equal(isAnnouncedReturn(mayes), true);
+  assert.equal(isLockedStay(mayes), true);
+  assert.equal(isLockedStay({ ...mayes, announcedPortal: true }), false);
 });
