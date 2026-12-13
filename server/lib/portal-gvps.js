@@ -7,11 +7,12 @@
  * Missing pillars are NULL. Their weight is dropped and the rest is
  * redistributed. Do not fill zeros. SFT stays NULL without a film sit.
  * Eligibility follows the June 2026 5-for-5 clock (five seasons in five
- * years). Class map is leftover years after this season: FR 4, SO 3,
- * JR 2, SR 1, GR 0. Fifth-year / redshirt seniors who already used the
- * five-year window get 0 — 5-for-5 is not a sixth year. ESPN "Senior"
- * on those bodies is a class label, not leftover 1. Portal status is
- * factual only: CONFIRMED ENTRY or NOT IN PORTAL.
+ * years). Class map is leftover years after this season: FR 4, R-Fr 3,
+ * SO 3, R-So 2, JR 2, R-Jr 1, SR 1, GR / 5th 0. Fifth-year / redshirt
+ * seniors who already used the five-year window get 0 — 5-for-5 is not
+ * a sixth year. ESPN "Sophomore" on a 2024 enrollee is leftover 2, not 3.
+ * Call leftovers live in data/portal/call-clock.json and win at score
+ * time. Portal status is factual only: CONFIRMED ENTRY or NOT IN PORTAL.
  */
 const { fitsHuntFrame, frameFitPoints, heightInches, weightLbs, conferenceTier } =
   require('./portal-buy-score');
@@ -135,7 +136,28 @@ const EXHAUSTED_CLOCK = new Set([
   'miquise-humphrey-grace', // Kentucky Fifth Year. South Dakota
   'eric-olsen', // Oregon State. Utah Tech 2022–25
   'gabe-peterson', // New Mexico State Fifth Year. True FR 2022
+  'darren-agu', // New Mexico 5th year. Vanderbilt 2022–24, UNM 2025–26
 ]);
+
+let CALL_CLOCK_PLAYERS = null;
+
+function loadCallClockPlayers() {
+  if (CALL_CLOCK_PLAYERS) return CALL_CLOCK_PLAYERS;
+  try {
+    const data = require('../data/portal/call-clock.json');
+    CALL_CLOCK_PLAYERS = data && data.players && typeof data.players === 'object' ? data.players : {};
+  } catch {
+    CALL_CLOCK_PLAYERS = {};
+  }
+  return CALL_CLOCK_PLAYERS;
+}
+
+function callClockYearsLeft(player) {
+  const slug = playerSlug(player);
+  if (!slug) return null;
+  const row = loadCallClockPlayers()[slug];
+  return row && row.yearsLeft != null ? num(row.yearsLeft) : null;
+}
 
 function yearsLeftFromClass(experience) {
   const raw = String(
@@ -146,8 +168,16 @@ function yearsLeftFromClass(experience) {
     .trim()
     .toUpperCase();
   if (!raw) return null;
-  // 5-for-5 leftover after this season. Fifth-year / RS-SR already used the window.
-  if (/\b(GR|GRADUATE|GRAD|5TH|FIFTH-YEAR|FIFTH|RS[\s.-]?SR|R[\s.-]?SR|REDSHIRT\s+SENIOR)\b/.test(raw)) return 0;
+  // Redshirt / Nth-year labels before the ESPN So/Jr shortcut.
+  if (/\b(GR|GRADUATE|GRAD|6TH|SIXTH|5TH|FIFTH-YEAR|FIFTH|RS[\s.-]?SR|R[\s.-]?SR|REDSHIRT\s+SENIOR)\b/.test(raw)) {
+    return 0;
+  }
+  if (/\b(RS[\s.-]?JR|R[\s.-]?JR|REDSHIRT\s+JUNIOR)/.test(raw)) return 1;
+  if (/\b(RS[\s.-]?SO|R[\s.-]?SO|REDSHIRT\s+SOPH)/.test(raw)) return 2;
+  if (/\b(RS[\s.-]?FR|R[\s.-]?FR|REDSHIRT\s+FRESH)/.test(raw)) return 3;
+  if (/\b(4TH|FOURTH)(\s+YEAR)?\b/.test(raw)) return 1;
+  if (/\b(3RD|THIRD)(\s+YEAR)?\b/.test(raw)) return 2;
+  if (/\b(2ND|SECOND)\s+YEAR\b/.test(raw)) return 3;
   if (/\b(SR|SENIOR)/.test(raw)) return 1;
   if (/\b(JR|JUNIOR)/.test(raw)) return 2;
   if (/\b(SO|SOPH)/.test(raw)) return 3;
@@ -165,15 +195,39 @@ function playerSlug(player) {
 
 function clockExhausted(player) {
   if (!player) return false;
-  if (num(player.yearsLeft) === 0) return true;
+  const overlay = callClockYearsLeft(player);
+  if (overlay != null) return overlay === 0;
   const slug = playerSlug(player) || String(player.name || '')
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
   if (slug && EXHAUSTED_CLOCK.has(slug)) return true;
+  if (num(player.yearsLeft) === 0) return true;
   const fromClass = yearsLeftFromClass(player.experience || player.classYear || player.class);
   return fromClass === 0;
+}
+
+function restampYearsLeft(chip, yearsLeft) {
+  const nextYl = num(yearsLeft);
+  if (!chip || nextYl == null) return chip;
+  const oldYl = num(chip.yearsLeft);
+  if (oldYl === nextYl) return { ...chip, yearsLeft: nextYl };
+  const oldElg = elgScore(oldYl) ?? 0;
+  const newElg = elgScore(nextYl) ?? 0;
+  const totalW = (num(chip.confidence) || 80) / 100;
+  const share = totalW > 0 ? WEIGHTS.elg / totalW : 0;
+  const gvps = chip.gvps == null ? null : round1(chip.gvps + (newElg - oldElg) * share);
+  const huntEligible = chip.incomplete
+    ? false
+    : Boolean(chip.hasPpg && chip.frameOk && gvps != null && gvps >= 60 && nextYl !== 0);
+  return {
+    ...chip,
+    yearsLeft: nextYl,
+    gvps,
+    band: gvps == null ? chip.band : bandFor(gvps),
+    huntEligible,
+  };
 }
 
 function elgScore(yearsLeft) {
@@ -365,7 +419,10 @@ function computeGvps(player = {}, opts = {}) {
     .toUpperCase()
     .replace(/[^A-Z]/g, '');
   const pool = opts.roomPool || [];
-  let yearsLeft = player.yearsLeft != null ? num(player.yearsLeft) : yearsLeftFromClass(player.experience);
+  let yearsLeft = callClockYearsLeft(player);
+  if (yearsLeft == null) {
+    yearsLeft = player.yearsLeft != null ? num(player.yearsLeft) : yearsLeftFromClass(player.experience);
+  }
   if (clockExhausted(player)) yearsLeft = 0;
   const pillars = {
     ppg: ppgPillar(player, room, pool),
@@ -425,6 +482,8 @@ module.exports = {
   meetsSampleFloor,
   COMPETITION,
   yearsLeftFromClass,
+  callClockYearsLeft,
+  restampYearsLeft,
   clockExhausted,
   EXHAUSTED_CLOCK,
   elgScore,

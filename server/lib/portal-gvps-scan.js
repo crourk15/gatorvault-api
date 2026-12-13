@@ -24,7 +24,7 @@ const { portalRoomForPos, isFloridaSchoolName } = require('./portal-fan-prep');
 const { loadPffScanBoard, pickHuntBoard, looksLikePersonName, isNflBound } = require('./portal-target-finder');
 const { heightInches, weightLbs, fitsHuntFrame } = require('./portal-buy-score');
 const { isLockedStay, isAnnouncedReturn } = require('./portal-school-stay');
-const { scoreRoom, yearsLeftFromClass, clockExhausted } = require('./portal-gvps');
+const { scoreRoom, yearsLeftFromClass, clockExhausted, callClockYearsLeft, restampYearsLeft } = require('./portal-gvps');
 
 const RESEARCH = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-research.json');
 const SCAN_BOARD = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-scan.json');
@@ -225,9 +225,8 @@ function applyPffOverlay(player, index) {
     pffGrade: hit.pffGrade != null ? Number(hit.pffGrade) : player.pffGrade,
     snaps: player.snaps != null ? player.snaps : hit.snaps,
     yearsLeft:
-      player.yearsLeft != null
-        ? player.yearsLeft
-        : yearsLeftFromClass(player.experience) ?? hit.yearsLeft,
+      callClockYearsLeft(player) ??
+      (player.yearsLeft != null ? player.yearsLeft : yearsLeftFromClass(player.experience) ?? hit.yearsLeft),
     announcedPortal: player.announcedPortal || hit.announcedPortal,
     nflBound: player.nflBound || hit.nflBound,
     sourceUrl: hit.sourceUrl || player.sourceUrl,
@@ -421,7 +420,7 @@ function scoreUniverse(universe, opts = {}) {
     generatedAt: new Date().toISOString(),
     season: universe.season || 2026,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
     universe: {
       teamCount: universe.teamCount,
       fbs: universe.fbs,
@@ -509,6 +508,12 @@ function loadGvpsUniverseBoard(file = OUT_FILE) {
   }
 }
 
+function applyCallClockToChip(row) {
+  const overlay = callClockYearsLeft(row);
+  if (overlay == null) return row;
+  return restampYearsLeft(row, overlay);
+}
+
 function restampStayLocksOnReport(data) {
   if (!data || typeof data !== 'object') return data;
   const hunt = {};
@@ -523,25 +528,59 @@ function restampStayLocksOnReport(data) {
     const seen = new Set();
     const eligible = [];
     const tier = roomTierOf(data, room);
-    for (const row of [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])]) {
-      if (!row || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) continue;
-      if (!fitsHuntFrame(row, room, tier)) continue;
+    const stampedHunt = (data.hunt?.[room] || []).map(applyCallClockToChip);
+    const stampedNext = (data.next?.[room] || []).map(applyCallClockToChip);
+    const stampedWatch = (data.watch?.[room] || []).map(applyCallClockToChip);
+    const accept = (row) => {
+      if (!row || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) return false;
+      if (!fitsHuntFrame(row, room, tier)) return false;
+      return true;
+    };
+    const push = (row) => {
+      if (!accept(row)) return;
       const key = chipKey(row);
-      if (!key || seen.has(key)) continue;
+      if (!key || seen.has(key)) return;
       seen.add(key);
       eligible.push(row);
+    };
+    stampedHunt.forEach(push);
+    if (eligible.length < ROOM_CAP) {
+      stampedNext.forEach(push);
     }
+    if (eligible.length < ROOM_CAP) {
+      for (const row of stampedWatch) {
+        if (row.huntEligible === false || (row.gvps != null && row.gvps < 60) || row.yearsLeft === 0) continue;
+        push(row);
+        if (eligible.length >= ROOM_CAP) break;
+      }
+    }
+    eligible.sort((a, b) => {
+      if (a && a.incomplete) return 1;
+      if (b && b.incomplete) return -1;
+      if (a && a.huntEligible === false && !(b && b.huntEligible === false)) return 1;
+      if (b && b.huntEligible === false && !(a && a.huntEligible === false)) return -1;
+      const left = Number(a && a.gvps);
+      const right = Number(b && b.gvps);
+      const lv = Number.isFinite(left) ? left : -1;
+      const rv = Number.isFinite(right) ? right : -1;
+      return rv - lv || String(a && a.name ? a.name : '').localeCompare(String(b && b.name ? b.name : ''));
+    });
     hunt[room] = eligible.slice(0, ROOM_CAP);
     next[room] = eligible.slice(ROOM_CAP, ROOM_CAP * 2);
-    watch[room] = (data.watch?.[room] || []).filter((row) => row && !isAnnouncedReturn(row));
+    watch[room] = stampedWatch.filter((row) => row && !isAnnouncedReturn(row) && !clockExhausted(row));
+  }
+  const belowFcs = {};
+  for (const [room, rows] of Object.entries(data.belowFcs || {})) {
+    belowFcs[room] = (rows || []).map(applyCallClockToChip).filter((row) => row && !clockExhausted(row));
   }
   return {
     ...data,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / SO 3 / JR 2 / SR 1 / GR 0). Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
     hunt,
     next,
     watch,
+    belowFcs: Object.keys(belowFcs).length ? belowFcs : data.belowFcs,
   };
 }
 

@@ -65,6 +65,13 @@ test('5-for-5 class map gives seniors a leftover year, not a dropped pillar', ()
   assert.equal(yearsLeftFromClass({ displayValue: 'Redshirt Senior' }), 0);
   assert.equal(yearsLeftFromClass({ displayValue: 'Fifth-Year' }), 0);
   assert.equal(yearsLeftFromClass('Graduate'), 0);
+  assert.equal(yearsLeftFromClass({ displayValue: 'Redshirt Sophomore' }), 2);
+  assert.equal(yearsLeftFromClass({ abbreviation: 'R-So' }), 2);
+  assert.equal(yearsLeftFromClass({ displayValue: 'Redshirt Freshman' }), 3);
+  assert.equal(yearsLeftFromClass({ displayValue: 'Redshirt Junior' }), 1);
+  assert.equal(yearsLeftFromClass({ abbreviation: '3rd' }), 2);
+  assert.equal(yearsLeftFromClass({ displayValue: 'Fourth Year' }), 1);
+  assert.equal(yearsLeftFromClass({ displayValue: 'Second Year' }), 3);
   const senior = computeGvps(
     { experience: { abbreviation: 'SR' }, conferenceTier: 'p4', ht: '6\'5"', wt: 310 },
     { room: 'OT', urn: 97, roomTier: 'must-add' }
@@ -79,6 +86,52 @@ test('5-for-5 class map gives seniors a leftover year, not a dropped pillar', ()
   assert.equal(grad.yearsLeft, 0);
   assert.equal(grad.pillars.elg.score, 0);
   assert.equal(grad.dropped.includes('elg'), false);
+});
+
+test('Call clock overlay beats ESPN SO leftover 3 on R-So names', () => {
+  const comella = computeGvps(
+    {
+      name: 'Charlie Comella',
+      slug: 'charlie-comella',
+      yearsLeft: 3,
+      experience: { abbreviation: 'SO', displayValue: 'Sophomore' },
+      conferenceTier: 'p4',
+      ht: '6\'1"',
+      wt: 190,
+      stats: { totalTackles: 40, passesDefended: 8, interceptions: 4, gamesPlayed: 12 },
+    },
+    { room: 'CB', urn: 90, roomTier: 'must-add' }
+  );
+  assert.equal(comella.yearsLeft, 2);
+  assert.equal(comella.pillars.elg.score, 85);
+  const mccomb = computeGvps(
+    {
+      name: 'David McComb',
+      slug: 'david-mccomb',
+      yearsLeft: 4,
+      experience: { abbreviation: 'FR', displayValue: 'Freshman' },
+      conferenceTier: 'g5',
+      ht: '6\'4"',
+      wt: 220,
+    },
+    { room: 'QB', urn: 88, roomTier: 'high' }
+  );
+  assert.equal(mccomb.yearsLeft, 3);
+  const agu = computeGvps(
+    {
+      name: 'Darren Agu',
+      slug: 'darren-agu',
+      yearsLeft: 1,
+      experience: { abbreviation: 'SR', displayValue: 'Senior' },
+      conferenceTier: 'g5',
+      ht: '6\'6"',
+      wt: 252,
+      stats: { sacks: 8, tacklesForLoss: 12, totalTackles: 45, gamesPlayed: 13 },
+    },
+    { room: 'EDGE', urn: 68, roomTier: 'watch' }
+  );
+  assert.equal(agu.yearsLeft, 0);
+  assert.equal(agu.huntEligible, false);
 });
 
 test('5-for-5 does not give a sixth year to a fifth-year already on the clock', () => {
@@ -159,6 +212,7 @@ test('LB Call fifth-years ESPN still labels Senior are clock-exhausted', () => {
 
 test('Call leftovers ESPN still labels Senior are clock-exhausted across rooms', () => {
   const { restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
+  assert.ok(EXHAUSTED_CLOCK.has('darren-agu'));
   assert.ok(EXHAUSTED_CLOCK.has('william-boone'));
   assert.ok(EXHAUSTED_CLOCK.has('umari-hatcher'));
   assert.ok(EXHAUSTED_CLOCK.has('makilan-thomas'));
@@ -195,6 +249,7 @@ test('Call leftovers ESPN still labels Senior are clock-exhausted across rooms',
     },
   });
   assert.deepEqual((stamped.hunt.OT || []).map((row) => row.slug), ['matt-hofer', 'moshood-giwa']);
+  assert.equal((stamped.hunt.OT || []).find((row) => row.slug === 'matt-hofer').yearsLeft, 2);
   assert.deepEqual((stamped.hunt.WR || []).map((row) => row.slug), ['rasean-jones']);
 });
 
