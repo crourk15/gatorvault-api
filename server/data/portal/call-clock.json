@@ -1,0 +1,282 @@
+{
+  "season": 2026,
+  "note": "5-for-5 leftover after the 2026 season from first full-time enrollment. School So/Jr labels dropped R- prefixes in 2026-27. ESPN SO still maps a redshirt sophomore to leftover 3 — that is fat. Overlay wins at score time so a universe rescan cannot revert the Call.",
+  "players": {
+    "matt-hofer": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "R-So",
+      "reason": "Toledo lists So. Redshirted 2024, played 2025–26. Window 2024–2028."
+    },
+    "moshood-giwa": {
+      "yearsLeft": 1,
+      "enrollYear": 2024,
+      "classLabel": "Sr",
+      "reason": "Rutgers Senior. True leftover-1, not a fifth year."
+    },
+    "blake-cherry": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "True freshman at Arkansas in 2025. True SO leftover 3."
+    },
+    "alex-mclaughlin": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "4th",
+      "reason": "Washington 4th year. NAU 2023–24, UW 2025–26."
+    },
+    "chris-bracy": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "Michigan Junior. True JR leftover 2."
+    },
+    "randon-fontenette": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "4th",
+      "reason": "Colorado 4th year. True leftover-1 after 2026."
+    },
+    "zack-harden": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "Minnesota freshman in 2025 (1/1). True SO leftover 3."
+    },
+    "greg-smith-iii": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "R-So",
+      "reason": "UNC Redshirt Sophomore. Five games at Florida 2024 and redshirted."
+    },
+    "mason-heintschel": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "HS class of 2025. Pitt freshman in 2025. True SO leftover 3."
+    },
+    "jc-evans": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "3rd",
+      "reason": "James Madison 3rd year. Leftover 2."
+    },
+    "marcus-stokes": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "Sr",
+      "reason": "True leftover-1 senior. Confirmed portal entry. Not a fifth year."
+    },
+    "david-mccomb": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "R-Fr",
+      "reason": "Miami (OH) Redshirt Freshman (Kansas 2025). Not a true freshman leftover 4."
+    },
+    "deshawn-purdie": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "True freshman starter at Charlotte in 2024. Three seasons, leftover 2."
+    },
+    "davien-kerr": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "Syracuse Junior. On the 2024–26 rosters. True JR leftover 2."
+    },
+    "charlie-comella": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "R-So",
+      "reason": "HS 2024. Redshirted 2024 (4 games). Safety 2025. First year at CB in 2026. Window 2024–2028 — leftover 2, not 3."
+    },
+    "dangelo-mayes": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "New Mexico 2024, Utah State 2025–26. True JR leftover 2."
+    },
+    "brent-gordon-jr": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "Louisiana true freshman in 2025. True SO leftover 3."
+    },
+    "ladainian-fields": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "R-So",
+      "reason": "Oklahoma State R-So. Did not play in 2024 (redshirt)."
+    },
+    "nissi-ogbebor": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "Syracuse freshman year 2025. True SO leftover 3."
+    },
+    "mario-landino": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "3rd",
+      "reason": "Indiana 3rd year. True freshman in 2024, did not redshirt. Leftover 2."
+    },
+    "nate-gabriel": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "West Virginia Junior. True JR leftover 2."
+    },
+    "peyton-seelmann": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "Richmond freshman 2024, UNC 2026. True JR leftover 2."
+    },
+    "asher-cunningham": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "R-Jr",
+      "reason": "Elon 2023 redshirt (2 games), 2024–25, Utah State 2026. Window 2023–2027 — leftover 1, not 2."
+    },
+    "alonzo-jackson-jr": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "3rd",
+      "reason": "Louisiana Tech 3rd year. Redshirted as a freshman. Leftover 2, not 3."
+    },
+    "gary-rutherford": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "R-So",
+      "reason": "Wyoming R-Fr in 2025, So in 2026. Enrolled 2024. Leftover 2, not 3."
+    },
+    "jeremiah-marcelin": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "R-So",
+      "reason": "Pitt early enrollee January 2024. Missed 2025 (injury). Window 2024–2028 leftover 2."
+    },
+    "dylan-hampsten": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "R-Jr",
+      "reason": "San Jose State redshirt 2023, played 2024–26. Window 2023–2027 — leftover 1, not 2."
+    },
+    "kyran-duhon": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "True freshman All-America at UTEP in 2024. Three seasons, leftover 2."
+    },
+    "elijah-kinsler": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "R-So",
+      "reason": "Enrolled at West Virginia January 2024 and redshirted. Leftover 2, not 3."
+    },
+    "matthew-stenbroten": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "3rd",
+      "reason": "NDSU Academic Year 3rd. Leftover 2, not 3."
+    },
+    "darren-agu": {
+      "yearsLeft": 0,
+      "enrollYear": 2022,
+      "classLabel": "5th",
+      "reason": "New Mexico 5th year. Vanderbilt 2022–24, UNM 2025–26. Clock exhausted — 5-for-5 is not a sixth year."
+    },
+    "rasean-jones": {
+      "yearsLeft": 4,
+      "enrollYear": 2026,
+      "classLabel": "Fr",
+      "reason": "Boise State true freshman in 2026. Leftover 4."
+    },
+    "justin-stevenson": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "Sr",
+      "reason": "HS class of 2023. North Texas Senior. True leftover-1."
+    },
+    "chris-lawson": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "Washington enrolled January 2025. Second Year leftover 3."
+    },
+    "collin-dixon": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "Sr",
+      "reason": "Illinois Senior. True leftover-1."
+    },
+    "jordan-shipp": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "UNC Junior. True JR leftover 2."
+    },
+    "nate-sheppard": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "Duke enrolled January 2025. True SO leftover 3."
+    },
+    "caleb-hawkins": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "North Texas true freshman in 2025. True SO leftover 3."
+    },
+    "dylan-riley": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "Boise State Junior. True JR leftover 2."
+    },
+    "cole-tabb": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "Stanford true freshman 2024 (3 games, redshirt eligible), 2025, Cincinnati 2026. Leftover 2."
+    },
+    "micah-ford": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "Stanford Junior. True JR leftover 2."
+    },
+    "eli-finley": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "4th",
+      "reason": "Louisiana Tech 4th year. True leftover-1."
+    },
+    "jelani-thurman": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "R-Jr",
+      "reason": "UNC Redshirt Junior. Ohio State 2023 redshirt through 2025. Leftover 1, not 2."
+    },
+    "cade-keith": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "New Mexico Junior. True JR leftover 2."
+    },
+    "willie-rodriguez": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "Kentucky Junior. True JR leftover 2."
+    },
+    "jacob-harris": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "Sr",
+      "reason": "Wisconsin Senior (5-for-5 class labels). True leftover-1."
+    }
+  }
+}
