@@ -691,16 +691,16 @@ test('announced return is off the Call and the next name takes the slot', () => 
     next: {
       EDGE: [
         {
-          name: 'Darren Agu',
-          slug: 'darren-agu',
-          fromSchool: 'New Mexico Lobos',
-          gvps: 78.4,
+          name: 'Blake Purchase',
+          slug: 'blake-purchase',
+          fromSchool: 'Eastern Michigan Eagles',
+          gvps: 79.5,
           huntEligible: true,
           hasPpg: true,
           frameOk: true,
-          ht: '6\'4"',
-          heightInches: 76,
-          wt: 250,
+          ht: '6\'5"',
+          heightInches: 77,
+          wt: 255,
         },
       ],
     },
@@ -714,7 +714,63 @@ test('announced return is off the Call and the next name takes the slot', () => 
   );
   assert.equal(universe.hunt.EDGE[0].slug, 'dylan-hampsten');
   assert.equal(
-    (universe.hunt.EDGE || []).some((row) => row.slug === 'darren-agu'),
+    (universe.hunt.EDGE || []).some((row) => row.slug === 'blake-purchase'),
+    true
+  );
+});
+
+test('Utah State CB D Angelo Mayes re-sign is off the Call', () => {
+  const event = parseTransferPortalText(
+    "NEWS: Utah State CB D'Angelo Mayes has re-signed"
+  );
+  assert.equal(event.kind, 'return');
+  assert.equal(event.slug, 'dangelo-mayes');
+  assert.equal(event.room, 'CB');
+  const universe = {
+    rooms: [{ room: 'CB', tier: 'must-add', rank: 2, urn: 90 }],
+    hunt: {
+      CB: [
+        { name: 'Davien Kerr', slug: 'davien-kerr', gvps: 92.1, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', wt: 190 },
+        { name: "D'Angelo Mayes", slug: 'dangelo-mayes', gvps: 90.3, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', wt: 190, fromSchool: 'Utah State Aggies', conferenceTier: 'g5' },
+        { name: 'Brent Gordon Jr.', slug: 'brent-gordon-jr', gvps: 89.9, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'0"', wt: 185 },
+        { name: 'Charlie Comella', slug: 'charlie-comella', gvps: 89.7, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'0"', wt: 192 },
+        { name: 'Ladainian Fields', slug: 'ladainian-fields', gvps: 87, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'0"', wt: 185 },
+      ],
+    },
+    next: { CB: [] },
+    watch: {
+      CB: [
+        {
+          name: 'Kaleb Beasley',
+          slug: 'kaleb-beasley',
+          gvps: 92.6,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          ht: '6\'1"',
+          wt: 200,
+          fromSchool: 'Louisville Cardinals',
+          conferenceTier: 'p4',
+          starts: 12,
+        },
+        { name: 'Tayvion Lawson', slug: 'tayvion-lawson', gvps: 87.7, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'0"', wt: 185 },
+      ],
+    },
+  };
+  const result = persistReturnedStay(event, { universe, dryRun: true });
+  assert.equal(result.dropped, true);
+  assert.equal(
+    (universe.hunt.CB || []).some((row) => row.slug === 'dangelo-mayes'),
+    false
+  );
+  assert.equal(universe.hunt.CB[0].slug, 'davien-kerr');
+  assert.equal(universe.hunt.CB[1].slug, 'brent-gordon-jr');
+  assert.equal(
+    (universe.hunt.CB || []).some((row) => row.slug === 'kaleb-beasley'),
+    false
+  );
+  assert.equal(
+    (universe.hunt.CB || []).some((row) => row.slug === 'tayvion-lawson'),
     true
   );
 });

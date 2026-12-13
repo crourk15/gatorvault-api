@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T16:00:00.000Z",
+  "updatedAt": "2026-12-13T21:10:51.822Z",
   "note": "Announced return / re-sign. Off the GatorVault Call unless they later enter the portal.",
   "players": [
     {
@@ -51,6 +51,16 @@
       "source": "Auburn Football / Montgomery Advertiser",
       "sourceUrl": "https://www.montgomeryadvertiser.com/story/sports/college/auburn/2026/12/07/elijah-melendez-auburn-football-linebacker-resigns/93131444007/",
       "note": "First 2026 Auburn roster re-sign for 2027."
+    },
+    {
+      "slug": "dangelo-mayes",
+      "name": "D'Angelo Mayes",
+      "school": "Utah State",
+      "room": "CB",
+      "announcedAt": "2026-12-07",
+      "source": "Utah State Football / @DAngeloMayes10 / Cache Valley Daily",
+      "sourceUrl": "https://www.cachevalleydaily.com/sports/utah-state-2026-27-football-transfer-portal-attrition-tracker/article_afdefd44-6ea4-41af-b17f-597549e2a7a3.html",
+      "note": "USU Football RE-SIGNED Dec 7. Mayes: Let's run it back! Cache Valley Daily recommitted list."
     }
   ]
 }
