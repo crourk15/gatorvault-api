@@ -42,6 +42,7 @@ const WIRE_HANDLES = [
 
 const POS_ALTS =
   'Cornerback|Linebacker|Quarterback|Safety|Corner|cornerback|linebacker|quarterback|safety|corner|' +
+  'defensive tackle|Defensive Tackle|Defensive tackle|' +
   'SAFETY|EDGE|Edge|edge|CB|DB|SS|FS|STAR|QB|RB|HB|WR|TE|OT|OG|IOL|OL|ILB|OLB|DE|DT|DL|IDL|NT|ATH|' +
   'OC|LB|LS|C|G|P|K|S';
 
@@ -158,7 +159,7 @@ function mapPos(raw) {
   if (p === 'G' || p === 'OG' || p === 'C' || p === 'OC' || p === 'OL') return p === 'OL' ? 'OT' : 'IOL';
   if (p === 'HB') return 'RB';
   if (p === 'DE') return 'EDGE';
-  if (p === 'DT' || p === 'NT' || p === 'DL') return 'IDL';
+  if (p === 'DT' || p === 'NT' || p === 'DL' || p === 'DEFENSIVETACKLE') return 'IDL';
   return p;
 }
 
@@ -174,6 +175,7 @@ function normalizeSchool(raw) {
   CLASS_YEAR_RE.lastIndex = 0;
   return String(raw || '')
     .replace(/^(?:the)\s+/i, '')
+    .replace(/^(?:sources?:)\s+/i, '')
     .replace(CLASS_YEAR_RE, ' ')
     .replace(/\b(?:star|standout|starting|starter)\b/gi, ' ')
     .replace(/\s+/g, ' ')
