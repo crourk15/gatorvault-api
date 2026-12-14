@@ -243,6 +243,18 @@ test('CB GatorVault Call is formula order, not who entered', async () => {
   assert.equal(!!kerr.announcedPortal, false);
 });
 
+test('Ogbebor Thamel enter stays IDL Call #1 as CONFIRMED ENTRY', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-14T16:00:00Z'));
+  const idl = prep.rooms.find((row) => row.room === 'IDL');
+  const names = (idl.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Nissi Ogbebor');
+  const ogbebor = (idl.scanTargets || [])[0];
+  assert.equal(ogbebor.announcedPortal, true);
+  assert.equal(ogbebor.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(ogbebor.gvpsScore, 86.3);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Ogbebor'), false);
+});
+
 test('IDL GatorVault Call does not list a Power 4 true freshman already playing', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-07T14:00:00Z'));
   const idl = prep.rooms.find((row) => row.room === 'IDL');
@@ -652,6 +664,52 @@ test('247Sports stay copy drops a Call name who re-signed', () => {
     'NEW: Toledo OT Matt Hofer has entered the NCAA transfer portal'
   );
   assert.equal(enterStill.kind, 'enter');
+});
+
+test('Thamel Syracuse DT copy stamps Ogbebor ENTERING without leaving IDL #1', () => {
+  const event = parseTransferPortalText(
+    'Sources: Syracuse defensive tackle Nissi Ogbebor plans to enter the NCAA transfer portal. He started all 12 games at Syracuse this year, compiling 5.0 TFLs and 2.5 sacks. His 41 QB pressures, per PFF, ranked fourth among interior linemen this year. He\'s 6-foot-6, 300 pounds, has three seasons remaining and projects among top of DT market.'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'nissi-ogbebor');
+  assert.equal(event.school, 'Syracuse');
+  assert.equal(event.room, 'IDL');
+  const chip = {
+    name: 'Nissi Ogbebor',
+    slug: 'nissi-ogbebor',
+    room: 'IDL',
+    roomTier: 'high',
+    fromSchool: 'Syracuse Orange',
+    conferenceTier: 'p4',
+    ht: '6\'6"',
+    heightInches: 78,
+    wt: 300,
+    yearsLeft: 3,
+    gvps: 86.3,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'IDL', tier: 'high', rank: 4, urn: 88 }],
+    hunt: {
+      IDL: [
+        { ...chip, gvps: 86.3 },
+        { name: 'Mario Landino', slug: 'mario-landino', gvps: 85.2, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', wt: 290 },
+        { name: 'Nate Gabriel', slug: 'nate-gabriel', gvps: 80.3, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'3"', wt: 295 },
+      ],
+    },
+    next: { IDL: [] },
+    watch: { IDL: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.IDL[0].slug, 'nissi-ogbebor');
+  const ogbebor = universe.hunt.IDL.find((row) => row.slug === 'nissi-ogbebor');
+  assert.equal(ogbebor.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(ogbebor.announcedPortal, true);
 });
 
 test('Louisiana CB Brent Gordon Jr. announced enter stamps ENTERING without jumping Kerr', () => {

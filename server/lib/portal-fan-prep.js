@@ -72,7 +72,7 @@ function portalRoomForPos(raw) {
   if (p === 'IOL' || p === 'OG' || p === 'G' || p === 'C' || p === 'OC') return 'IOL';
   if (p === 'S' || p === 'SS' || p === 'FS' || p === 'STAR') return 'S';
   if (p === 'CB') return 'CB';
-  if (p === 'DT' || p === 'NT' || p === 'DL' || p === 'IDL') return 'IDL';
+  if (p === 'DT' || p === 'NT' || p === 'DL' || p === 'IDL' || p === 'DEFENSIVETACKLE') return 'IDL';
   if (p === 'QB') return 'QB';
   if (p === 'LB' || p === 'ILB' || p === 'OLB' || p === 'MIKE' || p === 'WILL') return 'LB';
   if (p === 'EDGE' || p === 'DE' || p === 'JACK') return 'EDGE';
