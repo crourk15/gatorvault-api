@@ -24,7 +24,8 @@
       "Scott Stricklin (Jun 9, 2026): football is in the competitive band, not an SEC outlier; next year football is in an even healthier space, still not an outlier.",
       "College Sports Commission: 2026–27 revenue-share cap $21.58M all sports; 2027–28 expected ~4% to ~$22.4M. Third-party NIL does not count against the cap.",
       "Sideline (Dec 7, 2026): all-sport school market $57.6M, SEC #5, nationally #10, football $36M. Texas all-sport $84.4M.",
-      "On3 player NIL pages (Dec 15, 2026): Woods / Vernell / Philo $1M market-based; Baugh and Singleton $1M confirmed deals; McClain $700K; Bett has no On3 valuation. Woods is On3 college-football NIL100 #99."
+      "On3 player NIL pages (Dec 15, 2026): Woods / Vernell / Philo $1M market-based; Baugh and Singleton $1M confirmed deals; McClain $700K; Bett has no On3 valuation. Woods is On3 college-football NIL100 #99.",
+      "The NIL Standard (Dec 1, 2026): Jayden Woods 2026 open-market $1,010,503. Official UF: 12 starts, 10 sacks, 14 TFL — first Gator with double-digit sacks since Jachai Polite in 2018."
     ]
   },
   "formula": {
@@ -33,7 +34,8 @@
       "Lock the 2026 football pool at $36M — midpoint of The Athletic $31–41M band, inside the SEC $33–38M average, matching Sideline football $36M and Abolverdi $30-plus.",
       "2027 football pool $38M — Stricklin said healthier, not an outlier. House cap only adds ~$0.8M department-wide; the extra is third-party. Still below Texas / LSU / A&M outlier band ($45–55M).",
       "On3 confirmed deal is a floor and the printed dollar when we are not adjusting it (Baugh, Singleton).",
-      "On3 market-based is a prior. Starter + leftover 3 + NIL100 may add up to 15%. Never 2× On3 (Sideline Woods $1.97M / Bett $1.82M is rejected).",
+      "Named production stars: start from The NIL Standard season stamp, then a capped GatorVault bump. Woods is $1,010,503 + $100K for a 10-sack year at premier JACK (best player on the roster) = $1.11M. Never 2× On3 (Sideline Woods $1.97M is rejected).",
+      "On3 market-based is a prior for everyone else. Starter + leftover years may add up to 10%. Never 2× On3.",
       "No On3: price off role (starter / rotation / depth) × position (QB, JACK, WR, OT, RB, CB, IDL) × leftover-year retention. Cross-check NIL Standard / RosterIndex and stay in their cluster.",
       "Portal-outs (Caden Jones, Dijon Johnson, Guervil, McCoy, Luckas, Groce) are off the board.",
       "Depth without a named GM row gets a position-scaled scout slice so the visible board does not invent million-dollar backups."
@@ -54,11 +56,12 @@
       "name": "Jayden Woods",
       "position": "JACK",
       "rank": 1,
-      "value": 1150000,
+      "value": 1110000,
       "source": "gv",
       "on3Prior": 1000000,
+      "nilStandardPrior": 1010503,
       "on3Type": "market",
-      "why": "On3 $1M market-based and NIL100 #99. Starting JACK, leftover 3. GV +15% for keep-price. Not Sideline $1.97M."
+      "why": "NIL Standard 2026 $1,010,503. Official 10 sacks / 14 TFL in 12 starts — first Gator with double-digit sacks since Polite 2018. Premier JACK, best player on the roster, leftover 3. GV +$100K = $1.11M. On3 still $1M market. Not Sideline $1.97M."
     },
     {
       "slug": "vernell-brown-iii",

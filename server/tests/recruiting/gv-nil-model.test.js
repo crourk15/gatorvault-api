@@ -10,7 +10,7 @@ describe('gv-nil-model', () => {
     assert.equal(desk.pool.football2027M, 38);
     const earners = buildGvRosterEarners([]);
     assert.equal(earners[0].slug, 'jayden-woods');
-    assert.equal(earners[0].nilValuation, '$1.15M');
+    assert.equal(earners[0].nilValuation, '$1.11M');
     assert.equal(earners[0].nilSourceLabel, 'GatorVault est.');
     assert.equal(earners[1].slug, 'vernell-brown-iii');
     assert.equal(earners[2].slug, 'aaron-philo');
