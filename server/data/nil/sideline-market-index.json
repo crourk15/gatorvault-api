@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "asOf": "2026-07-23",
+  "asOf": "2026-12-07",
   "provider": "Sideline NIL Market Index",
   "desk": "Sideline Data Desk",
   "programsIndexed": 357,
   "headline": {
     "indexedMarketB": 3.87,
     "topProgram": "Texas",
-    "topProgramMarketM": 65.3,
-    "benefitsCapM": 21.3,
-    "benefitsCapNote": "2026\u201327 benefits cap"
+    "topProgramMarketM": 84.4,
+    "benefitsCapM": 21.58,
+    "benefitsCapNote": "2026–27 CSC revenue-share cap"
   },
   "methodology": "One best current estimate per school, reconciled across sport and player pools with disclosure and source evidence where available.",
   "attribution": "The Sideline owns this index.",
@@ -21,77 +21,77 @@
       "schoolKey": "Texas",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 65.3,
+      "marketM": 84.4,
       "programId": "tex"
     },
     {
       "nationalRank": 2,
-      "secRank": 2,
-      "school": "Texas A&M",
-      "schoolKey": "Texas A&M",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 62.2,
-      "programId": "tamu"
-    },
-    {
-      "nationalRank": 3,
-      "secRank": null,
-      "school": "Oregon",
-      "schoolKey": "Oregon",
-      "conference": "Big Ten",
-      "tier": "Power 4",
-      "marketM": 58.5,
-      "programId": null
-    },
-    {
-      "nationalRank": 4,
       "secRank": null,
       "school": "Miami (FL)",
       "schoolKey": "Miami (FL)",
       "conference": "ACC",
       "tier": "Power 4",
-      "marketM": 56.3,
+      "marketM": 72.9,
       "programId": null
     },
     {
-      "nationalRank": 5,
+      "nationalRank": 3,
+      "secRank": 2,
+      "school": "Texas A&M",
+      "schoolKey": "Texas A&M",
+      "conference": "SEC",
+      "tier": "Power 4",
+      "marketM": 70.15,
+      "programId": "tamu"
+    },
+    {
+      "nationalRank": 4,
       "secRank": 3,
       "school": "LSU",
       "schoolKey": "LSU",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 55.8,
+      "marketM": 68.45,
       "programId": "lsu"
     },
     {
-      "nationalRank": 6,
+      "nationalRank": 5,
       "secRank": null,
       "school": "Ohio State",
       "schoolKey": "Ohio State",
       "conference": "Big Ten",
       "tier": "Power 4",
-      "marketM": 53.0,
+      "marketM": 67.15,
+      "programId": null
+    },
+    {
+      "nationalRank": 6,
+      "secRank": null,
+      "school": "Oregon",
+      "schoolKey": "Oregon",
+      "conference": "Big Ten",
+      "tier": "Power 4",
+      "marketM": 66,
       "programId": null
     },
     {
       "nationalRank": 7,
-      "secRank": null,
-      "school": "USC",
-      "schoolKey": "USC",
-      "conference": "Big Ten",
+      "secRank": 4,
+      "school": "Tennessee",
+      "schoolKey": "Tennessee",
+      "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 52.0,
-      "programId": null
+      "marketM": 61.6,
+      "programId": "tenn"
     },
     {
       "nationalRank": 8,
       "secRank": null,
-      "school": "Indiana",
-      "schoolKey": "Indiana",
-      "conference": "Big Ten",
+      "school": "Notre Dame",
+      "schoolKey": "Notre Dame",
+      "conference": "Independent",
       "tier": "Power 4",
-      "marketM": 48.5,
+      "marketM": 59.33,
       "programId": null
     },
     {
@@ -101,168 +101,38 @@
       "schoolKey": "Texas Tech",
       "conference": "Big 12",
       "tier": "Power 4",
-      "marketM": 48.2,
+      "marketM": 58.15,
       "programId": null
     },
     {
       "nationalRank": 10,
-      "secRank": null,
-      "school": "Notre Dame",
-      "schoolKey": "Notre Dame",
-      "conference": "ACC",
-      "tier": "Power 4",
-      "marketM": 47.0,
-      "programId": null
-    },
-    {
-      "nationalRank": 11,
-      "secRank": 4,
-      "school": "Ole Miss",
-      "schoolKey": "Ole Miss",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 46.8,
-      "programId": "olemiss"
-    },
-    {
-      "nationalRank": 12,
       "secRank": 5,
-      "school": "Oklahoma",
-      "schoolKey": "Oklahoma",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 45.4,
-      "programId": "okla"
-    },
-    {
-      "nationalRank": 13,
-      "secRank": 6,
-      "school": "Tennessee",
-      "schoolKey": "Tennessee",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 45.1,
-      "programId": "tenn"
-    },
-    {
-      "nationalRank": 14,
-      "secRank": 7,
-      "school": "Alabama",
-      "schoolKey": "Alabama",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 44.7,
-      "programId": "bama"
-    },
-    {
-      "nationalRank": 15,
-      "secRank": 8,
-      "school": "Georgia",
-      "schoolKey": "Georgia",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 44.6,
-      "programId": "uga"
-    },
-    {
-      "nationalRank": 16,
-      "secRank": null,
-      "school": "Michigan",
-      "schoolKey": "Michigan",
-      "conference": "Big Ten",
-      "tier": "Power 4",
-      "marketM": 43.8,
-      "programId": null
-    },
-    {
-      "nationalRank": 17,
-      "secRank": null,
-      "school": "UCLA",
-      "schoolKey": "UCLA",
-      "conference": "Big Ten",
-      "tier": "Power 4",
-      "marketM": 43.5,
-      "programId": null
-    },
-    {
-      "nationalRank": 18,
-      "secRank": 9,
-      "school": "Missouri",
-      "schoolKey": "Missouri",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 41.2,
-      "programId": "mizz"
-    },
-    {
-      "nationalRank": 19,
-      "secRank": 10,
-      "school": "Vanderbilt",
-      "schoolKey": "Vanderbilt",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 40.0,
-      "programId": "vandy"
-    },
-    {
-      "nationalRank": 20,
-      "secRank": 11,
-      "school": "Auburn",
-      "schoolKey": "Auburn",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 39.4,
-      "programId": "auburn"
-    },
-    {
-      "nationalRank": 21,
-      "secRank": null,
-      "school": "Houston",
-      "schoolKey": "Houston",
-      "conference": "Big 12",
-      "tier": "Power 4",
-      "marketM": 38.1,
-      "programId": null
-    },
-    {
-      "nationalRank": 22,
-      "secRank": null,
-      "school": "Florida State",
-      "schoolKey": "Florida State",
-      "conference": "ACC",
-      "tier": "Power 4",
-      "marketM": 37.3,
-      "programId": null
-    },
-    {
-      "nationalRank": 23,
-      "secRank": null,
-      "school": "North Carolina",
-      "schoolKey": "North Carolina",
-      "conference": "ACC",
-      "tier": "Power 4",
-      "marketM": 37.1,
-      "programId": null
-    },
-    {
-      "nationalRank": 24,
-      "secRank": 12,
       "school": "Florida",
       "schoolKey": "Florida",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 37.0,
+      "marketM": 57.6,
       "programId": "uf"
     },
     {
-      "nationalRank": 25,
-      "secRank": 13,
-      "school": "Kentucky",
-      "schoolKey": "Kentucky",
+      "nationalRank": 11,
+      "secRank": 6,
+      "school": "Alabama",
+      "schoolKey": "Alabama",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 36.4,
-      "programId": "uk"
+      "marketM": 57,
+      "programId": "bama"
+    },
+    {
+      "nationalRank": 12,
+      "secRank": 7,
+      "school": "Ole Miss",
+      "schoolKey": "Ole Miss",
+      "conference": "SEC",
+      "tier": "Power 4",
+      "marketM": 56.35,
+      "programId": "olemiss"
     }
   ],
   "sec": [
@@ -273,159 +143,159 @@
       "schoolKey": "Texas",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 65.3,
+      "marketM": 84.4,
       "programId": "tex"
     },
     {
-      "nationalRank": 2,
+      "nationalRank": 3,
       "secRank": 2,
       "school": "Texas A&M",
       "schoolKey": "Texas A&M",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 62.2,
+      "marketM": 70.15,
       "programId": "tamu"
     },
     {
-      "nationalRank": 5,
+      "nationalRank": 4,
       "secRank": 3,
       "school": "LSU",
       "schoolKey": "LSU",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 55.8,
+      "marketM": 68.45,
       "programId": "lsu"
     },
     {
-      "nationalRank": 11,
+      "nationalRank": 7,
       "secRank": 4,
-      "school": "Ole Miss",
-      "schoolKey": "Ole Miss",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 46.8,
-      "programId": "olemiss"
-    },
-    {
-      "nationalRank": 12,
-      "secRank": 5,
-      "school": "Oklahoma",
-      "schoolKey": "Oklahoma",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 45.4,
-      "programId": "okla"
-    },
-    {
-      "nationalRank": 13,
-      "secRank": 6,
       "school": "Tennessee",
       "schoolKey": "Tennessee",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 45.1,
+      "marketM": 61.6,
       "programId": "tenn"
     },
     {
-      "nationalRank": 14,
-      "secRank": 7,
-      "school": "Alabama",
-      "schoolKey": "Alabama",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 44.7,
-      "programId": "bama"
-    },
-    {
-      "nationalRank": 15,
-      "secRank": 8,
-      "school": "Georgia",
-      "schoolKey": "Georgia",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 44.6,
-      "programId": "uga"
-    },
-    {
-      "nationalRank": 18,
-      "secRank": 9,
-      "school": "Missouri",
-      "schoolKey": "Missouri",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 41.2,
-      "programId": "mizz"
-    },
-    {
-      "nationalRank": 19,
-      "secRank": 10,
-      "school": "Vanderbilt",
-      "schoolKey": "Vanderbilt",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 40.0,
-      "programId": "vandy"
-    },
-    {
-      "nationalRank": 20,
-      "secRank": 11,
-      "school": "Auburn",
-      "schoolKey": "Auburn",
-      "conference": "SEC",
-      "tier": "Power 4",
-      "marketM": 39.4,
-      "programId": "auburn"
-    },
-    {
-      "nationalRank": 24,
-      "secRank": 12,
+      "nationalRank": 10,
+      "secRank": 5,
       "school": "Florida",
       "schoolKey": "Florida",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 37.0,
+      "marketM": 57.6,
       "programId": "uf"
     },
     {
-      "nationalRank": 25,
-      "secRank": 13,
+      "nationalRank": 11,
+      "secRank": 6,
+      "school": "Alabama",
+      "schoolKey": "Alabama",
+      "conference": "SEC",
+      "tier": "Power 4",
+      "marketM": 57,
+      "programId": "bama"
+    },
+    {
+      "nationalRank": 13,
+      "secRank": 7,
+      "school": "Ole Miss",
+      "schoolKey": "Ole Miss",
+      "conference": "SEC",
+      "tier": "Power 4",
+      "marketM": 56.35,
+      "programId": "olemiss"
+    },
+    {
+      "nationalRank": 16,
+      "secRank": 8,
       "school": "Kentucky",
       "schoolKey": "Kentucky",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 36.4,
+      "marketM": 51,
       "programId": "uk"
     },
     {
-      "nationalRank": 28,
-      "secRank": 14,
-      "school": "Arkansas",
-      "schoolKey": "Arkansas",
+      "nationalRank": 18,
+      "secRank": 9,
+      "school": "Georgia",
+      "schoolKey": "Georgia",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 35.3,
-      "programId": "ark"
+      "marketM": 47.3,
+      "programId": "uga"
     },
     {
-      "nationalRank": 40,
-      "secRank": 15,
+      "nationalRank": 19,
+      "secRank": 10,
+      "school": "Oklahoma",
+      "schoolKey": "Oklahoma",
+      "conference": "SEC",
+      "tier": "Power 4",
+      "marketM": 47.1,
+      "programId": "okla"
+    },
+    {
+      "nationalRank": 21,
+      "secRank": 11,
+      "school": "Missouri",
+      "schoolKey": "Missouri",
+      "conference": "SEC",
+      "tier": "Power 4",
+      "marketM": 45.74,
+      "programId": "mizz"
+    },
+    {
+      "nationalRank": 20,
+      "secRank": 12,
+      "school": "Auburn",
+      "schoolKey": "Auburn",
+      "conference": "SEC",
+      "tier": "Power 4",
+      "marketM": 44.37,
+      "programId": "auburn"
+    },
+    {
+      "nationalRank": 23,
+      "secRank": 13,
       "school": "South Carolina",
       "schoolKey": "South Carolina",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 32.3,
+      "marketM": 43.55,
       "programId": "scar"
     },
     {
-      "nationalRank": 56,
-      "secRank": 16,
+      "nationalRank": 25,
+      "secRank": 14,
       "school": "Mississippi State",
       "schoolKey": "Mississippi State",
       "conference": "SEC",
       "tier": "Power 4",
-      "marketM": 27.5,
+      "marketM": 42.2,
       "programId": "msst"
+    },
+    {
+      "nationalRank": 33,
+      "secRank": 15,
+      "school": "Vanderbilt",
+      "schoolKey": "Vanderbilt",
+      "conference": "SEC",
+      "tier": "Power 4",
+      "marketM": 37.55,
+      "programId": "vandy"
+    },
+    {
+      "nationalRank": 35,
+      "secRank": 16,
+      "school": "Arkansas",
+      "schoolKey": "Arkansas",
+      "conference": "SEC",
+      "tier": "Power 4",
+      "marketM": 37.08,
+      "programId": "ark"
     }
   ],
-  "scopeNote": "School Market Index values (e.g. Florida $37.0M) are all-sport program estimates \u2014 not football-only."
+  "scopeNote": "School Market Index values (e.g. Florida $57.6M) are all-sport program estimates — not football-only. GatorVault football desk is $36.0M for 2026."
 }

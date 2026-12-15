@@ -9,6 +9,7 @@ const path = require('path');
 const fs = require('fs');
 const nilStore = require('./nil-store');
 const store = require('./recruiting-store');
+const gvNil = require('./gv-nil-model');
 const {
   isActiveUfTarget,
   isCommittedElsewhere,
@@ -64,6 +65,7 @@ function loadSidelineFloridaRoster() {
 
 function sourceLabel(source) {
   if (source === 'on3') return 'On3 value';
+  if (source === 'gv') return 'GatorVault est.';
   if (source === 'sideline') return 'Sideline model';
   if (source === 'vault_est') return 'Vault est.';
   return 'Estimate';
@@ -167,8 +169,11 @@ function loadRosterTransfers() {
 }
 
 function buildRosterEarners(limit = 120) {
-  const sideline = loadSidelineFloridaRoster();
   const roster = loadRosterPlayers();
+  const gvEarners = gvNil.buildGvRosterEarners(roster, limit);
+  if (gvEarners.length) return gvEarners;
+
+  const sideline = loadSidelineFloridaRoster();
   const rosterBySlug = new Map(
     roster.map((p) => [String(p.slug || '').toLowerCase(), p]).filter(([k]) => k)
   );
@@ -678,6 +683,13 @@ async function buildNilEliteBundle(options = {}) {
     portalWatch: portalPlayers.length,
   };
 
+  gvNil.applyGvFootballMoney(money, landscape);
+  const topAfterGv = rosterEarners[0] || null;
+  money.topEarnerName = topAfterGv?.name || money.topEarnerName;
+  money.topEarnerValue = topAfterGv?.nilValuation || money.topEarnerValue;
+  const positionRooms = gvNil.buildPositionRooms();
+  const gvDesk = gvNil.loadGvNilDesk();
+
   const desk = buildNilDesk({
     money,
     landscape,
@@ -687,23 +699,34 @@ async function buildNilEliteBundle(options = {}) {
     rosterTransfers,
     pulse,
   });
+  desk.provider = gvDesk.provider || desk.provider;
+  desk.headline = gvDesk.season?.headline || desk.headline;
+  desk.bullets = [...gvNil.gvDeskBullets(money), ...(desk.bullets || [])].slice(0, 6);
 
   return {
     ok: true,
     generatedAt: new Date().toISOString(),
     classYear,
+    season: {
+      year: gvDesk.season?.year || 2027,
+      label: gvDesk.season?.label || '2027 keep',
+      headline: gvDesk.season?.headline || 'Who we are keeping — GatorVault 2027 estimates',
+    },
     hero: {
       collective: ufProgram?.collective || landscape.uf?.collective || 'Florida Victorious',
       school: ufProgram?.school || 'Florida Gators',
       eyebrow: 'GatorVault',
       title: 'NIL',
-      sub: 'Florida school market vs the field — labeled dollars, no fake deals.',
-      poolLabel,
+      sub: '2027 keep board — GatorVault estimates of what it costs to keep this roster. Not 2026 contracts.',
+      poolLabel: money.poolLabel || poolLabel,
       poolCaption: 'All-sport school market',
+      seasonYear: gvDesk.season?.year || 2027,
+      facesLabel: 'Top keepers',
     },
     money,
     pulse,
     rosterEarners,
+    positionRooms,
     marketBoard: {
       leaders: boardLeaders,
       targets: ufTargets,

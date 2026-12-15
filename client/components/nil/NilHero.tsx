@@ -127,6 +127,7 @@ export function NilHero({ hero, money, desk, topEarners = [] }: Props): React.Re
 
         <p className="nil-wow__football">
           Football only <strong>{football}</strong>
+          {money?.seasonYear === 2027 ? ' · 2027 keep' : ''}
           {desk?.stats?.footballSharePct != null
             ? ` · ${desk.stats.footballSharePct}% of school market`
             : ''}

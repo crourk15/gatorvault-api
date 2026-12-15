@@ -43,6 +43,27 @@ export type NilEliteRosterArrival = {
   nilValuation?: string | null;
 };
 
+export type NilElitePositionRoom = {
+  id: string;
+  label: string;
+  sharePct: number;
+  budget: number;
+  budgetLabel: string;
+  keeping: number;
+  keepingLabel: string;
+  leftover: number;
+  leftoverLabel: string;
+  over: boolean;
+  keeperCount: number;
+  keepers: Array<{
+    slug?: string | null;
+    name: string;
+    position?: string | null;
+    nilValuation?: string | null;
+  }>;
+  note?: string | null;
+};
+
 export type NilEliteRosterEarner = {
   id: string;
   slug: string | null;
@@ -54,7 +75,7 @@ export type NilEliteRosterEarner = {
   classLabel?: string | null;
   jersey?: string | number | null;
   nilValuation: string;
-  nilSource: 'vault_est' | 'on3' | 'sideline';
+  nilSource: 'vault_est' | 'on3' | 'sideline' | 'gv';
   nilSourceLabel?: string | null;
 };
 
@@ -81,6 +102,10 @@ export type NilEliteMoney = {
   schoolMarketLabel?: string | null;
   footballMarketM?: number | null;
   footballMarketLabel?: string | null;
+  footballPriorYearM?: number | null;
+  footballPriorYearLabel?: string | null;
+  seasonYear?: number | null;
+  seasonLabel?: string | null;
   eliteMarketM?: number | null;
   vsElitePct?: number | null;
   indexedMarketB?: number | null;
@@ -192,8 +217,16 @@ export type NilEliteBundle = {
     sub: string;
     poolLabel?: string | null;
     poolCaption?: string | null;
+    seasonYear?: number | null;
+    facesLabel?: string | null;
+  };
+  season?: {
+    year: number;
+    label: string;
+    headline?: string | null;
   };
   money?: NilEliteMoney;
+  positionRooms?: NilElitePositionRoom[];
   pulse: {
     commits: number;
     blueChipPct: number | null;

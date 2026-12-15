@@ -86,8 +86,9 @@ export function NilElitePage(): React.ReactElement {
           </div>
 
           <p className="nil-disclaimer rh-frame">
-            $ school markets are all-sport Sideline estimates. Football is broken out separately.
-            Player dollars labeled On3 or Sideline model. Not audited contracts.
+            $ school markets are all-sport Sideline estimates. Football is the 2027 keep pool.
+            Player dollars are GatorVault estimates; On3 confirmed is a floor. Not audited
+            contracts.
           </p>
         </div>
       ) : null}

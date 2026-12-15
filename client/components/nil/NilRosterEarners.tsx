@@ -19,7 +19,7 @@ function bucketPos(pos: string): string {
   if (p === 'WR') return 'WR';
   if (p === 'TE') return 'TE';
   if (['OL', 'OT', 'OG', 'OC', 'IOL', 'C'].includes(p)) return 'OL';
-  if (['DL', 'DT', 'NT', 'DE', 'EDGE', 'OLB'].includes(p)) return 'DL';
+  if (['DL', 'DT', 'NT', 'DE', 'EDGE', 'OLB', 'JACK'].includes(p)) return 'DL';
   if (['LB', 'ILB', 'MLB'].includes(p)) return 'LB';
   if (['DB', 'CB', 'S', 'SAF', 'FS', 'SS'].includes(p)) return 'DB';
   if (['K', 'P', 'PK', 'LS', 'ST'].includes(p)) return 'ST';
@@ -105,7 +105,7 @@ export function NilRosterEarners({ earners, startRank = 1 }: Props): React.React
       <header className="nil-elite-section__head">
         <h2 className="nil-elite-section__title">Full Florida board</h2>
         <p className="nil-elite-section__sub">
-          Every Sideline valuation — On3 when public, Sideline model otherwise.
+          GatorVault 2027 keep estimates. On3 confirmed when we have a deal.
         </p>
       </header>
 
