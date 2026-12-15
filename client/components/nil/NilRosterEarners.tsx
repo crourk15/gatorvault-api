@@ -10,7 +10,7 @@ type Props = {
   startRank?: number;
 };
 
-const POS_FILTERS = ['All', 'QB', 'RB', 'WR', 'TE', 'OL', 'DL', 'LB', 'DB', 'ST'] as const;
+const POS_FILTERS = ['All', 'QB', 'RB', 'WR', 'TE', 'OL', 'JACK', 'DL', 'LB', 'DB', 'ST'] as const;
 
 function bucketPos(pos: string): string {
   const p = (pos || '').toUpperCase();
@@ -19,7 +19,8 @@ function bucketPos(pos: string): string {
   if (p === 'WR') return 'WR';
   if (p === 'TE') return 'TE';
   if (['OL', 'OT', 'OG', 'OC', 'IOL', 'C'].includes(p)) return 'OL';
-  if (['DL', 'DT', 'NT', 'DE', 'EDGE', 'OLB'].includes(p)) return 'DL';
+  if (p === 'JACK' || p === 'EDGE') return 'JACK';
+  if (['DL', 'DT', 'NT', 'DE'].includes(p)) return 'DL';
   if (['LB', 'ILB', 'MLB'].includes(p)) return 'LB';
   if (['DB', 'CB', 'S', 'SAF', 'FS', 'SS'].includes(p)) return 'DB';
   if (['K', 'P', 'PK', 'LS', 'ST'].includes(p)) return 'ST';
@@ -103,9 +104,9 @@ export function NilRosterEarners({ earners, startRank = 1 }: Props): React.React
       data-testid="nil-roster-earners"
     >
       <header className="nil-elite-section__head">
-        <h2 className="nil-elite-section__title">Full Florida board</h2>
+        <h2 className="nil-elite-section__title">Who we are keeping</h2>
         <p className="nil-elite-section__sub">
-          Every Sideline valuation — On3 when public, Sideline model otherwise.
+          2027 GatorVault estimates. Portal-outs are off this board. On3 confirmed is a floor.
         </p>
       </header>
 

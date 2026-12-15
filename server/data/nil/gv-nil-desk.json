@@ -2,7 +2,12 @@
   "version": 1,
   "asOf": "2026-12-15",
   "provider": "GatorVault NIL desk",
-  "disclaimer": "GatorVault estimates, not audited contracts. On3 confirmed deals are floors. On3 market-based numbers are a prior we may adjust ±20% for role and leftover years. Sideline $1.97M player shares are not used on fan cards.",
+  "season": {
+    "year": 2027,
+    "label": "2027 keep",
+    "headline": "Who we are keeping — GatorVault 2027 estimates"
+  },
+  "disclaimer": "GatorVault 2027 keep estimates, not audited contracts. 2026 season is over. On3 confirmed deals are floors for 2027. Sideline $1.97M player shares are not used on fan cards.",
   "pool": {
     "football2026M": 36.0,
     "football2026RangeM": [31, 41],
@@ -29,16 +34,28 @@
     ]
   },
   "formula": {
-    "name": "GatorVault GM allocation",
-    "steps": [
-      "Lock the 2026 football pool at $36M — midpoint of The Athletic $31–41M band, inside the SEC $33–38M average, matching Sideline football $36M and Abolverdi $30-plus.",
-      "2027 football pool $38M — Stricklin said healthier, not an outlier. House cap only adds ~$0.8M department-wide; the extra is third-party. Still below Texas / LSU / A&M outlier band ($45–55M).",
-      "On3 confirmed deal is a floor and the printed dollar when we are not adjusting it (Baugh, Singleton).",
-      "Named production stars: start from The NIL Standard season stamp, then a capped GatorVault bump. Woods is $1,010,503 + $100K for a 10-sack year at premier JACK (best player on the roster) = $1.11M. Never 2× On3 (Sideline Woods $1.97M is rejected).",
+      "name": "GatorVault 2027 keep",
+      "steps": [
+      "2026 season is over. Player dollars on this board are 2027 keep-price — what it costs to keep the names still here — not 2026 contracts.",
+      "Lock the 2027 football pool at $38M (Stricklin healthier, not a Texas/LSU outlier). 2026 spent ~$36M is prior-year context only.",
+      "On3 confirmed deal is a 2027 floor when we are not adjusting it (Baugh, Singleton).",
+      "Named production stars: start from The NIL Standard 2026 stamp, then a capped 2027 bump. Woods is $1,010,503 + $100K for a 10-sack year at premier JACK (best player on the roster) = $1.11M 2027 keep. Never 2× On3 (Sideline Woods $1.97M is rejected).",
       "On3 market-based is a prior for everyone else. Starter + leftover years may add up to 10%. Never 2× On3.",
-      "No On3: price off role (starter / rotation / depth) × position (QB, JACK, WR, OT, RB, CB, IDL) × leftover-year retention. Cross-check NIL Standard / RosterIndex and stay in their cluster.",
-      "Portal-outs (Caden Jones, Dijon Johnson, Guervil, McCoy, Luckas, Groce) are off the board.",
-      "Depth without a named GM row gets a position-scaled scout slice so the visible board does not invent million-dollar backups."
+      "No On3: price off role × position × leftover-year retention. Cross-check NIL Standard / RosterIndex and stay in their cluster.",
+      "Portal-outs (Caden Jones, Dijon Johnson, Guervil, McCoy, Luckas, Groce) are off the keep board.",
+      "Split the $38M pool by position. Keeping = sum of GatorVault keepers in that room. Leftover = money still to spend (portal / depth). Depth without a named GM row gets a scout slice, not a million-dollar backup."
+    ],
+    "positionShares": [
+      { "id": "QB", "label": "QB", "sharePct": 10, "note": "Philo is the 2027 starter chair. Leftover is a portal add, not a second $1.1M QB." },
+      { "id": "RB", "label": "RB", "sharePct": 7, "note": "Baugh $1M confirmed floor. Depth is cheap." },
+      { "id": "WR", "label": "WR", "sharePct": 14, "note": "Vernell / Singleton / Wilson are the keep. Groce is out." },
+      { "id": "TE", "label": "TE", "sharePct": 4, "note": "TE market is thinner than WR." },
+      { "id": "OL", "label": "OL", "sharePct": 18, "note": "Caden Jones is out. Leftover is the OT portal chair." },
+      { "id": "JACK", "label": "JACK", "sharePct": 8, "note": "Woods is the premier keep. Leftover is a second rusher, not a $2M Woods restamp." },
+      { "id": "DL", "label": "DL", "sharePct": 12, "note": "Bett / James / McCloud keep. Guervil and McCoy are out." },
+      { "id": "LB", "label": "LB", "sharePct": 8, "note": "Graham is the WILL keep." },
+      { "id": "DB", "label": "DB", "sharePct": 16, "note": "Dijon Johnson is out. Leftover is the CB portal chair." },
+      { "id": "ST", "label": "ST", "sharePct": 3, "note": "Specialists. Not a portal room." }
     ]
   },
   "portalOuts": [
@@ -61,7 +78,7 @@
       "on3Prior": 1000000,
       "nilStandardPrior": 1010503,
       "on3Type": "market",
-      "why": "NIL Standard 2026 $1,010,503. Official 10 sacks / 14 TFL in 12 starts — first Gator with double-digit sacks since Polite 2018. Premier JACK, best player on the roster, leftover 3. GV +$100K = $1.11M. On3 still $1M market. Not Sideline $1.97M."
+      "why": "2027 keep. NIL Standard 2026 $1,010,503 plus $100K after a 10-sack / 14-TFL year — first Gator with double-digit sacks since Polite 2018. Premier JACK, best player on the roster, leftover 3. $1.11M. On3 still $1M market. Not Sideline $1.97M."
     },
     {
       "slug": "vernell-brown-iii",
