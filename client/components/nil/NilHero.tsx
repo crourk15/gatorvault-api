@@ -70,10 +70,8 @@ export function NilHero({ hero, money, desk, topEarners = [] }: Props): React.Re
     return () => window.cancelAnimationFrame(id);
   }, []);
 
+  const pool = hero.poolLabel || money?.schoolMarketLabel || money?.poolLabel || '—';
   const football = money?.footballMarketLabel || '—';
-  const schoolLabel = money?.schoolMarketLabel || money?.poolLabel || hero.poolLabel || '—';
-  const keepYear = money?.seasonYear === 2027 || hero.seasonYear === 2027;
-  const pool = keepYear && football !== '—' ? football : schoolLabel;
   const eliteM = money?.eliteMarketM ?? 65.3;
   const schoolM = money?.schoolMarketM ?? money?.rosterMarketM ?? null;
   const vsPct =
@@ -82,11 +80,10 @@ export function NilHero({ hero, money, desk, topEarners = [] }: Props): React.Re
     (schoolM != null && eliteM ? Math.round((schoolM / eliteM) * 1000) / 10 : null);
   const barPct = vsPct != null ? Math.max(8, Math.min(100, vsPct)) : 50;
   const faces = topEarners.slice(0, 3);
-  const oneLiner = keepYear
-    ? '2027 football keep pool'
-    : hero.poolCaption || 'All-sport school market';
-  const bullets = (desk?.bullets || []).slice(0, 2);
-  const facesLabel = hero.facesLabel || 'Top keepers';
+  const oneLiner =
+    money?.secRank != null && money?.nationalRank != null
+      ? `All-sport school market · SEC #${money.secRank} · Natl #${money.nationalRank}`
+      : hero.poolCaption || 'All-sport school market';
 
   return (
     <section
@@ -98,18 +95,17 @@ export function NilHero({ hero, money, desk, topEarners = [] }: Props): React.Re
 
       <div className="nil-wow">
         <p className="nil-wow__brand">GatorVault</p>
-        <p className="nil-wow__season">{money?.seasonLabel || '2027 keep'}</p>
         <h1 className="nil-wow__product">NIL</h1>
 
-        <div className="nil-wow__market" aria-label={`${pool} ${oneLiner}`}>
+        <div className="nil-wow__market" aria-label={`${pool} all-sport school market`}>
           <span className="nil-wow__amount">{pool}</span>
           <span className="nil-wow__amount-label">{oneLiner}</span>
         </div>
 
-        <div className="nil-wow__race" aria-label="Florida versus Texas all-sport school market">
+        <div className="nil-wow__race" aria-label="Florida versus Texas school market">
           <div className="nil-wow__race-labels">
             <span>
-              Florida all-sport <strong>{schoolLabel}</strong>
+              Florida <strong>{pool}</strong>
             </span>
             <span>
               Texas <strong>${Number(eliteM).toFixed(1)}M</strong>
@@ -130,30 +126,16 @@ export function NilHero({ hero, money, desk, topEarners = [] }: Props): React.Re
         </div>
 
         <p className="nil-wow__football">
-          All-sport <strong>{schoolLabel}</strong>
-          {money?.secRank != null && money?.nationalRank != null
-            ? ` · SEC #${money.secRank} · Natl #${money.nationalRank}`
+          Football only <strong>{football}</strong>
+          {money?.seasonYear === 2027 ? ' · 2027 keep' : ''}
+          {desk?.stats?.footballSharePct != null
+            ? ` · ${desk.stats.footballSharePct}% of school market`
             : ''}
-          {money?.footballPriorYearLabel
-            ? ` · 2026 spent ${money.footballPriorYearLabel}`
-            : football && football !== pool
-              ? ` · Football ${football}`
-              : ''}
         </p>
 
-        {bullets.length ? (
-          <ul className="nil-desk-bullets nil-wow__bullets">
-            {bullets.map((b) => (
-              <li key={b.id} className="nil-desk-bullets__item">
-                {b.text}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
         {faces.length ? (
-          <div className="nil-wow__faces" aria-label={facesLabel}>
-            <p className="nil-wow__faces-label">{facesLabel}</p>
+          <div className="nil-wow__faces" aria-label="Top Florida NIL valuations">
+            <p className="nil-wow__faces-label">Top of the board</p>
             {faces.map((player, idx) => (
               <TopFace key={player.id} player={player} rank={idx + 1} />
             ))}

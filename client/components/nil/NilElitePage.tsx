@@ -7,7 +7,6 @@ import { NilHero } from '@/components/nil/NilHero';
 import { NilRosterEarners } from '@/components/nil/NilRosterEarners';
 import { NilLeaderboard } from '@/components/nil/NilLeaderboard';
 import { NilProgramRankingsTable } from '@/components/nil/NilProgramRankingsTable';
-import { NilPositionRooms } from '@/components/nil/NilPositionRooms';
 import { useNilEliteData } from '@/components/nil/useNilEliteData';
 
 export function NilElitePage(): React.ReactElement {
@@ -55,8 +54,6 @@ export function NilElitePage(): React.ReactElement {
             topEarners={bundle.rosterEarners || []}
           />
 
-          <NilPositionRooms rooms={bundle.positionRooms || []} />
-
           <div className="nil-desk-stack rh-frame">
             <div className="nil-desk-duo">
               <div className="nil-desk-duo__primary">
@@ -89,9 +86,9 @@ export function NilElitePage(): React.ReactElement {
           </div>
 
           <p className="nil-disclaimer rh-frame">
-            2026 season is over. Player dollars are GatorVault 2027 keep estimates, not audited
-            contracts. On3 confirmed is a floor. Football $38M is the 2027 keep pool. All-sport
-            school markets are Sideline. Sideline player shares are not on this board.
+            $ school markets are all-sport Sideline estimates. Football is the 2027 keep pool.
+            Player dollars are GatorVault estimates; On3 confirmed is a floor. Not audited
+            contracts.
           </p>
         </div>
       ) : null}
