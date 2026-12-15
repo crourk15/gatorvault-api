@@ -664,6 +664,15 @@ function mountRecruitingRoutes(app) {
     }
   });
 
+  app.get('/api/recruiting/portal-stay/last-report', (req, res) => {
+    try {
+      const { readStayReport } = require('./portal-call-stay-sweep');
+      return res.json({ ok: true, report: readStayReport() });
+    } catch (err) {
+      return res.status(200).json({ ok: false, error: err.message });
+    }
+  });
+
   app.post('/api/recruiting/allowlist-intel/sweep', async (req, res) => {
     try {
       if (!requireIngestCronAuth(req, res)) return;

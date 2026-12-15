@@ -1,0 +1,310 @@
+{
+  "ok": true,
+  "updatedAt": "2026-12-15T17:19:05.626Z",
+  "note": "Every GatorVault Call name is checked daily for stay-back / re-sign. A match drops them off the board the same day.",
+  "checked": 46,
+  "droppedCount": 1,
+  "dropped": [
+    {
+      "slug": "jc-evans",
+      "name": "JC Evans",
+      "room": "QB",
+      "how": "persist",
+      "source": "RotoWire / James Madison Football",
+      "sourceUrl": "https://www.rotowire.com/cfootball/headlines/jc-evans-news-will-return-in-2027-242998",
+      "note": "JMU announced Evans will return in 2027. Off the GatorVault Call.",
+      "announcedAt": "2026-12-15"
+    }
+  ],
+  "alreadyStayed": [
+    {
+      "slug": "leroy-harris-iii",
+      "name": "Leroy Harris III",
+      "room": "EDGE",
+      "school": "Kansas",
+      "announcedAt": "2026-11-27",
+      "sourceUrl": "https://www.on3.com/news/kansas-defensive-end-leroy-harris-iii-set-to-return-to-program-for-2027-season/"
+    },
+    {
+      "slug": "david-santiago",
+      "name": "David Santiago",
+      "room": "EDGE",
+      "school": "Kansas",
+      "announcedAt": "2026-11-22",
+      "sourceUrl": "https://www2.kusports.com/sports/college/football/2026/nov/22/santiago-to-return-to-ku-in-2027/"
+    },
+    {
+      "slug": "aiden-flora",
+      "name": "Aiden Flora",
+      "room": "RB",
+      "school": "Iowa State",
+      "announcedAt": "2026-11-23",
+      "sourceUrl": "https://www.on3.com/news/aiden-flora-signs-deal-to-return-to-iowa-state-for-2027-season/"
+    },
+    {
+      "slug": "jesse-legree",
+      "name": "Jesse Legree",
+      "room": "WR",
+      "school": "Oregon State",
+      "announcedAt": "2026-10-23",
+      "sourceUrl": "https://www.cbssports.com/college-football/news/jesse-legree-oregon-state-return-sophomore-season-2027/"
+    },
+    {
+      "slug": "elijah-melendez",
+      "name": "Elijah Melendez",
+      "room": "LB",
+      "school": "Auburn",
+      "announcedAt": "2026-12-07",
+      "sourceUrl": "https://www.montgomeryadvertiser.com/story/sports/college/auburn/2026/12/07/elijah-melendez-auburn-football-linebacker-resigns/93131444007/"
+    },
+    {
+      "slug": "dangelo-mayes",
+      "name": "D'Angelo Mayes",
+      "room": "CB",
+      "school": "Utah State",
+      "announcedAt": "2026-12-07",
+      "sourceUrl": "https://www.cachevalleydaily.com/sports/utah-state-2026-27-football-transfer-portal-attrition-tracker/article_afdefd44-6ea4-41af-b17f-597549e2a7a3.html"
+    },
+    {
+      "slug": "jc-evans",
+      "name": "JC Evans",
+      "room": "QB",
+      "school": "James Madison",
+      "announcedAt": "2026-12-15",
+      "sourceUrl": "https://www.rotowire.com/cfootball/headlines/jc-evans-news-will-return-in-2027-242998"
+    }
+  ],
+  "skipped": [],
+  "names": [
+    {
+      "slug": "matt-hofer",
+      "name": "Matt Hofer",
+      "room": "OT"
+    },
+    {
+      "slug": "moshood-giwa",
+      "name": "Moshood Giwa",
+      "room": "OT"
+    },
+    {
+      "slug": "blake-cherry",
+      "name": "Blake Cherry",
+      "room": "OT"
+    },
+    {
+      "slug": "alex-mclaughlin",
+      "name": "Alex McLaughlin",
+      "room": "S"
+    },
+    {
+      "slug": "chris-bracy",
+      "name": "Chris Bracy",
+      "room": "S"
+    },
+    {
+      "slug": "randon-fontenette",
+      "name": "Randon Fontenette",
+      "room": "S"
+    },
+    {
+      "slug": "zack-harden",
+      "name": "Zack Harden",
+      "room": "S"
+    },
+    {
+      "slug": "greg-smith-iii",
+      "name": "Greg Smith III",
+      "room": "S"
+    },
+    {
+      "slug": "mason-heintschel",
+      "name": "Mason Heintschel",
+      "room": "QB"
+    },
+    {
+      "slug": "marcus-stokes",
+      "name": "Marcus Stokes",
+      "room": "QB"
+    },
+    {
+      "slug": "braden-atkinson",
+      "name": "Braden Atkinson",
+      "room": "QB"
+    },
+    {
+      "slug": "david-mccomb",
+      "name": "David McComb",
+      "room": "QB"
+    },
+    {
+      "slug": "deshawn-purdie",
+      "name": "Deshawn Purdie",
+      "room": "QB"
+    },
+    {
+      "slug": "davien-kerr",
+      "name": "Davien Kerr",
+      "room": "CB"
+    },
+    {
+      "slug": "brent-gordon-jr",
+      "name": "Brent Gordon Jr.",
+      "room": "CB"
+    },
+    {
+      "slug": "charlie-comella",
+      "name": "Charlie Comella",
+      "room": "CB"
+    },
+    {
+      "slug": "tayvion-lawson",
+      "name": "Tay'vion Lawson",
+      "room": "CB"
+    },
+    {
+      "slug": "ladainian-fields",
+      "name": "LaDainian Fields",
+      "room": "CB"
+    },
+    {
+      "slug": "nissi-ogbebor",
+      "name": "Nissi Ogbebor",
+      "room": "IDL"
+    },
+    {
+      "slug": "mario-landino",
+      "name": "Mario Landino",
+      "room": "IDL"
+    },
+    {
+      "slug": "nate-gabriel",
+      "name": "Nate Gabriel",
+      "room": "IDL"
+    },
+    {
+      "slug": "peyton-seelmann",
+      "name": "Peyton Seelmann",
+      "room": "LB"
+    },
+    {
+      "slug": "asher-cunningham",
+      "name": "Asher Cunningham",
+      "room": "LB"
+    },
+    {
+      "slug": "alonzo-jackson-jr",
+      "name": "Alonzo Jackson Jr.",
+      "room": "LB"
+    },
+    {
+      "slug": "jeremiah-marcelin",
+      "name": "Jeremiah Marcelin",
+      "room": "LB"
+    },
+    {
+      "slug": "gary-rutherford",
+      "name": "Gary Rutherford",
+      "room": "LB"
+    },
+    {
+      "slug": "kyran-duhon",
+      "name": "Kyran Duhon",
+      "room": "EDGE"
+    },
+    {
+      "slug": "blake-purchase",
+      "name": "Blake Purchase",
+      "room": "EDGE"
+    },
+    {
+      "slug": "dylan-hampsten",
+      "name": "Dylan Hampsten",
+      "room": "EDGE"
+    },
+    {
+      "slug": "elijah-kinsler",
+      "name": "Elijah Kinsler",
+      "room": "EDGE"
+    },
+    {
+      "slug": "matthew-stenbroten",
+      "name": "Matthew Stenbroten",
+      "room": "EDGE"
+    },
+    {
+      "slug": "rasean-jones",
+      "name": "Rasean Jones",
+      "room": "WR"
+    },
+    {
+      "slug": "justin-stevenson",
+      "name": "Justin Stevenson",
+      "room": "WR"
+    },
+    {
+      "slug": "chris-lawson",
+      "name": "Chris Lawson",
+      "room": "WR"
+    },
+    {
+      "slug": "collin-dixon",
+      "name": "Collin Dixon",
+      "room": "WR"
+    },
+    {
+      "slug": "jordan-shipp",
+      "name": "Jordan Shipp",
+      "room": "WR"
+    },
+    {
+      "slug": "nate-sheppard",
+      "name": "Nate Sheppard",
+      "room": "RB"
+    },
+    {
+      "slug": "caleb-hawkins",
+      "name": "Caleb Hawkins",
+      "room": "RB"
+    },
+    {
+      "slug": "dylan-riley",
+      "name": "Dylan Riley",
+      "room": "RB"
+    },
+    {
+      "slug": "cole-tabb",
+      "name": "Cole Tabb",
+      "room": "RB"
+    },
+    {
+      "slug": "micah-ford",
+      "name": "Micah Ford",
+      "room": "RB"
+    },
+    {
+      "slug": "eli-finley",
+      "name": "Eli Finley",
+      "room": "TE"
+    },
+    {
+      "slug": "jelani-thurman",
+      "name": "Jelani Thurman",
+      "room": "TE"
+    },
+    {
+      "slug": "cade-keith",
+      "name": "Cade Keith",
+      "room": "TE"
+    },
+    {
+      "slug": "willie-rodriguez",
+      "name": "Willie Rodriguez",
+      "room": "TE"
+    },
+    {
+      "slug": "jacob-harris",
+      "name": "Jacob Harris",
+      "room": "TE"
+    }
+  ]
+}

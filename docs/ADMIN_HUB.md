@@ -169,6 +169,7 @@ Jump-early board lives in `server/data/portal/winter-2027-research.json`. **`fan
 - Staff/beat rooms: **both tackles**, **secondary**, **IDL if outgoing**, **QB only if the 2027 starter is not already on the roster**.
 - Named portal targets stay empty until a verified beat/On3 item. Do not invent names. Do not upsert `category: portal` from this file. Gap-fillers must `portalGapFitsNeed` (same room, college previous school, not already a Florida commit).
 - When a portal player commits to Florida they land on the recruiting class cards with a **Portal transfer** stamp, then get a Vault Scouting profile the same way as HS (`upsert-vault-film-eval.js`).
+- **Call stay-back (daily):** recruiting-light `portal-targets` sweep checks every GatorVault Call name against the transfer wire + recent intel for return / re-sign / “going back to school.” A match writes `returning-stays.json`, drops them off the hunt, and stamps `GET /api/recruiting/portal-stay/last-report`. JC Evans (JMU announced 2027 return, Dec 15 2026) is the pattern — do not leave a stayed name on the board for an X post.
 - Loader: `server/lib/portal-winter-research.js`. Fan `getPortalBoard()` must stay empty until a ship call. Fan prep: `GET /api/recruiting/portal` → `prep`.
 
 ### API crash-loop note (Aug 20)

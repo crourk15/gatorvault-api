@@ -228,7 +228,7 @@ test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting inco
   assert.equal(stokes.announcedPortal, true);
   assert.equal(stokes.portalStatus, 'CONFIRMED ENTRY');
   assert.notEqual(names[0], 'Marcus Stokes');
-  assert.equal(names.includes('Braden Atkinson'), false);
+  assert.equal(names.includes('JC Evans'), false);
   assert.equal(!!stokes.incomplete, false);
 });
 

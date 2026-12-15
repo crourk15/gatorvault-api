@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T21:10:51.822Z",
+  "updatedAt": "2026-12-15T17:18:32.349Z",
   "note": "Announced return / re-sign. Off the GatorVault Call unless they later enter the portal.",
   "players": [
     {
@@ -61,6 +61,16 @@
       "source": "Utah State Football / @DAngeloMayes10 / Cache Valley Daily",
       "sourceUrl": "https://www.cachevalleydaily.com/sports/utah-state-2026-27-football-transfer-portal-attrition-tracker/article_afdefd44-6ea4-41af-b17f-597549e2a7a3.html",
       "note": "USU Football RE-SIGNED Dec 7. Mayes: Let's run it back! Cache Valley Daily recommitted list."
+    },
+    {
+      "slug": "jc-evans",
+      "name": "JC Evans",
+      "school": "James Madison",
+      "room": "QB",
+      "announcedAt": "2026-12-15",
+      "source": "RotoWire / James Madison Football",
+      "sourceUrl": "https://www.rotowire.com/cfootball/headlines/jc-evans-news-will-return-in-2027-242998",
+      "note": "JMU announced Evans will return in 2027. Off the GatorVault Call."
     }
   ]
 }

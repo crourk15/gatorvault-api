@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T20:42:37.738Z",
-  "playerCount": 113,
+  "generatedAt": "2026-12-15T17:19:38.575Z",
+  "playerCount": 120,
   "players": [
     {
       "slug": "aaron-clark",
@@ -34,25 +34,29 @@
       "position": "IOL",
       "category": "portal_scan",
       "status": "portal_watch",
-      "school": "Toledo",
-      "previousSchool": "Toledo",
+      "school": "Toledo Rockets",
+      "previousSchool": "Toledo Rockets",
       "committedTo": null,
-      "height": "6'5\"",
+      "height": "6' 5\"",
       "weight": 300,
-      "jersey": "74",
-      "conference": "MAC",
+      "jersey": null,
+      "conference": "Mid-American Conference",
       "pffGrade": 75.2,
       "snaps": 763,
-      "yearsLeft": null,
-      "skinny": "MAC guard. 6'5 300. PFF 75.2 on 763 snaps.",
-      "profileNote": "MAC guard. 6'5 300. PFF 75.2 on 763 snaps.",
+      "yearsLeft": 3,
+      "skinny": "MAC interior line. 6' 5 300. PFF 75.2 on 763 snaps. Three years left. Not in the portal yet.",
+      "profileNote": "MAC interior line. 6' 5 300. PFF 75.2 on 763 snaps. Three years left. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
       "room": "IOL",
       "beatTake": "Carwise started on Toledo's offensive line in the 34-31 win at Ohio that punched the MAC title game in Detroit.",
       "lastGame": "Started OL in 34-31 win at Ohio (MAC title berth)",
-      "beatTakeAt": "2026-11-30"
+      "beatTakeAt": "2026-11-30",
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 33,
+      "gvpsBand": "Pass"
     },
     {
       "slug": "aidan-chiles",
@@ -153,7 +157,8 @@
       "lifecycle": "PORTAL",
       "portalStatus": "WATCH",
       "gvpsScore": 89.2,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "alonzo-jackson-jr",
@@ -179,7 +184,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Sun Belt linebacker. 6' 1 227. Two years left. Not in the portal yet.",
-      "profileNote": "Sun Belt linebacker. 6' 1 227. Two years left. Not in the portal yet."
+      "profileNote": "Sun Belt linebacker. 6' 1 227. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "amare-ferrell",
@@ -335,7 +341,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Pac-12 linebacker. 6' 2 240. One year left. Not in the portal yet.",
-      "profileNote": "Pac-12 linebacker. 6' 2 240. One year left. Not in the portal yet."
+      "profileNote": "Pac-12 linebacker. 6' 2 240. One year left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "avery-demery",
@@ -387,7 +394,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Big Ten offensive tackle. 6' 5 310. Three years left. Not in the portal yet.",
-      "profileNote": "Big Ten offensive tackle. 6' 5 310. Three years left. Not in the portal yet."
+      "profileNote": "Big Ten offensive tackle. 6' 5 310. Three years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "blake-herold",
@@ -439,7 +447,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "SEC edge. 6' 3 250. Two years left. Not in the portal yet.",
-      "profileNote": "SEC edge. 6' 3 250. Two years left. Not in the portal yet."
+      "profileNote": "SEC edge. 6' 3 250. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "bott-mulitalo",
@@ -488,14 +497,15 @@
       "lifecycle": "PORTAL",
       "portalStatus": "WATCH",
       "gvpsScore": 82.9,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "brent-gordon-jr",
       "name": "Brent Gordon Jr.",
       "position": "CB",
       "category": "portal_scan",
-      "status": "portal_watch",
+      "status": "portal",
       "school": "Louisiana Ragin' Cajuns",
       "previousSchool": "Louisiana Ragin' Cajuns",
       "committedTo": null,
@@ -506,18 +516,19 @@
       "pffGrade": 90.9,
       "snaps": 703,
       "yearsLeft": 3,
-      "skinny": "Sun Belt corner. 5' 11 200. PFF 90.9 on 703 snaps. Three years left. Not in the portal yet.",
-      "profileNote": "Sun Belt corner. 5' 11 200. PFF 90.9 on 703 snaps. Three years left. Not in the portal yet.",
-      "announcedPortal": false,
+      "skinny": "Sun Belt corner. 5' 11 200. PFF 90.9 on 703 snaps. Three years left. Entering the portal.",
+      "profileNote": "Sun Belt corner. 5' 11 200. PFF 90.9 on 703 snaps. Three years left. Entering the portal.",
+      "announcedPortal": true,
       "classYear": 0,
       "lifecycle": "PORTAL",
       "room": "CB",
       "beatTake": "Gordon is a Thorpe Award semifinalist and won Thorpe National Defensive Back of the Week after Charlotte: 7 tackles, 2 tackles for loss, an interception, 2 breakups, 2 forced fumbles, and a recovery. Last game at Georgia State: 6 tackles in a 40-38 win. Season: 62 tackles, 2 interceptions, 16 pass breakups.",
       "lastGame": "Thorpe semifinalist · 6 tackles at Georgia State",
       "beatTakeAt": "2026-11-30",
-      "portalStatus": "WATCH",
+      "portalStatus": "ENTERING",
       "gvpsScore": 89.9,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "bryce-davis",
@@ -569,7 +580,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Mountain West tight end. 6' 5 245. Two years left. Not in the portal yet.",
-      "profileNote": "Mountain West tight end. 6' 5 245. Two years left. Not in the portal yet."
+      "profileNote": "Mountain West tight end. 6' 5 245. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "caden-veltkamp",
@@ -618,7 +630,8 @@
       "room": "RB",
       "portalStatus": "WATCH",
       "gvpsScore": 83.1,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "caleb-nix",
@@ -670,7 +683,8 @@
       "lifecycle": "PORTAL",
       "portalStatus": "WATCH",
       "gvpsScore": 89.7,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "chase-sowell",
@@ -719,7 +733,8 @@
       "lifecycle": "PORTAL",
       "portalStatus": "WATCH",
       "gvpsScore": 88.6,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "chris-lawson",
@@ -745,7 +760,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Big Ten wide receiver. 6' 0 185. Three years left. Not in the portal yet.",
-      "profileNote": "Big Ten wide receiver. 6' 0 185. Three years left. Not in the portal yet."
+      "profileNote": "Big Ten wide receiver. 6' 0 185. Three years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "chris-marshall",
@@ -846,7 +862,8 @@
       "room": "RB",
       "portalStatus": "WATCH",
       "gvpsScore": 79.1,
-      "gvpsBand": "Quality"
+      "gvpsBand": "Quality",
+      "announcedReturn": false
     },
     {
       "slug": "collin-dixon",
@@ -872,7 +889,8 @@
       "room": "WR",
       "portalStatus": "WATCH",
       "gvpsScore": 79.1,
-      "gvpsBand": "Quality"
+      "gvpsBand": "Quality",
+      "announcedReturn": false
     },
     {
       "slug": "cooper-catalano",
@@ -950,7 +968,8 @@
       "lifecycle": "PORTAL",
       "portalStatus": "WATCH",
       "gvpsScore": 82.4,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "david-santiago",
@@ -1002,7 +1021,8 @@
       "lifecycle": "PORTAL",
       "portalStatus": "WATCH",
       "gvpsScore": 92.1,
-      "gvpsBand": "Elite"
+      "gvpsBand": "Elite",
+      "announcedReturn": false
     },
     {
       "slug": "delvon-gulley",
@@ -1054,7 +1074,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "C-USA quarterback. 6' 4 228. Two years left. Not in the portal yet.",
-      "profileNote": "C-USA quarterback. 6' 4 228. Two years left. Not in the portal yet."
+      "profileNote": "C-USA quarterback. 6' 4 228. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "deuce-geralds",
@@ -1135,7 +1156,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Pac-12 edge. 6' 4 250. One year left. Not in the portal yet.",
-      "profileNote": "Pac-12 edge. 6' 4 250. One year left. Not in the portal yet."
+      "profileNote": "Pac-12 edge. 6' 4 250. One year left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "dylan-riley",
@@ -1161,7 +1183,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Pac-12 running back. 5' 10 192. PFF 90.6 on 472 snaps. Two years left. Not in the portal yet.",
-      "profileNote": "Pac-12 running back. 5' 10 192. PFF 90.6 on 472 snaps. Two years left. Not in the portal yet."
+      "profileNote": "Pac-12 running back. 5' 10 192. PFF 90.6 on 472 snaps. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "eli-finley",
@@ -1187,7 +1210,8 @@
       "room": "TE",
       "portalStatus": "WATCH",
       "gvpsScore": 80.1,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "elijah-kinsler",
@@ -1213,7 +1237,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "American edge. 6' 3 256. Two years left. Not in the portal yet.",
-      "profileNote": "American edge. 6' 3 256. Two years left. Not in the portal yet."
+      "profileNote": "American edge. 6' 3 256. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "elijah-melendez",
@@ -1265,7 +1290,35 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Mountain West linebacker. 6' 1 237. Two years left. Not in the portal yet.",
-      "profileNote": "Mountain West linebacker. 6' 1 237. Two years left. Not in the portal yet."
+      "profileNote": "Mountain West linebacker. 6' 1 237. Two years left. Not in the portal yet.",
+      "announcedReturn": false
+    },
+    {
+      "slug": "grant-haworth",
+      "name": "Grant Haworth",
+      "position": "IOL",
+      "room": "IOL",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "Ball State Cardinals",
+      "previousSchool": "Ball State Cardinals",
+      "committedTo": null,
+      "height": "6' 2\"",
+      "weight": 303,
+      "jersey": null,
+      "conference": "Mid-American Conference",
+      "pffGrade": 78.5,
+      "snaps": 747,
+      "yearsLeft": 2,
+      "announcedPortal": false,
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 41.7,
+      "gvpsBand": "Pass",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "MAC interior line. 6' 2 303. PFF 78.5 on 747 snaps. Two years left. Not in the portal yet.",
+      "profileNote": "MAC interior line. 6' 2 303. PFF 78.5 on 747 snaps. Two years left. Not in the portal yet."
     },
     {
       "slug": "greg-smith-iii",
@@ -1291,7 +1344,35 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "ACC safety. 6' 4 215. Two years left. Not in the portal yet.",
-      "profileNote": "ACC safety. 6' 4 215. Two years left. Not in the portal yet."
+      "profileNote": "ACC safety. 6' 4 215. Two years left. Not in the portal yet.",
+      "announcedReturn": false
+    },
+    {
+      "slug": "griffin-empey",
+      "name": "Griffin Empey",
+      "position": "IOL",
+      "room": "IOL",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "North Dakota State Bison",
+      "previousSchool": "North Dakota State Bison",
+      "committedTo": null,
+      "height": "6' 3\"",
+      "weight": 302,
+      "jersey": null,
+      "conference": "Mountain West Conference",
+      "pffGrade": 77.4,
+      "snaps": 663,
+      "yearsLeft": 2,
+      "announcedPortal": false,
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 35.7,
+      "gvpsBand": "Pass",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "Mountain West interior line. 6' 3 302. PFF 77.4 on 663 snaps. Two years left. Not in the portal yet.",
+      "profileNote": "Mountain West interior line. 6' 3 302. PFF 77.4 on 663 snaps. Two years left. Not in the portal yet."
     },
     {
       "slug": "hudson-hooper",
@@ -1418,7 +1499,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Big Ten tight end. 6' 6 265. One year left. Not in the portal yet.",
-      "profileNote": "Big Ten tight end. 6' 6 265. One year left. Not in the portal yet."
+      "profileNote": "Big Ten tight end. 6' 6 265. One year left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "jahiem-white",
@@ -1527,9 +1609,9 @@
       "position": "QB",
       "room": "QB",
       "category": "portal_scan",
-      "status": "portal_watch",
-      "school": "James Madison Dukes",
-      "previousSchool": "James Madison Dukes",
+      "status": "portal_stay",
+      "school": "James Madison",
+      "previousSchool": "James Madison",
       "committedTo": null,
       "height": "6' 4\"",
       "weight": 232,
@@ -1539,13 +1621,14 @@
       "snaps": null,
       "yearsLeft": 2,
       "announcedPortal": false,
-      "portalStatus": "WATCH",
+      "portalStatus": "STAYING",
       "gvpsScore": 83.6,
       "gvpsBand": "Strong",
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "skinny": "Sun Belt quarterback. 6' 4 232. Two years left. Not in the portal yet.",
-      "profileNote": "Sun Belt quarterback. 6' 4 232. Two years left. Not in the portal yet."
+      "skinny": "Sun Belt quarterback. 6' 4 232. Two years left. Staying at James Madison. Off the GatorVault Call.",
+      "profileNote": "Sun Belt quarterback. 6' 4 232. Two years left. Staying at James Madison. Off the GatorVault Call.",
+      "announcedReturn": true
     },
     {
       "slug": "jelani-thurman",
@@ -1571,7 +1654,35 @@
       "room": "TE",
       "portalStatus": "WATCH",
       "gvpsScore": 77.2,
-      "gvpsBand": "Quality"
+      "gvpsBand": "Quality",
+      "announcedReturn": false
+    },
+    {
+      "slug": "jeremiah-marcelin",
+      "name": "Jeremiah Marcelin",
+      "position": "LB",
+      "room": "LB",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "Pittsburgh Panthers",
+      "previousSchool": "Pittsburgh Panthers",
+      "committedTo": null,
+      "height": "6' 2\"",
+      "weight": 235,
+      "jersey": null,
+      "conference": "Atlantic Coast Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 2,
+      "announcedPortal": false,
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 78.6,
+      "gvpsBand": "Quality",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "ACC linebacker. 6' 2 235. Two years left. Not in the portal yet.",
+      "profileNote": "ACC linebacker. 6' 2 235. Two years left. Not in the portal yet."
     },
     {
       "slug": "jesse-legree",
@@ -1598,6 +1709,32 @@
       "lifecycle": "PORTAL",
       "skinny": "Pac-12 wide receiver. 5' 10 172. Four years left. Not in the portal yet.",
       "profileNote": "Pac-12 wide receiver. 5' 10 172. Four years left. Not in the portal yet."
+    },
+    {
+      "slug": "jotavion-pierce",
+      "name": "Jo'Tavion Pierce",
+      "position": "S",
+      "room": "S",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "UAB",
+      "previousSchool": "UAB",
+      "committedTo": null,
+      "height": "6'2\"",
+      "weight": 210,
+      "jersey": null,
+      "conference": "AAC",
+      "pffGrade": 84.4,
+      "snaps": 674,
+      "yearsLeft": null,
+      "skinny": "AAC safety. 6'2 210. PFF 84.4 on 674 snaps. Size for SS / STAR. Not in the portal yet.",
+      "profileNote": "AAC safety. 6'2 210. PFF 84.4 on 674 snaps. Size for SS / STAR. Not in the portal yet.",
+      "announcedPortal": false,
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "beatTake": "Pierce is second in the country in tackles: 113 in 12 games for UAB, 77 of them solo.",
+      "lastGame": "113 tackles · 2nd in the country",
+      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "joker-johnson",
@@ -1652,6 +1789,33 @@
       "profileNote": "Big 12 linebacker. 6' 2 228. One year left. Not in the portal yet."
     },
     {
+      "slug": "jordan-shipp",
+      "name": "Jordan Shipp",
+      "position": "WR",
+      "room": "WR",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "North Carolina Tar Heels",
+      "previousSchool": "North Carolina Tar Heels",
+      "committedTo": null,
+      "height": "6' 2\"",
+      "weight": 200,
+      "jersey": null,
+      "conference": "Atlantic Coast Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 2,
+      "announcedPortal": false,
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 79.1,
+      "gvpsBand": "Quality",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "ACC wide receiver. 6' 2 200. Two years left. Not in the portal yet.",
+      "profileNote": "ACC wide receiver. 6' 2 200. Two years left. Not in the portal yet."
+    },
+    {
       "slug": "josiah-freeman",
       "name": "Josiah Freeman",
       "position": "WR",
@@ -1673,32 +1837,6 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "room": "WR"
-    },
-    {
-      "slug": "jotavion-pierce",
-      "name": "Jo'Tavion Pierce",
-      "position": "S",
-      "room": "S",
-      "category": "portal_scan",
-      "status": "portal_watch",
-      "school": "UAB",
-      "previousSchool": "UAB",
-      "committedTo": null,
-      "height": "6'2\"",
-      "weight": 210,
-      "jersey": null,
-      "conference": "AAC",
-      "pffGrade": 84.4,
-      "snaps": 674,
-      "yearsLeft": null,
-      "skinny": "AAC safety. 6'2 210. PFF 84.4 on 674 snaps. Size for SS / STAR. Not in the portal yet.",
-      "profileNote": "AAC safety. 6'2 210. PFF 84.4 on 674 snaps. Size for SS / STAR. Not in the portal yet.",
-      "announcedPortal": false,
-      "classYear": 0,
-      "lifecycle": "PORTAL",
-      "beatTake": "Pierce is second in the country in tackles: 113 in 12 games for UAB, 77 of them solo.",
-      "lastGame": "113 tackles · 2nd in the country",
-      "beatTakeAt": "2026-11-30"
     },
     {
       "slug": "justin-bowick",
@@ -1776,7 +1914,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "American wide receiver. 6' 2 195. One year left. Not in the portal yet.",
-      "profileNote": "American wide receiver. 6' 2 195. One year left. Not in the portal yet."
+      "profileNote": "American wide receiver. 6' 2 195. One year left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "kaleb-beasley",
@@ -1926,7 +2065,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "American edge. 6' 2 265. Two years left. Not in the portal yet.",
-      "profileNote": "American edge. 6' 2 265. Two years left. Not in the portal yet."
+      "profileNote": "American edge. 6' 2 265. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "ladainian-fields",
@@ -1952,7 +2092,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Big 12 corner. 6' 1 176. Two years left. Not in the portal yet.",
-      "profileNote": "Big 12 corner. 6' 1 176. Two years left. Not in the portal yet."
+      "profileNote": "Big 12 corner. 6' 1 176. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "leroy-harris-iii",
@@ -2087,7 +2228,8 @@
       "lastGame": "3,307 yards · 30 pass TDs · PFF 87.0",
       "beatTakeAt": "2026-12-01",
       "hometown": "St. Augustine, Fla.",
-      "highSchool": "Nease HS"
+      "highSchool": "Nease HS",
+      "announcedReturn": false
     },
     {
       "slug": "mario-landino",
@@ -2113,7 +2255,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Big Ten interior defensive line. 6' 4 290. Two years left. Not in the portal yet.",
-      "profileNote": "Big Ten interior defensive line. 6' 4 290. Two years left. Not in the portal yet."
+      "profileNote": "Big Ten interior defensive line. 6' 4 290. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "mason-heintschel",
@@ -2139,7 +2282,8 @@
       "lifecycle": "PORTAL",
       "portalStatus": "WATCH",
       "gvpsScore": 89.7,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "mason-posa",
@@ -2194,7 +2338,8 @@
       "beatTakeAt": "2026-11-30",
       "portalStatus": "WATCH",
       "gvpsScore": 91.3,
-      "gvpsBand": "Elite"
+      "gvpsBand": "Elite",
+      "announcedReturn": false
     },
     {
       "slug": "matthew-stenbroten",
@@ -2223,7 +2368,35 @@
       "beatTakeAt": "2026-11-30",
       "portalStatus": "WATCH",
       "gvpsScore": 77.8,
-      "gvpsBand": "Quality"
+      "gvpsBand": "Quality",
+      "announcedReturn": false
+    },
+    {
+      "slug": "micah-ford",
+      "name": "Micah Ford",
+      "position": "RB",
+      "room": "RB",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "Stanford Cardinal",
+      "previousSchool": "Stanford Cardinal",
+      "committedTo": null,
+      "height": "6' 0\"",
+      "weight": 220,
+      "jersey": null,
+      "conference": "Atlantic Coast Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 2,
+      "announcedPortal": false,
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 78.5,
+      "gvpsBand": "Quality",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "ACC running back. 6' 0 220. Two years left. Not in the portal yet.",
+      "profileNote": "ACC running back. 6' 0 220. Two years left. Not in the portal yet."
     },
     {
       "slug": "michael-hawkins-jr",
@@ -2301,7 +2474,8 @@
       "beatTakeAt": "2026-11-30",
       "portalStatus": "WATCH",
       "gvpsScore": 60.6,
-      "gvpsBand": "Depth"
+      "gvpsBand": "Depth",
+      "announcedReturn": false
     },
     {
       "slug": "nate-gabriel",
@@ -2327,7 +2501,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Big 12 interior defensive line. 6' 3 295. Two years left. Not in the portal yet.",
-      "profileNote": "Big 12 interior defensive line. 6' 3 295. Two years left. Not in the portal yet."
+      "profileNote": "Big 12 interior defensive line. 6' 3 295. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "nate-sheppard",
@@ -2353,7 +2528,8 @@
       "room": "RB",
       "portalStatus": "WATCH",
       "gvpsScore": 83.5,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "nathan-hayes",
@@ -2402,7 +2578,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "ACC interior defensive line. 6' 6 300. Three years left. Not in the portal yet.",
-      "profileNote": "ACC interior defensive line. 6' 6 300. Three years left. Not in the portal yet."
+      "profileNote": "ACC interior defensive line. 6' 6 300. Three years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "peyton-seelmann",
@@ -2428,7 +2605,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "ACC linebacker. 6' 1 230. Two years left. Not in the portal yet.",
-      "profileNote": "ACC linebacker. 6' 1 230. Two years left. Not in the portal yet."
+      "profileNote": "ACC linebacker. 6' 1 230. Two years left. Not in the portal yet.",
+      "announcedReturn": false
     },
     {
       "slug": "preston-watson",
@@ -2480,7 +2658,8 @@
       "lifecycle": "PORTAL",
       "portalStatus": "WATCH",
       "gvpsScore": 88.6,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "rasean-jones",
@@ -2506,7 +2685,8 @@
       "lifecycle": "PORTAL",
       "portalStatus": "WATCH",
       "gvpsScore": 83,
-      "gvpsBand": "Strong"
+      "gvpsBand": "Strong",
+      "announcedReturn": false
     },
     {
       "slug": "reis-kessel",
@@ -2556,6 +2736,33 @@
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL"
+    },
+    {
+      "slug": "roger-carreon",
+      "name": "Roger Carreon",
+      "position": "IOL",
+      "room": "IOL",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "Boise State Broncos",
+      "previousSchool": "Boise State Broncos",
+      "committedTo": null,
+      "height": "6' 5\"",
+      "weight": 310,
+      "jersey": null,
+      "conference": "Pac-12 Conference",
+      "pffGrade": 80.6,
+      "snaps": 736,
+      "yearsLeft": 1,
+      "announcedPortal": false,
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 57.5,
+      "gvpsBand": "Pass",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "Pac-12 interior line. 6' 5 310. PFF 80.6 on 736 snaps. One year left. Not in the portal yet.",
+      "profileNote": "Pac-12 interior line. 6' 5 310. PFF 80.6 on 736 snaps. One year left. Not in the portal yet."
     },
     {
       "slug": "santana-banner",
@@ -2628,6 +2835,33 @@
       "portalStatus": "WATCH",
       "gvpsScore": 85.2,
       "gvpsBand": "Strong"
+    },
+    {
+      "slug": "tayvion-lawson",
+      "name": "Tay'vion Lawson",
+      "position": "CB",
+      "room": "CB",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "Kennesaw State Owls",
+      "previousSchool": "Kennesaw State Owls",
+      "committedTo": null,
+      "height": "6' 2\"",
+      "weight": 199,
+      "jersey": null,
+      "conference": "Conference USA",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 3,
+      "announcedPortal": false,
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 87.7,
+      "gvpsBand": "Strong",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "C-USA corner. 6' 2 199. Three years left. Not in the portal yet.",
+      "profileNote": "C-USA corner. 6' 2 199. Three years left. Not in the portal yet."
     },
     {
       "slug": "tayven-jackson",
@@ -2867,7 +3101,8 @@
       "room": "TE",
       "portalStatus": "WATCH",
       "gvpsScore": 72.8,
-      "gvpsBand": "Quality"
+      "gvpsBand": "Quality",
+      "announcedReturn": false
     },
     {
       "slug": "xavier-lozowicki",
@@ -2875,25 +3110,29 @@
       "position": "IOL",
       "category": "portal_scan",
       "status": "portal_watch",
-      "school": "Cincinnati",
-      "previousSchool": "Cincinnati",
+      "school": "Cincinnati Bearcats",
+      "previousSchool": "Cincinnati Bearcats",
       "committedTo": null,
-      "height": "6'5\"",
+      "height": "6' 5\"",
       "weight": 320,
-      "jersey": "66",
-      "conference": "Big 12",
+      "jersey": null,
+      "conference": "Big 12 Conference",
       "pffGrade": 79.6,
       "snaps": 738,
-      "yearsLeft": null,
-      "skinny": "Big 12 guard. 6'5 320. PFF 79.6 on 738 snaps.",
-      "profileNote": "Big 12 guard. 6'5 320. PFF 79.6 on 738 snaps.",
+      "yearsLeft": 1,
+      "skinny": "Big 12 interior line. 6' 5 320. PFF 79.6 on 738 snaps. One year left. Not in the portal yet.",
+      "profileNote": "Big 12 interior line. 6' 5 320. PFF 79.6 on 738 snaps. One year left. Not in the portal yet.",
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
       "room": "IOL",
       "beatTake": "Lozowicki has 774 snaps at right guard for Cincinnati this season. Independent OL impact board has him allowing two sacks.",
       "lastGame": "774 snaps at RG · 2 sacks allowed",
-      "beatTakeAt": "2026-11-30"
+      "beatTakeAt": "2026-11-30",
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 53.3,
+      "gvpsBand": "Pass"
     },
     {
       "slug": "zack-harden",
@@ -2919,7 +3158,8 @@
       "classYear": 0,
       "lifecycle": "PORTAL",
       "skinny": "Big Ten safety. 6' 1 210. Three years left. Not in the portal yet.",
-      "profileNote": "Big Ten safety. 6' 1 210. Three years left. Not in the portal yet."
+      "profileNote": "Big Ten safety. 6' 1 210. Three years left. Not in the portal yet.",
+      "announcedReturn": false
     }
   ]
 }

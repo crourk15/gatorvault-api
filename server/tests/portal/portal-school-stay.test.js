@@ -165,4 +165,13 @@ test('announced return / re-sign locks off the Call until they enter', () => {
   assert.equal(isAnnouncedReturn(mayes), true);
   assert.equal(isLockedStay(mayes), true);
   assert.equal(isLockedStay({ ...mayes, announcedPortal: true }), false);
+  const evans = {
+    name: 'JC Evans',
+    slug: 'jc-evans',
+    fromSchool: 'James Madison Dukes',
+    conferenceTier: 'g5',
+  };
+  assert.equal(isAnnouncedReturn(evans), true);
+  assert.equal(isLockedStay(evans), true);
+  assert.equal(isLockedStay({ ...evans, announcedPortal: true }), false);
 });

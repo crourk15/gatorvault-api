@@ -205,6 +205,23 @@ async function runPortalTargetSweep(opts = {}) {
       console.warn('[portal-target-sweep] transfer-wire sweep failed', err && err.message);
     }
   }
+  let staySweep = null;
+  if (!opts.skipStay) {
+    try {
+      const stay = require('./portal-call-stay-sweep');
+      stay.restampCallStayLocks({ dryRun: opts.dryRun === true });
+      staySweep = stay.runCallStaySweep({
+        dryRun: opts.dryRun === true,
+        posts: opts.stayPosts || [],
+        intel: opts.intel,
+        skipIntel: opts.skipIntelStay === true,
+        skipWireFile: opts.dryRun === true,
+      });
+    } catch (err) {
+      console.warn('[portal-target-sweep] call stay-back sweep failed', err && err.message);
+      staySweep = { ok: false, error: err && err.message };
+    }
+  }
   const prep = getFanPortalPrep(opts.at || new Date());
   const [incoming, on3] = await Promise.all([loadIncoming(), loadOn3(opts)]);
   const intel = opts.intel || loadIntel();
@@ -237,6 +254,7 @@ async function runPortalTargetSweep(opts = {}) {
     targetCount: targets.length,
     rooms,
     targets: targets.map(toScanChip).filter(Boolean),
+    staySweep,
   };
   if (!opts.dryRun) {
     writeLastReport(report);

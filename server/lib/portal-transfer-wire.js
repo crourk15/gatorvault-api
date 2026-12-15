@@ -560,10 +560,26 @@ function persistReturnedStay(event, opts = {}) {
   universe.source = restamped.source;
   if (!opts.dryRun) {
     scan.writeUniverseReport(universe, opts.universeFile || scan.OUT_FILE);
-    try {
-      require('./portal-target-sweep').stampBundleFromGvps();
-    } catch {
-      /* paint overlay still reads the hunt dump */
+    if (opts.skipStamp !== true) {
+      try {
+        require('./portal-target-sweep').stampBundleFromGvps();
+      } catch {
+        /* paint overlay still reads the hunt dump */
+      }
+    }
+    if (opts.skipProfile !== true) {
+      try {
+        require('./portal-call-profiles').markReturnedCallProfile(event);
+      } catch {
+        /* profile stamp lands on the next sweep */
+      }
+    }
+    if (opts.skipReport !== true) {
+      try {
+        require('./portal-call-stay-sweep').recordStayDropOnReport(event);
+      } catch {
+        /* desk last-report is optional */
+      }
     }
   }
   return { dropped: true, restamped: true, slug: event.slug, room: event.room || null };
