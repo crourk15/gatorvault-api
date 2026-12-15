@@ -70,9 +70,10 @@ export function NilHero({ hero, money, desk, topEarners = [] }: Props): React.Re
     return () => window.cancelAnimationFrame(id);
   }, []);
 
-  const pool = hero.poolLabel || money?.footballMarketLabel || money?.schoolMarketLabel || '—';
   const football = money?.footballMarketLabel || '—';
-  const schoolLabel = money?.schoolMarketLabel || money?.poolLabel || '—';
+  const schoolLabel = money?.schoolMarketLabel || money?.poolLabel || hero.poolLabel || '—';
+  const keepYear = money?.seasonYear === 2027 || hero.seasonYear === 2027;
+  const pool = keepYear && football !== '—' ? football : schoolLabel;
   const eliteM = money?.eliteMarketM ?? 65.3;
   const schoolM = money?.schoolMarketM ?? money?.rosterMarketM ?? null;
   const vsPct =
@@ -81,7 +82,9 @@ export function NilHero({ hero, money, desk, topEarners = [] }: Props): React.Re
     (schoolM != null && eliteM ? Math.round((schoolM / eliteM) * 1000) / 10 : null);
   const barPct = vsPct != null ? Math.max(8, Math.min(100, vsPct)) : 50;
   const faces = topEarners.slice(0, 3);
-  const oneLiner = hero.poolCaption || money?.seasonLabel || '2027 football keep pool';
+  const oneLiner = keepYear
+    ? '2027 football keep pool'
+    : hero.poolCaption || 'All-sport school market';
   const bullets = (desk?.bullets || []).slice(0, 2);
   const facesLabel = hero.facesLabel || 'Top keepers';
 

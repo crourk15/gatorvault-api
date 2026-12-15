@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T16:06:54.618Z",
+  "generatedAt": "2026-12-15T16:13:55.913Z",
   "source": "prod-dashboard+high-priority+local-elite+elite-desk+local-2027-keep",
   "dashboard": {
     "conference": "SEC",
@@ -973,7 +973,7 @@
   ],
   "elite": {
     "ok": true,
-    "generatedAt": "2026-12-15T16:06:54.617Z",
+    "generatedAt": "2026-12-15T16:13:55.912Z",
     "classYear": 2027,
     "season": {
       "year": 2027,
@@ -986,8 +986,8 @@
       "eyebrow": "GatorVault",
       "title": "NIL",
       "sub": "2027 keep board — GatorVault estimates of what it costs to keep this roster. Not 2026 contracts.",
-      "poolLabel": "$38.0M",
-      "poolCaption": "2027 football keep pool",
+      "poolLabel": "$57.6M",
+      "poolCaption": "All-sport school market",
       "seasonYear": 2027,
       "facesLabel": "Top keepers"
     },

@@ -64,8 +64,9 @@ describe('gv-nil-model', () => {
     assert.equal(b.money.schoolMarketM, 57.6);
     assert.equal(b.money.secRank, 5);
     assert.equal(b.money.nationalRank, 10);
-    assert.equal(b.hero.poolLabel, '$38.0M');
-    assert.match(b.hero.poolCaption, /2027 football keep/i);
+    assert.equal(b.hero.poolLabel, '$57.6M');
+    assert.equal(b.money.footballMarketLabel, '$38.0M');
+    assert.match(b.hero.sub, /2027 keep/i);
     assert.equal(b.rosterEarners[0].slug, 'jayden-woods');
     assert.ok(!b.rosterEarners.some((p) => p.slug === 'caden-jones'));
     assert.ok(b.desk.bullets.some((x) => /2026 season is over/i.test(x.text)));
