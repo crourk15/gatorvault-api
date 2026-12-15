@@ -1,0 +1,207 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const {
+  matchStayTextToCall,
+  isStayCopy,
+  schoolMentioned,
+  listCallBoardPlayers,
+  runCallStaySweep,
+} = require('../../lib/portal-call-stay-sweep');
+const { persistReturnedStay, parseTransferPortalText } = require('../../lib/portal-transfer-wire');
+
+const CALL = [
+  {
+    name: 'JC Evans',
+    slug: 'jc-evans',
+    room: 'QB',
+    fromSchool: 'James Madison Dukes',
+    gvps: 83.6,
+  },
+  {
+    name: 'Marcus Stokes',
+    slug: 'marcus-stokes',
+    room: 'QB',
+    fromSchool: 'Memphis Tigers',
+    announcedPortal: true,
+    gvps: 84.4,
+  },
+  {
+    name: 'Mason Heintschel',
+    slug: 'mason-heintschel',
+    room: 'QB',
+    fromSchool: 'Pittsburgh Panthers',
+    gvps: 89.7,
+  },
+];
+
+test('stay copy needs 2027/re-sign or a fresh stamp — old Heintschel 2026 return is not a stay', () => {
+  assert.equal(isStayCopy('Evans will return to James Madison in 2027, the program announced.'), true);
+  assert.equal(isStayCopy("Utah State CB D'Angelo Mayes has re-signed"), true);
+  assert.equal(
+    isStayCopy('Starting quarterback Mason Heintschel will return to Pitt for his sophomore season'),
+    false
+  );
+  assert.equal(isStayCopy('Evans is entering the transfer portal'), false);
+  assert.equal(isStayCopy('Evans will return to the transfer portal'), false);
+});
+
+test('last-name school headline matches the Call name', () => {
+  const hit = matchStayTextToCall(
+    'Evans will return to James Madison in 2027, the program announced.',
+    CALL
+  );
+  assert.ok(hit);
+  assert.equal(hit.player.slug, 'jc-evans');
+  assert.equal(hit.how, 'last-name-school');
+});
+
+test('full-name JMU stay matches JC Evans', () => {
+  const hit = matchStayTextToCall(
+    'JC Evans will return to James Madison in 2027, the program announced.',
+    CALL
+  );
+  assert.ok(hit);
+  assert.equal(hit.player.slug, 'jc-evans');
+});
+
+test('wrong school does not steal Evans', () => {
+  const hit = matchStayTextToCall('Evans will return to Alabama in 2027.', CALL);
+  assert.equal(hit, null);
+});
+
+test('entered names are not stay-matched off last-name copy', () => {
+  const hit = matchStayTextToCall('Stokes will return to Memphis in 2027.', [
+    { ...CALL[1], announcedPortal: true },
+  ]);
+  assert.equal(hit, null);
+});
+
+test('James Madison school tokens hit JMU', () => {
+  assert.equal(schoolMentioned('return to James Madison in 2027', 'James Madison Dukes'), true);
+  assert.equal(schoolMentioned('JMU announced Evans will return in 2027', 'James Madison Dukes'), true);
+  assert.equal(schoolMentioned('will return to Memphis in 2027', 'James Madison Dukes'), false);
+});
+
+test('live Call board includes the hunt five', () => {
+  const names = listCallBoardPlayers().map((row) => row.slug);
+  assert.ok(names.includes('marcus-stokes'));
+  assert.ok(names.includes('mason-heintschel'));
+});
+
+test('stay sweep dry-run drops Evans from a hunt fixture without writing', () => {
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'high', rank: 3, urn: 88 }],
+    hunt: {
+      QB: [
+        { name: 'Mason Heintschel', slug: 'mason-heintschel', gvps: 89.7, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'2"', heightInches: 74, wt: 215, fromSchool: 'Pittsburgh Panthers', conferenceTier: 'p4' },
+        { name: 'Marcus Stokes', slug: 'marcus-stokes', gvps: 84.4, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'2"', heightInches: 74, wt: 209, fromSchool: 'Memphis Tigers', announcedPortal: true },
+        { name: 'JC Evans', slug: 'jc-evans', gvps: 83.6, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', heightInches: 76, wt: 232, fromSchool: 'James Madison Dukes', conferenceTier: 'g5' },
+        { name: 'David McComb', slug: 'david-mccomb', gvps: 82.4, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', heightInches: 76, wt: 220, fromSchool: 'Miami (OH) RedHawks', conferenceTier: 'g5' },
+        { name: 'Deshawn Purdie', slug: 'deshawn-purdie', gvps: 82.3, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', heightInches: 76, wt: 228, fromSchool: 'Liberty Flames', conferenceTier: 'g5' },
+      ],
+    },
+    next: { QB: [] },
+    watch: {
+      QB: [
+        { name: 'Braden Atkinson', slug: 'braden-atkinson', gvps: 82.9, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', heightInches: 73, wt: 208, fromSchool: 'Oregon State Beavers', conferenceTier: 'g5' },
+      ],
+    },
+  };
+  const report = runCallStaySweep({
+    universe,
+    dryRun: true,
+    skipIntel: true,
+    skipWireFile: true,
+    posts: [
+      {
+        text: 'Evans will return to James Madison in 2027, the program announced.',
+        url: 'https://www.rotowire.com/cfootball/headlines/jc-evans-news-will-return-in-2027-242998',
+        publishedAt: '2026-12-15',
+      },
+    ],
+  });
+  assert.equal(report.droppedCount, 1);
+  assert.equal(report.dropped[0].slug, 'jc-evans');
+  assert.equal(
+    (universe.hunt.QB || []).some((row) => row.slug === 'jc-evans'),
+    true
+  );
+});
+
+test('persistReturnedStay fills the Evans slot from watch', () => {
+  const event = parseTransferPortalText(
+    'NEWS: James Madison QB JC Evans will return to James Madison in 2027, the program announced.'
+  );
+  assert.equal(event.kind, 'return');
+  assert.equal(event.slug, 'jc-evans');
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'high', rank: 3, urn: 88 }],
+    hunt: {
+      QB: [
+        { name: 'Mason Heintschel', slug: 'mason-heintschel', gvps: 89.7, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'2"', heightInches: 74, wt: 215, fromSchool: 'Pittsburgh Panthers', conferenceTier: 'p4' },
+        { name: 'Marcus Stokes', slug: 'marcus-stokes', gvps: 84.4, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'2"', heightInches: 74, wt: 209, fromSchool: 'Memphis Tigers', announcedPortal: true, conferenceTier: 'g5' },
+        { name: 'JC Evans', slug: 'jc-evans', gvps: 83.6, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', heightInches: 76, wt: 232, fromSchool: 'James Madison Dukes', conferenceTier: 'g5' },
+        { name: 'David McComb', slug: 'david-mccomb', gvps: 82.4, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', heightInches: 76, wt: 220, fromSchool: 'Miami (OH) RedHawks', conferenceTier: 'g5' },
+        { name: 'Deshawn Purdie', slug: 'deshawn-purdie', gvps: 82.3, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', heightInches: 76, wt: 228, fromSchool: 'Liberty Flames', conferenceTier: 'g5' },
+      ],
+    },
+    next: { QB: [] },
+    watch: {
+      QB: [
+        { name: 'Braden Atkinson', slug: 'braden-atkinson', gvps: 82.9, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', heightInches: 73, wt: 208, fromSchool: 'Oregon State Beavers', conferenceTier: 'g5' },
+      ],
+    },
+  };
+  const result = persistReturnedStay(event, { universe, dryRun: true });
+  assert.equal(result.dropped, true);
+  const slugs = (universe.hunt.QB || []).map((row) => row.slug);
+  assert.equal(slugs.includes('jc-evans'), false);
+  assert.ok(slugs.includes('marcus-stokes'));
+  assert.ok(slugs.includes('braden-atkinson'));
+});
+
+test('stay sweep is wired into recruiting-light, ops, and the API', () => {
+  const root = path.join(__dirname, '..', '..', '..');
+  const cron = fs.readFileSync(path.join(root, 'server/scripts/render-recruiting-light-cron.js'), 'utf8');
+  const ops = fs.readFileSync(path.join(root, 'server/lib/ops-jobs.js'), 'utf8');
+  const routes = fs.readFileSync(path.join(root, 'server/lib/recruiting-routes.js'), 'utf8');
+  const sweep = fs.readFileSync(path.join(root, 'server/lib/portal-target-sweep.js'), 'utf8');
+  assert.match(cron, /portal-targets\/sweep/);
+  assert.match(ops, /Call stay-back check/);
+  assert.match(routes, /portal-stay\/last-report/);
+  assert.match(sweep, /runCallStaySweep/);
+});
+
+test('temp returns file records Evans without touching the live stay list', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gv-stay-'));
+  const returnsFile = path.join(dir, 'returning-stays.json');
+  fs.writeFileSync(returnsFile, `${JSON.stringify({ players: [] }, null, 2)}\n`);
+  const event = parseTransferPortalText(
+    'NEWS: James Madison QB JC Evans will return to James Madison in 2027'
+  );
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'high' }],
+    hunt: {
+      QB: [{ name: 'JC Evans', slug: 'jc-evans', gvps: 83.6, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', heightInches: 76, wt: 232, fromSchool: 'James Madison Dukes', conferenceTier: 'g5' }],
+    },
+    next: { QB: [] },
+    watch: { QB: [] },
+  };
+  persistReturnedStay(event, {
+    universe,
+    dryRun: false,
+    returnsFile,
+    universeFile: path.join(dir, 'universe.json'),
+    skipStamp: true,
+    skipProfile: true,
+    skipReport: true,
+  });
+  const stays = JSON.parse(fs.readFileSync(returnsFile, 'utf8'));
+  assert.equal(stays.players.some((row) => row.slug === 'jc-evans'), true);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

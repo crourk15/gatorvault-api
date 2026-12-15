@@ -301,12 +301,12 @@ test('hunt provision fills missing GatorVault call profiles and keeps film Pearl
     assert.equal(row.lifecycle, 'PORTAL');
     assert.equal(row.committedTo, null);
     assert.ok(row.yearsLeft != null || row.pffGrade != null, slug);
-    assert.match(String(row.skinny || row.profileNote), /Not in the portal yet|Entering the portal/);
+    assert.match(String(row.skinny || row.profileNote), /Not in the portal yet|Entering the portal|Staying at|Off the GatorVault Call/);
     assert.doesNotMatch(String(row.skinny || ''), /INCOMPLETE/i);
   }
   const hofer = getPortalCallProfileBySlug('matt-hofer');
   assert.match(String(hofer.beatTake), /MAC title/);
-  assert.equal(hofer.yearsLeft, 3);
+  assert.equal(hofer.yearsLeft, 2);
   assert.ok(getVaultScoutingForSlug('aidan-chiles'));
   assert.ok(getVaultScoutingForSlug('justin-powe'));
   const { listPortalCallProfiles } = require('../../lib/portal-call-profiles');

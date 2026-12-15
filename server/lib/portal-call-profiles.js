@@ -103,8 +103,15 @@ function sizeLabel(player) {
 
 function fanPortalStatus(player) {
   if (player && player.announcedPortal) return 'ENTERING';
+  if (player && player.announcedReturn) return 'STAYING';
   const raw = String((player && player.portalStatus) || '').toUpperCase();
   if (/ENTER|CONFIRMED/.test(raw)) return 'ENTERING';
+  if (/STAY|RETURN/.test(raw)) return 'STAYING';
+  try {
+    if (require('./portal-school-stay').isAnnouncedReturn(player)) return 'STAYING';
+  } catch {
+    /* stay file optional */
+  }
   return 'WATCH';
 }
 
@@ -129,7 +136,12 @@ function buildCallNote(player) {
   }
   const years = yearsLeftPhrase(player.yearsLeft);
   if (years) bits.push(years);
-  bits.push(player.announcedPortal ? 'Entering the portal' : 'Not in the portal yet');
+  if (player.announcedPortal) bits.push('Entering the portal');
+  else if (fanPortalStatus(player) === 'STAYING') {
+    const school = String(player.previousSchool || player.school || player.fromSchool || '').trim();
+    bits.push(school ? `Staying at ${school}` : 'Staying at his school');
+    bits.push('Off the GatorVault Call');
+  } else bits.push('Not in the portal yet');
   return `${bits.join('. ')}.`;
 }
 
@@ -193,6 +205,7 @@ function productionStrengths(player) {
   const years = yearsLeftPhrase(player.yearsLeft);
   if (years) out.push(years);
   if (player.announcedPortal) out.push('Entering the portal');
+  else if (fanPortalStatus(player) === 'STAYING') out.push('Staying at his school');
   else out.push('Not in the portal yet');
   return out.slice(0, 5);
 }
@@ -258,9 +271,13 @@ function chipToPlayer(chip) {
     snaps: chip.snaps ?? null,
     yearsLeft: chip.yearsLeft ?? null,
     announcedPortal: !!chip.announcedPortal,
+    announcedReturn: !!chip.announcedReturn,
     portalStatus: fanPortalStatus({
       announcedPortal: !!chip.announcedPortal,
+      announcedReturn: !!chip.announcedReturn,
       portalStatus: chip.portalStatus,
+      slug: chip.slug,
+      name: chip.name,
     }),
     gvpsScore: chip.gvpsScore ?? null,
     gvpsBand: chip.gvpsBand || null,
@@ -363,6 +380,41 @@ function provisionCallProfilesFromReport(report, opts = {}) {
   return { ok: true, added, updated, playerCount: players.length };
 }
 
+function markReturnedCallProfile(event) {
+  if (!event || !event.name) return null;
+  const slug = String(event.slug || '')
+    .trim()
+    .toLowerCase();
+  if (!slug) return null;
+  const bySlug = new Map(loadIndex());
+  const prev = bySlug.get(slug);
+  if (!prev) return null;
+  const next = {
+    ...prev,
+    announcedReturn: true,
+    announcedPortal: false,
+    portalStatus: 'STAYING',
+    status: 'portal_stay',
+    school: event.school || event.fromSchool || prev.school || prev.previousSchool || null,
+    previousSchool: event.school || event.fromSchool || prev.previousSchool || prev.school || null,
+  };
+  next.skinny = buildCallNote(next);
+  next.profileNote = next.skinny;
+  bySlug.set(slug, next);
+  const players = [...bySlug.values()].sort((a, b) =>
+    String(a.name || '').localeCompare(String(b.name || ''))
+  );
+  const doc = {
+    generatedAt: new Date().toISOString(),
+    playerCount: players.length,
+    players,
+  };
+  mem = { at: Date.now(), bySlug: indexPlayers(players) };
+  writeJson(profilesPath(), doc);
+  writeJson(BUNDLE_FILE, doc);
+  return next;
+}
+
 function getPortalCallProfileBySlug(slug) {
   const key = String(slug || '')
     .trim()
@@ -381,6 +433,7 @@ module.exports = {
   chipToPlayer,
   chipsFromReport,
   provisionCallProfilesFromReport,
+  markReturnedCallProfile,
   getPortalCallProfileBySlug,
   listPortalCallProfiles,
   buildPortalCallVaultScouting,

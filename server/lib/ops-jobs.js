@@ -89,7 +89,7 @@ const JOBS = {
     }
   },
   'portal-target-sweep': {
-    label: 'Portal Room target sweep (On3 + Nakos/Hayes/@TransferPortal wire + Buy score)',
+    label: 'Portal Room target sweep (On3 + Nakos/Hayes/@TransferPortal wire + Call stay-back check + Buy score)',
     subsystem: 'cron:portal-target-sweep',
     schedule: 'With recruiting-light cron',
     async run(opts = {}) {
