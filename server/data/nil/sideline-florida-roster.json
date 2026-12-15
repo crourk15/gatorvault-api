@@ -1,62 +1,62 @@
 {
   "version": 1,
-  "asOf": "2026-07-23",
+  "asOf": "2026-12-07",
   "provider": "Sideline NIL Market Index",
   "school": "Florida",
   "market": {
     "label": "2026 Roster Market Estimate",
-    "rosterMarketM": 37.0,
-    "eliteMarketM": 65.3,
-    "vsElitePct": 56.6,
-    "nationalRank": 24,
-    "conferenceRank": 12,
-    "nationalPercentileLabel": "Top 7%",
+    "rosterMarketM": 57.6,
+    "eliteMarketM": 84.4,
+    "vsElitePct": 68.2,
+    "nationalRank": 10,
+    "conferenceRank": 5,
+    "nationalPercentileLabel": "Top 3%",
     "conference": "SEC",
     "scope": "Power 4",
     "bySport": [
       {
         "sport": "Football",
-        "valueM": 17.3,
-        "sharePct": 47
+        "valueM": 36.0,
+        "sharePct": 62.5
       },
       {
         "sport": "Men's Basketball",
-        "valueM": 12.7,
-        "sharePct": 34
+        "valueM": 13.6,
+        "sharePct": 23.6
       },
       {
         "sport": "Baseball",
-        "valueM": 2.8,
-        "sharePct": 7
+        "valueM": 2.9,
+        "sharePct": 5
       },
       {
         "sport": "Softball",
-        "valueM": 1.0,
-        "sharePct": 3
+        "valueM": 1.2,
+        "sharePct": 2.1
       },
       {
         "sport": "Track & Field",
-        "valueK": 925,
-        "sharePct": 3
+        "valueM": 1.13,
+        "sharePct": 2
       },
       {
         "sport": "Other Olympic Sports",
-        "valueK": 850,
-        "sharePct": 2
+        "valueM": 1.02,
+        "sharePct": 1.8
       },
       {
         "sport": "Volleyball",
-        "valueK": 775,
-        "sharePct": 2
+        "valueK": 925,
+        "sharePct": 1.6
       },
       {
         "sport": "Women's Soccer",
-        "valueK": 675,
-        "sharePct": 2
+        "valueK": 825,
+        "sharePct": 1.4
       }
     ],
     "attribution": "The Sideline owns this index.",
-    "scopeNote": "rosterMarketM ($37.0M) is the all-sport school market estimate from Sideline \u2014 not football-only. Football is broken out separately in bySport."
+    "scopeNote": "rosterMarketM ($57.6M) is the all-sport school market estimate from Sideline (Dec 7, 2026) \u2014 not football-only. Football is broken out separately in bySport. GatorVault football desk uses $36.0M for 2026 player allocation."
   },
   "players": [
     {

@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "asOf": "2026-12-15",
+  "provider": "GatorVault NIL desk",
+  "disclaimer": "GatorVault estimates, not audited contracts. On3 confirmed deals are floors. On3 market-based numbers are a prior we may adjust ±20% for role and leftover years. Sideline $1.97M player shares are not used on fan cards.",
+  "pool": {
+    "football2026M": 36.0,
+    "football2026RangeM": [31, 41],
+    "football2026NatlRank": 15,
+    "football2026SecRank": 7,
+    "football2027M": 38.0,
+    "football2027RangeM": [34, 42],
+    "allSportSidelineM": 57.6,
+    "allSportSecRank": 5,
+    "allSportNatlRank": 10,
+    "eliteAllSportM": 84.4,
+    "eliteAllSportSchool": "Texas",
+    "departmentCap2026M": 21.58,
+    "departmentCap2027M": 22.4,
+    "footballPlusHoopsAbolverdiM": 50,
+    "sources": [
+      "The Athletic (Sep 16, 2026): Florida football roster spend $31–41M, #15 nationally, #7 SEC. SEC competitive band $33–38M.",
+      "Zach Abolverdi / Gators Online (Jun 10–16, 2026): $50M+ football + men's basketball; Sumrall year-1 football $30-plus million.",
+      "Scott Stricklin (Jun 9, 2026): football is in the competitive band, not an SEC outlier; next year football is in an even healthier space, still not an outlier.",
+      "College Sports Commission: 2026–27 revenue-share cap $21.58M all sports; 2027–28 expected ~4% to ~$22.4M. Third-party NIL does not count against the cap.",
+      "Sideline (Dec 7, 2026): all-sport school market $57.6M, SEC #5, nationally #10, football $36M. Texas all-sport $84.4M.",
+      "On3 player NIL pages (Dec 15, 2026): Woods / Vernell / Philo $1M market-based; Baugh and Singleton $1M confirmed deals; McClain $700K; Bett has no On3 valuation. Woods is On3 college-football NIL100 #99."
+    ]
+  },
+  "formula": {
+    "name": "GatorVault GM allocation",
+    "steps": [
+      "Lock the 2026 football pool at $36M — midpoint of The Athletic $31–41M band, inside the SEC $33–38M average, matching Sideline football $36M and Abolverdi $30-plus.",
+      "2027 football pool $38M — Stricklin said healthier, not an outlier. House cap only adds ~$0.8M department-wide; the extra is third-party. Still below Texas / LSU / A&M outlier band ($45–55M).",
+      "On3 confirmed deal is a floor and the printed dollar when we are not adjusting it (Baugh, Singleton).",
+      "On3 market-based is a prior. Starter + leftover 3 + NIL100 may add up to 15%. Never 2× On3 (Sideline Woods $1.97M / Bett $1.82M is rejected).",
+      "No On3: price off role (starter / rotation / depth) × position (QB, JACK, WR, OT, RB, CB, IDL) × leftover-year retention. Cross-check NIL Standard / RosterIndex and stay in their cluster.",
+      "Portal-outs (Caden Jones, Dijon Johnson, Guervil, McCoy, Luckas, Groce) are off the board.",
+      "Depth without a named GM row gets a position-scaled scout slice so the visible board does not invent million-dollar backups."
+    ]
+  },
+  "portalOuts": [
+    "caden-jones",
+    "dijon-johnson",
+    "kendall-guervil",
+    "jareylan-mccoy",
+    "javarii-luckas",
+    "davian-groce"
+  ],
+  "depthDefault": 75000,
+  "players": [
+    {
+      "slug": "jayden-woods",
+      "name": "Jayden Woods",
+      "position": "JACK",
+      "rank": 1,
+      "value": 1150000,
+      "source": "gv",
+      "on3Prior": 1000000,
+      "on3Type": "market",
+      "why": "On3 $1M market-based and NIL100 #99. Starting JACK, leftover 3. GV +15% for keep-price. Not Sideline $1.97M."
+    },
+    {
+      "slug": "vernell-brown-iii",
+      "name": "Vernell Brown III",
+      "position": "WR",
+      "rank": 2,
+      "value": 1100000,
+      "source": "gv",
+      "on3Prior": 1000000,
+      "on3Type": "market",
+      "why": "On3 $1M. In-state face, WR-F starter, leftover 3. GV +10%."
+    },
+    {
+      "slug": "aaron-philo",
+      "name": "Aaron Philo",
+      "position": "QB",
+      "rank": 3,
+      "value": 1100000,
+      "source": "gv",
+      "on3Prior": 1000000,
+      "on3Type": "market",
+      "why": "On3 $1M. Starting QB. NIL Standard $1.81M is the high model; GV stays +10% off On3, not $1.8M."
+    },
+    {
+      "slug": "jadan-baugh",
+      "name": "Jadan Baugh",
+      "position": "RB",
+      "rank": 4,
+      "value": 1000000,
+      "source": "on3",
+      "on3Prior": 1000000,
+      "on3Type": "confirmed",
+      "why": "On3 confirmed deal $1M. 216-1057-17. Do not invent above a confirmed number."
+    },
+    {
+      "slug": "eric-singleton-jr",
+      "name": "Eric Singleton Jr.",
+      "position": "WR",
+      "rank": 5,
+      "value": 1000000,
+      "source": "on3",
+      "on3Prior": 1000000,
+      "on3Type": "confirmed",
+      "why": "On3 confirmed deal $1M. WR-Z starter. Print the confirmed dollar."
+    },
+    {
+      "slug": "brendan-bett",
+      "name": "Brendan Bett",
+      "position": "DL",
+      "value": 850000,
+      "source": "gv",
+      "on3Prior": null,
+      "on3Type": null,
+      "why": "On3 has no valuation. Nose starter, 12 starts, leftover 1. NIL Standard $864K, RosterIndex $831K. Sideline $1.82M is rejected."
+    },
+    {
+      "slug": "myles-graham",
+      "name": "Myles Graham",
+      "position": "ILB",
+      "value": 750000,
+      "source": "gv",
+      "why": "WILL starter, team tackle lead. Between RosterIndex $947K and NIL Standard $557K. July Sideline $172K was not a real starter price."
+    },
+    {
+      "slug": "emeka-ugorji",
+      "name": "Emeka Ugorji",
+      "position": "OL",
+      "value": 750000,
+      "source": "gv",
+      "why": "Starting RT when healthy. NIL Standard $960K; Caden Jones portal-out is not in this chair."
+    },
+    {
+      "slug": "dallas-wilson",
+      "name": "Dallas Wilson",
+      "position": "WR",
+      "value": 700000,
+      "source": "gv",
+      "why": "WR-X starter, leftover 3. NIL Standard $607K. In-state keep-price."
+    },
+    {
+      "slug": "cormani-mcclain",
+      "name": "Cormani McClain",
+      "position": "CB",
+      "value": 700000,
+      "source": "on3",
+      "on3Prior": 700000,
+      "on3Type": "market",
+      "why": "On3 $700K. Print On3. NIL Standard matches $700K."
+    },
+    {
+      "slug": "bryce-thornton",
+      "name": "Bryce Thornton",
+      "position": "S",
+      "value": 700000,
+      "source": "gv",
+      "why": "Starting SS, leftover 1 under 5-for-5. NIL Standard $722K."
+    },
+    {
+      "slug": "kamran-james",
+      "name": "Kamran James",
+      "position": "DL",
+      "value": 650000,
+      "source": "gv",
+      "why": "DE first-team OR, leftover year live. Not Sideline $941K from July."
+    },
+    {
+      "slug": "tj-shanahan-jr",
+      "name": "TJ Shanahan Jr.",
+      "position": "OL",
+      "value": 650000,
+      "source": "gv",
+      "why": "Starting RG. NIL Standard $770K cluster."
+    },
+    {
+      "slug": "knijeah-harris",
+      "name": "Knijeah Harris",
+      "position": "OL",
+      "value": 600000,
+      "source": "gv",
+      "why": "Starting LG. NIL Standard $647K."
+    },
+    {
+      "slug": "bryce-lovett",
+      "name": "Bryce Lovett",
+      "position": "OL",
+      "value": 600000,
+      "source": "gv",
+      "why": "Starting LT. NIL Standard $672K."
+    },
+    {
+      "slug": "dj-coleman",
+      "name": "DJ Coleman",
+      "position": "S",
+      "value": 600000,
+      "source": "gv",
+      "why": "Starting FS, leftover 1. NIL Standard $746K; GV stays under that."
+    },
+    {
+      "slug": "lj-mccray",
+      "name": "LJ McCray",
+      "position": "DL",
+      "value": 500000,
+      "source": "on3",
+      "on3Prior": 500000,
+      "on3Type": "market",
+      "why": "On3 $500K. DE first-team OR. NIL Standard $500K. Print On3."
+    },
+    {
+      "slug": "harrison-moore",
+      "name": "Harrison Moore",
+      "position": "OL",
+      "value": 550000,
+      "source": "gv",
+      "why": "Starting center. NIL Standard $627K."
+    },
+    {
+      "slug": "aaron-chiles",
+      "name": "Aaron Chiles",
+      "position": "ILB",
+      "value": 550000,
+      "source": "gv",
+      "why": "Starting SAM. NIL Standard $478K; production starter bump."
+    },
+    {
+      "slug": "tramell-jones-jr",
+      "name": "Tramell Jones Jr.",
+      "position": "QB",
+      "value": 550000,
+      "source": "gv",
+      "why": "Played starter snaps in the carousel. Not the $1.1M Philo chair. NIL Standard $441K."
+    },
+    {
+      "slug": "jeramiah-mccloud",
+      "name": "Jeramiah McCloud",
+      "position": "DL",
+      "value": 500000,
+      "source": "gv",
+      "why": "Starting 3-tech, leftover 3. NIL Standard $725K; GV stays in the mid-rotation starter band."
+    },
+    {
+      "slug": "ben-hanks-iii",
+      "name": "Ben Hanks III",
+      "position": "CB",
+      "value": 500000,
+      "source": "gv",
+      "why": "Starting CB. NIL Standard $605K."
+    },
+    {
+      "slug": "kanye-clark",
+      "name": "Kanye Clark",
+      "position": "STAR",
+      "value": 450000,
+      "source": "gv",
+      "why": "Starting STAR. NIL Standard $540K."
+    },
+    {
+      "slug": "jaden-robinson",
+      "name": "Jaden Robinson",
+      "position": "ILB",
+      "value": 400000,
+      "source": "gv",
+      "why": "Starting MIKE. NIL Standard $606K; GV does not pay Mike like WILL."
+    },
+    {
+      "slug": "lacota-dippre",
+      "name": "Lacota Dippre",
+      "position": "TE",
+      "value": 280000,
+      "source": "gv",
+      "why": "Starting Y. TE market is thinner than WR."
+    },
+    {
+      "slug": "joseph-mbatchou",
+      "name": "Joseph Mbatchou",
+      "position": "DL",
+      "value": 250000,
+      "source": "gv",
+      "why": "Nose backup, leftover 3, 323 lbs. Depth, not a starter share."
+    },
+    {
+      "slug": "dk-kalu",
+      "name": "DK Kalu",
+      "position": "DL",
+      "value": 250000,
+      "source": "gv",
+      "why": "DT rotation, leftover 1. NIL Standard $248K."
+    },
+    {
+      "slug": "emmanuel-oyebadejo",
+      "name": "Emmanuel Oyebadejo",
+      "position": "DL",
+      "value": 220000,
+      "source": "gv",
+      "why": "DE OR, last year. RosterIndex $1.35M is a replacement-cost model, not a deal. NIL Standard $840K is still high for a 5th-year rotation; GV pays rotation."
+    },
+    {
+      "slug": "bailey-stockton",
+      "name": "Bailey Stockton",
+      "position": "WR",
+      "value": 250000,
+      "source": "gv",
+      "why": "WR-F backup / PR. NIL Standard $542K is rich for the two-deep."
+    },
+    {
+      "slug": "luke-harpring",
+      "name": "Luke Harpring",
+      "position": "TE",
+      "value": 220000,
+      "source": "gv",
+      "why": "H co-starter. NIL Standard $391K."
+    },
+    {
+      "slug": "evan-pryor",
+      "name": "Evan Pryor",
+      "position": "RB",
+      "value": 200000,
+      "source": "gv",
+      "why": "RB two-deep. Last-year clock."
+    },
+    {
+      "slug": "jvari-flowers",
+      "name": "J'Vari Flowers",
+      "position": "CB",
+      "value": 200000,
+      "source": "gv",
+      "why": "CB first-team OR / KR. Rotation."
+    },
+    {
+      "slug": "eagan-boyer",
+      "name": "Eagan Boyer",
+      "position": "OL",
+      "value": 200000,
+      "source": "gv",
+      "why": "LT backup."
+    },
+    {
+      "slug": "jamari-lyons",
+      "name": "Jamari Lyons",
+      "position": "DL",
+      "value": 180000,
+      "source": "gv",
+      "why": "DT rotation, leftover 1."
+    },
+    {
+      "slug": "tj-abrams",
+      "name": "TJ Abrams",
+      "position": "WR",
+      "value": 180000,
+      "source": "gv",
+      "why": "WR-Z backup."
+    },
+    {
+      "slug": "micah-mays-jr",
+      "name": "Micah Mays Jr.",
+      "position": "WR",
+      "value": 180000,
+      "source": "gv",
+      "why": "WR-X backup."
+    },
+    {
+      "slug": "roderick-kearney",
+      "name": "Roderick Kearney",
+      "position": "OL",
+      "value": 180000,
+      "source": "gv",
+      "why": "LG backup."
+    },
+    {
+      "slug": "amir-jackson",
+      "name": "Amir Jackson",
+      "position": "TE",
+      "value": 180000,
+      "source": "gv",
+      "why": "H co-starter."
+    },
+    {
+      "slug": "duke-clark",
+      "name": "Duke Clark",
+      "position": "RB",
+      "value": 150000,
+      "source": "gv",
+      "why": "RB three-deep."
+    },
+    {
+      "slug": "cam-dooley",
+      "name": "Cam Dooley",
+      "position": "S",
+      "value": 150000,
+      "source": "gv",
+      "why": "SS backup."
+    },
+    {
+      "slug": "lagonza-hayward",
+      "name": "Lagonza Hayward",
+      "position": "S",
+      "value": 150000,
+      "source": "gv",
+      "why": "FS backup."
+    }
+  ]
+}

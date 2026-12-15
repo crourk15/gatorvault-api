@@ -9,6 +9,7 @@ const path = require('path');
 const fs = require('fs');
 const nilStore = require('./nil-store');
 const store = require('./recruiting-store');
+const gvNil = require('./gv-nil-model');
 const {
   isActiveUfTarget,
   isCommittedElsewhere,
@@ -64,6 +65,7 @@ function loadSidelineFloridaRoster() {
 
 function sourceLabel(source) {
   if (source === 'on3') return 'On3 value';
+  if (source === 'gv') return 'GatorVault est.';
   if (source === 'sideline') return 'Sideline model';
   if (source === 'vault_est') return 'Vault est.';
   return 'Estimate';
@@ -167,8 +169,11 @@ function loadRosterTransfers() {
 }
 
 function buildRosterEarners(limit = 120) {
-  const sideline = loadSidelineFloridaRoster();
   const roster = loadRosterPlayers();
+  const gvEarners = gvNil.buildGvRosterEarners(roster, limit);
+  if (gvEarners.length) return gvEarners;
+
+  const sideline = loadSidelineFloridaRoster();
   const rosterBySlug = new Map(
     roster.map((p) => [String(p.slug || '').toLowerCase(), p]).filter(([k]) => k)
   );
@@ -678,6 +683,11 @@ async function buildNilEliteBundle(options = {}) {
     portalWatch: portalPlayers.length,
   };
 
+  gvNil.applyGvFootballMoney(money, landscape);
+  const topAfterGv = rosterEarners[0] || null;
+  money.topEarnerName = topAfterGv?.name || money.topEarnerName;
+  money.topEarnerValue = topAfterGv?.nilValuation || money.topEarnerValue;
+
   const desk = buildNilDesk({
     money,
     landscape,
@@ -687,6 +697,8 @@ async function buildNilEliteBundle(options = {}) {
     rosterTransfers,
     pulse,
   });
+  desk.provider = gvNil.loadGvNilDesk().provider || desk.provider;
+  desk.bullets = [...gvNil.gvDeskBullets(money), ...(desk.bullets || [])].slice(0, 6);
 
   return {
     ok: true,
@@ -698,7 +710,7 @@ async function buildNilEliteBundle(options = {}) {
       eyebrow: 'GatorVault',
       title: 'NIL',
       sub: 'Florida school market vs the field — labeled dollars, no fake deals.',
-      poolLabel,
+      poolLabel: money.poolLabel || poolLabel,
       poolCaption: 'All-sport school market',
     },
     money,

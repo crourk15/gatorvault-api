@@ -54,7 +54,7 @@ export type NilEliteRosterEarner = {
   classLabel?: string | null;
   jersey?: string | number | null;
   nilValuation: string;
-  nilSource: 'vault_est' | 'on3' | 'sideline';
+  nilSource: 'vault_est' | 'on3' | 'sideline' | 'gv';
   nilSourceLabel?: string | null;
 };
 
