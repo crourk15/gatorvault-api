@@ -10,13 +10,16 @@ const {
   schoolKey,
 } = require('../../lib/portal-school-stay');
 
-test('Wake Forest is AP #8 and Texas State is not Texas', () => {
-  assert.equal(apRankForSchool('Wake Forest'), 8);
-  assert.equal(apRankForSchool('Wake Forest Demon Deacons'), 8);
-  assert.equal(apRankForSchool('UCLA'), 10);
+test('final pre-CFP AP poll: Indiana 8, Wake Forest 4, Texas State is not Texas', () => {
+  assert.equal(apRankForSchool('Wake Forest'), 4);
+  assert.equal(apRankForSchool('Wake Forest Demon Deacons'), 4);
+  assert.equal(apRankForSchool('Indiana'), 8);
+  assert.equal(apRankForSchool('Indiana Hoosiers'), 8);
+  assert.equal(apRankForSchool('UCLA'), 15);
   assert.equal(apRankForSchool('Texas'), 5);
   assert.equal(apRankForSchool('Texas State'), null);
   assert.equal(apRankForSchool('Texas Tech'), 9);
+  assert.equal(apRankForSchool('BYU'), 10);
   assert.equal(schoolKey('Wake Forest Demon Deacons'), 'wake forest');
 });
 
@@ -26,7 +29,7 @@ test('unannounced AP top-10 starters are locked stay — they do not leave for U
     true
   );
   assert.equal(
-    isLockedStay({ school: 'UCLA', announcedPortal: false }),
+    isLockedStay({ school: 'Indiana', announcedPortal: false }),
     true
   );
   assert.equal(
@@ -39,7 +42,7 @@ test('unannounced AP top-10 starters are locked stay — they do not leave for U
 test('AP 11-25 backups get a stay tax, not a lock', () => {
   assert.equal(isLockedStay({ fromSchool: 'Iowa' }), false);
   assert.equal(stayTax({ fromSchool: 'Iowa' }), 14);
-  assert.equal(stayTax({ fromSchool: 'Louisville' }), 8);
+  assert.equal(stayTax({ fromSchool: 'Houston' }), 8);
   assert.equal(stayTax({ fromSchool: 'Wake Forest' }), 24);
   assert.equal(stayTax({ fromSchool: 'Wake Forest', announcedPortal: true }), 0);
   assert.equal(stayTax({ fromSchool: 'Toledo' }), 0);
@@ -140,6 +143,23 @@ test('AP 11-25 Power 4 featured starters lock — G5/FCS do not (NIL exception)'
   assert.equal(isLockedStay(boiseStarter), false);
   assert.equal(stayTax(osuStarter), 8);
   assert.equal(stayTax(boiseStarter), 8);
+});
+
+test('Indiana All-Big Ten starter locks — playoff P4 is not a Florida portal buy', () => {
+  const landino = {
+    name: 'Mario Landino',
+    slug: 'mario-landino',
+    fromSchool: 'Indiana Hoosiers',
+    conference: 'Big Ten Conference',
+    conferenceTier: 'p4',
+    starts: 13,
+    stats: { totalTackles: 31, sacks: 5 },
+  };
+  assert.equal(isFeaturedStarter(landino), true);
+  assert.equal(isLockedStay(landino), true);
+  assert.equal(isLockedStay({ ...landino, starts: undefined, stats: {} }), true);
+  assert.equal(isLockedStay({ ...landino, announcedPortal: true }), false);
+  assert.equal(isAnnouncedReturn(landino), false);
 });
 
 test('announced return / re-sign locks off the Call until they enter', () => {

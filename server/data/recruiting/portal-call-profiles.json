@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T17:19:38.575Z",
+  "generatedAt": "2026-12-16T15:10:53.980Z",
   "playerCount": 120,
   "players": [
     {
@@ -2247,6 +2247,7 @@
       "conference": "Big Ten Conference",
       "pffGrade": null,
       "snaps": null,
+      "starts": 13,
       "yearsLeft": 2,
       "announcedPortal": false,
       "portalStatus": "WATCH",
@@ -2254,8 +2255,8 @@
       "gvpsBand": "Strong",
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "skinny": "Big Ten interior defensive line. 6' 4 290. Two years left. Not in the portal yet.",
-      "profileNote": "Big Ten interior defensive line. 6' 4 290. Two years left. Not in the portal yet.",
+      "skinny": "Stay lock. All-Big Ten starter at CFP Indiana. Two years left. If he leaves it is the NFL, not the portal.",
+      "profileNote": "Stay lock. All-Big Ten starter at CFP Indiana. Two years left. If he leaves it is the NFL, not the portal.",
       "announcedReturn": false
     },
     {

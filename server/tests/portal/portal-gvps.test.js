@@ -691,6 +691,53 @@ test('6-1 under 300 is not an IDL two-gap hunt chip even at G5', () => {
   assert.ok(idl.includes('Two Gap DT'), `IDL hunt was ${idl.join(', ')}`);
 });
 
+test('compactChip keeps starts so AP 11-25 featured starters can lock after a rescan', () => {
+  const { compactChip, restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
+  const chip = compactChip({
+    name: 'Mario Landino',
+    slug: 'mario-landino',
+    position: 'DL',
+    room: 'IDL',
+    fromSchool: 'Indiana Hoosiers',
+    conference: 'Big Ten Conference',
+    conferenceTier: 'p4',
+    ht: '6\'4"',
+    heightInches: 76,
+    wt: 290,
+    yearsLeft: 2,
+    starts: 13,
+    gvps: 85.2,
+    hasPpg: true,
+    frameOk: true,
+    huntEligible: true,
+  });
+  assert.equal(chip.starts, 13);
+  const stamped = restampStayLocksOnReport({
+    rooms: [{ room: 'IDL', tier: 'high' }],
+    hunt: {
+      IDL: [
+        chip,
+        {
+          name: 'Nate Gabriel',
+          slug: 'nate-gabriel',
+          fromSchool: 'West Virginia Mountaineers',
+          conferenceTier: 'p4',
+          ht: '6\'3"',
+          wt: 295,
+          yearsLeft: 2,
+          gvps: 80.3,
+          hasPpg: true,
+          frameOk: true,
+          huntEligible: true,
+        },
+      ],
+    },
+  });
+  const hunt = (stamped.hunt.IDL || []).map((row) => row.slug);
+  assert.equal(hunt.includes('mario-landino'), false);
+  assert.ok(hunt.includes('nate-gabriel'));
+});
+
 test('AP top-10 unannounced names do not take a hunt chip', () => {
   const report = scoreUniverse(
     {
