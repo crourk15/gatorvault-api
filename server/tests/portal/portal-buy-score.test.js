@@ -207,7 +207,7 @@ test('conferenceTier maps Notre Dame to P4 and CAA-style FCS flags', () => {
   assert.equal(conferenceTier({ conference: 'MAC' }), 'g5');
 });
 
-test('Wake Forest AP #8 stay tax knocks a looking-good QB behind a real buy', () => {
+test('Wake Forest AP top-10 stay tax knocks a looking-good QB behind a real buy', () => {
   const wake = computePortalBuyScore(
     {
       conference: 'ACC',

@@ -248,7 +248,9 @@ test('IDL GatorVault Call does not list a Power 4 true freshman already playing'
   const idl = prep.rooms.find((row) => row.room === 'IDL');
   const names = (idl.scanTargets || []).map((row) => row.name);
   assert.equal(names.includes('Deuce Geralds'), false, `IDL hunt was ${names.join(', ')}`);
-  assert.ok(names.length >= 3, 'IDL should still carry GatorVault calls');
+  assert.equal(names.includes('Mario Landino'), false, `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.length >= 2, 'IDL should still carry GatorVault calls');
 });
 
 test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock', () => {
@@ -794,7 +796,7 @@ test('Utah State CB D Angelo Mayes re-sign is off the Call', () => {
           frameOk: true,
           ht: '6\'1"',
           wt: 200,
-          fromSchool: 'Louisville Cardinals',
+          fromSchool: 'Houston Cougars',
           conferenceTier: 'p4',
           starts: 12,
         },

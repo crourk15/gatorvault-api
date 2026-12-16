@@ -278,8 +278,14 @@ function mergeUnmatchedPff(players, pffRows) {
   return (players || []).concat(extra);
 }
 
+function chipStarts(row) {
+  const n = Number(row?.starts ?? row?.gamesStarted ?? row?.stats?.starts ?? row?.stats?.gamesStarted);
+  return Number.isFinite(n) ? n : null;
+}
+
 function compactChip(row) {
   const incomplete = !!row.incomplete;
+  const starts = chipStarts(row);
   return {
     name: row.name,
     slug: row.slug || slugify(row.name),
@@ -296,6 +302,7 @@ function compactChip(row) {
     heightInches: row.heightInches ?? null,
     wt: row.wt ?? null,
     yearsLeft: row.yearsLeft ?? null,
+    ...(starts != null ? { starts } : {}),
     pffGrade: row.pffGrade ?? row.stats?.pffGrade ?? null,
     snaps: row.snaps ?? null,
     gvps: row.gvps,
