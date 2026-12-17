@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-13T21:20:00.000Z",
+  "updatedAt": "2026-12-16T15:00:00.000Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,40 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "justin-stevenson-enter",
+      "kind": "enter",
+      "name": "Justin Stevenson",
+      "slug": "justin-stevenson",
+      "position": "WR",
+      "listedPosition": "WR",
+      "room": "WR",
+      "school": "North Texas",
+      "reporter": "Chris Hummer",
+      "text": "NEWS: North Texas WR Justin Stevenson plans to enter the NCAA transfer portal, his agent Luke McMurtrey tells 247Sports' Chris Hummer. Stevenson opted out of the Frisco Bowl.",
+      "source": "chrishummer",
+      "handle": "chris_hummer",
+      "sourceUrl": "https://www.on3.com/transfer-portal/news/north-texas-star-receiver-justin-stevenson-plans-to-enter-ncaa-transfer-portal/",
+      "announcedAt": "2026-12-16T15:00:00.000Z",
+      "note": "Hummer / On3 Goldkamp / UNT Daily Dec 16. Already WR Call #2 (GVPS 79.4, leftover 1, 6-2 195). Stamp ENTERING, do not jump GVPS. Jones stays #1 at 83.0. Rerank portal names about a week out. Fan incoming stays empty."
+    },
+    {
+      "id": "nissi-ogbebor-enter",
+      "kind": "enter",
+      "name": "Nissi Ogbebor",
+      "slug": "nissi-ogbebor",
+      "position": "IDL",
+      "listedPosition": "DT",
+      "room": "IDL",
+      "school": "Syracuse",
+      "reporter": "PeteThamel",
+      "text": "Sources: Syracuse defensive tackle Nissi Ogbebor plans to enter the NCAA transfer portal. He started all 12 games at Syracuse this year, compiling 5.0 TFLs and 2.5 sacks. His 41 QB pressures, per PFF, ranked fourth among interior linemen this year. He's 6-foot-6, 300 pounds, has three seasons remaining and projects among top of DT market.",
+      "source": "petethamel",
+      "handle": "PeteThamel",
+      "sourceUrl": "https://sports.yahoo.com/college-football/articles/syracuse-football-dt-nissi-ogbebor-162530197.html",
+      "announcedAt": "2026-12-14T15:32:00.000Z",
+      "note": "Thamel Dec 14. Already IDL Call #1 (GVPS 86.3, leftover 3, 6-6 300 two-gap). Stamp ENTERING, do not jump GVPS. 5 TFL / 2.5 sacks / 41 PFF pressures is the box, not a PFF overall. Fan incoming stays empty."
+    },
     {
       "id": "brent-gordon-jr-enter",
       "kind": "enter",

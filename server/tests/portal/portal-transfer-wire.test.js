@@ -243,6 +243,34 @@ test('CB GatorVault Call is formula order, not who entered', async () => {
   assert.equal(!!kerr.announcedPortal, false);
 });
 
+test('Ogbebor Thamel enter stays IDL Call #1 as CONFIRMED ENTRY', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-14T16:00:00Z'));
+  const idl = prep.rooms.find((row) => row.room === 'IDL');
+  const names = (idl.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Nissi Ogbebor');
+  const ogbebor = (idl.scanTargets || [])[0];
+  assert.equal(ogbebor.announcedPortal, true);
+  assert.equal(ogbebor.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(ogbebor.gvpsScore, 86.3);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Ogbebor'), false);
+});
+
+test('Stevenson Hummer enter stays WR Call #2 as CONFIRMED ENTRY behind Jones', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-16T16:00:00Z'));
+  const wr = prep.rooms.find((row) => row.room === 'WR');
+  const names = (wr.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Rasean Jones');
+  assert.equal(names[1], 'Justin Stevenson');
+  const jones = (wr.scanTargets || [])[0];
+  const stevenson = (wr.scanTargets || [])[1];
+  assert.equal(!!jones.announcedPortal, false);
+  assert.equal(jones.gvpsScore, 83);
+  assert.equal(stevenson.announcedPortal, true);
+  assert.equal(stevenson.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(stevenson.gvpsScore, 79.4);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Stevenson'), false);
+});
+
 test('IDL GatorVault Call does not list a Power 4 true freshman already playing', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-07T14:00:00Z'));
   const idl = prep.rooms.find((row) => row.room === 'IDL');
@@ -654,6 +682,117 @@ test('247Sports stay copy drops a Call name who re-signed', () => {
     'NEW: Toledo OT Matt Hofer has entered the NCAA transfer portal'
   );
   assert.equal(enterStill.kind, 'enter');
+});
+
+test('Hummer North Texas WR copy stamps Stevenson ENTERING without jumping Jones', () => {
+  const event = parseTransferPortalText(
+    "NEWS: North Texas WR Justin Stevenson plans to enter the NCAA transfer portal, his agent Luke McMurtrey tells 247Sports' Chris Hummer. Stevenson opted out of the Frisco Bowl."
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'justin-stevenson');
+  assert.equal(event.school, 'North Texas');
+  assert.equal(event.room, 'WR');
+  const jones = {
+    name: 'Rasean Jones',
+    slug: 'rasean-jones',
+    room: 'WR',
+    roomTier: 'watch',
+    fromSchool: 'Boise State Broncos',
+    conferenceTier: 'g5',
+    ht: '6\'1"',
+    heightInches: 73,
+    wt: 200,
+    yearsLeft: 4,
+    gvps: 83.0,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const chip = {
+    name: 'Justin Stevenson',
+    slug: 'justin-stevenson',
+    room: 'WR',
+    roomTier: 'watch',
+    fromSchool: 'North Texas Mean Green',
+    conferenceTier: 'g5',
+    ht: '6\'2"',
+    heightInches: 74,
+    wt: 195,
+    yearsLeft: 1,
+    gvps: 79.4,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'WR', tier: 'watch', rank: 8, urn: 70 }],
+    hunt: {
+      WR: [
+        jones,
+        { ...chip, gvps: 79.4 },
+        { name: 'Collin Dixon', slug: 'collin-dixon', gvps: 79.1, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'3"', wt: 205 },
+      ],
+    },
+    next: { WR: [] },
+    watch: { WR: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.WR[0].slug, 'rasean-jones');
+  assert.equal(!!universe.hunt.WR[0].announcedPortal, false);
+  const stevenson = universe.hunt.WR.find((row) => row.slug === 'justin-stevenson');
+  assert.equal(universe.hunt.WR[1].slug, 'justin-stevenson');
+  assert.equal(stevenson.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(stevenson.announcedPortal, true);
+});
+
+test('Thamel Syracuse DT copy stamps Ogbebor ENTERING without leaving IDL #1', () => {
+  const event = parseTransferPortalText(
+    'Sources: Syracuse defensive tackle Nissi Ogbebor plans to enter the NCAA transfer portal. He started all 12 games at Syracuse this year, compiling 5.0 TFLs and 2.5 sacks. His 41 QB pressures, per PFF, ranked fourth among interior linemen this year. He\'s 6-foot-6, 300 pounds, has three seasons remaining and projects among top of DT market.'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'nissi-ogbebor');
+  assert.equal(event.school, 'Syracuse');
+  assert.equal(event.room, 'IDL');
+  const chip = {
+    name: 'Nissi Ogbebor',
+    slug: 'nissi-ogbebor',
+    room: 'IDL',
+    roomTier: 'high',
+    fromSchool: 'Syracuse Orange',
+    conferenceTier: 'p4',
+    ht: '6\'6"',
+    heightInches: 78,
+    wt: 300,
+    yearsLeft: 3,
+    gvps: 86.3,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'IDL', tier: 'high', rank: 4, urn: 88 }],
+    hunt: {
+      IDL: [
+        { ...chip, gvps: 86.3 },
+        { name: 'Mario Landino', slug: 'mario-landino', gvps: 85.2, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', wt: 290 },
+        { name: 'Nate Gabriel', slug: 'nate-gabriel', gvps: 80.3, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'3"', wt: 295 },
+      ],
+    },
+    next: { IDL: [] },
+    watch: { IDL: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.IDL[0].slug, 'nissi-ogbebor');
+  const ogbebor = universe.hunt.IDL.find((row) => row.slug === 'nissi-ogbebor');
+  assert.equal(ogbebor.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(ogbebor.announcedPortal, true);
 });
 
 test('Louisiana CB Brent Gordon Jr. announced enter stamps ENTERING without jumping Kerr', () => {
