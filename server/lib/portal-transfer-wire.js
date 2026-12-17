@@ -14,7 +14,9 @@
  * to #1 unless the formula says so. Formula-pass names that miss the Call
  * land on watch / next. Frame / production misses stay on the wire only.
  * Announced return / re-sign drops them off the Call and blocks a future
- * add until they actually enter. Fan incoming stays empty. Do not invent names.
+ * add until they actually enter. Official NFL draft declare drops them the
+ * same way — Day 1–2 boards are a separate gate. Fan incoming stays empty.
+ * Do not invent names.
  */
 const fs = require('fs');
 const path = require('path');
@@ -63,7 +65,7 @@ const NAME_ONLY_RE = new RegExp(
 );
 
 const RETURN_VERB =
-  '(?:is set to return|set to return|is returning|will return|has returned|plans to return|announced (?:he |his |they |their )?return|is staying (?:at|with|in|home)|will stay (?:at|with|in|home)|has re-?signed|re-?signed|re-signs|resigns with|locked in for)';
+  '(?:is set to return|set to return|is returning|will return|has returned|plans to return|announced (?:he |his |they |their )?return|is staying (?:at|with|in|home)|will stay (?:at|with|in|home)|has re-?signed|re-?signed|re-signs|resigns with|locked in for|is coming back|coming back)';
 
 const RETURN_TO_PORTAL_RE =
   /return(?:ing|s|ed)?\s+to\s+(?:the\s+)?(?:ncaa\s+)?(?:@TransferPortal\s+|transfer\s+)?portal/i;
@@ -73,6 +75,19 @@ const SCHOOL_POS_NAME_RETURN_RE = new RegExp(
 );
 
 const NAME_ONLY_RETURN_RE = new RegExp(`\\b(${NAME_ALTS})${AT_HANDLE}\\s+${RETURN_VERB}`, '');
+
+const DRAFT_VERB =
+  '(?:(?:has\\s+)?(?:officially\\s+)?(?:announced (?:that )?(?:he(?:\'s| is) )?)?(?:is\\s+)?(?:declaring|declares|declared|going) (?:for |to )?(?:the )?(?:20\\d{2} )?NFL\\s+[Dd]raft|' +
+  '(?:plans to enter|is entering|will enter|enters) (?:the )?(?:20\\d{2} )?NFL\\s+[Dd]raft(?: class)?)';
+
+const SCHOOL_POS_NAME_DRAFT_RE = new RegExp(
+  `(?:(?:NEW|NEWS|BREAKING|New|News|Breaking):\\s*)?(.+?)\\s+(${POS_ALTS})(?:\\s*/\\s*(${POS_ALTS}))?\\s+(${NAME_ALTS})${AT_HANDLE}\\s+${DRAFT_VERB}`
+);
+
+const NAME_ONLY_DRAFT_RE = new RegExp(`\\b(${NAME_ALTS})${AT_HANDLE}\\s+${DRAFT_VERB}`, '');
+
+const DRAFT_RUMOR_RE =
+  /\b(weighing|considering|could declare|might declare|expected to declare|could go to the (?:nfl )?draft)\b/i;
 
 const NOT_IN_PORTAL_RE = new RegExp(
   `\\b(${NAME_ALTS})${AT_HANDLE}\\s+is not in the (?:ncaa )?transfer portal(?!\\s+yet)`,
@@ -233,6 +248,32 @@ function schoolFromStayText(raw) {
   return hit ? normalizeSchool(hit[1]) : '';
 }
 
+function parseDraftDeclareEvent(raw, meta = {}) {
+  if (DRAFT_RUMOR_RE.test(raw) && !/\b(has declared|is declaring|declares for|declared for)\b/i.test(raw)) {
+    return null;
+  }
+  const hit = raw.match(SCHOOL_POS_NAME_DRAFT_RE);
+  let school = '';
+  let listedPos = '';
+  let name = '';
+  if (hit) {
+    school = normalizeSchool(hit[1]);
+    listedPos = String(hit[2] || '').toUpperCase();
+    name = String(hit[4] || '').replace(/\s+/g, ' ').trim();
+  } else {
+    const named = raw.match(NAME_ONLY_DRAFT_RE);
+    if (!named) return null;
+    name = String(named[1] || '').replace(/\s+/g, ' ').trim();
+    school = schoolFromStayText(raw);
+  }
+  if (!name || name.split(/\s+/).length < 2) return null;
+  return {
+    ...wireEventBase(name, listedPos, school, raw, meta, 'draft'),
+    declaredDraft: true,
+    id: `${slugify(name)}-draft`,
+  };
+}
+
 function parseStayReturnEvent(raw, meta = {}) {
   if (RETURN_TO_PORTAL_RE.test(raw)) return null;
   const hit = raw.match(SCHOOL_POS_NAME_RETURN_RE);
@@ -259,7 +300,11 @@ function parseStayReturnEvent(raw, meta = {}) {
 function parseTransferPortalText(text, meta = {}) {
   const raw = String(text || '').replace(/\s+/g, ' ').trim();
   if (!raw) return null;
-  return parseEnterEvent(raw, { ...meta, text }) || parseStayReturnEvent(raw, { ...meta, text });
+  return (
+    parseDraftDeclareEvent(raw, { ...meta, text }) ||
+    parseEnterEvent(raw, { ...meta, text }) ||
+    parseStayReturnEvent(raw, { ...meta, text })
+  );
 }
 
 function loadUfRosterIndex() {
@@ -545,6 +590,46 @@ function dropPlayerFromUniverse(universe, event) {
     }
   }
   return universe;
+}
+
+function persistDraftDeclare(event, opts = {}) {
+  if (!event || event.kind !== 'draft') return { dropped: false, reason: 'not-draft' };
+  const { recordDeclaredDraft } = require('./nfl-draft-boards');
+  if (!opts.dryRun) recordDeclaredDraft(event, opts.draftsFile);
+  const scan = require('./portal-gvps-scan');
+  const universe = opts.universe || readJson(opts.universeFile || scan.OUT_FILE);
+  if (!universe || typeof universe !== 'object') return { dropped: false, reason: 'no-universe' };
+  dropPlayerFromUniverse(universe, event);
+  const restamped = scan.restampStayLocksOnReport(universe);
+  universe.hunt = restamped.hunt;
+  universe.next = restamped.next;
+  universe.watch = restamped.watch;
+  universe.source = restamped.source;
+  if (!opts.dryRun) {
+    scan.writeUniverseReport(universe, opts.universeFile || scan.OUT_FILE);
+    if (opts.skipStamp !== true) {
+      try {
+        require('./portal-target-sweep').stampBundleFromGvps();
+      } catch {
+        /* paint overlay still reads the hunt dump */
+      }
+    }
+    if (opts.skipProfile !== true) {
+      try {
+        require('./portal-call-profiles').markDeclaredDraftCallProfile(event);
+      } catch {
+        /* profile stamp lands on the next sweep */
+      }
+    }
+    if (opts.skipReport !== true) {
+      try {
+        require('./portal-call-stay-sweep').recordStayDropOnReport(event, { how: 'draft' });
+      } catch {
+        /* desk last-report is optional */
+      }
+    }
+  }
+  return { dropped: true, restamped: true, slug: event.slug, room: event.room || null };
 }
 
 function persistReturnedStay(event, opts = {}) {
@@ -891,6 +976,7 @@ module.exports = {
   shouldKeepEnteredWatch,
   persistEnteredHuntChip,
   persistReturnedStay,
+  persistDraftDeclare,
   resolveAndPromoteEntered,
   bumpTierForOut,
   normalizeSchool,

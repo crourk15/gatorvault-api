@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2026-12-17T17:20:00.000Z",
+  "note": "Official NFL draft declares. Off the GatorVault Call. Day 1–2 projections are a separate gate.",
+  "players": [
+    {
+      "slug": "collin-dixon",
+      "name": "Collin Dixon",
+      "school": "Illinois",
+      "room": "WR",
+      "announcedAt": "2026-12-10",
+      "source": "player social / News-Gazette / Daily Illini",
+      "sourceUrl": "https://dailyillini.com/sports-stories/mens-sports/football/2026/12/10/dixon-for-nfl/",
+      "note": "Declared for the 2027 NFL Draft. First-team All-Big Ten. Off the WR Call."
+    },
+    {
+      "slug": "eli-finley",
+      "name": "Eli Finley",
+      "school": "Louisiana Tech",
+      "room": "TE",
+      "announcedAt": "2026-12-10",
+      "source": "Pete Thamel / LIFT Sports",
+      "sourceUrl": "https://www.rotowire.com/cfootball/headlines/eli-finley-injury-declaring-for-nfl-draft-242843",
+      "note": "Thamel, citing agents: declaring for the 2027 NFL Draft. Off the TE Call."
+    }
+  ]
+}

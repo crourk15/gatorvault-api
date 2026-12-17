@@ -8,6 +8,7 @@ const {
   isPortalTargetCandidate,
   looksLikePersonName,
   loadPffScanBoard,
+  isNflBound,
 } = require('../../lib/portal-target-finder');
 const { runPortalTargetSweep } = require('../../lib/portal-target-sweep');
 const { getFanPortalPrep } = require('../../lib/portal-fan-prep');
@@ -17,6 +18,33 @@ const ROOMS = [
   { room: 'S', tier: 'must-add', rank: 2 },
   { room: 'WR', tier: 'stable', rank: 8 },
 ];
+
+test('official NFL draft declare is not a portal buy even off Day 1-2 boards', () => {
+  assert.equal(
+    isNflBound({
+      name: 'Collin Dixon',
+      slug: 'collin-dixon',
+      position: 'WR',
+      fromSchool: 'Illinois',
+      source: 'gvps',
+    }),
+    true
+  );
+  assert.equal(
+    isPortalTargetCandidate(
+      {
+        name: 'Collin Dixon',
+        slug: 'collin-dixon',
+        position: 'WR',
+        fromSchool: 'Illinois',
+        conference: 'Big Ten',
+        source: 'gvps',
+      },
+      'WR'
+    ),
+    false
+  );
+});
 
 test('Day 1-2 NFL projections are not portal buys', () => {
   assert.equal(
@@ -354,14 +382,14 @@ test('stale last-report with empty CB/IOL still hydrates from GVPS hunt', () => 
     ok: true,
     fanShip: false,
     rooms: {
-      S: [{ name: 'Santana Banner', slug: 'santana-banner', school: 'Missouri', status: 'scan' }],
+      S: [{ name: 'Alex McLaughlin', slug: 'alex-mclaughlin', school: 'Washington', status: 'scan' }],
       CB: [],
       IOL: [],
     },
   });
   assert.ok((filled.rooms.CB || []).length >= 3, `CB was ${(filled.rooms.CB || []).length}`);
   assert.ok((filled.rooms.IOL || []).length >= 1, `IOL was ${(filled.rooms.IOL || []).length}`);
-  assert.equal((filled.rooms.S || []).some((row) => row.name === 'Santana Banner'), false);
+  assert.equal((filled.rooms.S || []).some((row) => row.name === 'Alex McLaughlin'), false);
   assert.ok((filled.rooms.S || []).length >= 5, `S was ${(filled.rooms.S || []).length}`);
   assert.ok(filled.sources && filled.sources.gvpsFill >= 1);
 });
