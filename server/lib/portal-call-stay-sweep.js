@@ -1,10 +1,11 @@
 /**
  * Daily GatorVault Call stay-back check.
  *
- * Every name currently on the hunt is scanned against the transfer wire and
- * recent beat intel for "going back to school" / re-sign copy. A match drops
- * them off the Call the same way a @TransferPortal return tweet does, so an
- * X post cannot ship a quarterback who already announced he is staying.
+ * Every name currently on the hunt and watch is scanned against the transfer
+ * wire and recent beat intel for "going back to school" / re-sign copy and
+ * official NFL draft declares. A match drops them off the Call the same way
+ * a @TransferPortal return tweet does, so an X post cannot ship a receiver
+ * who already announced he is going to the draft.
  *
  * Last-name-only headlines ("Evans will return to James Madison") still match
  * when the last name is unique on the Call and the school is in the text.
@@ -21,7 +22,7 @@ const RETURN_TO_PORTAL_RE =
   /return(?:ing|s|ed)?\s+to\s+(?:the\s+)?(?:ncaa\s+)?(?:@TransferPortal\s+|transfer\s+)?portal/i;
 
 const STAY_VERB_RE =
-  /(?:is set to return|set to return|is returning|will return|has returned|plans to return|announced (?:he |his |they |their )?return|is staying (?:at|with|in|home)|will stay (?:at|with|in|home)|has re-?signed|re-?signed|re-signs|resigns with|locked in for|run it back)/i;
+  /(?:is set to return|set to return|is returning|will return|has returned|plans to return|announced (?:he |his |they |their )?return|is staying (?:at|with|in|home)|will stay (?:at|with|in|home)|has re-?signed|re-?signed|re-signs|resigns with|locked in for|run it back|coming back)/i;
 
 function readJson(file) {
   try {
@@ -82,6 +83,22 @@ function isFresh(when) {
   return Number.isFinite(t) && Date.now() - t <= STALE_MS;
 }
 
+function isDraftCopy(text) {
+  const raw = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!raw) return false;
+  if (
+    /\b(weighing|considering|could declare|might declare|expected to declare|could go to the (?:nfl )?draft)\b/i.test(
+      raw
+    ) &&
+    !/\b(has declared|is declaring|declares for|declared for)\b/i.test(raw)
+  ) {
+    return false;
+  }
+  return /(?:declares?|declaring|declared|going to|plans to enter|is entering|will enter|enters) (?:for )?(?:the )?(?:20\d{2} )?nfl\s+draft/i.test(
+    raw
+  );
+}
+
 function isStayCopy(text, when) {
   const raw = String(text || '').replace(/\s+/g, ' ').trim();
   if (!raw) return false;
@@ -110,7 +127,7 @@ function listCallBoardPlayers(universe) {
   const seen = new Set();
   const data = universe && typeof universe === 'object' ? universe : readJson(require('./portal-gvps-scan').OUT_FILE);
   if (!data) return out;
-  for (const bucket of ['hunt', 'next']) {
+  for (const bucket of ['hunt', 'next', 'watch']) {
     const rooms = data[bucket] || {};
     for (const [room, rows] of Object.entries(rooms)) {
       for (const row of rows || []) {
@@ -149,6 +166,45 @@ function matchStayTextToCall(text, players, meta = {}) {
   const { parseTransferPortalText } = require('./portal-transfer-wire');
   const parsed = parseTransferPortalText(raw, meta);
   if (parsed && parsed.kind === 'return' && parsed.slug) {
+    const hit = list.find((row) => stayKey(row.slug) === stayKey(parsed.slug));
+    if (hit) return { player: hit, how: 'wire-parse', event: parsed };
+  }
+
+  const compact = compactText(raw);
+  const counts = lastNameCounts(list);
+  const slugHint = stayKey(meta.playerSlug || meta.slug || '');
+  if (slugHint) {
+    const hinted = list.find((row) => stayKey(row.slug) === slugHint);
+    if (hinted) return { player: hinted, how: 'intel-slug' };
+  }
+
+  for (const row of list) {
+    const full = compactText(row.name);
+    if (full && compact.includes(full)) {
+      return { player: row, how: 'full-name' };
+    }
+  }
+
+  for (const row of list) {
+    const last = lastNameOf(row.name).toLowerCase();
+    if (!last || last.length < 4) continue;
+    if ((counts.get(last) || 0) !== 1) continue;
+    if (!compact.includes(last)) continue;
+    if (!schoolMentioned(raw, row.fromSchool || row.school)) continue;
+    return { player: row, how: 'last-name-school' };
+  }
+  return null;
+}
+
+function matchDraftTextToCall(text, players, meta = {}) {
+  const raw = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!isDraftCopy(raw)) return null;
+  const list = (Array.isArray(players) ? players : []).filter(Boolean);
+  if (!list.length) return null;
+
+  const { parseTransferPortalText } = require('./portal-transfer-wire');
+  const parsed = parseTransferPortalText(raw, meta);
+  if (parsed && parsed.kind === 'draft' && parsed.slug) {
     const hit = list.find((row) => stayKey(row.slug) === stayKey(parsed.slug));
     if (hit) return { player: hit, how: 'wire-parse', event: parsed };
   }
@@ -253,6 +309,26 @@ function toReturnEvent(player, hit, raw) {
   };
 }
 
+function toDraftEvent(player, hit, raw) {
+  return {
+    kind: 'draft',
+    declaredDraft: true,
+    id: `${player.slug}-draft`,
+    slug: player.slug,
+    name: player.name,
+    school: player.fromSchool || player.school || '',
+    fromSchool: player.fromSchool || player.school || '',
+    room: player.room || null,
+    listedPos: player.listedPosition || player.position || player.room || '',
+    announcedAt: hit.announcedAt || new Date().toISOString().slice(0, 10),
+    source: hit.source || 'call-stay-sweep',
+    sourceUrl: hit.sourceUrl || null,
+    note: String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 280),
+    text: String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 280),
+    how: hit.how,
+  };
+}
+
 function writeStayReport(report, file = REPORT_FILE) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`);
@@ -293,6 +369,7 @@ function recordStayDropOnReport(event, extra = {}) {
 
 function runCallStaySweep(opts = {}) {
   const { loadReturningStays } = require('./portal-school-stay');
+  const { loadDeclaredDrafts } = require('./nfl-draft-boards');
   const scan = require('./portal-gvps-scan');
   const universe = opts.universe || readJson(opts.universeFile || scan.OUT_FILE);
   const players = opts.players || listCallBoardPlayers(universe);
@@ -305,7 +382,11 @@ function runCallStaySweep(opts = {}) {
     alreadySource === null
       ? []
       : loadReturningStays(alreadySource === undefined ? undefined : alreadySource);
-  const already = alreadyRows.map((row) => ({
+  const alreadyDrafts =
+    alreadySource === null
+      ? []
+      : loadDeclaredDrafts(opts.draftsFile === undefined ? undefined : opts.draftsFile);
+  const already = [...alreadyRows, ...alreadyDrafts].map((row) => ({
     slug: row.slug,
     name: row.name,
     room: row.room,
@@ -313,16 +394,19 @@ function runCallStaySweep(opts = {}) {
     announcedAt: row.announcedAt,
     sourceUrl: row.sourceUrl,
   }));
-  const live = players.filter(
+  const liveStay = players.filter(
     (row) =>
       !row.announcedPortal &&
       !row.announcedReturn &&
       !already.some((hit) => stayKey(hit.slug) === stayKey(row.slug))
   );
+  const liveDraft = players.filter(
+    (row) => !row.declaredDraft && !already.some((hit) => stayKey(hit.slug) === stayKey(row.slug))
+  );
   const texts = opts.texts || collectStayTexts(opts);
 
   for (const item of texts) {
-    const match = matchStayTextToCall(item.text, live, item);
+    const match = matchStayTextToCall(item.text, liveStay, item);
     if (!match) continue;
     const player = match.player;
     if (
@@ -333,7 +417,14 @@ function runCallStaySweep(opts = {}) {
     }
     const event = toReturnEvent(player, { ...item, how: match.how }, item.text);
     if (opts.dryRun === true) {
-      dropped.push({ slug: player.slug, name: player.name, room: player.room, how: match.how, dryRun: true });
+      dropped.push({
+        slug: player.slug,
+        name: player.name,
+        room: player.room,
+        how: match.how,
+        kind: 'return',
+        dryRun: true,
+      });
       continue;
     }
     try {
@@ -351,6 +442,7 @@ function runCallStaySweep(opts = {}) {
           name: player.name,
           room: player.room,
           how: match.how,
+          kind: 'return',
           source: event.source,
           sourceUrl: event.sourceUrl,
           note: event.note,
@@ -363,6 +455,56 @@ function runCallStaySweep(opts = {}) {
     }
   }
 
+  for (const item of texts) {
+    const match = matchDraftTextToCall(item.text, liveDraft, item);
+    if (!match) continue;
+    const player = match.player;
+    if (
+      dropped.some((row) => row.slug === player.slug) ||
+      already.some((row) => stayKey(row.slug) === player.slug)
+    ) {
+      continue;
+    }
+    const event = toDraftEvent(player, { ...item, how: match.how }, item.text);
+    if (opts.dryRun === true) {
+      dropped.push({
+        slug: player.slug,
+        name: player.name,
+        room: player.room,
+        how: match.how,
+        kind: 'draft',
+        dryRun: true,
+      });
+      continue;
+    }
+    try {
+      const result = require('./portal-transfer-wire').persistDraftDeclare(event, {
+        universe,
+        universeFile: opts.universeFile,
+        draftsFile: opts.draftsFile,
+        skipStamp: opts.skipStamp === true,
+        skipProfile: opts.skipProfile === true,
+        skipReport: true,
+      });
+      if (result.dropped) {
+        dropped.push({
+          slug: player.slug,
+          name: player.name,
+          room: player.room,
+          how: match.how,
+          kind: 'draft',
+          source: event.source,
+          sourceUrl: event.sourceUrl,
+          note: event.note,
+        });
+      } else {
+        skipped.push({ slug: player.slug, reason: result.reason || 'draft-skipped' });
+      }
+    } catch (err) {
+      skipped.push({ slug: player.slug, reason: err && err.message ? err.message : 'draft-failed' });
+    }
+  }
+
   const prior = opts.dryRun === true ? { dropped: [] } : readStayReport(opts.reportFile || REPORT_FILE);
   const mergedDropped = [
     ...dropped,
@@ -371,7 +513,7 @@ function runCallStaySweep(opts = {}) {
   const report = {
     ok: true,
     updatedAt: new Date().toISOString(),
-    note: 'Every GatorVault Call name is checked daily for stay-back / re-sign. A match drops them off the board the same day.',
+    note: 'Every GatorVault Call name is checked daily for stay-back / re-sign and official NFL draft declares. A match drops them off the board the same day.',
     checked: checked.length,
     droppedCount: mergedDropped.length,
     dropped: mergedDropped,
@@ -407,7 +549,9 @@ module.exports = {
   REPORT_FILE,
   listCallBoardPlayers,
   matchStayTextToCall,
+  matchDraftTextToCall,
   isStayCopy,
+  isDraftCopy,
   schoolMentioned,
   runCallStaySweep,
   restampCallStayLocks,

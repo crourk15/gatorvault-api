@@ -236,9 +236,14 @@ test('CB GatorVault Call is formula order, not who entered', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-06T16:00:00Z'));
   const cb = prep.rooms.find((row) => row.room === 'CB');
   const names = (cb.scanTargets || []).map((row) => row.name);
-  assert.equal(names[0], 'Davien Kerr');
+  assert.equal(names[0], 'Kaleb Beasley');
+  assert.ok(names.includes('Davien Kerr'), `CB hunt was ${names.join(', ')}`);
   assert.equal(names.includes('Antione Jackson'), false);
-  const kerr = (cb.scanTargets || [])[0];
+  assert.equal(names.includes('Charlie Comella'), false);
+  const beasley = (cb.scanTargets || [])[0];
+  const kerr = (cb.scanTargets || []).find((row) => row.slug === 'davien-kerr');
+  assert.equal(beasley.gvpsScore, 92.6);
+  assert.equal(!!beasley.announcedPortal, false);
   assert.equal(kerr.gvpsScore, 92.1);
   assert.equal(!!kerr.announcedPortal, false);
 });
@@ -255,14 +260,17 @@ test('Ogbebor Thamel enter stays IDL Call #1 as CONFIRMED ENTRY', async () => {
   assert.equal(JSON.stringify(prep.incoming || []).includes('Ogbebor'), false);
 });
 
-test('Stevenson Hummer enter stays WR Call #2 as CONFIRMED ENTRY behind Jones', async () => {
+test('Stevenson Hummer enter stays on the WR Call as CONFIRMED ENTRY behind Jones', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-16T16:00:00Z'));
   const wr = prep.rooms.find((row) => row.room === 'WR');
   const names = (wr.scanTargets || []).map((row) => row.name);
+  assert.equal(names.includes('Collin Dixon'), false, `WR hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Chris Lawson'), false, `WR hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Isaiah Mizell'), false, `WR hunt was ${names.join(', ')}`);
   assert.equal(names[0], 'Rasean Jones');
-  assert.equal(names[1], 'Justin Stevenson');
-  const jones = (wr.scanTargets || [])[0];
-  const stevenson = (wr.scanTargets || [])[1];
+  assert.ok(names.includes('Justin Stevenson'), `WR hunt was ${names.join(', ')}`);
+  const jones = (wr.scanTargets || []).find((row) => row.slug === 'rasean-jones');
+  const stevenson = (wr.scanTargets || []).find((row) => row.slug === 'justin-stevenson');
   assert.equal(!!jones.announcedPortal, false);
   assert.equal(jones.gvpsScore, 83);
   assert.equal(stevenson.announcedPortal, true);

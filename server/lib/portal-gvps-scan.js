@@ -6,8 +6,8 @@
  * Stay lock: announced return / re-sign, AP 1–10 unannounced, AP 11–25
  * Power 4 featured starters, and Power 4 true freshmen already playing
  * (peer snaps / peer NIL). Check a return announcement before adding.
- * Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus
- * median inside the top 96) are not portal buys.
+ * Official NFL draft declares and clear Day 1–2 projections (Kiper, Reid,
+ * or a 10-source consensus median inside the top 96) are not portal buys.
  * G5/FCS starters stay hunt-eligible (NIL exception — no invented dollars).
  * D2/D3 bodies can show on a below-FCS watch list when the frame fits — they
  * do not take a January slot. SFT is NULL without film. Eligibility is the
@@ -23,7 +23,7 @@ const { slugify } = require('./slug');
 const { portalRoomForPos, isFloridaSchoolName } = require('./portal-fan-prep');
 const { loadPffScanBoard, pickHuntBoard, looksLikePersonName, isNflBound } = require('./portal-target-finder');
 const { heightInches, weightLbs, fitsHuntFrame } = require('./portal-buy-score');
-const { isLockedStay, isAnnouncedReturn } = require('./portal-school-stay');
+const { isLockedStay } = require('./portal-school-stay');
 const { scoreRoom, yearsLeftFromClass, clockExhausted, callClockYearsLeft, restampYearsLeft } = require('./portal-gvps');
 
 const RESEARCH = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-research.json');
@@ -286,6 +286,10 @@ function chipStarts(row) {
 function compactChip(row) {
   const incomplete = !!row.incomplete;
   const starts = chipStarts(row);
+  const receptions = Number(row.receptions ?? row.stats?.receptions);
+  const passingAttempts = Number(row.passingAttempts ?? row.stats?.passingAttempts);
+  const passingYards = Number(row.passingYards ?? row.stats?.passingYards);
+  const totalTackles = Number(row.totalTackles ?? row.stats?.totalTackles);
   return {
     name: row.name,
     slug: row.slug || slugify(row.name),
@@ -303,6 +307,10 @@ function compactChip(row) {
     wt: row.wt ?? null,
     yearsLeft: row.yearsLeft ?? null,
     ...(starts != null ? { starts } : {}),
+    ...(Number.isFinite(receptions) ? { receptions } : {}),
+    ...(Number.isFinite(passingAttempts) ? { passingAttempts } : {}),
+    ...(Number.isFinite(passingYards) ? { passingYards } : {}),
+    ...(Number.isFinite(totalTackles) ? { totalTackles } : {}),
     pffGrade: row.pffGrade ?? row.stats?.pffGrade ?? null,
     snaps: row.snaps ?? null,
     gvps: row.gvps,
@@ -574,7 +582,9 @@ function restampStayLocksOnReport(data) {
     });
     hunt[room] = eligible.slice(0, ROOM_CAP);
     next[room] = eligible.slice(ROOM_CAP, ROOM_CAP * 2);
-    watch[room] = stampedWatch.filter((row) => row && !isAnnouncedReturn(row) && !clockExhausted(row));
+    watch[room] = stampedWatch.filter(
+      (row) => row && !isLockedStay(row) && !isNflBound(row) && !clockExhausted(row)
+    );
   }
   const belowFcs = {};
   for (const [room, rows] of Object.entries(data.belowFcs || {})) {
@@ -583,7 +593,7 @@ function restampStayLocksOnReport(data) {
   return {
     ...data,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Official NFL draft declares and clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
     hunt,
     next,
     watch,

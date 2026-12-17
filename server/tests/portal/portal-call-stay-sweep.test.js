@@ -7,12 +7,15 @@ const path = require('node:path');
 const os = require('node:os');
 const {
   matchStayTextToCall,
+  matchDraftTextToCall,
   isStayCopy,
+  isDraftCopy,
   schoolMentioned,
   listCallBoardPlayers,
   runCallStaySweep,
 } = require('../../lib/portal-call-stay-sweep');
-const { persistReturnedStay, parseTransferPortalText } = require('../../lib/portal-transfer-wire');
+const { persistReturnedStay, persistDraftDeclare, parseTransferPortalText } = require('../../lib/portal-transfer-wire');
+const { isNflBound } = require('../../lib/portal-target-finder');
 
 const CALL = [
   {
@@ -153,7 +156,7 @@ test('persistReturnedStay fills the Evans slot from watch', () => {
     next: { QB: [] },
     watch: {
       QB: [
-        { name: 'Braden Atkinson', slug: 'braden-atkinson', gvps: 82.9, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', heightInches: 73, wt: 208, fromSchool: 'Oregon State Beavers', conferenceTier: 'g5' },
+        { name: 'Luke Kromenhoek', slug: 'luke-kromenhoek', gvps: 82.9, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', heightInches: 73, wt: 208, fromSchool: 'Florida State Seminoles', conferenceTier: 'p4' },
       ],
     },
   };
@@ -162,7 +165,7 @@ test('persistReturnedStay fills the Evans slot from watch', () => {
   const slugs = (universe.hunt.QB || []).map((row) => row.slug);
   assert.equal(slugs.includes('jc-evans'), false);
   assert.ok(slugs.includes('marcus-stokes'));
-  assert.ok(slugs.includes('braden-atkinson'));
+  assert.ok(slugs.includes('luke-kromenhoek'));
 });
 
 test('stay sweep is wired into recruiting-light, ops, and the API', () => {
@@ -204,4 +207,93 @@ test('temp returns file records Evans without touching the live stay list', () =
   const stays = JSON.parse(fs.readFileSync(returnsFile, 'utf8'));
   assert.equal(stays.players.some((row) => row.slug === 'jc-evans'), true);
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('official NFL draft declare copy is a drop — weighing is not', () => {
+  assert.equal(
+    isDraftCopy("Illinois WR Collin Dixon has officially announced that he's going to the NFL draft"),
+    true
+  );
+  assert.equal(isDraftCopy('Eli Finley is declaring for the NFL draft, Thamel reports'), true);
+  assert.equal(isDraftCopy('Collin Dixon is weighing the NFL draft'), false);
+  assert.equal(isDraftCopy('Shipp could declare for the NFL draft'), false);
+});
+
+test('Dixon draft wire parse drops him off the WR Call', () => {
+  const event = parseTransferPortalText(
+    "Illinois WR Collin Dixon has officially announced that he's going to the NFL draft"
+  );
+  assert.equal(event.kind, 'draft');
+  assert.equal(event.slug, 'collin-dixon');
+  assert.equal(event.room, 'WR');
+  const universe = {
+    rooms: [{ room: 'WR', tier: 'watch', rank: 8, urn: 70 }],
+    hunt: {
+      WR: [
+        { name: 'Rasean Jones', slug: 'rasean-jones', gvps: 83, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', wt: 200, fromSchool: 'Boise State Broncos', conferenceTier: 'g5' },
+        { name: 'Justin Stevenson', slug: 'justin-stevenson', gvps: 79.4, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'2"', heightInches: 74, wt: 195, yearsLeft: 1, fromSchool: 'North Texas Mean Green', conferenceTier: 'g5', announcedPortal: true },
+        { name: 'Collin Dixon', slug: 'collin-dixon', gvps: 79.1, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'3"', wt: 205, fromSchool: 'Illinois Fighting Illini', conferenceTier: 'p4' },
+        { name: 'Caleb Hawkins', slug: 'caleb-hawkins', gvps: 78.8, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'2"', wt: 200, fromSchool: 'North Texas Mean Green', conferenceTier: 'g5' },
+      ],
+    },
+    next: { WR: [] },
+    watch: {
+      WR: [
+        { name: 'Chase Sowell', slug: 'chase-sowell', gvps: 78.2, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'3"', wt: 205, fromSchool: 'Iowa State Cyclones', conferenceTier: 'p4' },
+      ],
+    },
+  };
+  const result = persistDraftDeclare(event, { universe, dryRun: true });
+  assert.equal(result.dropped, true);
+  const slugs = (universe.hunt.WR || []).map((row) => row.slug);
+  assert.equal(slugs.includes('collin-dixon'), false);
+  assert.equal(slugs[0], 'rasean-jones');
+  assert.ok(slugs.includes('justin-stevenson'));
+  assert.ok(slugs.includes('chase-sowell'));
+});
+
+test('Dixon last-name draft headline matches the Call name', () => {
+  const hit = matchDraftTextToCall(
+    'Dixon declares for the 2027 NFL Draft after an All-Big Ten season at Illinois.',
+    [
+      { name: 'Collin Dixon', slug: 'collin-dixon', room: 'WR', fromSchool: 'Illinois' },
+      { name: 'Rasean Jones', slug: 'rasean-jones', room: 'WR', fromSchool: 'Boise State Broncos' },
+    ]
+  );
+  assert.ok(hit);
+  assert.equal(hit.player.slug, 'collin-dixon');
+});
+
+test('declared-draft file makes Dixon NFL-bound even without a Day 1-2 board', () => {
+  assert.equal(isNflBound({ name: 'Collin Dixon', slug: 'collin-dixon', fromSchool: 'Illinois' }), true);
+  assert.equal(isNflBound({ name: 'Eli Finley', slug: 'eli-finley', fromSchool: 'Louisiana Tech' }), true);
+  assert.equal(isNflBound({ name: 'Justin Stevenson', slug: 'justin-stevenson', fromSchool: 'North Texas' }), false);
+});
+
+test('stay sweep dry-run drops Dixon on draft copy', () => {
+  const universe = {
+    rooms: [{ room: 'WR', tier: 'watch', rank: 8, urn: 70 }],
+    hunt: {
+      WR: [
+        { name: 'Rasean Jones', slug: 'rasean-jones', gvps: 83, fromSchool: 'Boise State Broncos' },
+        { name: 'Collin Dixon', slug: 'collin-dixon', gvps: 79.1, fromSchool: 'Illinois Fighting Illini' },
+      ],
+    },
+    next: { WR: [] },
+    watch: { WR: [] },
+  };
+  const report = runCallStaySweep({
+    universe,
+    dryRun: true,
+    skipIntel: true,
+    skipWireFile: true,
+    posts: [
+      {
+        text: "Illinois WR Collin Dixon has officially announced that he's going to the NFL draft",
+        url: 'https://dailyillini.com/sports-stories/mens-sports/football/2026/12/10/dixon-for-nfl/',
+        publishedAt: '2026-12-10',
+      },
+    ],
+  });
+  assert.equal(report.dropped.some((row) => row.slug === 'collin-dixon' && row.kind === 'draft'), true);
 });

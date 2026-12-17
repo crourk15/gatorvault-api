@@ -71,6 +71,76 @@
       "source": "RotoWire / James Madison Football",
       "sourceUrl": "https://www.rotowire.com/cfootball/headlines/jc-evans-news-will-return-in-2027-242998",
       "note": "JMU announced Evans will return in 2027. Off the GatorVault Call."
+    },
+    {
+      "slug": "chris-lawson",
+      "name": "Chris Lawson",
+      "school": "Washington",
+      "room": "WR",
+      "announcedAt": "2026-12-10",
+      "source": "Washington Football / Huskies Wire",
+      "sourceUrl": "https://sports.yahoo.com/college-football/articles/star-wr-chris-lawson-signs-030030603.html",
+      "note": "UW announced Lawson re-signed for 2027. Off the WR Call."
+    },
+    {
+      "slug": "braden-atkinson",
+      "name": "Braden Atkinson",
+      "school": "Oregon State",
+      "room": "QB",
+      "announcedAt": "2026-11-10",
+      "source": "Pete Thamel / ESPN",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/50442270/oregon-state-qb-braden-atkinson-re-signs-2027",
+      "note": "Thamel: signed a deal to return to Oregon State for 2027. Off the QB Call."
+    },
+    {
+      "slug": "charlie-comella",
+      "name": "Charlie Comella",
+      "school": "Boston College",
+      "room": "CB",
+      "announcedAt": "2026-12-15",
+      "source": "Pete Thamel / ESPN",
+      "sourceUrl": "https://zackcast.com/post/6b21b72e20f75bb1e88701cb",
+      "note": "Thamel: BC re-signed Comella for 2027. Off the CB Call."
+    },
+    {
+      "slug": "alex-mclaughlin",
+      "name": "Alex McLaughlin",
+      "school": "Washington",
+      "room": "S",
+      "announcedAt": "2026-12-15",
+      "source": "UW Football / Seattle Times",
+      "sourceUrl": "https://www.seattletimes.com/sports/washington-huskies-football/alex-mclaughlin-opts-for-washington-huskies-return-delays-nfl/",
+      "note": "UW posted his return: unfinished business, coming back with the Dawgs. Off the Safety Call."
+    },
+    {
+      "slug": "zack-harden",
+      "name": "Zack Harden",
+      "school": "Minnesota",
+      "room": "S",
+      "announcedAt": "2026-12-11",
+      "source": "player social / On3 Gophers Nation",
+      "sourceUrl": "https://www.on3.com/sites/gophers-nation/news/zack-harden-returning-minnesota-2027/",
+      "note": "Player X: LETS RUN IT BACK. Off the Safety Call."
+    },
+    {
+      "slug": "lincoln-kienholz",
+      "name": "Lincoln Kienholz",
+      "school": "Louisville",
+      "room": "QB",
+      "announcedAt": "2026-12-02",
+      "source": "Louisville / AP / Pete Nakos",
+      "sourceUrl": "https://www.on3.com/news/louisville-qb-lincoln-kienholz-re-sign-cardinals-set-return-2027/",
+      "note": "Louisville announced Kienholz is returning for 2027. Off the QB Call."
+    },
+    {
+      "slug": "caleb-odom",
+      "name": "Caleb Odom",
+      "school": "Ole Miss",
+      "room": "TE",
+      "announcedAt": "2026-12-11",
+      "source": "player social / On3 / RotoWire",
+      "sourceUrl": "https://www.rotowire.com/cfootball/headlines/caleb-odom-news-returning-to-oxford-242930",
+      "note": "Odom: Staying Home. Returning to Ole Miss for 2027. Off the TE Call."
     }
   ]
 }

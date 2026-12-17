@@ -415,6 +415,42 @@ function markReturnedCallProfile(event) {
   return next;
 }
 
+function markDeclaredDraftCallProfile(event) {
+  if (!event || !event.name) return null;
+  const slug = String(event.slug || '')
+    .trim()
+    .toLowerCase();
+  if (!slug) return null;
+  const bySlug = new Map(loadIndex());
+  const prev = bySlug.get(slug);
+  if (!prev) return null;
+  const next = {
+    ...prev,
+    announcedReturn: false,
+    announcedPortal: false,
+    declaredDraft: true,
+    portalStatus: 'NFL DRAFT',
+    status: 'nfl_draft',
+    school: event.school || event.fromSchool || prev.school || prev.previousSchool || null,
+    previousSchool: event.school || event.fromSchool || prev.previousSchool || prev.school || null,
+  };
+  next.skinny = buildCallNote(next);
+  next.profileNote = next.skinny;
+  bySlug.set(slug, next);
+  const players = [...bySlug.values()].sort((a, b) =>
+    String(a.name || '').localeCompare(String(b.name || ''))
+  );
+  const doc = {
+    generatedAt: new Date().toISOString(),
+    playerCount: players.length,
+    players,
+  };
+  mem = { at: Date.now(), bySlug: indexPlayers(players) };
+  writeJson(profilesPath(), doc);
+  writeJson(BUNDLE_FILE, doc);
+  return next;
+}
+
 function getPortalCallProfileBySlug(slug) {
   const key = String(slug || '')
     .trim()
@@ -434,6 +470,7 @@ module.exports = {
   chipsFromReport,
   provisionCallProfilesFromReport,
   markReturnedCallProfile,
+  markDeclaredDraftCallProfile,
   getPortalCallProfileBySlug,
   listPortalCallProfiles,
   buildPortalCallVaultScouting,

@@ -56,10 +56,15 @@ function isVerifiedPortalSource(row) {
   return status.includes('portal');
 }
 
-/** Day 1–2 2027 NFL projections are not GatorVault portal buys. */
+/** Official declare or a clear Day 1–2 2027 projection — not a GatorVault portal buy. */
 function isNflBound(row) {
   if (!row) return false;
-  if (row.nflBound === true) return true;
+  if (row.nflBound === true || row.declaredDraft === true) return true;
+  try {
+    if (require('./nfl-draft-boards').isDeclaredDraft(row)) return true;
+  } catch {
+    /* declared-drafts.json optional in tests */
+  }
   const round = Number(row.nflDraftRound ?? row.draftRound);
   if (Number.isFinite(round) && round >= 1 && round <= 3) return true;
   const band = String(row.nflProjection || row.draftProjection || '').toLowerCase();

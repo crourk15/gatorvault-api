@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BOARDS_FILE = path.join(__dirname, '..', 'data', 'portal', 'nfl-draft-boards.json');
+const DRAFTS_FILE = path.join(__dirname, '..', 'data', 'portal', 'declared-drafts.json');
 const EARLY_RANK_MAX = 96;
 const CLEAR_SOURCE_MIN = 10;
 const PICKS_PER_ROUND = 32;
@@ -369,8 +370,91 @@ async function refreshDraftBoards(opts = {}) {
   return doc;
 }
 
+function draftStayKey(raw) {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function loadDeclaredDrafts(file = DRAFTS_FILE) {
+  try {
+    const buf = fs.readFileSync(file);
+    const text = buf[1] === 0 ? buf.toString('utf16le') : buf.toString('utf8');
+    const data = JSON.parse(text.replace(/^\uFEFF/, ''));
+    return Array.isArray(data && data.players) ? data.players : [];
+  } catch {
+    return [];
+  }
+}
+
+let cachedDeclares = null;
+function declaredDrafts() {
+  if (!cachedDeclares) cachedDeclares = loadDeclaredDrafts();
+  return cachedDeclares;
+}
+
+function resetDeclaredDraftCache() {
+  cachedDeclares = null;
+}
+
+function declaredDraftIndex(list = declaredDrafts()) {
+  const bySlug = new Map();
+  for (const row of list || []) {
+    const slug = draftStayKey(row && (row.slug || row.name));
+    if (slug) bySlug.set(slug, row);
+  }
+  return bySlug;
+}
+
+/** They told the sport they are going to the NFL draft. Off the Call. */
+function isDeclaredDraft(player, list = declaredDrafts()) {
+  if (!player) return false;
+  if (player.declaredDraft === true) return true;
+  const slug = draftStayKey(player.slug || player.name);
+  if (!slug) return false;
+  return declaredDraftIndex(list).has(slug);
+}
+
+function recordDeclaredDraft(player, file = DRAFTS_FILE) {
+  if (!player || !player.name) return null;
+  const slug = draftStayKey(player.slug || player.name);
+  if (!slug) return null;
+  const current = (() => {
+    try {
+      return JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+      return { players: [] };
+    }
+  })();
+  const players = Array.isArray(current.players) ? current.players : [];
+  const nextRow = {
+    slug,
+    name: String(player.name).trim(),
+    school: String(player.school || player.fromSchool || '').trim() || null,
+    room: player.room || null,
+    announcedAt: player.announcedAt || player.announcedAtDate || null,
+    source: player.source || player.handle || null,
+    sourceUrl: player.sourceUrl || null,
+    note: player.note || player.text || null,
+  };
+  const idx = players.findIndex((row) => draftStayKey(row && (row.slug || row.name)) === slug);
+  if (idx >= 0) players[idx] = { ...players[idx], ...nextRow };
+  else players.push(nextRow);
+  const payload = {
+    ...current,
+    updatedAt: new Date().toISOString(),
+    players,
+  };
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(payload, null, 2)}\n`);
+  resetDeclaredDraftCache();
+  return nextRow;
+}
+
 module.exports = {
   BOARDS_FILE,
+  DRAFTS_FILE,
   EARLY_RANK_MAX,
   CLEAR_SOURCE_MIN,
   SOURCE_PAGES,
@@ -383,4 +467,8 @@ module.exports = {
   clearDraftBoardCache,
   earlyDraftProjection,
   refreshDraftBoards,
+  loadDeclaredDrafts,
+  resetDeclaredDraftCache,
+  isDeclaredDraft,
+  recordDeclaredDraft,
 };
