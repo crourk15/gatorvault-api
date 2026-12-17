@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { SCHEDULE_GAMES } from './schedule-data';
+import { SCHEDULE_GAMES, SCHEDULE_GAMES_2027 } from './schedule-data';
 import {
+  gamesForSeason,
   getNextScheduleGame,
   getScheduleGameStatus,
   hasPostedFinal,
@@ -136,5 +137,37 @@ describe('schedule-premium finals', () => {
       getScheduleGameStatus(games.find((g) => g.id === 'scar')!, 'texas', afterWhistle),
       'past',
     );
+  });
+
+  it('2027 cards keep TBD kickoffs, waitlist tickets, and no Game Week yet', () => {
+    const games = gamesForSeason('2027');
+    assert.equal(games.filter((g) => !g.isBye).length, 12);
+    const usa = games.find((g) => g.id === 'usa');
+    assert.equal(usa?.date, 'August 28, 2027');
+    assert.equal(usa?.time, 'TBD');
+    assert.equal(usa?.tvNetwork, 'TBD');
+    assert.equal(usa?.predPending, true);
+    assert.equal(usa?.intelUrl, '');
+    assert.equal(usa?.ticketVendors[0]?.name, 'Waitlist');
+    assert.match(String(usa?.ticketVendors[0]?.url), /FootballSeasonTicketWaitlist/);
+    const uga = games.find((g) => g.id === 'uga-tampa');
+    assert.equal(uga?.homeOrAway, 'neutral');
+    assert.equal(uga?.stadium, 'Raymond James Stadium, Tampa FL');
+    const fsu = games.find((g) => g.id === 'fsu-home');
+    assert.equal(fsu?.homeOrAway, 'vs');
+    assert.equal(radarOpponentShort('fsu-home', 'Florida State Seminoles'), 'FSU');
+    const now = new Date('2027-08-01T12:00:00-04:00');
+    assert.equal(getNextScheduleGame(games, now), null);
+    for (const raw of SCHEDULE_GAMES_2027) {
+      if (raw.kind === 'bye') continue;
+      assert.match(raw.date, /TBD$/);
+      assert.equal(raw.predPending, true);
+    }
+  });
+
+  it('ReliaQuest Bowl ticket vendor is Ticketmaster, not a marketplace search', () => {
+    const bowl = toPremiumScheduleGame(SCHEDULE_GAMES.find((g) => g.id === 'bowl')!);
+    assert.equal(bowl.ticketVendors[0]?.id, 'official');
+    assert.match(String(bowl.ticketVendors[0]?.url), /ticketmaster\.com\/2026-reliaquest-bowl/);
   });
 });

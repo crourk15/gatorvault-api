@@ -17,6 +17,18 @@ export const OPPONENT_ESPN_IDS: Record<string, number> = {
   scar: 2579,
   fsu: 52,
   bowl: NEBRASKA_ESPN_TEAM_ID,
+  usa: 6,
+  tamu: 245,
+  chso: 2127,
+  missst: 344,
+  lsu: 99,
+  tenn: 2633,
+  uk: 96,
+  'uga-tampa': 61,
+  'scar-away': 2579,
+  ark: 8,
+  bama: 333,
+  'fsu-home': 52,
 };
 
 export function espnTeamLogoUrl(teamId: number): string {

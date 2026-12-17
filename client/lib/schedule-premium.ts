@@ -1,4 +1,9 @@
-import { lockBroadcastWindow, SCHEDULE_GAMES, type ScheduleGame } from '@/lib/schedule-data';
+import {
+  lockBroadcastWindow,
+  SCHEDULE_GAMES,
+  SCHEDULE_GAMES_2027,
+  type ScheduleGame,
+} from '@/lib/schedule-data';
 import { parseScheduleKickoff } from '@/lib/gators-live';
 import { gameWeekRoute } from '@/lib/site-routes';
 
@@ -86,6 +91,20 @@ const SECTION_BY_ID: Record<string, ScheduleSectionId> = {
   uga: 'rivalry',
   fsu: 'rivalry',
   bowl: 'non-conference',
+  usa: 'non-conference',
+  tamu: 'sec',
+  chso: 'non-conference',
+  missst: 'sec',
+  'bye-sep25': 'sec',
+  lsu: 'sec',
+  tenn: 'sec',
+  uk: 'sec',
+  'bye-oct23': 'sec',
+  'uga-tampa': 'rivalry',
+  'scar-away': 'sec',
+  ark: 'sec',
+  bama: 'sec',
+  'fsu-home': 'rivalry',
 };
 
 const OPPONENT_META: Record<string, { short: string; logo: string }> = {
@@ -102,6 +121,18 @@ const OPPONENT_META: Record<string, { short: string; logo: string }> = {
   scar: { short: 'SC', logo: 'SC' },
   fsu: { short: 'FSU', logo: 'FSU' },
   bowl: { short: 'NEB', logo: 'NEB' },
+  usa: { short: 'USA', logo: 'USA' },
+  tamu: { short: 'TAMU', logo: 'TAMU' },
+  chso: { short: 'CHSO', logo: 'CHSO' },
+  missst: { short: 'MSST', logo: 'MSST' },
+  lsu: { short: 'LSU', logo: 'LSU' },
+  tenn: { short: 'TENN', logo: 'TENN' },
+  uk: { short: 'UK', logo: 'UK' },
+  'uga-tampa': { short: 'UGA', logo: 'UGA' },
+  'scar-away': { short: 'SC', logo: 'SC' },
+  ark: { short: 'ARK', logo: 'ARK' },
+  bama: { short: 'BAMA', logo: 'BAMA' },
+  'fsu-home': { short: 'FSU', logo: 'FSU' },
 };
 
 /**
@@ -167,8 +198,14 @@ function normalizeTv(tv?: string): string {
 }
 
 function isTicketEventUrl(url: string): boolean {
-  // Real event / buy pages — not floridagators.com game-center or marketplace search.
-  return /ticketmaster\.com|tickpick\.com|stubhub\.com\/.+\/event\/|seatgeek\.com\/.+/i.test(url);
+  // Real event / buy / waitlist pages — not floridagators.com game-center or marketplace search.
+  return /ticketmaster\.com|am\.ticketmaster\.com|tickpick\.com|stubhub\.com\/.+\/event\/|seatgeek\.com\/.+/i.test(
+    url,
+  );
+}
+
+function officialVendorName(url: string): string {
+  return /waitlist/i.test(url) ? 'Waitlist' : 'Official';
 }
 
 function ticketVendorsForGame(game: ScheduleGame): TicketVendor[] {
@@ -177,7 +214,7 @@ function ticketVendorsForGame(game: ScheduleGame): TicketVendor[] {
   const vendors: TicketVendor[] = [];
   const official = (t?.official || t?.ticketmaster || '').trim();
   if (official && isTicketEventUrl(official)) {
-    vendors.push({ id: 'official', name: 'Official', logo: 'OF', url: official });
+    vendors.push({ id: 'official', name: officialVendorName(official), logo: 'OF', url: official });
   }
   if (t?.tickpick && isTicketEventUrl(t.tickpick)) {
     vendors.push({ id: 'tickpick', name: 'TickPick', logo: 'TP', url: t.tickpick });
@@ -233,7 +270,7 @@ export function toPremiumScheduleGame(game: ScheduleGame): PremiumScheduleGame {
     predictedScoreUF: bye ? 0 : uf,
     predictedScoreOpp: bye ? 0 : opp,
     ...(game.predPending ? { predPending: true } : {}),
-    intelUrl: bye ? '/vault/schedule/' : gameWeekRoute(game.id),
+    intelUrl: bye || !game.keys.length ? '' : gameWeekRoute(game.id),
     ticketVendors: bye ? [] : ticketVendorsForGame(game),
     section: SECTION_BY_ID[game.id] ?? 'sec',
     isBye: bye || undefined,
@@ -273,7 +310,10 @@ export function groupGamesBySection(games: PremiumScheduleGame[]): Map<ScheduleS
 export const SCHEDULE_SEASONS = ['2026', '2027'] as const;
 export type ScheduleSeason = (typeof SCHEDULE_SEASONS)[number];
 
+export const PREMIUM_SCHEDULE_2027: PremiumScheduleGame[] = SCHEDULE_GAMES_2027.map(toPremiumScheduleGame);
+
 export function gamesForSeason(season: ScheduleSeason): PremiumScheduleGame[] {
+  if (season === '2027') return PREMIUM_SCHEDULE_2027;
   if (season === '2026') return PREMIUM_SCHEDULE_2026;
   return [];
 }
