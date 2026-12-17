@@ -1,0 +1,220 @@
+{
+  "updatedAt": "2026-12-17T20:53:00.000Z",
+  "note": "University of Florida roster re-signs for 2027. These lock hole rooms. They are not GatorVault Call drops.",
+  "roundup": {
+    "source": "Gators Online / Zach Abolverdi",
+    "announcedAt": "2026-12-17",
+    "note": "Seven Florida Victorious announcements as of Thursday. Gators Online confirmed 12 more re-signs. Jamari Lyons granted a medical hardship extra year."
+  },
+  "players": [
+    {
+      "slug": "aaron-philo",
+      "name": "Aaron Philo",
+      "room": "QB",
+      "class": "Jr.",
+      "how": "florida-victorious",
+      "announcedAt": "2026-12-08",
+      "source": "Florida Victorious / Gators Online / 247Sports",
+      "sourceUrl": "https://247sports.com/college/florida/article/florida-football-gators-quarterback-aaron-philo-wide-receiver-bailey-stockton-returning-to-uf-2027-294089608/",
+      "note": "FV graphic. Starting QB chair is back. Does not close a portal QB buy if another 2026 QB leaves."
+    },
+    {
+      "slug": "bailey-stockton",
+      "name": "Bailey Stockton",
+      "room": "WR",
+      "class": "Sr.",
+      "how": "florida-victorious",
+      "announcedAt": "2026-12-08",
+      "source": "Florida Victorious / Gators Online",
+      "sourceUrl": "https://www.on3.com/teams/florida-gators/news/gators-wr-bailey-stockton-re-signs-with-florida/",
+      "note": "FV graphic. Headcount stay. Singleton leftover year still decides a WR1 hunt."
+    },
+    {
+      "slug": "jayden-woods",
+      "name": "Jayden Woods",
+      "room": "EDGE",
+      "class": "So.",
+      "how": "florida-victorious",
+      "announcedAt": "2026-12-10",
+      "source": "Florida Victorious / 247Sports",
+      "sourceUrl": "https://247sports.com/college/florida/article/florida-football-gators-jayden-woods-returning-to-uf-for-2027-season-roster-offseason-294047732/",
+      "note": "FV graphic. JACK starter is back. EDGE stays Watch."
+    },
+    {
+      "slug": "dj-coleman",
+      "name": "DJ Coleman",
+      "room": "S",
+      "class": "Sr.",
+      "how": "florida-victorious",
+      "announcedAt": "2026-12-12",
+      "source": "Florida Victorious / Gators Online / 247Sports",
+      "sourceUrl": "https://www.on3.com/teams/florida-gators/news/dj-coleman-starting-safety-returning-to-florida-gators-in-2027/",
+      "note": "FV graphic. 5-for-5 leftover taken. Starting safety is back. Thornton is still the live extra-year decision."
+    },
+    {
+      "slug": "evan-chieca",
+      "name": "Evan Chieca",
+      "room": "TE",
+      "class": "Sr.",
+      "how": "player-social",
+      "announcedAt": "2026-12-15",
+      "source": "player social / Gators Online",
+      "sourceUrl": "https://www.on3.com/teams/florida-gators/news/tight-end-evan-chieca-re-signs-with-gators/",
+      "note": "Announced on social before the Thursday roundup. TE stays Hold."
+    },
+    {
+      "slug": "ty-jackson",
+      "name": "Ty Jackson",
+      "room": "LB",
+      "class": "So.",
+      "how": "florida-victorious",
+      "announcedAt": "2026-12-16",
+      "source": "Florida Victorious / Gators Online",
+      "sourceUrl": "https://www.on3.com/teams/florida-gators/news/linebacker-ty-jackson-re-signs-with-florida-gators/",
+      "note": "FV graphic. LB two-deep stay. Robinson leftover year still live."
+    },
+    {
+      "slug": "aaron-chiles",
+      "name": "Aaron Chiles",
+      "room": "LB",
+      "class": "Jr.",
+      "how": "florida-victorious",
+      "announcedAt": "2026-12-16",
+      "source": "Florida Victorious / Gators Online",
+      "sourceUrl": "https://www.on3.com/teams/florida-gators/news/aaron-chiles-returning-to-gators-in-2027/",
+      "note": "FV graphic. LB two-deep stay."
+    },
+    {
+      "slug": "brendan-bett",
+      "name": "Brendan Bett",
+      "room": "IDL",
+      "class": "Sr.",
+      "how": "florida-victorious",
+      "announcedAt": "2026-12-17",
+      "source": "Florida Victorious / Gators Online",
+      "sourceUrl": "https://www.on3.com/teams/florida-gators/news/dl-brendan-bett-re-signs-with-florida-gators-for-2027-season/",
+      "note": "FV graphic. Nose starter is back. Interior is still a High two-gap hunt. James leftover year still live."
+    },
+    {
+      "slug": "jamari-lyons",
+      "name": "Jamari Lyons",
+      "room": "IDL",
+      "class": "Sr.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "Medical hardship extra year. Interior depth stay. Do not bump IDL."
+    },
+    {
+      "slug": "dk-kalu",
+      "name": "DK Kalu",
+      "room": "IDL",
+      "class": "Sr.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "Interior depth stay. Do not bump IDL."
+    },
+    {
+      "slug": "joseph-mbatchou",
+      "name": "Joseph Mbatchou",
+      "room": "IDL",
+      "class": "So.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "Nose backup stay. Do not bump IDL."
+    },
+    {
+      "slug": "jalen-wiggins",
+      "name": "Jalen Wiggins",
+      "room": "IDL",
+      "class": "So.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "DL depth stay. Do not bump IDL."
+    },
+    {
+      "slug": "patrick-durkin",
+      "name": "Patrick Durkin",
+      "room": "ST",
+      "class": "Jr.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "Starting kicker. Not a portal room."
+    },
+    {
+      "slug": "myles-johnson",
+      "name": "Myles Johnson",
+      "room": "LB",
+      "class": "So.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "WILL backup stay. Robinson leftover year still live."
+    },
+    {
+      "slug": "jason-zandamela",
+      "name": "Jason Zandamela",
+      "room": "IOL",
+      "class": "Jr.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "Backup center. Does not close both tackle spots."
+    },
+    {
+      "slug": "jahari-medlock",
+      "name": "Jahari Medlock",
+      "room": "IOL",
+      "class": "So.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "OL depth stay. Does not close both tackle spots."
+    },
+    {
+      "slug": "daniel-pierre-louis",
+      "name": "Daniel Pierre Louis",
+      "room": "IOL",
+      "class": "So.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "OL depth stay. Does not close both tackle spots."
+    },
+    {
+      "slug": "marquez-daniel",
+      "name": "Marquez Daniel",
+      "room": "WR",
+      "class": "Fr.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "Freshman WR stay. Headcount. Not a WR1."
+    },
+    {
+      "slug": "dylan-purter",
+      "name": "Dylan Purter",
+      "room": "S",
+      "class": "Fr.",
+      "how": "gators-online",
+      "announcedAt": "2026-12-17",
+      "source": "Gators Online / Zach Abolverdi",
+      "sourceUrl": null,
+      "note": "Freshman STAR/DB stay. Depth. Thornton leftover year still live."
+    }
+  ]
+}
