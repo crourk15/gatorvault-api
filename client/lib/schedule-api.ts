@@ -8,6 +8,7 @@ import { parseScheduleKickoff } from './gators-live';
 import {
   lockBroadcastWindow,
   SCHEDULE_GAMES,
+  SCHEDULE_GAMES_2027,
   SCHEDULE_SEED_PRED_THROUGH,
   type ScheduleGame,
 } from './schedule-data';
@@ -54,7 +55,10 @@ export function stripRemainingPreds(games: ScheduleGame[]): ScheduleGame[] {
   });
 }
 
-function seedBoard(): ScheduleBoardLive {
+function seedBoard(season = 2026): ScheduleBoardLive {
+  if (Number(season) === 2027) {
+    return { games: SCHEDULE_GAMES_2027.slice() };
+  }
   return {
     games: SCHEDULE_GAMES.slice(),
     predThrough: SCHEDULE_SEED_PRED_THROUGH,
@@ -343,7 +347,7 @@ export function fallbackScheduleGames(): ScheduleGame[] {
 /** Sync first paint — intel from last-good/seed; remaining scores wait for this-session live. */
 export function peekScheduleBoard(season = 2026): ScheduleBoardLive {
   const last = readLastGood(season);
-  const base = last || seedBoard();
+  const base = last || seedBoard(season);
   if (sessionLive[season]) return base;
   return { ...base, games: stripRemainingPreds(base.games) };
 }
@@ -378,7 +382,7 @@ async function loadScheduleBoard(season: number): Promise<ScheduleBoardLive> {
     return lastGoodMemory[season];
   }
   const last = readLastGood(season);
-  const base = last || seedBoard();
+  const base = last || seedBoard(season);
   return { ...base, games: stripRemainingPreds(base.games) };
 }
 

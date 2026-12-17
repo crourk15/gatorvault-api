@@ -580,6 +580,9 @@ function toApiPayload(doc, opts) {
   const includeDeskScout = Boolean(opts && opts.includeDeskScout);
   const games = includeDeskScout ? board.games : (board.games || []).map(toFanGame);
   const currentGameId = readCurrentGameId();
+  const currentOnBoard = currentGameId
+    ? games.some((row) => String(row?.id || '') === currentGameId)
+    : false;
   return {
     ok: true,
     season: board.season,
@@ -587,7 +590,7 @@ function toApiPayload(doc, opts) {
     label: board.label,
     source: board.source,
     ...(board.predThrough ? { predThrough: board.predThrough } : {}),
-    ...(currentGameId ? { currentGameId } : {}),
+    ...(currentOnBoard ? { currentGameId } : {}),
     games,
     count: board.games.length,
   };

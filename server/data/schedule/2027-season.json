@@ -1,0 +1,280 @@
+{
+  "season": 2027,
+  "updatedAt": "2026-12-16T17:00:00.000Z",
+  "label": "2027 Florida football schedule",
+  "source": "floridagators.com / SEC Sports — Dec 16, 2026 announcement",
+  "games": [
+    {
+      "id": "usa",
+      "kind": "game",
+      "label": "Aug 28 vs South Alabama",
+      "opp": "South Alabama Jaguars",
+      "date": "August 28, 2027 · TBD",
+      "venue": "Ben Hill Griffin Stadium, Gainesville FL",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "tamu",
+      "kind": "game",
+      "label": "Sep 4 vs Texas A&M",
+      "opp": "Texas A&M Aggies",
+      "date": "September 4, 2027 · TBD",
+      "venue": "Ben Hill Griffin Stadium, Gainesville FL",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "chso",
+      "kind": "game",
+      "label": "Sep 11 vs Charleston Southern",
+      "opp": "Charleston Southern Buccaneers",
+      "date": "September 11, 2027 · TBD",
+      "venue": "Ben Hill Griffin Stadium, Gainesville FL",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "missst",
+      "kind": "game",
+      "label": "Sep 18 @ Mississippi State",
+      "opp": "Mississippi State Bulldogs",
+      "date": "September 18, 2027 · TBD",
+      "venue": "Davis Wade Stadium, Starkville MS",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "bye-sep25",
+      "kind": "bye",
+      "label": "Sep 25 BYE",
+      "opp": "Bye week",
+      "date": "September 25, 2027 · OFF",
+      "venue": "SEC open date",
+      "ufPct": 0,
+      "tv": "—",
+      "keys": [],
+      "swing": [],
+      "film": "Open date on the SEC calendar.",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0
+    },
+    {
+      "id": "lsu",
+      "kind": "game",
+      "label": "Oct 2 vs LSU",
+      "opp": "LSU Tigers",
+      "date": "October 2, 2027 · TBD",
+      "venue": "Ben Hill Griffin Stadium, Gainesville FL",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "tenn",
+      "kind": "game",
+      "label": "Oct 9 @ Tennessee",
+      "opp": "Tennessee Volunteers",
+      "date": "October 9, 2027 · TBD",
+      "venue": "Neyland Stadium, Knoxville TN",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "uk",
+      "kind": "game",
+      "label": "Oct 16 vs Kentucky",
+      "opp": "Kentucky Wildcats",
+      "date": "October 16, 2027 · TBD",
+      "venue": "Ben Hill Griffin Stadium, Gainesville FL",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "bye-oct23",
+      "kind": "bye",
+      "label": "Oct 23 BYE",
+      "opp": "Bye week",
+      "date": "October 23, 2027 · OFF",
+      "venue": "SEC open date",
+      "ufPct": 0,
+      "tv": "—",
+      "keys": [],
+      "swing": [],
+      "film": "Open date on the SEC calendar.",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0
+    },
+    {
+      "id": "uga-tampa",
+      "kind": "game",
+      "label": "Oct 30 vs Georgia",
+      "opp": "Georgia Bulldogs",
+      "date": "October 30, 2027 · TBD",
+      "venue": "Raymond James Stadium, Tampa FL",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "scar-away",
+      "kind": "game",
+      "label": "Nov 6 @ South Carolina",
+      "opp": "South Carolina Gamecocks",
+      "date": "November 6, 2027 · TBD",
+      "venue": "Williams-Brice Stadium, Columbia SC",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "ark",
+      "kind": "game",
+      "label": "Nov 13 vs Arkansas",
+      "opp": "Arkansas Razorbacks",
+      "date": "November 13, 2027 · TBD",
+      "venue": "Ben Hill Griffin Stadium, Gainesville FL",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "bama",
+      "kind": "game",
+      "label": "Nov 20 @ Alabama",
+      "opp": "Alabama Crimson Tide",
+      "date": "November 20, 2027 · TBD",
+      "venue": "Bryant-Denny Stadium, Tuscaloosa AL",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    },
+    {
+      "id": "fsu-home",
+      "kind": "game",
+      "label": "Nov 27 vs FSU",
+      "opp": "Florida State Seminoles",
+      "date": "November 27, 2027 · TBD",
+      "venue": "Ben Hill Griffin Stadium, Gainesville FL",
+      "ufPct": 0,
+      "tv": "TBD",
+      "keys": [],
+      "swing": [],
+      "film": "",
+      "pred": "",
+      "predUF": 0,
+      "predOpp": 0,
+      "predPending": true,
+      "tickets": {
+        "official": "https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist"
+      }
+    }
+  ]
+}

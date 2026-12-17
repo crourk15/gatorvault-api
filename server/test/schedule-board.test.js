@@ -701,4 +701,62 @@ describe('schedule-board', () => {
     assert.equal(missouri.predOpp, 24);
     assert.ok(ms < 50, `second getScheduleBoard took ${ms}ms`);
   });
+
+  it('loads the confirmed 2027 UF/SEC slate without invented kickoffs', () => {
+    const board = scheduleBoard.getScheduleBoard(2027);
+    assert.equal(board.season, 2027);
+    const games = board.games.filter((g) => g.kind !== 'bye');
+    const byes = board.games.filter((g) => g.kind === 'bye');
+    assert.equal(games.length, 12);
+    assert.equal(byes.length, 2);
+    assert.deepEqual(
+      games.map((g) => `${g.date.split(' · ')[0]} ${g.label}`),
+      [
+        'August 28, 2027 Aug 28 vs South Alabama',
+        'September 4, 2027 Sep 4 vs Texas A&M',
+        'September 11, 2027 Sep 11 vs Charleston Southern',
+        'September 18, 2027 Sep 18 @ Mississippi State',
+        'October 2, 2027 Oct 2 vs LSU',
+        'October 9, 2027 Oct 9 @ Tennessee',
+        'October 16, 2027 Oct 16 vs Kentucky',
+        'October 30, 2027 Oct 30 vs Georgia',
+        'November 6, 2027 Nov 6 @ South Carolina',
+        'November 13, 2027 Nov 13 vs Arkansas',
+        'November 20, 2027 Nov 20 @ Alabama',
+        'November 27, 2027 Nov 27 vs FSU',
+      ],
+    );
+    assert.deepEqual(
+      byes.map((g) => g.date),
+      ['September 25, 2027 · OFF', 'October 23, 2027 · OFF'],
+    );
+    for (const game of games) {
+      assert.match(game.date, /TBD$/);
+      assert.equal(game.tv, 'TBD');
+      assert.equal(game.predPending, true);
+      assert.equal(game.predUF, 0);
+      assert.equal(game.predOpp, 0);
+      assert.equal(
+        game.tickets.official,
+        'https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist',
+      );
+    }
+    assert.equal(games[0].venue, 'Ben Hill Griffin Stadium, Gainesville FL');
+    assert.equal(games[3].venue, 'Davis Wade Stadium, Starkville MS');
+    assert.equal(games[7].venue, 'Raymond James Stadium, Tampa FL');
+    assert.equal(games[8].venue, 'Williams-Brice Stadium, Columbia SC');
+    assert.equal(games[10].venue, 'Bryant-Denny Stadium, Tuscaloosa AL');
+    assert.equal(games[11].venue, 'Ben Hill Griffin Stadium, Gainesville FL');
+    const payload = scheduleBoard.toApiPayload(board);
+    assert.equal(payload.currentGameId, undefined);
+  });
+
+  it('ReliaQuest Bowl tickets are the live Ticketmaster event', () => {
+    const board = scheduleBoard.getScheduleBoard(2026);
+    const bowl = board.games.find((g) => g.id === 'bowl');
+    assert.equal(
+      bowl.tickets.official,
+      'https://www.ticketmaster.com/2026-reliaquest-bowl-sec-v-big-tampa-florida-12-31-2026/event/0D00656291C539A9',
+    );
+  });
 });

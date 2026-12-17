@@ -31,21 +31,14 @@ export function SchedulePageShell({ defaultSeason = '2026' }: Props): React.Reac
     SCHEDULE_SEASONS.includes(defaultSeason) ? defaultSeason : '2026',
   );
   const [liveGames, setLiveGames] = useState<PremiumScheduleGame[] | null>(() =>
-    defaultSeason === '2026'
-      ? peekScheduleBoard(2026).games.map(toPremiumScheduleGame)
-      : null,
+    peekScheduleBoard(Number(defaultSeason)).games.map(toPremiumScheduleGame),
   );
 
   useEffect(() => {
     let cancelled = false;
-    if (season !== '2026') {
-      setLiveGames([]);
-      return () => {
-        cancelled = true;
-      };
-    }
-    // Keep the healed peek on screen — do not null back to a leftover seed.
-    fetchScheduleGames(2026)
+    const year = Number(season);
+    setLiveGames(peekScheduleBoard(year).games.map(toPremiumScheduleGame));
+    fetchScheduleGames(year)
       .then((raw) => {
         if (cancelled) return;
         setLiveGames(raw.map(toPremiumScheduleGame));
@@ -59,7 +52,7 @@ export function SchedulePageShell({ defaultSeason = '2026' }: Props): React.Reac
   }, [season]);
 
   const games = useMemo(() => {
-    if (season === '2026' && liveGames && liveGames.length) return liveGames;
+    if (liveGames && liveGames.length) return liveGames;
     return gamesForSeason(season);
   }, [season, liveGames]);
 
@@ -86,9 +79,27 @@ export function SchedulePageShell({ defaultSeason = '2026' }: Props): React.Reac
     <div className="gv-schedule-page gv-sched-page" data-testid="vault-schedule">
       <HeroSchedule
         season={season}
-        subtitle="War Room win probabilities, model lean scores, tickets, and Game Week for every matchup."
-        primaryCta={{ label: 'Buy Tickets', href: 'https://floridagators.com/tickets' }}
-        secondaryCta={{ label: 'Official schedule', href: 'https://floridagators.com/sports/football/schedule' }}
+        subtitle={
+          season === '2027'
+            ? 'Confirmed dates from Florida and the SEC. Kickoff times and TV windows are not announced yet.'
+            : 'War Room win probabilities, model lean scores, tickets, and Game Week for every matchup.'
+        }
+        primaryCta={
+          season === '2027'
+            ? {
+                label: 'Season tickets',
+                href: 'https://am.ticketmaster.com/gators/en/buy/FootballSeasonTicketWaitlist',
+              }
+            : { label: 'Buy Tickets', href: 'https://floridagators.com/tickets' }
+        }
+        secondaryCta={
+          season === '2027'
+            ? {
+                label: 'Official schedule',
+                href: 'https://floridagators.com/news/2026/12/16/florida-football-announces-2027-schedule',
+              }
+            : { label: 'Official schedule', href: 'https://floridagators.com/sports/football/schedule' }
+        }
         hideCtas={Boolean(nextGame)}
       >
         {nextGame ? <NextUpMatchup game={nextGame} /> : null}

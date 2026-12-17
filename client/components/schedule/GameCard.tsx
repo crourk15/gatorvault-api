@@ -69,7 +69,14 @@ export function GameCard(props: Props): React.ReactElement {
       data-testid={`schedule-game-${id}`}
       data-status={status}
     >
-      <a href={intelUrl} className="gv-sched-game-card__main" data-testid={`schedule-game-week-${id}`}>
+      {React.createElement(
+        intelUrl ? 'a' : 'div',
+        {
+          href: intelUrl || undefined,
+          className: 'gv-sched-game-card__main',
+          'data-testid': intelUrl ? `schedule-game-week-${id}` : `schedule-game-main-${id}`,
+        },
+        <>
         <div className="gv-sched-game-card__left">
           <div className="gv-sched-game-card__badges">
             <span className={`gv-sched-game-card__badge gv-sched-game-card__badge--${isBye ? 'neutral' : BADGE_CLASS[homeOrAway]}`}>
@@ -104,7 +111,7 @@ export function GameCard(props: Props): React.ReactElement {
             <BodyM>{time}</BodyM>
             <BodyM className="gv-sched-game-card__stadium">{stadium}</BodyM>
           </div>
-          {!isBye ? (
+          {!isBye && keyTeaser ? (
             <span className="gv-sched-game-card__gw">
               Game Week
               <span aria-hidden="true"> →</span>
@@ -144,7 +151,8 @@ export function GameCard(props: Props): React.ReactElement {
             </>
           )}
         </div>
-      </a>
+        </>,
+      )}
 
       {!isBye ? (
         <div className="gv-sched-game-card__right">

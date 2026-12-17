@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] ReliaQuest Bowl tickets are the live Ticketmaster event (`0D00656291C539A9`). UF allotment is sold out — buy from the bowl. Date Dec 31, 12:00 PM ET, ESPN, Raymond James. Live `/api/schedule` after Render — no Codemagic. Reopen Schedule once.
 - [x] North Texas WR Justin Stevenson (Hummer / On3 Dec 16) plans to enter. WR Call #2 — GVPS 79.4 Quality behind Jones 83.0. Stamp ENTERING, do not jump formula. Rerank portal names about a week out. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room WR once.
 - [x] Syracuse DT Nissi Ogbebor (Thamel Dec 14) plans to enter. Already IDL Call #1 — GVPS 86.3 Strong, 6-6 300 two-gap, leftover 3. Stamp ENTERING, do not jump formula. 12 starts / 5.0 TFL / 2.5 sacks; Thamel cites 41 PFF pressures (4th IDL), not a PFF overall on our overlay. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room IDL once.
 - [x] Mario Landino (Indiana DT, All-Big Ten starter) is off IDL Call #2. AP poll restamped to the Dec 6 final pre-CFP board — Indiana is #8, so unannounced Hoosiers stay-lock. He has not announced a return and has not declared for the NFL; if he leaves it is the draft, not Florida. Compact chips keep `starts` so AP 11–25 featured starters still lock on a rescan. Hunt is Ogbebor then Gabriel. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room IDL once.
@@ -320,6 +321,7 @@ Add a row when a change is **bundled client UI/JS** that iOS will not see until 
 
 | Added | Item | Why Codemagic | PR / commit |
 |---|---|---|---|
+| 2026-12-17 | 2027 schedule tab paints the confirmed UF/SEC slate (dates + waitlist tickets, kickoffs TBD). Installed app still empties the 2027 year tab until this bake fetches `/api/schedule?year=2027`. | `SchedulePageShell` live fetch + 2027 seed in the binary. | this PR |
 | 2026-12-06 | ReliaQuest Home / Game Week opponent logo is Nebraska (ESPN 158). Website already has 158. **Installed 1.0.35 still paints Florida** because bundled `opponentLogoUrl('bowl')` falls back to ESPN 57. Netlify HTML/CSS inject covers Safari. Phone needs this bake. | `OPPONENT_ESPN_IDS.bowl` + name fallback + CSS overlay in the binary. | this PR |
 | 2026-12-02 | App Store **1.0.35** / build **104**. **1.0.34 is closed — do not re-upload.** Signing Day tracker + Portal tap + bowl-pending home. | `MARKETING_VERSION` 1.0.35. Charles asked for this train. | this PR |
 | 2026-12-02 | Signing Day tracker ESP is **December 2–4, 2026** (live window). Installed 1.0.33 / 1.0.34 still first-paints hardcoded December 15–17 / 12 days out. Web after this merge uses the NCAA Wednesday–Friday formula. | `SigningDayTracker` + `getEarlySigningPeriod` in the binary. | this PR |

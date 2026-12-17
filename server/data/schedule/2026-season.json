@@ -1281,7 +1281,9 @@
           "predOpp": 0,
           "predPending": true,
           "tickets": {
-                "official": "https://floridagators.com/sports/2026/11/21/football-bowl-tickets"
+                "official": "https://www.ticketmaster.com/2026-reliaquest-bowl-sec-v-big-tampa-florida-12-31-2026/event/0D00656291C539A9",
+                "ticketmaster": "https://www.ticketmaster.com/2026-reliaquest-bowl-sec-v-big-tampa-florida-12-31-2026/event/0D00656291C539A9",
+                "gameCenter": "https://floridagators.com/sports/2026/11/21/football-bowl-tickets"
           }
     }
   ],
