@@ -625,7 +625,10 @@ function persistEnteredHuntChip(event, chip, opts = {}) {
     },
     [event]
   );
-  if (!shouldPromoteEnteredHunt(stamped, room, roomTier)) {
+  const alreadyOnHunt = ((universe.hunt && universe.hunt[room]) || []).some((row) =>
+    sameWirePlayer(row, event)
+  );
+  if (!shouldPromoteEnteredHunt(stamped, room, roomTier) && !alreadyOnHunt) {
     if (!shouldKeepEnteredWatch(stamped)) {
       return { promoted: false, reason: 'not-hunt-fit', list: 'wire', chip: stamped };
     }

@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-14T17:52:00.000Z",
+  "updatedAt": "2026-12-16T15:00:00.000Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,23 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "justin-stevenson-enter",
+      "kind": "enter",
+      "name": "Justin Stevenson",
+      "slug": "justin-stevenson",
+      "position": "WR",
+      "listedPosition": "WR",
+      "room": "WR",
+      "school": "North Texas",
+      "reporter": "Chris Hummer",
+      "text": "NEWS: North Texas WR Justin Stevenson plans to enter the NCAA transfer portal, his agent Luke McMurtrey tells 247Sports' Chris Hummer. Stevenson opted out of the Frisco Bowl.",
+      "source": "chrishummer",
+      "handle": "chris_hummer",
+      "sourceUrl": "https://www.on3.com/transfer-portal/news/north-texas-star-receiver-justin-stevenson-plans-to-enter-ncaa-transfer-portal/",
+      "announcedAt": "2026-12-16T15:00:00.000Z",
+      "note": "Hummer / On3 Goldkamp / UNT Daily Dec 16. Already WR Call #2 (GVPS 79.4, leftover 1, 6-2 195). Stamp ENTERING, do not jump GVPS. Jones stays #1 at 83.0. Rerank portal names about a week out. Fan incoming stays empty."
+    },
     {
       "id": "nissi-ogbebor-enter",
       "kind": "enter",

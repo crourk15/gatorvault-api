@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:10:53.980Z",
+  "generatedAt": "2026-12-17T11:16:37.470Z",
   "playerCount": 120,
   "players": [
     {
@@ -1896,7 +1896,7 @@
       "position": "WR",
       "room": "WR",
       "category": "portal_scan",
-      "status": "portal_watch",
+      "status": "portal",
       "school": "North Texas Mean Green",
       "previousSchool": "North Texas Mean Green",
       "committedTo": null,
@@ -1907,15 +1907,18 @@
       "pffGrade": null,
       "snaps": null,
       "yearsLeft": 1,
-      "announcedPortal": false,
-      "portalStatus": "WATCH",
+      "announcedPortal": true,
+      "portalStatus": "ENTERING",
       "gvpsScore": 79.4,
       "gvpsBand": "Quality",
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "skinny": "American wide receiver. 6' 2 195. One year left. Not in the portal yet.",
-      "profileNote": "American wide receiver. 6' 2 195. One year left. Not in the portal yet.",
-      "announcedReturn": false
+      "skinny": "American wide receiver. 6' 2 195. One year left. Entering the portal.",
+      "profileNote": "American wide receiver. 6' 2 195. One year left. Entering the portal.",
+      "announcedReturn": false,
+      "beatTake": "Chris Hummer (247Sports) / On3 Goldkamp Dec 16: Stevenson plans to enter. Agent Luke McMurtrey. Opted out of the Frisco Bowl. UNT 2026: 66-1105-8, 12 of 13 starts, unanimous first-team AAC. GVPS 79.4 Quality. WR Call #2 behind Jones 83.0 — ENTERING does not jump the formula. Rerank portal names about a week out.",
+      "lastGame": "66 rec · 1,105 yds · 8 TD · 12 starts",
+      "beatTakeAt": "2026-12-16"
     },
     {
       "slug": "kaleb-beasley",
@@ -2578,8 +2581,8 @@
       "gvpsBand": "Strong",
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "skinny": "ACC interior. 6'6 300 two-gap. Three years left. Entering the portal.",
-      "profileNote": "ACC interior. 6'6 300 two-gap. Three years left. Entering the portal.",
+      "skinny": "ACC interior defensive line. 6' 6 300. Three years left. Entering the portal.",
+      "profileNote": "ACC interior defensive line. 6' 6 300. Three years left. Entering the portal.",
       "beatTake": "Pete Thamel: Ogbebor plans to enter. Syracuse 2026: 12 starts, 5.0 TFL, 2.5 sacks. Thamel cites 41 PFF QB pressures (4th among interior linemen). No PFF overall on our overlay. GVPS 86.3 Strong. Already IDL Call #1 — ENTERING does not jump the formula.",
       "lastGame": "12 starts · 5.0 TFL · 2.5 sacks · 41 PFF pressures",
       "beatTakeAt": "2026-12-14",
