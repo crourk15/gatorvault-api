@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:18:32.349Z",
+  "updatedAt": "2026-12-18T16:43:26.971Z",
   "note": "Announced return / re-sign. Off the GatorVault Call unless they later enter the portal.",
   "players": [
     {
@@ -141,6 +141,16 @@
       "source": "player social / On3 / RotoWire",
       "sourceUrl": "https://www.rotowire.com/cfootball/headlines/caleb-odom-news-returning-to-oxford-242930",
       "note": "Odom: Staying Home. Returning to Ole Miss for 2027. Off the TE Call."
+    },
+    {
+      "slug": "mason-heintschel",
+      "name": "Mason Heintschel",
+      "school": "Pittsburgh",
+      "room": "QB",
+      "announcedAt": "2026-12-18",
+      "source": "Pete Thamel / ESPN",
+      "sourceUrl": "https://www.si.com/college/pittsburgh/football/pitt-panthers-mason-heintschel-returning-2027-season",
+      "note": "Thamel: informed teammates he'll return to Pitt as the 2027 starter. Misses spring after ACL. Off the GatorVault Call."
     }
   ]
 }

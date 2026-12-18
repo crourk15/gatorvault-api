@@ -227,7 +227,8 @@ test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting inco
   const stokes = (qb.scanTargets || []).find((row) => row.slug === 'marcus-stokes');
   assert.equal(stokes.announcedPortal, true);
   assert.equal(stokes.portalStatus, 'CONFIRMED ENTRY');
-  assert.notEqual(names[0], 'Marcus Stokes');
+  assert.equal(names[0], 'Marcus Stokes');
+  assert.equal(names.includes('Mason Heintschel'), false);
   assert.equal(names.includes('JC Evans'), false);
   assert.equal(!!stokes.incomplete, false);
 });

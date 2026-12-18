@@ -1,12 +1,12 @@
 {
   "ok": true,
   "fanShip": false,
-  "updatedAt": "2026-12-17T17:19:25.784Z",
+  "updatedAt": "2026-12-18T16:43:27.033Z",
   "sources": {
-    "gvps": 47,
+    "gvps": 46,
     "gvpsFill": 11
   },
-  "targetCount": 47,
+  "targetCount": 46,
   "rooms": {
     "OT": [
       {
@@ -221,32 +221,6 @@
       }
     ],
     "QB": [
-      {
-        "name": "Mason Heintschel",
-        "slug": "mason-heintschel",
-        "position": "QB",
-        "stars": null,
-        "natlRank": null,
-        "status": "scan",
-        "committedTo": "Pittsburgh Panthers",
-        "school": "Pittsburgh Panthers",
-        "conference": "Atlantic Coast Conference",
-        "pffGrade": null,
-        "snaps": null,
-        "ht": "6' 2\"",
-        "wt": 215,
-        "jersey": null,
-        "yearsLeft": 3,
-        "note": null,
-        "announcedPortal": false,
-        "gvpsScore": 89.7,
-        "gvpsBand": "Strong",
-        "incomplete": false,
-        "portalStatus": "NOT IN PORTAL",
-        "productionPath": null,
-        "source": "espn-universe",
-        "sourceUrl": null
-      },
       {
         "name": "Marcus Stokes",
         "slug": "marcus-stokes",
@@ -1455,32 +1429,6 @@
       "note": null,
       "announcedPortal": false,
       "gvpsScore": 81.9,
-      "gvpsBand": "Strong",
-      "incomplete": false,
-      "portalStatus": "NOT IN PORTAL",
-      "productionPath": null,
-      "source": "espn-universe",
-      "sourceUrl": null
-    },
-    {
-      "name": "Mason Heintschel",
-      "slug": "mason-heintschel",
-      "position": "QB",
-      "stars": null,
-      "natlRank": null,
-      "status": "scan",
-      "committedTo": "Pittsburgh Panthers",
-      "school": "Pittsburgh Panthers",
-      "conference": "Atlantic Coast Conference",
-      "pffGrade": null,
-      "snaps": null,
-      "ht": "6' 2\"",
-      "wt": 215,
-      "jersey": null,
-      "yearsLeft": 3,
-      "note": null,
-      "announcedPortal": false,
-      "gvpsScore": 89.7,
       "gvpsBand": "Strong",
       "incomplete": false,
       "portalStatus": "NOT IN PORTAL",

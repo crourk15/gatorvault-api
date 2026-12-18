@@ -65,7 +65,7 @@ const NAME_ONLY_RE = new RegExp(
 );
 
 const RETURN_VERB =
-  '(?:is set to return|set to return|is returning|will return|has returned|plans to return|announced (?:he |his |they |their )?return|is staying (?:at|with|in|home)|will stay (?:at|with|in|home)|has re-?signed|re-?signed|re-signs|resigns with|locked in for|is coming back|coming back)';
+  '(?:is set to return|set to return|is returning|will return|has returned|plans to return|he(?:\'ll| will) return|announced (?:he |his |they |their )?return|is staying (?:at|with|in|home)|will stay (?:at|with|in|home)|has re-?signed|re-?signed|re-signs|resigns with|locked in for|is coming back|coming back)';
 
 const RETURN_TO_PORTAL_RE =
   /return(?:ing|s|ed)?\s+to\s+(?:the\s+)?(?:ncaa\s+)?(?:@TransferPortal\s+|transfer\s+)?portal/i;
