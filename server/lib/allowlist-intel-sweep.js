@@ -9,6 +9,8 @@
  */
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
 const visitLogStore = require('./recruiting-visit-log-store');
 const offerLogStore = require('./recruiting-offer-log-store');
 const intelStore = require('./recruiting-intel-store');
@@ -16,7 +18,23 @@ const { getAllowlistSet, CANONICAL_TARGET_NAMES, canonicalTargetSlug } = require
 const { isFloridaSchool } = require('./recruiting-target-filters');
 const { getLiveBoardTargets } = require('./live-board-targets');
 const { syncPlayedGameVisitors } = require('./game-visitors-visit-sync');
-const store = require('./recruiting-store');
+const { resolveRecruitingJsonDir } = require('./recruiting-data-dir');
+
+function loadPlayersLocalSync() {
+  const files = [
+    path.join(resolveRecruitingJsonDir(), 'players.json'),
+    path.join(__dirname, '../data/recruiting/players.json'),
+  ];
+  for (const file of files) {
+    try {
+      const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (Array.isArray(raw)) return raw;
+    } catch {
+      /* next */
+    }
+  }
+  return [];
+}
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -91,19 +109,13 @@ function playerDisplayName(slug, fallback) {
 }
 
 
-async function loadPlayerContext(slug, fallbackName) {
-  let player = null;
-  try {
-    player = (await store.getPlayerBySlug(slug)) || null;
-  } catch {
-    player = null;
-  }
+function contextFromPlayer(slug, player, fallbackName) {
   const school = String(player?.school || player?.highSchool || '').trim();
   // Never pass college "Florida" as HS identity — omit when unknown.
   const safeSchool =
     school && !/^florida$/i.test(school) && !/gators/i.test(school) ? school : null;
   return {
-    player,
+    player: player || null,
     playerName: playerDisplayName(slug, player?.name || player?.fullName || fallbackName),
     pos: player?.pos || player?.position || null,
     classYear: player?.classYear || player?.class_year || null,
@@ -138,7 +150,7 @@ async function ensureIntelRow(raw, { dryRun }) {
 function measureAllowlistIntelCoverage(classYear = 2028, { days = 30 } = {}) {
   const allow = [...getAllowlistSet(classYear)];
   const since = new Date(Date.now() - days * DAY_MS).toISOString();
-  const rows = intelStore.listIntel({ limit: 5000, since: new Date(Date.now() - 180 * DAY_MS).toISOString() });
+  const rows = intelStore.listIntel({ limit: 8000, since: new Date(Date.now() - 180 * DAY_MS).toISOString() });
   const bySlug = new Map();
   for (const row of rows) {
     const key = slugKey(row.playerSlug || row.player_slug || row.slug);
@@ -213,25 +225,66 @@ async function runAllowlistIntelSweepInner({
     errors: [],
   };
 
-  // Materialize FL offers/visits from player cards into logs when Desk/Alderman
-  // stamped the card but offer_logs/visit_logs never got a row (chase + intel gap).
-  // Must run before visit/offer intel loops so same sweep picks them up.
-  let playerRows = [];
-  try {
-    playerRows = await store.getAllPlayers();
-  } catch {
-    try {
-      const raw = JSON.parse(
-        require('fs').readFileSync(require('path').join(__dirname, '../data/recruiting/players.json'), 'utf8')
-      );
-      playerRows = Array.isArray(raw) ? raw : [];
-    } catch {
-      playerRows = [];
-    }
-  }
+  // Local JSON only — never await supabase getAllPlayers() here. That hung the
+  // hourly sweep past the cron timeout, so board-pulse never ran and 30-day
+  // Chase/Closest coverage went to 0 after the last git intel stamp.
+  const playerRows = loadPlayersLocalSync();
   const playerBySlug = new Map(
     (Array.isArray(playerRows) ? playerRows : []).map((p) => [slugKey(p.slug || p.id), p])
   );
+  const ctxFor = (slug, fallbackName) => contextFromPlayer(slug, playerBySlug.get(slug) || null, fallbackName);
+
+  // Board-pulse FIRST so a later visit/game-visitor hang cannot starve recent intel.
+  // Missing AND thin (old intel only). Unique source+day fingerprint keeps chase fair.
+  const coverageBeforePulse = measureAllowlistIntelCoverage(classYear, { days: 30 });
+  const needPulse = [
+    ...new Set([...(coverageBeforePulse.missing || []), ...(coverageBeforePulse.thin || [])]),
+  ];
+  for (const slug of needPulse) {
+    try {
+      const ctx = ctxFor(slug);
+      const player = ctx.player;
+      const name = ctx.playerName;
+      const note = String(player?.profileNote || player?.skinny || player?.recruitingStory || '').trim();
+      const day = new Date().toISOString().slice(0, 10);
+      const detail =
+        note && /\b(florida|gators|gainesville|uf|collins|chatman)\b/i.test(note)
+          ? `${name} — ${note.replace(/\s+/g, ' ').slice(0, 220)}`
+          : `${name} — Florida process.`;
+      const fp = `allowlist_sweep_board_pulse_${slug}_${day}`;
+      const now = new Date().toISOString();
+      const out = await ensureIntelRow(
+        {
+          playerId: ctx.playerId,
+          playerSlug: slug,
+          playerName: name,
+          classYear: ctx.classYear || classYear,
+          pos: ctx.pos,
+          eventType: 'target_update',
+          status: 'Florida process',
+          detail,
+          text: detail.slice(0, 280),
+          timestamp: now,
+          reportedAt: now,
+          source: 'auto:allowlist-intel-sweep',
+          sourceHandle: 'board-pulse',
+          sourceType: 'board',
+          ufRelevant: true,
+          identityConfirmed: true,
+          fingerprint: fp,
+          ...(ctx.school ? { school: ctx.school } : {}),
+        },
+        { dryRun }
+      );
+      if (out.created) results.created.push({ kind: 'board_pulse', ...out });
+      else results.skipped.push({ kind: 'board_pulse', slug, reason: out.reason || 'skip' });
+    } catch (err) {
+      results.errors.push({ slug, kind: 'board_pulse', error: err.message });
+    }
+  }
+
+  // Materialize FL offers/visits from player cards into logs when Desk/Alderman
+  // stamped the card but offer_logs/visit_logs never got a row (chase + intel gap).
   for (const slug of slugs) {
     const player = playerBySlug.get(slug);
     if (!player) continue;
@@ -320,7 +373,7 @@ async function runAllowlistIntelSweepInner({
     if (!ignoreBudget && results.created.length >= maxCreates) return;
     const vType = row.visitType || row.eventType || 'visit';
     const label = visitLabel(vType);
-    const ctx = await loadPlayerContext(slug, row.playerName);
+    const ctx = ctxFor(slug, row.playerName);
     const name = ctx.playerName;
     const detail =
       String(row.detail || '').trim() || `${name} — Florida ${label} (${day}).`;
@@ -366,7 +419,7 @@ async function runAllowlistIntelSweepInner({
     const day = isoDay(row.date || row.reportedAt) || isoDay(row.reportedAt);
     if (!day) return;
     if (!ignoreBudget && results.created.length >= maxCreates) return;
-    const ctx = await loadPlayerContext(slug, row.playerName);
+    const ctx = ctxFor(slug, row.playerName);
     const name = ctx.playerName;
     const detail =
       String(row.detail || '').trim() || `${name} — Florida offer (${day}).`;
@@ -420,58 +473,6 @@ async function runAllowlistIntelSweepInner({
   for (const row of offers) {
     if (missingSet.has(slugKey(row.playerSlug))) continue;
     await writeOfferIntel(row, { ignoreBudget: false });
-  }
-
-  // Board-pulse fallback: allowlist targets with zero visit/offer materialization
-  // still need process intel so chase breadth stays fair (not Desk-only).
-  // Never skip this pass when maxCreates is already spent — 0-intel is the miss.
-  const coverageBeforePulse = measureAllowlistIntelCoverage(classYear, { days: 30 });
-  // Pulse missing AND thin (old intel only). Unique source+day fingerprint
-  // keeps chase fair — one board row per day, not a dump.
-  const needPulse = [
-    ...new Set([...(coverageBeforePulse.missing || []), ...(coverageBeforePulse.thin || [])]),
-  ];
-  for (const slug of needPulse) {
-    try {
-      const ctx = await loadPlayerContext(slug);
-      const player = ctx.player;
-      const name = ctx.playerName;
-      const note = String(player?.profileNote || player?.skinny || player?.recruitingStory || '').trim();
-      const day = new Date().toISOString().slice(0, 10);
-      const detail =
-        note && /\b(florida|gators|gainesville|uf|collins|chatman)\b/i.test(note)
-          ? `${name} — ${note.replace(/\s+/g, ' ').slice(0, 220)}`
-          : `${name} — Florida process.`;
-      const fp = `allowlist_sweep_board_pulse_${slug}_${day}`;
-      const now = new Date().toISOString();
-      const out = await ensureIntelRow(
-        {
-          playerId: ctx.playerId,
-          playerSlug: slug,
-          playerName: name,
-          classYear: ctx.classYear || classYear,
-          pos: ctx.pos,
-          eventType: 'target_update',
-          status: 'Florida process',
-          detail,
-          text: detail.slice(0, 280),
-          timestamp: now,
-          reportedAt: now,
-          source: 'auto:allowlist-intel-sweep',
-          sourceHandle: 'board-pulse',
-          sourceType: 'board',
-          ufRelevant: true,
-          identityConfirmed: true,
-          fingerprint: fp,
-          ...(ctx.school ? { school: ctx.school } : {}),
-        },
-        { dryRun }
-      );
-      if (out.created) results.created.push({ kind: 'board_pulse', ...out });
-      else results.skipped.push({ kind: 'board_pulse', slug, reason: out.reason || 'skip' });
-    } catch (err) {
-      results.errors.push({ slug, kind: 'board_pulse', error: err.message });
-    }
   }
 
   const coverageBefore = coverageBeforePulse;

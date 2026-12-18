@@ -519,6 +519,23 @@ services:
       - key: MONITORING_CRON_SECRET
         sync: false
 
+  # 2028+ allowlist intel — hourly Chase / Closest process rows (visits, FL offers, board pulse).
+  # Own cron so recruiting-light On3 + portal-targets cannot skip the pour. :10 sits between
+  # recruiting-light (:00) and vault-feed (:05 is the feed; this is :10).
+  - type: cron
+    name: gatorvault-api-allowlist-intel
+    schedule: "10 * * * *"
+    runtime: node
+    region: oregon
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node scripts/render-allowlist-intel-cron.js
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE
+        value: https://gatorvault-api.onrender.com
+      - key: MONITORING_CRON_SECRET
+        sync: false
+
   # 2028+ vault feed — 7am/7pm ET (hourly tick; script no-ops outside America/New_York 7–9 / 19–21).
   # 8–9am / 8–9pm catch a missed slot. API accepts immediately; do not await the 30m pass.
   # Provisions monitor-only 2028/2029/2030+ from trusted beats; never auto-adds 2027; staff blocked.
