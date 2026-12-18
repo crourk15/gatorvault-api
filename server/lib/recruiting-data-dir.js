@@ -17,6 +17,13 @@ function resolveRecruitingDataDir() {
   return BUNDLE_DIR;
 }
 
+/** Tests may isolate JSON under RECRUITING_TEST_DATA_DIR; prod uses durable /var/data. */
+function resolveRecruitingJsonDir() {
+  const testDir = String(process.env.RECRUITING_TEST_DATA_DIR || '').trim();
+  if (testDir) return path.resolve(testDir);
+  return resolveRecruitingDataDir();
+}
+
 /**
  * Copy missing JSON artifacts from bundled recruiting data into durable dir.
  * Never overwrites non-empty durable files.
@@ -737,6 +744,41 @@ function mergeBundledCommitIntelIfMissing(dataDir = resolveRecruitingDataDir()) 
   }
 }
 
+/** Copy git-bundled intel/visit/offer rows whose fingerprints are missing on durable disk. */
+function mergeBundledFingerprintItemsIfMissing(fileName, dataDir = resolveRecruitingDataDir()) {
+  if (path.resolve(dataDir) === path.resolve(BUNDLE_DIR)) {
+    return { merged: false, reason: 'same_path' };
+  }
+  const durablePath = path.join(dataDir, fileName);
+  const bundlePath = path.join(BUNDLE_DIR, fileName);
+  if (!fs.existsSync(bundlePath)) return { merged: false, reason: 'no_bundle', file: fileName };
+  try {
+    const bundled = JSON.parse(fs.readFileSync(bundlePath, 'utf8'));
+    const durable = fs.existsSync(durablePath)
+      ? JSON.parse(fs.readFileSync(durablePath, 'utf8'))
+      : { version: 1, items: [] };
+    const items = Array.isArray(durable.items) ? durable.items : [];
+    const seen = new Set(items.map((row) => row && row.fingerprint).filter(Boolean));
+    let added = 0;
+    for (const row of bundled.items || []) {
+      if (!row?.fingerprint || seen.has(row.fingerprint)) continue;
+      items.push(row);
+      seen.add(row.fingerprint);
+      added += 1;
+    }
+    if (added > 0) {
+      durable.items = items;
+      durable.updatedAt = new Date().toISOString();
+      fs.mkdirSync(path.dirname(durablePath), { recursive: true });
+      fs.writeFileSync(durablePath, JSON.stringify(durable, null, 2));
+    }
+    return { merged: added > 0, added, file: fileName };
+  } catch (err) {
+    console.warn('[recruiting-data-dir] fingerprint merge skipped', fileName, err.message);
+    return { merged: false, error: err.message, file: fileName };
+  }
+}
+
 function migrateRecruitingBundleIfNeeded(dataDir = resolveRecruitingDataDir()) {
   if (path.resolve(dataDir) === path.resolve(BUNDLE_DIR)) {
     return { migrated: false, reason: 'same_path' };
@@ -797,6 +839,14 @@ function migrateRecruitingBundleIfNeeded(dataDir = resolveRecruitingDataDir()) {
     if (intelMerge.updated) {
       console.log('[recruiting-data-dir] merged commit intel from bundle', intelMerge.updated);
     }
+    const fingerprintMerges = ['intel.json', 'visit_logs.json', 'offer_logs.json'].map((name) =>
+      mergeBundledFingerprintItemsIfMissing(name, dataDir)
+    );
+    for (const row of fingerprintMerges) {
+      if (row.added) {
+        console.log('[recruiting-data-dir] merged bundled fingerprints', row.file, row.added);
+      }
+    }
     const hubRuntimeMerge = mergeBundledHubRuntimeCommitsIfRicher(dataDir);
     if (hubRuntimeMerge.updated) {
       console.log('[recruiting-data-dir] merged hub-runtime commits from bundle', hubRuntimeMerge.details);
@@ -852,9 +902,11 @@ function migrateRecruitingBundleIfNeeded(dataDir = resolveRecruitingDataDir()) {
         !!rankMerge.updated ||
         !!visitScrub.healed ||
         !!hubRuntimeMerge.updated ||
-        !!hpStrip.updated,
+        !!hpStrip.updated ||
+        fingerprintMerges.some((row) => row.added > 0),
       copied,
       rankMerge,
+      fingerprintMerges,
       visitScrub,
       hubRuntimeMerge,
       hpStrip,
@@ -871,6 +923,7 @@ module.exports = {
   BUNDLE_DIR,
   RENDER_DIR,
   resolveRecruitingDataDir,
+  resolveRecruitingJsonDir,
   migrateRecruitingBundleIfNeeded,
   mergeBundledIndustryRanksIfFresher,
   mergeBundledOn3BoardTruthIfFresher,
@@ -878,6 +931,7 @@ module.exports = {
   mergeBundledVerifiedCommitsIfFresher,
   healDurableHollowCommits,
   mergeBundledCommitIntelIfMissing,
+  mergeBundledFingerprintItemsIfMissing,
   mergeBundledHubRuntimeCommitsIfRicher,
   mergeBundledHubRuntimeOverviewIfRicher,
   stripVerifiedCommitsFromDurableHp,

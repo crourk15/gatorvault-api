@@ -5,9 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const { normalizeIntelTimestamp } = require('./commit-fingerprint');
 
-const DATA_DIR = process.env.RECRUITING_TEST_DATA_DIR
-  ? path.resolve(process.env.RECRUITING_TEST_DATA_DIR)
-  : path.join(__dirname, '..', 'data', 'recruiting');
+const { resolveRecruitingJsonDir } = require('./recruiting-data-dir');
+const DATA_DIR = resolveRecruitingJsonDir();
 const VISIT_LOGS_PATH = path.join(DATA_DIR, 'visit_logs.json');
 
 function nowIso() {

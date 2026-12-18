@@ -22,7 +22,7 @@ const RETURN_TO_PORTAL_RE =
   /return(?:ing|s|ed)?\s+to\s+(?:the\s+)?(?:ncaa\s+)?(?:@TransferPortal\s+|transfer\s+)?portal/i;
 
 const STAY_VERB_RE =
-  /(?:is set to return|set to return|is returning|will return|has returned|plans to return|announced (?:he |his |they |their )?return|is staying (?:at|with|in|home)|will stay (?:at|with|in|home)|has re-?signed|re-?signed|re-signs|resigns with|locked in for|run it back|coming back)/i;
+  /(?:is set to return|set to return|is returning|will return|has returned|plans to return|he(?:'ll| will) return|announced (?:he |his |they |their )?return|is staying (?:at|with|in|home)|will stay (?:at|with|in|home)|has re-?signed|re-?signed|re-signs|resigns with|locked in for|run it back|coming back)/i;
 
 function readJson(file) {
   try {
@@ -118,6 +118,7 @@ function schoolMentioned(text, school) {
   if (tokens.length >= 2 && tokens.every((tok) => compact.includes(tok))) return true;
   if (tokens.length === 1 && tokens[0].length >= 6 && compact.includes(tokens[0])) return true;
   if (/james madison/.test(key) && /\bjmu\b|james madison/.test(compact)) return true;
+  if (/\bpittsburgh\b/.test(key) && /\b(?:pitt|pittsburgh|panthers)\b/.test(compact)) return true;
   if (/\bmiami\s+oh/.test(key) && /miami\s+\(?oh/.test(compact)) return true;
   return false;
 }

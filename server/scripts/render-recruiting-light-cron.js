@@ -15,6 +15,22 @@ const CRON_SECRET = process.env.MONITORING_CRON_SECRET || process.env.INGEST_CRO
 
 const STEPS = [
   {
+    // Chase / Closest starve if this sits behind On3 + portal. Pulse first in the
+    // sweep; keep this the first HTTP step so a portal hang cannot skip 2028 intel.
+    name: 'allowlist-intel',
+    path: '/api/recruiting/allowlist-intel/sweep',
+    summarize: (r) => ({
+      createdCount: r?.createdCount ?? null,
+      coveragePct: r?.coverage?.coveragePct ?? null,
+      recentCoveragePct: r?.coverage?.recentCoveragePct ?? null,
+      missing: Array.isArray(r?.coverage?.missing) ? r.coverage.missing.length : null,
+      missingWithVisits: Array.isArray(r?.coverage?.missingWithVisits)
+        ? r.coverage.missingWithVisits.length
+        : null,
+      softFailure: r?.softFailure === true,
+    }),
+  },
+  {
     name: 'on3',
     path: '/api/recruiting/ingest',
     summarize: (r) => ({ fired: r?.fired?.length ?? 0 }),
@@ -34,20 +50,6 @@ const STEPS = [
     summarize: (r) => ({
       targetCount: r?.targetCount ?? null,
       on3: r?.sources?.on3 ?? null,
-      softFailure: r?.softFailure === true,
-    }),
-  },
-  {
-    name: 'allowlist-intel',
-    path: '/api/recruiting/allowlist-intel/sweep',
-    summarize: (r) => ({
-      createdCount: r?.createdCount ?? null,
-      coveragePct: r?.coverage?.coveragePct ?? null,
-      recentCoveragePct: r?.coverage?.recentCoveragePct ?? null,
-      missing: Array.isArray(r?.coverage?.missing) ? r.coverage.missing.length : null,
-      missingWithVisits: Array.isArray(r?.coverage?.missingWithVisits)
-        ? r.coverage.missingWithVisits.length
-        : null,
       softFailure: r?.softFailure === true,
     }),
   },

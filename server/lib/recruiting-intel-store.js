@@ -7,8 +7,11 @@ const path = require('path');
 const { intelFingerprint, feedDedupeKeyForIntel } = require('./commit-fingerprint');
 const { isVisitEventType } = require('./gv-classification');
 
-const DATA_DIR = path.join(__dirname, '..', 'data', 'recruiting');
-const INTEL_PATH = path.join(DATA_DIR, 'intel.json');
+const { resolveRecruitingJsonDir } = require('./recruiting-data-dir');
+function intelPath() {
+  return path.join(resolveRecruitingJsonDir(), 'intel.json');
+}
+const INTEL_PATH = intelPath();
 const persistence = require('./recruiting-intel-persistence');
 
 /** In-memory doc — primary read path; synced to Postgres when DATABASE_URL is set. */

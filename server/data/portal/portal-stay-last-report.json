@@ -1,10 +1,20 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-15T17:19:05.626Z",
+  "updatedAt": "2026-12-18T16:43:27.057Z",
   "note": "Every GatorVault Call name is checked daily for stay-back / re-sign. A match drops them off the board the same day.",
   "checked": 46,
-  "droppedCount": 1,
+  "droppedCount": 2,
   "dropped": [
+    {
+      "slug": "mason-heintschel",
+      "name": "Mason Heintschel",
+      "room": "QB",
+      "how": "persist",
+      "source": "Pete Thamel / ESPN",
+      "sourceUrl": "https://www.si.com/college/pittsburgh/football/pitt-panthers-mason-heintschel-returning-2027-season",
+      "note": "Thamel: informed teammates he'll return to Pitt as the 2027 starter. Misses spring after ACL. Off the GatorVault Call.",
+      "announcedAt": "2026-12-18"
+    },
     {
       "slug": "jc-evans",
       "name": "JC Evans",

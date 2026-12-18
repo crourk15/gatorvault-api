@@ -49,6 +49,12 @@ test('stay copy needs 2027/re-sign or a fresh stamp — old Heintschel 2026 retu
     isStayCopy('Starting quarterback Mason Heintschel will return to Pitt for his sophomore season'),
     false
   );
+  assert.equal(
+    isStayCopy(
+      "Pitt quarterback Mason Heintschel has informed his teammates that he'll return to the Panthers next year, per ESPN sources. He's recovering from an ACL tear and will miss the spring, but he's set to be Pitt's starter again in 2027."
+    ),
+    true
+  );
   assert.equal(isStayCopy('Evans is entering the transfer portal'), false);
   assert.equal(isStayCopy('Evans will return to the transfer portal'), false);
 });
@@ -90,10 +96,26 @@ test('James Madison school tokens hit JMU', () => {
   assert.equal(schoolMentioned('will return to Memphis in 2027', 'James Madison Dukes'), false);
 });
 
-test('live Call board includes the hunt five', () => {
+test('Pitt / Panthers tokens hit Pittsburgh', () => {
+  assert.equal(schoolMentioned("he'll return to the Panthers next year", 'Pittsburgh Panthers'), true);
+  assert.equal(schoolMentioned('return to Pitt in 2027', 'Pittsburgh Panthers'), true);
+  assert.equal(schoolMentioned('will return to Memphis in 2027', 'Pittsburgh Panthers'), false);
+});
+
+test('Thamel 2027 Pitt return matches Heintschel on the Call fixture', () => {
+  const hit = matchStayTextToCall(
+    "Pitt quarterback Mason Heintschel has informed his teammates that he'll return to the Panthers next year, per ESPN sources. He's recovering from an ACL tear and will miss the spring, but he's set to be Pitt's starter again in 2027.",
+    CALL
+  );
+  assert.ok(hit);
+  assert.equal(hit.player.slug, 'mason-heintschel');
+  assert.equal(hit.how, 'full-name');
+});
+
+test('live Call board includes Stokes and drops the Pitt stay', () => {
   const names = listCallBoardPlayers().map((row) => row.slug);
   assert.ok(names.includes('marcus-stokes'));
-  assert.ok(names.includes('mason-heintschel'));
+  assert.equal(names.includes('mason-heintschel'), false);
 });
 
 test('stay sweep dry-run drops Evans from a hunt fixture without writing', () => {

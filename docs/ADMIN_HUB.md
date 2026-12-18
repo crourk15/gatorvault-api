@@ -331,6 +331,20 @@ Sidebar dots are **honest**, but desks are scoped so Charles is not blocked by u
 
 Modules without a live signal stay gray (never fake-green).
 
+## Portal OL grades (OT Call)
+
+OL PPG is **the PFF grade itself** (already 0–100) — ESPN has no tackle grades. Do **not** percentile a handful of overlays or a 77-grade leftover-eligible starter looks like a Pass. Do **not** paint an ungraded 6'5 body as the GatorVault Call (Cherry / INCOMPLETE fill). Stamp a real PFF NCAA grade, then the formula ranks him. Exhausted 5-for-5 clocks (Boone / Manuel) stay off.
+
+```bash
+node server/scripts/stamp-ol-grade.js \
+  --slug=name-slug --name="Full Name" --school="School" \
+  --pos=OT \
+  --pff=87.9 --snaps=840 \
+  --url=https://www.pff.com/grades/ncaa/t
+```
+
+`--pos=G` or `C` maps IOL. Guard snaps do not take an OT slot. Source URL must be `pff.com`. After stamp, rescore the GVPS universe (or the next scan). Incomplete size stays off the Call until a grade exists.
+
 ## Aggregated APIs
 
 | Endpoint | Role |

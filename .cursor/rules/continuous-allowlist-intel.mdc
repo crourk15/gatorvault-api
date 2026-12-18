@@ -19,10 +19,12 @@ Every 2028 allowlist / live-board target must keep receiving process intel — v
 
 ## Required path
 
-1. Cron (recruiting-light): `POST /api/recruiting/allowlist-intel/sweep`
-2. Module: `server/lib/allowlist-intel-sweep.js` (`runAllowlistIntelSweep`)
-3. Ops job: `allowlist-intel-sweep`
-4. Coverage check: `measureAllowlistIntelCoverage(2028)` — aim for high `coveragePct` / low `missing`
+1. Cron (recruiting-light, **first step**): `POST /api/recruiting/allowlist-intel/sweep`
+2. Dedicated cron `gatorvault-api-allowlist-intel` at :10 — portal/On3 cannot starve the pour
+3. Module: `server/lib/allowlist-intel-sweep.js` (`runAllowlistIntelSweep`) — board-pulse missing/thin **before** visit/offer loops; local `players.json` only (never supabase `getAllPlayers`)
+4. Persist intel + visit/offer logs via `resolveRecruitingJsonDir()` (`GV_RECRUITING_DATA_DIR` / `/var/data/recruiting`) — git `intel.json` is a seed, not the live store
+5. Ops job: `allowlist-intel-sweep`
+6. Coverage check: `measureAllowlistIntelCoverage(2028)` — aim for high `coveragePct` / `recentCoveragePct` / low `missing`
 
 ```bash
 node -e "console.log(require('./server/lib/allowlist-intel-sweep').measureAllowlistIntelCoverage(2028))"
@@ -38,6 +40,8 @@ node -e "console.log(require('./server/lib/allowlist-intel-sweep').measureAllowl
 - Rely only on whoever Cursor/Beat Desk opened recently
 - Leave top targets (e.g. Vickers) at 0 intel rows while desk-hot names accumulate auto rows
 - Disable allowlist-intel from recruiting-light without a replacement gatherer
+- Put allowlist-intel behind portal-targets / On3 ingest in recruiting-light
+- Treat git `intel.json` as live prod state — Render must write `/var/data/recruiting`
 
 ## Twice-daily vault feed (2028+)
 
