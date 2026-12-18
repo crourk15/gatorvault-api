@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T17:19:48.008Z",
+  "generatedAt": "2026-12-18T16:43:58.270Z",
   "playerCount": 122,
   "players": [
     {
@@ -2328,9 +2328,9 @@
       "position": "QB",
       "room": "QB",
       "category": "portal_scan",
-      "status": "portal_watch",
-      "school": "Pittsburgh Panthers",
-      "previousSchool": "Pittsburgh Panthers",
+      "status": "portal_stay",
+      "school": "Pittsburgh",
+      "previousSchool": "Pittsburgh",
       "committedTo": null,
       "height": "6' 2\"",
       "weight": 215,
@@ -2339,15 +2339,15 @@
       "pffGrade": null,
       "snaps": null,
       "yearsLeft": 3,
-      "skinny": "ACC quarterback. 6' 2 215. Three years left. Not in the portal yet.",
-      "profileNote": "ACC quarterback. 6' 2 215. Three years left. Not in the portal yet.",
+      "skinny": "ACC quarterback. 6' 2 215. Three years left. Staying at Pittsburgh. Off the GatorVault Call.",
+      "profileNote": "ACC quarterback. 6' 2 215. Three years left. Staying at Pittsburgh. Off the GatorVault Call.",
       "announcedPortal": false,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "portalStatus": "WATCH",
+      "portalStatus": "STAYING",
       "gvpsScore": 89.7,
       "gvpsBand": "Strong",
-      "announcedReturn": false
+      "announcedReturn": true
     },
     {
       "slug": "mason-posa",
