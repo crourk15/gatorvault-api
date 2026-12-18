@@ -23,7 +23,7 @@ const FAN_COPY = {
     hunt: 'Power-conference tackle who can start in 2027. Length. Two years preferred — a one-year starter still counts if he has the size, the snaps, and the grade.',
   },
   S: {
-    dek: 'Starting safeties have a leftover year. If they take it, this is depth — not the first January slot. The 2027 commit is a freshman.',
+    dek: 'One starting safety is back. The other still has a leftover year. If he takes it, this is depth — not the first January slot. The 2027 commit is a freshman.',
     hunt: 'A Year-1 range piece only if a starter leaves, or a difference-maker falls. Not a depth add.',
   },
   CB: {

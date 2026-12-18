@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const RESEARCH_PATH = path.join(__dirname, '../data/portal/winter-2027-research.json');
+const FLORIDA_STAYS_PATH = path.join(__dirname, '../data/portal/florida-stays.json');
 
 function loadWinter2027PortalResearch() {
   const raw = JSON.parse(fs.readFileSync(RESEARCH_PATH, 'utf8'));
@@ -14,6 +15,23 @@ function loadWinter2027PortalResearch() {
     throw new Error('winter 2027 portal research is desk-only — fanShip must stay false');
   }
   return raw;
+}
+
+function loadFloridaStays(file = FLORIDA_STAYS_PATH) {
+  try {
+    const buf = fs.readFileSync(file);
+    const text = buf[1] === 0 ? buf.toString('utf16le') : buf.toString('utf8');
+    const data = JSON.parse(text);
+    return Array.isArray(data && data.players) ? data.players : [];
+  } catch {
+    return [];
+  }
+}
+
+function floridaStayNames(file) {
+  return loadFloridaStays(file)
+    .map((row) => String(row && row.name ? row.name : '').trim())
+    .filter(Boolean);
 }
 
 function extraYearDecisionNames(research = loadWinter2027PortalResearch()) {
@@ -41,7 +59,10 @@ function fanPortalCandidatesFromResearch() {
 
 module.exports = {
   RESEARCH_PATH,
+  FLORIDA_STAYS_PATH,
   loadWinter2027PortalResearch,
+  loadFloridaStays,
+  floridaStayNames,
   fanPortalCandidatesFromResearch,
   extraYearDecisionNames,
   departingNames,
