@@ -1,12 +1,12 @@
 {
   "ok": true,
   "fanShip": false,
-  "updatedAt": "2026-12-18T16:43:27.033Z",
+  "updatedAt": "2026-12-18T19:29:42.671Z",
   "sources": {
-    "gvps": 46,
+    "gvps": 45,
     "gvpsFill": 11
   },
-  "targetCount": 46,
+  "targetCount": 45,
   "rooms": {
     "OT": [
       {
@@ -60,32 +60,6 @@
         "productionPath": null,
         "source": "espn+pff",
         "sourceUrl": "https://www.pff.com/grades/ncaa/t"
-      },
-      {
-        "name": "Blake Cherry",
-        "slug": "blake-cherry",
-        "position": "OT",
-        "stars": null,
-        "natlRank": null,
-        "status": "scan",
-        "committedTo": "Wisconsin Badgers",
-        "school": "Wisconsin Badgers",
-        "conference": "Big Ten Conference",
-        "pffGrade": null,
-        "snaps": null,
-        "ht": "6' 5\"",
-        "wt": 310,
-        "jersey": null,
-        "yearsLeft": 3,
-        "note": "INCOMPLETE — no OL production until PFF or film",
-        "announcedPortal": false,
-        "gvpsScore": 96.6,
-        "gvpsBand": "INCOMPLETE",
-        "incomplete": true,
-        "portalStatus": "NOT IN PORTAL",
-        "productionPath": null,
-        "source": "espn-universe",
-        "sourceUrl": null
       }
     ],
     "S": [
@@ -1279,32 +1253,6 @@
       "productionPath": null,
       "source": "espn+pff",
       "sourceUrl": "https://www.pff.com/grades/ncaa/t"
-    },
-    {
-      "name": "Blake Cherry",
-      "slug": "blake-cherry",
-      "position": "OT",
-      "stars": null,
-      "natlRank": null,
-      "status": "scan",
-      "committedTo": "Wisconsin Badgers",
-      "school": "Wisconsin Badgers",
-      "conference": "Big Ten Conference",
-      "pffGrade": null,
-      "snaps": null,
-      "ht": "6' 5\"",
-      "wt": 310,
-      "jersey": null,
-      "yearsLeft": 3,
-      "note": "INCOMPLETE — no OL production until PFF or film",
-      "announcedPortal": false,
-      "gvpsScore": 96.6,
-      "gvpsBand": "INCOMPLETE",
-      "incomplete": true,
-      "portalStatus": "NOT IN PORTAL",
-      "productionPath": null,
-      "source": "espn-universe",
-      "sourceUrl": null
     },
     {
       "name": "Santana Banner",

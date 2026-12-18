@@ -496,7 +496,7 @@ test('hunt-eligible names cut by the cap-5 land in next', () => {
   assert.equal(nextNames.some((name) => huntNames.includes(name)), false);
 });
 
-test('must-add OT fills leftover slots with incomplete chips, not fake PPG', () => {
+test('must-add OT does not paint size-only incomplete chips as the GatorVault Call', () => {
   const report = scoreUniverse(
     {
       teamCount: 2,
@@ -535,17 +535,62 @@ test('must-add OT fills leftover slots with incomplete chips, not fake PPG', () 
   );
   const ot = report.hunt.OT || [];
   const graded = ot.find((row) => row.name === 'Graded Tackle');
-  const incomplete = ot.find((row) => row.name === 'Size Only Tackle');
   assert.ok(graded, `OT hunt was ${ot.map((row) => row.name).join(', ')}`);
   assert.equal(graded.hasPpg, true);
   assert.equal(graded.incomplete, false);
-  assert.ok(incomplete, 'size-only tackle should fill an incomplete OT slot');
-  assert.equal(incomplete.hasPpg, false);
-  assert.equal(incomplete.incomplete, true);
-  assert.equal(incomplete.band, 'INCOMPLETE');
-  assert.equal(incomplete.huntEligible, false);
+  assert.equal(ot.some((row) => row.incomplete), false);
+  assert.equal(ot.some((row) => row.name === 'Size Only Tackle'), false);
   assert.equal(ot[0].name, 'Graded Tackle');
-  assert.equal(ot[ot.length - 1].name, 'Size Only Tackle');
+});
+
+test('PFF overlay grades a size-only tackle so the formula can rank him', () => {
+  const report = scoreUniverse(
+    {
+      teamCount: 1,
+      fbs: 1,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 1,
+      playerCount: 1,
+      players: [
+        {
+          name: 'Overlay Tackle',
+          position: 'OT',
+          fromSchool: 'Toledo Rockets',
+          conference: 'MAC',
+          conferenceTier: 'g5',
+          ht: '6\'6"',
+          wt: 320,
+          yearsLeft: 2,
+        },
+      ],
+    },
+    {
+      pff: [
+        {
+          name: 'Overlay Tackle',
+          fromSchool: 'Toledo Rockets',
+          position: 'OT',
+          pffGrade: 88.1,
+          snaps: 720,
+        },
+      ],
+    }
+  );
+  const row = (report.hunt.OT || []).find((chip) => chip.name === 'Overlay Tackle');
+  assert.ok(row, `OT hunt was ${(report.hunt.OT || []).map((chip) => chip.name).join(', ')}`);
+  assert.equal(row.incomplete, false);
+  assert.equal(row.hasPpg, true);
+  assert.equal(row.pffGrade, 88.1);
+  assert.ok(row.gvps >= 60);
+});
+
+test('live OT Call has no incomplete size fill and Cherry is off', () => {
+  const { loadGvpsUniverseBoard } = require('../../lib/portal-gvps-scan');
+  const ot = loadGvpsUniverseBoard().filter((row) => row.room === 'OT');
+  assert.equal(ot.some((row) => row.incomplete), false);
+  assert.equal(ot.some((row) => row.slug === 'blake-cherry'), false);
+  assert.ok(ot.some((row) => row.slug === 'matt-hofer'));
 });
 
 test('AP 11-25 Power 4 featured starters do not take a hunt chip; G5 starters still do', () => {
