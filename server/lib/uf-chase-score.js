@@ -279,7 +279,7 @@ function buildChaseFeatureIndex(opts = {}) {
 
   try {
     const intelStore = require('./recruiting-intel-store');
-    const intel = intelStore.listIntel({ limit: 2500, since: sinceIso(days) });
+    const intel = intelStore.listIntel({ limit: 8000, since: sinceIso(days) });
     /** Dedupe auto-ingest spam: count unique source+day, not raw rows. */
     const intelKeys = new Map();
     const pursuitKeys = new Map();
