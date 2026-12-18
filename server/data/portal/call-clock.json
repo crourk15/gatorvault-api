@@ -10,9 +10,9 @@
     },
     "moshood-giwa": {
       "yearsLeft": 1,
-      "enrollYear": 2024,
+      "enrollYear": 2023,
       "classLabel": "Sr",
-      "reason": "Rutgers Senior. True leftover-1, not a fifth year."
+      "reason": "LIU 2023 redshirt (3 games), 2024, Rutgers 2025–26. Window 2023–2027 leftover 1. Rutgers Senior, not a fifth year."
     },
     "ethan-hubbard": {
       "yearsLeft": 1,
@@ -283,6 +283,72 @@
       "enrollYear": 2023,
       "classLabel": "Sr",
       "reason": "Wisconsin Senior (5-for-5 class labels). True leftover-1."
+    },
+    "kaleb-beasley": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "Jr",
+      "reason": "Tennessee true freshman 2024 (all 13), 2025, Louisville 2026 Junior. Window 2024–2028 leftover 2."
+    },
+    "tayvion-lawson": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "Kennesaw State true freshman 2025, sophomore 2026. Window 2025–2029 leftover 3."
+    },
+    "blake-purchase": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "Sr",
+      "reason": "Oregon true FR 2023, redshirt 2024 (6 games), 2025, Ole Miss 2026. Window 2023–2027 leftover 1, not 2. Ole Miss Sr. (1)."
+    },
+    "donovan-olugbode": {
+      "yearsLeft": 3,
+      "enrollYear": 2025,
+      "classLabel": "So",
+      "reason": "Missouri true freshman 2025, sophomore 2026. Window 2025–2029 leftover 3."
+    },
+    "santana-banner": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "Sr",
+      "reason": "NIU 2023–24, Missouri 2025–26. Committed Dec 2024 as R-Fr with 3 years left. Window 2023–2027 leftover 1."
+    },
+    "jordan-castell": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "Sr",
+      "reason": "Florida true freshman 2023, no redshirt, Kentucky 2026. 5-for-5 leftover 1 — fourth season, not a fifth year already used."
+    },
+    "roger-carreon": {
+      "yearsLeft": 0,
+      "enrollYear": 2022,
+      "classLabel": "5th",
+      "reason": "Boise State Fifth Year. HS 2022, redshirt 2022, played 2023–26. Clock exhausted — 5-for-5 is not a sixth year."
+    },
+    "xavier-lozowicki": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "Sr",
+      "reason": "Maine 2023, Cincinnati 2024 redshirt (4 games), 2025–26. ESPN: one season left. Window 2023–2027 leftover 1."
+    },
+    "grant-haworth": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "3rd",
+      "reason": "Ball State 3rd year. Walk-on Dec 2023, true FR 2024 (1 game), DNP 2025, 2026. Window 2024–2028 leftover 2."
+    },
+    "griffin-empey": {
+      "yearsLeft": 1,
+      "enrollYear": 2023,
+      "classLabel": "4th",
+      "reason": "NDSU 4th Year 2026. HS 2023. Window 2023–2027 leftover 1, not 2."
+    },
+    "ahmad-carwise": {
+      "yearsLeft": 2,
+      "enrollYear": 2024,
+      "classLabel": "R-So",
+      "reason": "Gardner-Webb 2024 (3 games, redshirt) and 2025, Toledo 2026 Sophomore. Window 2024–2028 leftover 2, not 3."
     }
   }
 }

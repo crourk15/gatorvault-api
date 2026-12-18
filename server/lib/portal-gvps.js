@@ -140,6 +140,7 @@ const EXHAUSTED_CLOCK = new Set([
   'eric-olsen', // Oregon State. Utah Tech 2022–25
   'gabe-peterson', // New Mexico State Fifth Year. True FR 2022
   'darren-agu', // New Mexico 5th year. Vanderbilt 2022–24, UNM 2025–26
+  'roger-carreon', // Boise State 5th year. HS 2022, redshirt 2022, 2023–26. Clock exhausted.
 ]);
 
 let CALL_CLOCK_PLAYERS = null;
