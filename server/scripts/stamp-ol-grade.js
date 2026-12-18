@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+/**
+ * Stamp a real PFF NCAA grade onto ol-grades.json so the next GVPS
+ * universe score can rank the lineman. Does not invent. PFF position
+ * wins the room (G → IOL, T → OT).
+ *
+ *   node server/scripts/stamp-ol-grade.js \
+ *     --slug=matt-hofer --name="Matt Hofer" --school="Toledo Rockets" \
+ *     --pos=OT --pff=87.9 --snaps=840 \
+ *     --url=https://www.pff.com/grades/ncaa/t
+ */
+const fs = require('fs');
+const path = require('path');
+
+const FILE = path.join(__dirname, '../data/portal/ol-grades.json');
+
+function arg(name) {
+  const hit = process.argv.find((a) => a.startsWith(`${name}=`));
+  return hit ? hit.slice(name.length + 1) : null;
+}
+
+function main() {
+  const slug = String(arg('--slug') || '')
+    .trim()
+    .toLowerCase();
+  const name = String(arg('--name') || '').trim();
+  const school = String(arg('--school') || '').trim();
+  const pos = String(arg('--pos') || '')
+    .trim()
+    .toUpperCase();
+  const pff = Number(arg('--pff'));
+  const snaps = Number(arg('--snaps'));
+  const url = String(arg('--url') || '').trim();
+  if (!slug || !name || !school || !pos || !Number.isFinite(pff)) {
+    console.error(
+      'usage: node server/scripts/stamp-ol-grade.js --slug= --name= --school= --pos=OT|G|C --pff= --snaps= --url=https://www.pff.com/grades/ncaa/t'
+    );
+    process.exit(1);
+  }
+  if (!/^https:\/\/www\.pff\.com\//i.test(url)) {
+    console.error('source URL must be a real pff.com grades page — do not invent');
+    process.exit(1);
+  }
+  const data = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+  data.players = data.players && typeof data.players === 'object' ? data.players : {};
+  data.players[slug] = {
+    name,
+    fromSchool: school,
+    pffPosition: pos,
+    pffGrade: pff,
+    snaps: Number.isFinite(snaps) ? snaps : null,
+    sourceUrl: url,
+    stampedAt: new Date().toISOString(),
+  };
+  fs.writeFileSync(FILE, `${JSON.stringify(data, null, 2)}\n`);
+  console.log(
+    JSON.stringify(
+      {
+        ok: true,
+        slug,
+        pffGrade: pff,
+        pffPosition: pos,
+        note: 'Overlay is live at the next GVPS universe score. Incomplete size will not take a Call slot.',
+      },
+      null,
+      2
+    )
+  );
+}
+
+main();

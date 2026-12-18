@@ -1,7 +1,10 @@
 /**
  * GatorVault Portal Score (GVPS).
  *
- * Percentile-by-room, then:
+ * Percentile-by-room for counting stats. OL PPG is the PFF grade
+ * itself (already 0–100) — do not percentile a handful of overlays
+ * or a 77-grade starter looks like a Pass next to an 88.
+ *
  *   PPG 0.45 + SFT 0.20 + URN 0.15 + PHY 0.10 + EXP 0.05 + ELG 0.05
  *
  * Missing pillars are NULL. Their weight is dropped and the rest is
@@ -335,6 +338,17 @@ function ppgPillar(player, room, roomPool) {
   if (!meetsSampleFloor(player, room)) {
     const metrics = Object.fromEntries(keys.map((key) => [key, null]));
     return { score: null, metrics, missing: keys, sample: false };
+  }
+  const pos = String(room || '').toUpperCase();
+  // PFF is already a 0–100 grade. Percentile among 6 overlays makes a
+  // 77.5 G5 starter (Hubbard) a Pass so Must-add OT has two names.
+  if ((pos === 'OT' || pos === 'IOL') && keys.length === 1 && keys[0] === 'pffGrade') {
+    const raw = num(stats.pffGrade ?? player.pffGrade);
+    if (raw == null) {
+      return { score: null, metrics: { pffGrade: null }, missing: ['pffGrade'] };
+    }
+    const grade = clamp(raw, 0, 100);
+    return { score: grade, metrics: { pffGrade: grade }, missing: [] };
   }
   const metrics = {};
   const qualifiedPool = (roomPool || []).filter((row) => meetsSampleFloor(row, room));

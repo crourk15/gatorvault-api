@@ -12,7 +12,9 @@
  * D2/D3 bodies can show on a below-FCS watch list when the frame fits — they
  * do not take a January slot. SFT is NULL without film. Eligibility is the
  * 5-for-5 leftover (SR 1, GR 0). Portal status is NOT IN PORTAL unless
- * announced.
+ * announced. Must-add OT does not paint INCOMPLETE size as the GatorVault
+ * Call — stamp a real PFF grade in ol-grades.json instead. OL PPG is that
+ * PFF grade, not a percentile among the overlay handful.
  *
  * ESPN lumps OL / DB / DL. Assign each body to one room: PFF position first,
  * then a split heuristic. Never dual-list the same player onto OT+IOL or S+CB.
@@ -28,6 +30,7 @@ const { scoreRoom, yearsLeftFromClass, clockExhausted, callClockYearsLeft, resta
 
 const RESEARCH = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-research.json');
 const SCAN_BOARD = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-scan.json');
+const OL_GRADES = path.join(__dirname, '..', 'data', 'portal', 'ol-grades.json');
 const OUT_FILE = path.join(__dirname, '..', 'data', 'portal', 'gvps-universe.json');
 
 const URN_BY_RANK = {
@@ -340,24 +343,46 @@ function offPortalBoard(row, blocked) {
   return !!(name && blocked.has(name));
 }
 
-function pickIncompleteOt(scored, huntRows, blocked) {
-  const taken = new Set(huntRows.map((row) => String(row.slug || slugify(row.name))));
-  return scored
-    .filter((row) => {
-      if (row.hasPpg || !row.frameOk || row.belowFcs) return false;
-      if (offPortalBoard(row, blocked)) return false;
-      const slug = row.slug || slugify(row.name);
-      return slug && !taken.has(slug);
-    })
-    .sort((a, b) => (b.gvps ?? -1) - (a.gvps ?? -1) || String(a.name).localeCompare(String(b.name)))
-    .slice(0, Math.max(0, ROOM_CAP - huntRows.length))
-    .map((row) => compactChip({ ...row, incomplete: true }));
+function loadOlGradeRows() {
+  try {
+    const data = readJson(OL_GRADES);
+    const players = data && data.players && typeof data.players === 'object' ? data.players : {};
+    return Object.entries(players)
+      .map(([slug, row]) => {
+        if (!row || row.pffGrade == null) return null;
+        const name = String(row.name || '').trim();
+        if (!name) return null;
+        const school = String(row.fromSchool || row.school || '').trim();
+        return {
+          slug,
+          name,
+          fromSchool: school,
+          school,
+          position: row.pffPosition || row.position || 'OT',
+          pffGrade: Number(row.pffGrade),
+          snaps: row.snaps != null ? Number(row.snaps) : null,
+          sourceUrl: row.sourceUrl || null,
+          ht: row.ht || null,
+          wt: row.wt != null ? row.wt : null,
+          yearsLeft: row.yearsLeft != null ? row.yearsLeft : null,
+        };
+      })
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+function pffRowsForScore(opts = {}) {
+  if (opts.pff) return opts.pff;
+  if (opts.skipPff) return [];
+  return [...loadPffScanBoard(), ...loadOlGradeRows()];
 }
 
 function scoreUniverse(universe, opts = {}) {
   const research = opts.research || loadResearch();
   const rooms = opts.rooms || roomsFromResearch(research);
-  const pffRows = opts.pff || (opts.skipPff ? [] : loadPffScanBoard());
+  const pffRows = pffRowsForScore(opts);
   const pff = pffIndex(pffRows);
   const blocked = opts.blockedNfl || loadBlockedNfl();
   const byRoom = new Map(rooms.map((row) => [row.room, []]));
@@ -396,10 +421,7 @@ function scoreUniverse(universe, opts = {}) {
     const pool = byRoom.get(room.room) || [];
     const scored = scoreRoom(pool, { room: room.room, roomTier: room.tier, urn: room.urn });
     const huntFits = scored.filter((row) => row.huntEligible && !offPortalBoard(row, blocked));
-    let huntRows = pickHuntBoard(huntFits, ROOM_CAP).map(compactChip);
-    if (room.room === 'OT' && String(room.tier).toLowerCase() === 'must-add' && huntRows.length < ROOM_CAP) {
-      huntRows = huntRows.concat(pickIncompleteOt(scored, huntRows, blocked));
-    }
+    const huntRows = pickHuntBoard(huntFits, ROOM_CAP).map(compactChip);
     const huntKeys = new Set(huntRows.map((row) => String(row.slug || slugify(row.name))));
     const nextRows = huntFits
       .filter((row) => !huntKeys.has(String(row.slug || slugify(row.name))))
@@ -435,7 +457,7 @@ function scoreUniverse(universe, opts = {}) {
     generatedAt: new Date().toISOString(),
     season: universe.season || 2026,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists (winter-2027-scan.json + ol-grades.json). OL PPG is the PFF grade itself (already 0–100), not a percentile among the overlay handful. ESPN has no tackle grades. Lumped OL/DB/DL map to one room; PFF position wins. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT does not paint INCOMPLETE size as the GatorVault Call.',
     universe: {
       teamCount: universe.teamCount,
       fbs: universe.fbs,
@@ -496,7 +518,7 @@ function huntRowsForRoom(data, room) {
     return rv - lv || String(a && a.name ? a.name : '').localeCompare(String(b && b.name ? b.name : ''));
   });
   for (const row of rows) {
-    if (!row || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) continue;
+    if (!row || row.incomplete || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) continue;
     if (!fitsHuntFrame(row, room, tier)) continue;
     const key = chipKey(row);
     if (!key || seen.has(key)) continue;
@@ -547,7 +569,7 @@ function restampStayLocksOnReport(data) {
     const stampedNext = (data.next?.[room] || []).map(applyCallClockToChip);
     const stampedWatch = (data.watch?.[room] || []).map(applyCallClockToChip);
     const accept = (row) => {
-      if (!row || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) return false;
+      if (!row || row.incomplete || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) return false;
       if (!fitsHuntFrame(row, room, tier)) return false;
       return true;
     };
@@ -593,7 +615,7 @@ function restampStayLocksOnReport(data) {
   return {
     ...data,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Official NFL draft declares and clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists (winter-2027-scan.json + ol-grades.json). OL PPG is the PFF grade itself (already 0–100), not a percentile among the overlay handful. ESPN has no tackle grades. Lumped OL/DB/DL map to one room; PFF position wins. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Official NFL draft declares and clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT does not paint INCOMPLETE size as the GatorVault Call.',
     hunt,
     next,
     watch,
@@ -613,6 +635,7 @@ module.exports = {
   scoreUniverse,
   writeUniverseReport,
   loadGvpsUniverseBoard,
+  loadOlGradeRows,
   restampStayLocksOnReport,
   compactChip,
   schoolsLooselyMatch,

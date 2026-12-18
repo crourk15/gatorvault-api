@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T18:12:43.058Z",
-  "playerCount": 122,
+  "generatedAt": "2026-12-18T20:51:07.162Z",
+  "playerCount": 123,
   "players": [
     {
       "slug": "aaron-clark",
@@ -1296,6 +1296,33 @@
       "profileNote": "SEC linebacker. 6' 0 240. Three years left. Not in the portal yet."
     },
     {
+      "slug": "ethan-hubbard",
+      "name": "Ethan Hubbard",
+      "position": "OT",
+      "room": "OT",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "South Alabama Jaguars",
+      "previousSchool": "South Alabama Jaguars",
+      "committedTo": null,
+      "height": "6' 6\"",
+      "weight": 295,
+      "jersey": null,
+      "conference": "Sun Belt Conference",
+      "pffGrade": 77.5,
+      "snaps": 816,
+      "yearsLeft": 1,
+      "announcedPortal": false,
+      "announcedReturn": false,
+      "portalStatus": "WATCH",
+      "gvpsScore": 79.8,
+      "gvpsBand": "Quality",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "Sun Belt offensive tackle. 6' 6 295. PFF 77.5 on 816 snaps. One year left. Not in the portal yet.",
+      "profileNote": "Sun Belt offensive tackle. 6' 6 295. PFF 77.5 on 816 snaps. One year left. Not in the portal yet."
+    },
+    {
       "slug": "gary-rutherford",
       "name": "Gary Rutherford",
       "position": "LB",
@@ -2401,8 +2428,8 @@
       "lastGame": "Started RT in 34-31 win at Ohio (MAC title berth)",
       "beatTakeAt": "2026-11-30",
       "portalStatus": "WATCH",
-      "gvpsScore": 91.3,
-      "gvpsBand": "Elite",
+      "gvpsScore": 88.9,
+      "gvpsBand": "Strong",
       "announcedReturn": false
     },
     {
@@ -2537,8 +2564,8 @@
       "lastGame": "Started first 11 at RT",
       "beatTakeAt": "2026-11-30",
       "portalStatus": "WATCH",
-      "gvpsScore": 60.6,
-      "gvpsBand": "Depth",
+      "gvpsScore": 80.1,
+      "gvpsBand": "Strong",
       "announcedReturn": false
     },
     {
