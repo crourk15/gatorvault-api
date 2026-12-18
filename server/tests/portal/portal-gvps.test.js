@@ -164,6 +164,61 @@ test('5-for-5 does not give a sixth year to a fifth-year already on the clock', 
   assert.equal((report.hunt.IDL || []).some((chip) => chip.slug === 'jaray-bledsoe'), false);
 });
 
+test('Boise State IOL Roger Carreon is a fifth-year — clock exhausted, off the Call', () => {
+  const { restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
+  const clock = require('../../data/portal/call-clock.json');
+  const carreon = {
+    name: 'Roger Carreon',
+    slug: 'roger-carreon',
+    yearsLeft: 1,
+    experience: { abbreviation: 'SR', displayValue: 'Senior' },
+    conferenceTier: 'g5',
+    ht: '6\'5"',
+    wt: 310,
+    stats: { pffGrade: 80.6, snaps: 736 },
+  };
+  assert.equal(clock.players['roger-carreon'].yearsLeft, 0);
+  assert.ok(EXHAUSTED_CLOCK.has('roger-carreon'));
+  assert.equal(clockExhausted(carreon), true);
+  const scored = computeGvps(carreon, { room: 'IOL', urn: 45, roomTier: 'stable' });
+  assert.equal(scored.yearsLeft, 0);
+  assert.equal(scored.huntEligible, false);
+  const stamped = restampStayLocksOnReport({
+    rooms: [{ room: 'IOL', tier: 'stable' }],
+    hunt: { IOL: [] },
+    next: { IOL: [] },
+    watch: {
+      IOL: [
+        { ...carreon, gvps: 57.5, hasPpg: true, frameOk: true, huntEligible: true },
+        { name: 'Xavier Lozowicki', slug: 'xavier-lozowicki', yearsLeft: 1, gvps: 53.3, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'5"', wt: 320 },
+      ],
+    },
+  });
+  assert.equal((stamped.hunt.IOL || []).some((row) => row.slug === 'roger-carreon'), false);
+  assert.equal((stamped.watch.IOL || []).some((row) => row.slug === 'roger-carreon'), false);
+});
+
+test('live Call leftover years match the 5-for-5 overlay — Carreon off, Purchase/Empey leftover 1, Carwise leftover 2', () => {
+  const { listCallBoardPlayers } = require('../../lib/portal-call-stay-sweep');
+  const clock = require('../../data/portal/call-clock.json');
+  const u = require('../../data/portal/gvps-universe.json');
+  const names = listCallBoardPlayers().map((row) => row.slug);
+  assert.equal(names.includes('roger-carreon'), false);
+  assert.equal(clock.players['blake-purchase'].yearsLeft, 1);
+  assert.equal(clock.players['griffin-empey'].yearsLeft, 1);
+  assert.equal(clock.players['ahmad-carwise'].yearsLeft, 2);
+  assert.equal(clock.players['moshood-giwa'].enrollYear, 2023);
+  const edge = (u.hunt.EDGE || []).find((row) => row.slug === 'blake-purchase');
+  if (edge) assert.equal(edge.yearsLeft, 1);
+  const iol = u.watch.IOL || [];
+  assert.equal(iol.some((row) => row.slug === 'roger-carreon'), false);
+  assert.equal((iol[0] && iol[0].slug) || null, 'xavier-lozowicki');
+  const empey = iol.find((row) => row.slug === 'griffin-empey');
+  const carwise = iol.find((row) => row.slug === 'ahmad-carwise');
+  assert.equal(empey && empey.yearsLeft, 1);
+  assert.equal(carwise && carwise.yearsLeft, 2);
+});
+
 test('LB Call fifth-years ESPN still labels Senior are clock-exhausted', () => {
   const { restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
   const exhausted = [
