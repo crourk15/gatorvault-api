@@ -4,7 +4,7 @@
   "formula": "GVPS",
   "generatedAt": "2026-12-01T11:51:16.512Z",
   "season": 2026,
-  "source": "ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists. OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Official NFL draft declares and clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT may fill leftover slots as INCOMPLETE (no fake production).",
+  "source": "ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists (winter-2027-scan.json + ol-grades.json). OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room; PFF position wins. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Official NFL draft declares and clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT does not paint INCOMPLETE size as the GatorVault Call.",
   "universe": {
     "teamCount": 763,
     "fbs": 138,
@@ -275,41 +275,6 @@
         "pffOverlay": true,
         "source": "espn+pff",
         "sourceUrl": "https://www.pff.com/grades/ncaa/t"
-      },
-      {
-        "name": "Blake Cherry",
-        "slug": "blake-cherry",
-        "espnId": "5214818",
-        "position": "OL",
-        "listedPosition": "OL",
-        "pffPosition": null,
-        "room": "OT",
-        "roomTier": "must-add",
-        "fromSchool": "Wisconsin Badgers",
-        "conference": "Big Ten Conference",
-        "conferenceTier": "p4",
-        "ht": "6' 5\"",
-        "heightInches": 77,
-        "wt": 310,
-        "yearsLeft": 3,
-        "pffGrade": null,
-        "snaps": null,
-        "gvps": 96.6,
-        "band": "INCOMPLETE",
-        "confidence": 35,
-        "dropped": [
-          "ppg",
-          "sft"
-        ],
-        "hasPpg": false,
-        "frameOk": true,
-        "portalStatus": "NOT IN PORTAL",
-        "huntEligible": false,
-        "incomplete": true,
-        "note": "INCOMPLETE — no OL production until PFF or film",
-        "pffOverlay": false,
-        "source": "espn-universe",
-        "sourceUrl": null
       }
     ],
     "S": [

@@ -1,0 +1,5 @@
+{
+  "season": 2026,
+  "note": "Real PFF NCAA grades only. Overlay onto the ESPN universe by slug at score time so OL PPG is a grade, not a body. PFF position wins the room — G/C is IOL, T is OT — so a guard does not take an OT Call. Do not invent grades. Do not paint INCOMPLETE size as the GatorVault Call. Stamp with: node server/scripts/stamp-ol-grade.js",
+  "players": {}
+}
