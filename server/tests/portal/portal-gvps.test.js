@@ -585,12 +585,64 @@ test('PFF overlay grades a size-only tackle so the formula can rank him', () => 
   assert.ok(row.gvps >= 60);
 });
 
+test('OL PPG is the PFF grade itself so a 77 tackle is not percentiled into a Pass', () => {
+  const pool = [
+    {
+      name: 'Elite Overlay',
+      position: 'OT',
+      conferenceTier: 'g5',
+      ht: '6\'5"',
+      wt: 310,
+      yearsLeft: 2,
+      pffGrade: 87.9,
+      snaps: 840,
+      stats: { pffGrade: 87.9 },
+    },
+    {
+      name: 'Ethan Hubbard',
+      slug: 'ethan-hubbard',
+      position: 'OT',
+      fromSchool: 'South Alabama Jaguars',
+      conference: 'Sun Belt',
+      conferenceTier: 'g5',
+      ht: '6\'6"',
+      wt: 295,
+      yearsLeft: 1,
+      pffGrade: 77.5,
+      snaps: 816,
+      stats: { pffGrade: 77.5 },
+    },
+  ];
+  const row = computeGvps(pool[1], { room: 'OT', urn: 97, roomTier: 'must-add', roomPool: pool });
+  assert.equal(row.pillars.ppg.score, 77.5);
+  assert.ok(row.gvps >= 60, `Hubbard GVPS was ${row.gvps}`);
+  assert.equal(row.huntEligible, true);
+  const report = scoreUniverse(
+    {
+      teamCount: 2,
+      fbs: 2,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 2,
+      playerCount: 2,
+      players: pool,
+    },
+    { skipPff: true }
+  );
+  const ot = (report.hunt.OT || []).map((chip) => chip.slug || chip.name);
+  assert.ok(ot.includes('ethan-hubbard'), `OT hunt was ${ot.join(', ')}`);
+  assert.equal(ot.includes('blake-cherry'), false);
+});
+
 test('live OT Call has no incomplete size fill and Cherry is off', () => {
   const { loadGvpsUniverseBoard } = require('../../lib/portal-gvps-scan');
   const ot = loadGvpsUniverseBoard().filter((row) => row.room === 'OT');
   assert.equal(ot.some((row) => row.incomplete), false);
   assert.equal(ot.some((row) => row.slug === 'blake-cherry'), false);
   assert.ok(ot.some((row) => row.slug === 'matt-hofer'));
+  assert.ok(ot.some((row) => row.slug === 'ethan-hubbard'), `OT Call was ${ot.map((row) => row.slug).join(', ')}`);
+  assert.equal(ot.some((row) => row.slug === 'william-boone'), false);
+  assert.equal(ot.some((row) => row.slug === 'devon-manuel'), false);
 });
 
 test('AP 11-25 Power 4 featured starters do not take a hunt chip; G5 starters still do', () => {
