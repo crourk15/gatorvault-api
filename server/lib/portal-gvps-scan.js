@@ -13,7 +13,8 @@
  * do not take a January slot. SFT is NULL without film. Eligibility is the
  * 5-for-5 leftover (SR 1, GR 0). Portal status is NOT IN PORTAL unless
  * announced. Must-add OT does not paint INCOMPLETE size as the GatorVault
- * Call — stamp a real PFF grade in ol-grades.json instead.
+ * Call — stamp a real PFF grade in ol-grades.json instead. OL PPG is that
+ * PFF grade, not a percentile among the overlay handful.
  *
  * ESPN lumps OL / DB / DL. Assign each body to one room: PFF position first,
  * then a split heuristic. Never dual-list the same player onto OT+IOL or S+CB.
@@ -456,7 +457,7 @@ function scoreUniverse(universe, opts = {}) {
     generatedAt: new Date().toISOString(),
     season: universe.season || 2026,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists (winter-2027-scan.json + ol-grades.json). OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room; PFF position wins. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT does not paint INCOMPLETE size as the GatorVault Call.',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists (winter-2027-scan.json + ol-grades.json). OL PPG is the PFF grade itself (already 0–100), not a percentile among the overlay handful. ESPN has no tackle grades. Lumped OL/DB/DL map to one room; PFF position wins. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT does not paint INCOMPLETE size as the GatorVault Call.',
     universe: {
       teamCount: universe.teamCount,
       fbs: universe.fbs,
@@ -614,7 +615,7 @@ function restampStayLocksOnReport(data) {
   return {
     ...data,
     source:
-      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists (winter-2027-scan.json + ol-grades.json). OL PPG is PFF-only — ESPN has no tackle grades. Lumped OL/DB/DL map to one room; PFF position wins. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Official NFL draft declares and clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT does not paint INCOMPLETE size as the GatorVault Call.',
+      'ESPN rosters for every college-football team (Power 4 through D3) + ESPN league counting stats. PFF overlay only where a real grade already exists (winter-2027-scan.json + ol-grades.json). OL PPG is the PFF grade itself (already 0–100), not a percentile among the overlay handful. ESPN has no tackle grades. Lumped OL/DB/DL map to one room; PFF position wins. Eligibility is 5-for-5 leftover years (FR 4 / R-Fr 3 / SO 3 / R-So 2 / JR 2 / R-Jr 1 / SR 1 / GR 0). Call leftovers in call-clock.json beat ESPN So/Jr. Stay lock: announced return / re-sign + AP 1–10 unannounced + AP 11–25 Power 4 featured starters + Power 4 true freshmen already playing. Official NFL draft declares and clear Day 1–2 draft projections (Kiper, Reid, or a 10-source consensus median inside the top 96) are excluded. G5/FCS stay hunt-eligible (NIL exception, no invented dollars). Must-add OT does not paint INCOMPLETE size as the GatorVault Call.',
     hunt,
     next,
     watch,
