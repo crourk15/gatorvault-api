@@ -164,6 +164,47 @@ test('5-for-5 does not give a sixth year to a fifth-year already on the clock', 
   assert.equal((report.hunt.IDL || []).some((chip) => chip.slug === 'jaray-bledsoe'), false);
 });
 
+test('desk room-lock moves Beasley off CB Call onto Safety Watch, not Safety hunt', () => {
+  const { restampStayLocksOnReport, roomsForPlayer } = require('../../lib/portal-gvps-scan');
+  assert.deepEqual(roomsForPlayer({ slug: 'kaleb-beasley', position: 'DB' }), ['S']);
+  const stamped = restampStayLocksOnReport({
+    rooms: [
+      { room: 'CB', tier: 'must-add' },
+      { room: 'S', tier: 'watch' },
+    ],
+    hunt: {
+      CB: [
+        { name: 'Kaleb Beasley', slug: 'kaleb-beasley', yearsLeft: 2, gvps: 92.6, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 200, position: 'DB', room: 'CB' },
+        { name: 'Davien Kerr', slug: 'davien-kerr', yearsLeft: 2, gvps: 92.1, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'1"', wt: 190, position: 'DB', room: 'CB' },
+        { name: 'Brent Gordon Jr.', slug: 'brent-gordon-jr', yearsLeft: 3, gvps: 89.9, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'0"', wt: 185, position: 'CB', room: 'CB' },
+      ],
+      S: [
+        { name: 'Santana Banner', slug: 'santana-banner', yearsLeft: 1, gvps: 90.8, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'3"', wt: 215, position: 'S', room: 'S' },
+      ],
+    },
+    next: { CB: [], S: [] },
+    watch: {
+      CB: [
+        { name: 'Tayvion Lawson', slug: 'tayvion-lawson', yearsLeft: 3, gvps: 87.7, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'0"', wt: 185, position: 'DB', room: 'CB' },
+      ],
+      S: [
+        { name: 'Santana Banner', slug: 'santana-banner', yearsLeft: 1, gvps: 90.8, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'3"', wt: 215, position: 'S', room: 'S' },
+      ],
+    },
+  });
+  const cbHunt = (stamped.hunt.CB || []).map((row) => row.slug);
+  const sHunt = (stamped.hunt.S || []).map((row) => row.slug);
+  const sWatch = (stamped.watch.S || []).map((row) => row.slug);
+  assert.equal(cbHunt.includes('kaleb-beasley'), false);
+  assert.equal(cbHunt[0], 'davien-kerr');
+  assert.equal(sHunt.includes('kaleb-beasley'), false);
+  assert.equal(sHunt[0], 'santana-banner');
+  assert.ok(sWatch.includes('kaleb-beasley'));
+  const beasley = (stamped.watch.S || []).find((row) => row.slug === 'kaleb-beasley');
+  assert.equal(beasley.room, 'S');
+  assert.equal(beasley.roomLock, 'watch');
+});
+
 test('LB Call fifth-years ESPN still labels Senior are clock-exhausted', () => {
   const { restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
   const exhausted = [
@@ -340,6 +381,15 @@ test('ESPN lumped OL/DB/DL map onto one hunt room', () => {
     ['S']
   );
   assert.deepEqual(roomsForPlayer({ position: 'DB', pffPosition: 'CB' }), ['CB']);
+  assert.deepEqual(
+    roomsForPlayer({
+      name: 'Kaleb Beasley',
+      slug: 'kaleb-beasley',
+      position: 'DB',
+      stats: { passesDefended: 8, interceptions: 5, totalTackles: 77 },
+    }),
+    ['S']
+  );
   assert.deepEqual(roomsForListedPos('DL', { wt: 310 }), ['IDL']);
   assert.deepEqual(roomsForListedPos('DL', { wt: 250 }), ['EDGE']);
   assert.deepEqual(roomsForListedPos('S'), ['S']);
