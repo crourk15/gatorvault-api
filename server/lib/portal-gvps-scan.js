@@ -16,8 +16,9 @@
  * Call — stamp a real PFF grade in ol-grades.json instead. OL PPG is that
  * PFF grade, not a percentile among the overlay handful.
  *
- * ESPN lumps OL / DB / DL. Assign each body to one room: PFF position first,
- * then a split heuristic. Never dual-list the same player onto OT+IOL or S+CB.
+ * ESPN lumps OL / DB / DL. Assign each body to one room: desk room-lock.json
+ * first, then PFF position, then a split heuristic. Never dual-list the same
+ * player onto OT+IOL or S+CB. board:watch locks stay off hunt / Call.
  */
 const fs = require('fs');
 const path = require('path');
@@ -31,6 +32,7 @@ const { scoreRoom, yearsLeftFromClass, clockExhausted, callClockYearsLeft, resta
 const RESEARCH = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-research.json');
 const SCAN_BOARD = path.join(__dirname, '..', 'data', 'portal', 'winter-2027-scan.json');
 const OL_GRADES = path.join(__dirname, '..', 'data', 'portal', 'ol-grades.json');
+const ROOM_LOCK = path.join(__dirname, '..', 'data', 'portal', 'room-lock.json');
 const OUT_FILE = path.join(__dirname, '..', 'data', 'portal', 'gvps-universe.json');
 
 const URN_BY_RANK = {
@@ -146,7 +148,41 @@ function splitDlRoom(player) {
  * One room only. PFF listed position wins, then ESPN specific pos,
  * then OL/DB/DL split. Do not return both OT and IOL, or both S and CB.
  */
+let ROOM_LOCK_PLAYERS = null;
+
+function loadRoomLockPlayers() {
+  if (ROOM_LOCK_PLAYERS) return ROOM_LOCK_PLAYERS;
+  try {
+    const data = JSON.parse(fs.readFileSync(ROOM_LOCK, 'utf8'));
+    ROOM_LOCK_PLAYERS = data && data.players && typeof data.players === 'object' ? data.players : {};
+    return ROOM_LOCK_PLAYERS;
+  } catch {
+    return {};
+  }
+}
+
+function roomLockOf(player) {
+  const slug = slugify(player && (player.slug || player.name) ? player.slug || player.name : '');
+  if (!slug) return null;
+  const row = loadRoomLockPlayers()[slug];
+  return row && row.room ? row : null;
+}
+
+function applyRoomLockToChip(row) {
+  const overlay = roomLockOf(row);
+  if (!overlay) return row;
+  return {
+    ...row,
+    room: overlay.room,
+    listedPosition: overlay.listedPosition || overlay.room || row.listedPosition,
+    pffPosition: overlay.pffPosition || row.pffPosition,
+    roomLock: overlay.board || 'hunt',
+  };
+}
+
 function roomsForPlayer(player = {}) {
+  const lock = roomLockOf(player);
+  if (lock && lock.room) return [lock.room];
   const pffPos = listedPosOf(player.pffPosition || player.pffPos);
   const pffRoom = portalRoomForPos(pffPos);
   if (pffRoom) return [pffRoom];
@@ -329,6 +365,7 @@ function compactChip(row) {
     pffOverlay: !!row.pffOverlay,
     source: row.pffOverlay || row.pffOnly ? 'espn+pff' : 'espn-universe',
     sourceUrl: row.sourceUrl || null,
+    ...(row.roomLock ? { roomLock: row.roomLock } : {}),
   };
 }
 
@@ -400,14 +437,14 @@ function scoreUniverse(universe, opts = {}) {
       skippedFlorida += 1;
       continue;
     }
-    const player = overlayTransferEntry(applyPffOverlay(raw, pff));
+    const player = applyRoomLockToChip(overlayTransferEntry(applyPffOverlay(raw, pff)));
     const listed = roomsForPlayer(player);
     for (const room of listed) {
       if (!byRoom.has(room)) continue;
       byRoom.get(room).push({
         ...player,
         room,
-        listedPosition: player.position,
+        listedPosition: player.listedPosition || player.position,
       });
     }
   }
@@ -420,7 +457,9 @@ function scoreUniverse(universe, opts = {}) {
   for (const room of rooms) {
     const pool = byRoom.get(room.room) || [];
     const scored = scoreRoom(pool, { room: room.room, roomTier: room.tier, urn: room.urn });
-    const huntFits = scored.filter((row) => row.huntEligible && !offPortalBoard(row, blocked));
+    const huntFits = scored.filter(
+      (row) => row.huntEligible && row.roomLock !== 'watch' && !offPortalBoard(row, blocked)
+    );
     const huntRows = pickHuntBoard(huntFits, ROOM_CAP).map(compactChip);
     const huntKeys = new Set(huntRows.map((row) => String(row.slug || slugify(row.name))));
     const nextRows = huntFits
@@ -519,6 +558,8 @@ function huntRowsForRoom(data, room) {
   });
   for (const row of rows) {
     if (!row || row.incomplete || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) continue;
+    if (row.roomLock === 'watch') continue;
+    if (row.room && row.room !== room) continue;
     if (!fitsHuntFrame(row, room, tier)) continue;
     const key = chipKey(row);
     if (!key || seen.has(key)) continue;
@@ -561,15 +602,31 @@ function restampStayLocksOnReport(data) {
     ...Object.keys(data.next || {}),
     ...Object.keys(data.watch || {}),
   ]);
+  const stampRow = (row) => applyRoomLockToChip(applyCallClockToChip(row));
+  const relocated = [];
+  for (const room of Array.from(rooms)) {
+    for (const listName of ['hunt', 'next', 'watch']) {
+      for (const row of data[listName]?.[room] || []) {
+        const stamped = stampRow(row);
+        const moved = !!(stamped.room && stamped.room !== room);
+        const watchOnly = stamped.roomLock === 'watch';
+        if (!moved && !watchOnly) continue;
+        relocated.push(stamped);
+        if (stamped.room) rooms.add(stamped.room);
+      }
+    }
+  }
   for (const room of rooms) {
     const seen = new Set();
     const eligible = [];
     const tier = roomTierOf(data, room);
-    const stampedHunt = (data.hunt?.[room] || []).map(applyCallClockToChip);
-    const stampedNext = (data.next?.[room] || []).map(applyCallClockToChip);
-    const stampedWatch = (data.watch?.[room] || []).map(applyCallClockToChip);
+    const stampedHunt = (data.hunt?.[room] || []).map(stampRow);
+    const stampedNext = (data.next?.[room] || []).map(stampRow);
+    const stampedWatch = (data.watch?.[room] || []).map(stampRow);
     const accept = (row) => {
       if (!row || row.incomplete || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) return false;
+      if (row.roomLock === 'watch') return false;
+      if (row.room && row.room !== room) return false;
       if (!fitsHuntFrame(row, room, tier)) return false;
       return true;
     };
@@ -604,9 +661,18 @@ function restampStayLocksOnReport(data) {
     });
     hunt[room] = eligible.slice(0, ROOM_CAP);
     next[room] = eligible.slice(ROOM_CAP, ROOM_CAP * 2);
-    watch[room] = stampedWatch.filter(
-      (row) => row && !isLockedStay(row) && !isNflBound(row) && !clockExhausted(row)
-    );
+    const extraWatch = relocated.filter((row) => row.room === room);
+    const watchSeen = new Set();
+    const watchOut = [];
+    for (const row of [...extraWatch, ...stampedWatch]) {
+      if (!row || isLockedStay(row) || isNflBound(row) || clockExhausted(row)) continue;
+      if (row.room && row.room !== room) continue;
+      const key = chipKey(row);
+      if (!key || watchSeen.has(key)) continue;
+      watchSeen.add(key);
+      watchOut.push(row);
+    }
+    watch[room] = watchOut;
   }
   const belowFcs = {};
   for (const [room, rows] of Object.entries(data.belowFcs || {})) {
@@ -629,6 +695,8 @@ module.exports = {
   roomsFromResearch,
   roomsForListedPos,
   roomsForPlayer,
+  roomLockOf,
+  applyRoomLockToChip,
   applyPffOverlay,
   mergeUnmatchedPff,
   pffIndex,
