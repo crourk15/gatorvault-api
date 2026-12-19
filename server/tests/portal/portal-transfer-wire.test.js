@@ -237,16 +237,32 @@ test('CB GatorVault Call is formula order, not who entered', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-06T16:00:00Z'));
   const cb = prep.rooms.find((row) => row.room === 'CB');
   const names = (cb.scanTargets || []).map((row) => row.name);
-  assert.equal(names[0], 'Kaleb Beasley');
-  assert.ok(names.includes('Davien Kerr'), `CB hunt was ${names.join(', ')}`);
+  assert.equal(names[0], 'Davien Kerr');
+  assert.equal(names.includes('Kaleb Beasley'), false, `CB hunt was ${names.join(', ')}`);
   assert.equal(names.includes('Antione Jackson'), false);
   assert.equal(names.includes('Charlie Comella'), false);
-  const beasley = (cb.scanTargets || [])[0];
   const kerr = (cb.scanTargets || []).find((row) => row.slug === 'davien-kerr');
-  assert.equal(beasley.gvpsScore, 92.6);
-  assert.equal(!!beasley.announcedPortal, false);
   assert.equal(kerr.gvpsScore, 92.1);
   assert.equal(!!kerr.announcedPortal, false);
+});
+
+test('Beasley is Safety Watch, not Safety Call and not CB Call', async () => {
+  const { loadGvpsUniverseBoard } = require('../../lib/portal-gvps-scan');
+  const hunt = loadGvpsUniverseBoard();
+  const cbHunt = hunt.filter((row) => row.room === 'CB').map((row) => row.slug);
+  const sHunt = hunt.filter((row) => row.room === 'S').map((row) => row.slug);
+  assert.equal(cbHunt.includes('kaleb-beasley'), false);
+  assert.equal(sHunt.includes('kaleb-beasley'), false);
+  const universe = require('../../data/portal/gvps-universe.json');
+  const sWatch = (universe.watch && universe.watch.S) || [];
+  assert.ok(
+    sWatch.some((row) => row.slug === 'kaleb-beasley'),
+    'Beasley should sit on Safety Watch for evaluation'
+  );
+  const prep = await getFanPortalPrepLive(new Date('2026-12-06T16:00:00Z'));
+  const safety = prep.rooms.find((row) => row.room === 'S');
+  const sNames = (safety.scanTargets || []).map((row) => row.name);
+  assert.equal(sNames.includes('Kaleb Beasley'), false, `S hunt was ${sNames.join(', ')}`);
 });
 
 test('Ogbebor Thamel enter stays IDL Call #1 as CONFIRMED ENTRY', async () => {
