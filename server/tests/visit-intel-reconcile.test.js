@@ -15,5 +15,7 @@ describe("visit-intel-reconcile", () => {
     assert.ok(result.boardSnapshotBefore);
     assert.ok(result.boardSnapshotAfter);
     assert.equal(result.futurecastCacheCleared, false);
+    assert.ok(result.falseOv);
+    assert.equal(typeof result.falseOv.voidedCount, "number");
   });
 });
