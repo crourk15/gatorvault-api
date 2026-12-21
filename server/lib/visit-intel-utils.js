@@ -34,8 +34,15 @@ function isBoardIntelVisitFresh(visitStart, visitEnd, asOf = new Date(), maxAgeD
 function isVerifiedVisitLogSource(source, entry = null) {
   const src = String(source || '').toLowerCase();
   if (VERIFIED_VISIT_SOURCES.has(src)) return true;
-  // Beat desk / writer ingest already resolved a playerSlug — treat as verified visit intel.
-  if (/beat/.test(src) && (entry?.identityConfirmed || entry?.playerSlug)) return true;
+  // Beat desk / writer ingest already resolved a playerSlug — UV is verified.
+  // Beat OV is verified only with schedule language (will/set/taking OV), not a feature mention.
+  if (/beat/.test(src) && (entry?.identityConfirmed || entry?.playerSlug)) {
+    const visitType = String(entry?.visitType || entry?.eventType || '').toLowerCase();
+    if (isOfficialVisitType(visitType)) {
+      return require('./scheduled-official-visit').beatOfficialVisitHasSchedule(entry);
+    }
+    return true;
+  }
   return false;
 }
 

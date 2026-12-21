@@ -415,14 +415,17 @@ function isOfficialVisitText(text) {
   const t = String(text || '');
   if (isHomeVisitText(t)) return false;
   if (/unofficial\s+visit|\buv\b/i.test(t)) return false;
-  return /official\s+visit|\bov\b/i.test(t);
+  return require('./scheduled-official-visit').isScheduledOfficialVisitText(t);
 }
 
 function resolveEventType(text) {
   if (isHomeVisitText(text)) return 'home_visit';
   if (isOfficialVisitText(text)) return 'official_visit';
+  const { isOfficialVisitMention } = require('./scheduled-official-visit');
+  if (isOfficialVisitMention(text) && !isOfficialVisitText(text)) return 'target_update';
   if (UNOFFICIAL_VISIT_RE.test(text)) return 'unofficial_visit';
-  return 'official_visit';
+  if (isVisitSchedulePost(text)) return 'unofficial_visit';
+  return 'target_update';
 }
 
 const POS_PREFIX_RE =
@@ -489,6 +492,11 @@ function parseBeatPostForVisitIntel(post, { logSkips = true } = {}) {
 
   if (!text) {
     if (logSkips) logBeatPostSkip(post, 'empty_text', 'non_player_intel');
+    return null;
+  }
+
+  if (cancelParser.isVisitCancelPost(text)) {
+    if (logSkips) logBeatPostSkip(post, 'ov_cancel', 'filtered');
     return null;
   }
 

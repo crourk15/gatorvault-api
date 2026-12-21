@@ -25,7 +25,7 @@ describe("dig-deeper visit alerts", () => {
         eventType: "official_visit",
         visitStart: "2099-10-02",
         identityConfirmed: true,
-        detail: "qa verified",
+        detail: "QA Verified will take an official visit to Florida on 2099-10-02.",
         fingerprint: fp,
       },
       { slug: "qa-verified-ov-alert", name: "QA Verified OV", on3Id: null },

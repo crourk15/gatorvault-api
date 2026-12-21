@@ -60,6 +60,19 @@ async function reconcileVisitIntelInStore(options = {}) {
   const asOf = options.asOf ? new Date(options.asOf) : new Date();
   const visitLogs = visitLogStore.loadDoc().items || [];
   const boardSnapshotBefore = getVisitIntelBoardSnapshot(visitLogs, asOf);
+  let falseOv = { voidedCount: 0, playersCleared: [] };
+  try {
+    falseOv = await require('./false-ov-heal').scrubUnscheduledBeatOfficialVisits({
+      dryRun: options.dryRun,
+      asOf,
+    });
+  } catch (err) {
+    falseOv = {
+      voidedCount: 0,
+      playersCleared: [],
+      error: err instanceof Error ? err.message : String(err),
+    };
+  }
   const expire = await expireStaleVisitIntelInStore({ ...options, asOf });
   let futurecastCacheCleared = false;
 
@@ -72,6 +85,7 @@ async function reconcileVisitIntelInStore(options = {}) {
   const boardSnapshotAfter = getVisitIntelBoardSnapshot(visitLogs, asOf);
   return {
     ...expire,
+    falseOv,
     futurecastCacheCleared,
     reconciledAt: asOf.toISOString(),
     boardSnapshotBefore,

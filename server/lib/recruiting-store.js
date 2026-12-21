@@ -1622,10 +1622,19 @@ async function upsertTargetFromVisitIntel(intel) {
   if (existing && isFloridaCommit(existing)) return existing;
 
   const isCancel = intel.eventType === 'visit_cancelled' || intel.eventType === 'ov_change';
-  const eventType =
+  let eventType =
     isCancel ? 'visit_cancelled' : intel.eventType === 'official_visit' || intel.eventType === 'unofficial_visit'
       ? intel.eventType
       : intel.eventType || 'target_update';
+  if (eventType === 'official_visit' && /beat/i.test(String(intel.source || intel.sourceType || ''))) {
+    try {
+      const { isScheduledOfficialVisitText } = require('./scheduled-official-visit');
+      const blob = [intel.detail, intel.text, intel.status].filter(Boolean).join(' ');
+      if (!isScheduledOfficialVisitText(blob)) eventType = 'target_update';
+    } catch {
+      /* fail closed to target_update below only when module missing */
+    }
+  }
 
   const mergedPlayer = {
     ...(existing || {}),
