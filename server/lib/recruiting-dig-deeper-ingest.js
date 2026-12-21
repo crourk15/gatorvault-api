@@ -44,16 +44,37 @@ async function recordBeatVisitLog(row, player, source = 'auto:beat-writer') {
   const school =
     eventType === 'ov_change' ? row.cancelledSchool || 'Florida' : 'Florida';
   const visitType = visitTypeForBeatEvent(eventType);
+  const detail = String(row.detail || row.text || '');
+  if (row.identityConfirmed === false && isOfficialVisitType(visitType)) {
+    return { item: null, created: false, duplicate: false, reason: 'unverified_source' };
+  }
+  if (isOfficialVisitType(visitType)) {
+    const { isScheduledOfficialVisitText, hasVisitWhenAnchor } = require('./scheduled-official-visit');
+    if (!isScheduledOfficialVisitText(detail)) {
+      return { item: null, created: false, duplicate: false, reason: 'unscheduled_ov_mention' };
+    }
+    const anchor = row.visitStart || row.visitDates;
+    if (!anchor) {
+      return { item: null, created: false, duplicate: false, reason: 'no_visit_anchor' };
+    }
+    const publishedDay = String(reportedAt || '').slice(0, 10);
+    const anchorDay = String(anchor).slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}/.test(anchorDay) && anchorDay === publishedDay && !hasVisitWhenAnchor(detail)) {
+      return { item: null, created: false, duplicate: false, reason: 'article_date_is_not_visit_date' };
+    }
+  }
   return visitLogStore.appendVisitLog({
     playerSlug: player.slug,
     playerId: player.on3Id || row.on3Id,
     playerName: player.name,
     school,
     visitType,
-    date: row.visitStart || row.visitDates || reportedAt,
+    date: isOfficialVisitType(visitType)
+      ? row.visitStart || row.visitDates
+      : row.visitStart || row.visitDates || reportedAt,
     source,
     reportedAt,
-    detail: row.detail,
+    detail: row.detail || detail.slice(0, 280) || null,
     // Beat writer only reaches here after identity confirmation.
     identityConfirmed: row.identityConfirmed !== false,
   });
