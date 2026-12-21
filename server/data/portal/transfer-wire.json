@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-16T15:00:00.000Z",
+  "updatedAt": "2026-12-21T20:16:00.000Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,23 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "bryce-underwood-enter",
+      "kind": "enter",
+      "name": "Bryce Underwood",
+      "slug": "bryce-underwood",
+      "position": "QB",
+      "listedPosition": "QB",
+      "room": "QB",
+      "school": "Michigan",
+      "reporter": "PeteNakos",
+      "text": "Michigan quarterback Bryce Underwood plans to enter the NCAA transfer portal, his rep Brandon Grier of Equity Sports tells On3's Pete Nakos and Hayes Fawcett.",
+      "source": "on3",
+      "handle": "PeteNakos",
+      "sourceUrl": "https://www.on3.com/news/michigan-qb-bryce-underwood-plans-enter-ncaa-transfer-portal/",
+      "announcedAt": "2026-12-21T20:16:00.000Z",
+      "note": "Nakos / Hayes / ESPN Dec 21. ESPN Michigan roster already dropped him, so universe scan never scored him. 2026 ESPN: 94/173, 54.3%, 1,163 yards, 6 TD, 7 INT, 114 rating. GVPS 47.5 Pass — Watch, not Call. Do not jump Stokes / McComb / Purdie. Fan incoming stays empty."
+    },
     {
       "id": "justin-stevenson-enter",
       "kind": "enter",

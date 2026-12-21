@@ -219,6 +219,66 @@ test('Hayes Safety tweet stamps Tae Harris enter and keeps him off the S hunt', 
   assert.equal(JSON.stringify(prep).includes('Tae Harris'), false);
 });
 
+test('Nakos Underwood copy stamps ENTERING on QB Watch without taking the Call', async () => {
+  const event = parseTransferPortalText(
+    "Michigan quarterback Bryce Underwood plans to enter the NCAA transfer portal, his rep Brandon Grier of Equity Sports tells On3's Pete Nakos and Hayes Fawcett."
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'bryce-underwood');
+  assert.equal(event.school, 'Michigan');
+  assert.equal(event.room, 'QB');
+  const chip = {
+    name: 'Bryce Underwood',
+    slug: 'bryce-underwood',
+    espnId: '5141741',
+    room: 'QB',
+    roomTier: 'high',
+    fromSchool: 'Michigan Wolverines',
+    conferenceTier: 'p4',
+    ht: '6\' 4"',
+    heightInches: 76,
+    wt: 230,
+    yearsLeft: 3,
+    passingAttempts: 173,
+    passingYards: 1163,
+    gvps: 47.5,
+    huntEligible: false,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  assert.equal(shouldPromoteEnteredHunt(chip, 'QB', 'high'), false);
+  assert.equal(shouldKeepEnteredWatch(chip), true);
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'high', rank: 3, urn: 88 }],
+    hunt: {
+      QB: [
+        { name: 'Marcus Stokes', slug: 'marcus-stokes', gvps: 84.4, huntEligible: true, hasPpg: true, frameOk: true },
+        { name: 'David McComb', slug: 'david-mccomb', gvps: 82.4, huntEligible: true, hasPpg: true, frameOk: true },
+        { name: 'Deshawn Purdie', slug: 'deshawn-purdie', gvps: 82.3, huntEligible: true, hasPpg: true, frameOk: true },
+      ],
+    },
+    next: { QB: [] },
+    watch: { QB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'watch');
+  assert.equal(universe.watch.QB[0].slug, 'bryce-underwood');
+  assert.equal(universe.watch.QB[0].portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(universe.watch.QB[0].announcedPortal, true);
+  assert.equal(
+    (universe.hunt.QB || []).some((row) => row.slug === 'bryce-underwood'),
+    false
+  );
+  assert.equal(universe.hunt.QB.map((row) => row.slug).join(','), 'marcus-stokes,david-mccomb,deshawn-purdie');
+  const prep = await getFanPortalPrepLive(new Date('2026-12-21T20:30:00Z'));
+  const qb = prep.rooms.find((row) => row.room === 'QB');
+  const names = (qb.scanTargets || []).map((row) => row.name);
+  assert.equal(names.includes('Bryce Underwood'), false);
+  assert.equal(names[0], 'Marcus Stokes');
+});
+
 test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting incoming', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-01T22:30:00Z'));
   const qb = prep.rooms.find((row) => row.room === 'QB');
