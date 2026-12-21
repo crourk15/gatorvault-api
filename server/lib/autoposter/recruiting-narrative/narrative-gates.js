@@ -16,7 +16,7 @@ const RUMOR_RE =
 const UF_RE = /\b(florida|gators|gator|\buf\b|gainesville|swamp)\b/i;
 
 const HARD_EVENT_RE =
-  /\b(?:committed|commits?|decommit|flip(?:ped)?|entered the portal|official visit|\bov\b|decision day|announcement (?:coming|today))\b/i;
+  /\b(?:committed|commits?|decommit|flip(?:ped)?|entered the portal|decision day|announcement (?:coming|today))\b/i;
 
 const IMPLIED_EVENT_RE =
   /\b(just\s+offered|received\s+an?\s+offer\s+today|re-?offered\s+today|leaning\s+to|top\s+(?:\d+|five|three|two)\s+schools?|crystal\s+ball|prediction\s+machine)\b/i;
@@ -44,6 +44,11 @@ function isRecruitingNarrativeBeat(beatText = '', ctx = {}) {
   if (!beat || !isFloridaRelevant(beat)) return false;
   if (isRumorBeat(beat)) return false;
   if (HARD_EVENT_RE.test(beat)) return false;
+  try {
+    if (require('../../scheduled-official-visit').isScheduledOfficialVisitText(beat)) return false;
+  } catch {
+    /* optional */
+  }
   if (isFreshOfferBeat(beat)) return false;
   if (!hasNarrativeSignals(beat)) return false;
   const playerName = extractPlayerName(beat, ctx);
@@ -58,6 +63,13 @@ function passesNarrativeDetectionGate(beatText = '', post = null) {
   if (!isFloridaRelevant(beat)) return { ok: false, reason: 'not_uf' };
   if (isRumorBeat(beat)) return { ok: false, reason: 'rumor_blocked' };
   if (HARD_EVENT_RE.test(beat)) return { ok: false, reason: 'hard_event' };
+  try {
+    if (require('../../scheduled-official-visit').isScheduledOfficialVisitText(beat)) {
+      return { ok: false, reason: 'hard_event' };
+    }
+  } catch {
+    /* optional */
+  }
   if (isFreshOfferBeat(beat)) return { ok: false, reason: 'fresh_offer' };
   if (!hasNarrativeSignals(beat)) return { ok: false, reason: 'no_narrative_signal' };
   const playerName = extractPlayerName(beat, post || {});

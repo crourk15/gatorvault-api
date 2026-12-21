@@ -44,7 +44,13 @@ function resolveEventTypeFromText(text, fallback = null) {
   if (!t.trim()) return fallback;
   if (/visit\s+cancel|cancelled\s+.*visit|ov\s+cancel/i.test(t)) return 'visit_cancelled';
   if (/unofficial\s+visit|\buv\b/i.test(t)) return 'unofficial_visit';
-  if (/official\s+visit|\bov\b/i.test(t)) return 'official_visit';
+  try {
+    if (require('./scheduled-official-visit').isScheduledOfficialVisitText(t)) return 'official_visit';
+  } catch {
+    if (/official\s+visit|\bov\b/i.test(t) && /(?:will|set\s+to|set\s+for|taking|scheduled)/i.test(t)) {
+      return 'official_visit';
+    }
+  }
   if (/prediction|futurecast|pick\s+to|pm\s+pick/i.test(t)) return 'prediction';
   if (/commit|flipped|pledged/i.test(t)) return 'commit';
   return fallback;

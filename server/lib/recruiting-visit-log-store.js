@@ -132,6 +132,24 @@ function appendVisitLog(entry) {
   return { item: row, created: true, duplicate: false };
 }
 
+function voidVisitLogs(predicate) {
+  const match = typeof predicate === 'function' ? predicate : () => false;
+  const doc = loadDoc();
+  const items = Array.isArray(doc.items) ? doc.items : [];
+  const removed = [];
+  const kept = [];
+  for (const item of items) {
+    if (match(item)) removed.push(item);
+    else kept.push(item);
+  }
+  if (!removed.length) {
+    return { removed: [], remaining: kept.length, changed: false };
+  }
+  doc.items = kept;
+  saveDoc(doc);
+  return { removed, remaining: kept.length, changed: true };
+}
+
 function listVisitLogs({ playerSlug = null, limit = 100, since = null } = {}) {
   const { scrubVisitLogRows } = require('./recruiting-visit-scrub');
   const doc = loadDoc();
@@ -153,6 +171,7 @@ module.exports = {
   visitLogFingerprint,
   normalizeVisitLog,
   appendVisitLog,
+  voidVisitLogs,
   listVisitLogs,
   loadDoc,
 };
