@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T23:15:39.945Z",
-  "playerCount": 124,
+  "generatedAt": "2026-12-21T21:32:08.376Z",
+  "playerCount": 125,
   "players": [
     {
       "slug": "aaron-clark",
@@ -555,6 +555,37 @@
       "beatTake": "Davis had a career day at No. 8 Wake Forest: 7 tackles, 2.5 sacks, 2 hurries, and a forced fumble. Duke's notes. Season: 5.5 sacks.",
       "lastGame": "2.5 sacks vs No. 8 Wake Forest",
       "beatTakeAt": "2026-11-30"
+    },
+    {
+      "slug": "bryce-underwood",
+      "name": "Bryce Underwood",
+      "position": "QB",
+      "room": "QB",
+      "category": "portal_scan",
+      "status": "portal_watch",
+      "school": "Michigan Wolverines",
+      "previousSchool": "Michigan Wolverines",
+      "committedTo": null,
+      "height": "6' 4\"",
+      "weight": 230,
+      "jersey": "19",
+      "conference": "Big Ten Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 3,
+      "announcedPortal": true,
+      "portalStatus": "ENTERING",
+      "gvpsScore": 47.5,
+      "gvpsBand": "Pass",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "Big Ten quarterback. 6' 4 230. Three years left. Entering the portal. Watch — not a GatorVault Call. 2026 ESPN: 94/173, 54.3%, 1,163 yards, 6 TD, 7 INT. No invented PFF or comp.",
+      "profileNote": "Big Ten quarterback. 6' 4 230. Three years left. Entering the portal. Watch — not a GatorVault Call. 2026 ESPN: 94/173, 54.3%, 1,163 yards, 6 TD, 7 INT. No invented PFF or comp.",
+      "beatTake": "Nakos / Hayes / On3 / ESPN Dec 21: plans to enter. ESPN Michigan roster already dropped him. Production-pending GatorVault call — no invented comp until film sit.",
+      "lastGame": "2026: 94/173 · 1,163 yards · 6 TD · 7 INT",
+      "beatTakeAt": "2026-12-21",
+      "hometown": "Detroit, MI",
+      "announcedReturn": false
     },
     {
       "slug": "cade-keith",

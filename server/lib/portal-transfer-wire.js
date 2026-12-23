@@ -498,7 +498,34 @@ async function lookupEspnEnteredPlayer(event) {
   const merged = espn.mergeRosterAndStats(roster.players || [], stats.players || []);
   const slug = String(event.slug || slugify(event.name)).toLowerCase();
   const named = merged.filter((row) => String(row.slug || slugify(row.name)).toLowerCase() === slug);
-  if (!named.length) return null;
+  if (!named.length) {
+    // ESPN drops some enters off the roster before the portal window.
+    // League counting stats still have them — attach school identity so
+    // Watch can stamp. Do not invent size; compact chips carry ht/wt.
+    try {
+      const league = await espn.loadLeagueStats();
+      const hit = (league.players || []).find(
+        (row) => String(slugify(row.name || '')).toLowerCase() === slug
+      );
+      if (hit) {
+        return {
+          ...hit,
+          slug,
+          position: hit.position || event.position || event.listedPosition,
+          fromSchool: team.name,
+          school: team.name,
+          conference: team.conference,
+          conferenceTier: team.conferenceTier,
+          subdivision: team.subdivision,
+          teamId: team.id,
+          source: 'espn-league',
+        };
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
   if (named.length === 1) return named[0];
   const pos = String(event.position || event.listedPosition || '').toUpperCase();
   const room = String(event.room || '').toUpperCase();
