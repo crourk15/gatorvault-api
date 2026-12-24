@@ -337,6 +337,23 @@ test('Ogbebor Thamel enter stays IDL Call #1 as CONFIRMED ENTRY', async () => {
   assert.equal(JSON.stringify(prep.incoming || []).includes('Ogbebor'), false);
 });
 
+test('Gabriel Hummer enter stays IDL Call #2 as CONFIRMED ENTRY behind Ogbebor', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-24T18:00:00Z'));
+  const idl = prep.rooms.find((row) => row.room === 'IDL');
+  const names = (idl.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Nissi Ogbebor');
+  assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
+  const ogbebor = (idl.scanTargets || []).find((row) => row.slug === 'nissi-ogbebor');
+  const gabriel = (idl.scanTargets || []).find((row) => row.slug === 'nate-gabriel');
+  assert.equal(ogbebor.announcedPortal, true);
+  assert.equal(ogbebor.gvpsScore, 86.3);
+  assert.equal(gabriel.announcedPortal, true);
+  assert.equal(gabriel.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(gabriel.gvpsScore, 80.3);
+  assert.equal(gabriel.wt, 295);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Gabriel'), false);
+});
+
 test('Stevenson Hummer enter stays on the WR Call as CONFIRMED ENTRY behind Jones', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-16T16:00:00Z'));
   const wr = prep.rooms.find((row) => row.room === 'WR');
@@ -832,6 +849,64 @@ test('Hummer North Texas WR copy stamps Stevenson ENTERING without jumping Jones
   assert.equal(universe.hunt.WR[1].slug, 'justin-stevenson');
   assert.equal(stevenson.portalStatus, 'CONFIRMED ENTRY');
   assert.equal(stevenson.announcedPortal, true);
+});
+
+test('Hummer WVU DT copy stamps Gabriel ENTERING without jumping Ogbebor', () => {
+  const event = parseTransferPortalText(
+    'West Virginia DT Nate Gabriel plans to enter the transfer portal, @austingwalton of @nxtsportsagency tells @247Sports.\n\nThe 6-3, 317-pound DT posted 31 tackles, 4.5 TFLs and 2 sacks this season along with 16 pressures in 647 snaps.\n\n2 seasons of eligibility remaining and has played over 1,000 career snaps.'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'nate-gabriel');
+  assert.equal(event.school, 'West Virginia');
+  assert.equal(event.room, 'IDL');
+  const chip = {
+    name: 'Nate Gabriel',
+    slug: 'nate-gabriel',
+    room: 'IDL',
+    roomTier: 'high',
+    fromSchool: 'West Virginia Mountaineers',
+    conferenceTier: 'p4',
+    ht: '6\'3"',
+    heightInches: 75,
+    wt: 295,
+    yearsLeft: 2,
+    gvps: 80.3,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'IDL', tier: 'high', rank: 4, urn: 88 }],
+    hunt: {
+      IDL: [
+        {
+          name: 'Nissi Ogbebor',
+          slug: 'nissi-ogbebor',
+          gvps: 86.3,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          ht: '6\'6"',
+          wt: 300,
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+        },
+        { ...chip, gvps: 80.3 },
+      ],
+    },
+    next: { IDL: [] },
+    watch: { IDL: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.IDL[0].slug, 'nissi-ogbebor');
+  const gabriel = universe.hunt.IDL.find((row) => row.slug === 'nate-gabriel');
+  assert.equal(universe.hunt.IDL[1].slug, 'nate-gabriel');
+  assert.equal(gabriel.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(gabriel.announcedPortal, true);
+  assert.equal(gabriel.gvps, 80.3);
 });
 
 test('Thamel Syracuse DT copy stamps Ogbebor ENTERING without leaving IDL #1', () => {

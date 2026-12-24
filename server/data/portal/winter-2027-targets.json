@@ -476,14 +476,14 @@
         "jersey": null,
         "yearsLeft": 2,
         "note": null,
-        "announcedPortal": false,
+        "announcedPortal": true,
         "gvpsScore": 80.3,
         "gvpsBand": "Strong",
         "incomplete": false,
-        "portalStatus": "NOT IN PORTAL",
+        "portalStatus": "CONFIRMED ENTRY",
         "productionPath": null,
         "source": "espn-universe",
-        "sourceUrl": null
+        "sourceUrl": "https://x.com/chris_hummer"
       }
     ],
     "LB": [
@@ -1687,14 +1687,14 @@
       "jersey": null,
       "yearsLeft": 2,
       "note": null,
-      "announcedPortal": false,
+      "announcedPortal": true,
       "gvpsScore": 80.3,
       "gvpsBand": "Strong",
       "incomplete": false,
-      "portalStatus": "NOT IN PORTAL",
+      "portalStatus": "CONFIRMED ENTRY",
       "productionPath": null,
       "source": "espn-universe",
-      "sourceUrl": null
+      "sourceUrl": "https://x.com/chris_hummer"
     },
     {
       "name": "Peyton Seelmann",
