@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-21T20:16:00.000Z",
+  "updatedAt": "2026-12-24T17:43:00.000Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,23 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "nate-gabriel-enter",
+      "kind": "enter",
+      "name": "Nate Gabriel",
+      "slug": "nate-gabriel",
+      "position": "IDL",
+      "listedPosition": "DT",
+      "room": "IDL",
+      "school": "West Virginia",
+      "reporter": "Chris Hummer",
+      "text": "West Virginia DT Nate Gabriel plans to enter the transfer portal, @austingwalton of @nxtsportsagency tells @247Sports.\n\nThe 6-3, 317-pound DT posted 31 tackles, 4.5 TFLs and 2 sacks this season along with 16 pressures in 647 snaps.\n\n2 seasons of eligibility remaining and has played over 1,000 career snaps.",
+      "source": "chrishummer",
+      "handle": "chris_hummer",
+      "sourceUrl": "https://x.com/chris_hummer",
+      "announcedAt": "2026-12-24T17:43:00.000Z",
+      "note": "Hummer / Austin Walton (NXT) / 247Sports Dec 24. Already IDL Call #2 (GVPS 80.3, leftover 2, 6-3 295 ESPN). Stamp ENTERING, do not jump Ogbebor 86.3. ESPN 2026: 31 tackles, 2 sacks. Hummer 4.5 TFL / 16 pressures / 647 snaps is the beat box, not a PFF overall. Keep ESPN 295 for the two-gap cutoff; tweet lists 317. Fan incoming stays empty."
+    },
     {
       "id": "bryce-underwood-enter",
       "kind": "enter",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T21:32:08.376Z",
+  "generatedAt": "2026-12-24T17:49:40.044Z",
   "playerCount": 125,
   "players": [
     {
@@ -2632,7 +2632,7 @@
       "position": "IDL",
       "room": "IDL",
       "category": "portal_scan",
-      "status": "portal_watch",
+      "status": "portal",
       "school": "West Virginia Mountaineers",
       "previousSchool": "West Virginia Mountaineers",
       "committedTo": null,
@@ -2643,14 +2643,17 @@
       "pffGrade": null,
       "snaps": null,
       "yearsLeft": 2,
-      "announcedPortal": false,
-      "portalStatus": "WATCH",
+      "announcedPortal": true,
+      "portalStatus": "ENTERING",
       "gvpsScore": 80.3,
       "gvpsBand": "Strong",
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "skinny": "Big 12 interior defensive line. 6' 3 295. Two years left. Not in the portal yet.",
-      "profileNote": "Big 12 interior defensive line. 6' 3 295. Two years left. Not in the portal yet.",
+      "skinny": "Big 12 interior defensive line. 6' 3 295. Two years left. Entering the portal.",
+      "profileNote": "Big 12 interior defensive line. 6' 3 295. Two years left. Entering the portal.",
+      "beatTake": "Chris Hummer / Austin Walton (NXT) / 247Sports Dec 24: Gabriel plans to enter. ESPN 2026: 31 tackles, 2 sacks, 1 PD, 1 FF. Hummer cites 4.5 TFL, 16 pressures, 647 snaps, 1,000+ career snaps. Tweet lists 6-3 317; ESPN roster is 6-3 295 — two-gap cutoff holds. No PFF overall on our overlay. GVPS 80.3 Strong. Already IDL Call #2 — ENTERING does not jump Ogbebor 86.3.",
+      "lastGame": "31 tackles · 2 sacks · 647 snaps (Hummer)",
+      "beatTakeAt": "2026-12-24",
       "announcedReturn": false
     },
     {
