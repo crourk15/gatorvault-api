@@ -370,14 +370,14 @@
         "jersey": null,
         "yearsLeft": 3,
         "note": null,
-        "announcedPortal": false,
+        "announcedPortal": true,
         "gvpsScore": 87.7,
         "gvpsBand": "Strong",
         "incomplete": false,
-        "portalStatus": "NOT IN PORTAL",
+        "portalStatus": "CONFIRMED ENTRY",
         "productionPath": null,
         "source": "espn-universe",
-        "sourceUrl": null
+        "sourceUrl": "https://247sports.com/player/tayvion-lawson-46155835/"
       },
       {
         "name": "Mike Lindsay",
@@ -1583,14 +1583,14 @@
       "jersey": null,
       "yearsLeft": 3,
       "note": null,
-      "announcedPortal": false,
+      "announcedPortal": true,
       "gvpsScore": 87.7,
       "gvpsBand": "Strong",
       "incomplete": false,
-      "portalStatus": "NOT IN PORTAL",
+      "portalStatus": "CONFIRMED ENTRY",
       "productionPath": null,
       "source": "espn-universe",
-      "sourceUrl": null
+      "sourceUrl": "https://247sports.com/player/tayvion-lawson-46155835/"
     },
     {
       "name": "Mike Lindsay",
