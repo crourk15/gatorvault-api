@@ -264,14 +264,14 @@
         "jersey": null,
         "yearsLeft": 3,
         "note": null,
-        "announcedPortal": false,
+        "announcedPortal": true,
         "gvpsScore": 82.4,
         "gvpsBand": "Strong",
         "incomplete": false,
-        "portalStatus": "NOT IN PORTAL",
+        "portalStatus": "CONFIRMED ENTRY",
         "productionPath": null,
         "source": "espn-universe",
-        "sourceUrl": null
+        "sourceUrl": "https://heavy.com/sports/college-football/miami-ohio-qb-david-mccomb-makes-transfer-decision-drew-bellisari/"
       },
       {
         "name": "Deshawn Purdie",
@@ -1479,14 +1479,14 @@
       "jersey": null,
       "yearsLeft": 3,
       "note": null,
-      "announcedPortal": false,
+      "announcedPortal": true,
       "gvpsScore": 82.4,
       "gvpsBand": "Strong",
       "incomplete": false,
-      "portalStatus": "NOT IN PORTAL",
+      "portalStatus": "CONFIRMED ENTRY",
       "productionPath": null,
       "source": "espn-universe",
-      "sourceUrl": null
+      "sourceUrl": "https://heavy.com/sports/college-football/miami-ohio-qb-david-mccomb-makes-transfer-decision-drew-bellisari/"
     },
     {
       "name": "Deshawn Purdie",

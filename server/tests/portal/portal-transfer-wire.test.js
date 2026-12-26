@@ -219,6 +219,63 @@ test('Hayes Safety tweet stamps Tae Harris enter and keeps him off the S hunt', 
   assert.equal(JSON.stringify(prep).includes('Tae Harris'), false);
 });
 
+test('Nakos Miami (Ohio) QB copy stamps McComb ENTERING without jumping Stokes', () => {
+  const event = parseTransferPortalText(
+    'Miami (Ohio) QB David McComb plans to enter the transfer portal, @PeteNakos reports. Threw for 1,121 yards with 10 total TDs in four games before an injury.'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'david-mccomb');
+  assert.equal(event.room, 'QB');
+  assert.equal(isFloridaSchoolName(event.school), false);
+  const chip = {
+    name: 'David McComb',
+    slug: 'david-mccomb',
+    room: 'QB',
+    roomTier: 'high',
+    fromSchool: 'Miami (OH) RedHawks',
+    conferenceTier: 'g5',
+    ht: '6\'4"',
+    heightInches: 76,
+    wt: 220,
+    yearsLeft: 3,
+    gvps: 82.4,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'high', rank: 3, urn: 88 }],
+    hunt: {
+      QB: [
+        {
+          name: 'Marcus Stokes',
+          slug: 'marcus-stokes',
+          gvps: 84.4,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+        },
+        { ...chip, gvps: 82.4 },
+        { name: 'Deshawn Purdie', slug: 'deshawn-purdie', gvps: 82.3, huntEligible: true, hasPpg: true, frameOk: true },
+      ],
+    },
+    next: { QB: [] },
+    watch: { QB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.QB[0].slug, 'marcus-stokes');
+  assert.equal(universe.hunt.QB[1].slug, 'david-mccomb');
+  const mccomb = universe.hunt.QB.find((row) => row.slug === 'david-mccomb');
+  assert.equal(mccomb.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(mccomb.announcedPortal, true);
+  assert.equal(mccomb.gvps, 82.4);
+});
+
 test('Nakos Underwood copy stamps ENTERING on QB Watch without taking the Call', async () => {
   const event = parseTransferPortalText(
     "Michigan quarterback Bryce Underwood plans to enter the NCAA transfer portal, his rep Brandon Grier of Equity Sports tells On3's Pete Nakos and Hayes Fawcett."
@@ -291,6 +348,22 @@ test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting inco
   assert.equal(names.includes('Mason Heintschel'), false);
   assert.equal(names.includes('JC Evans'), false);
   assert.equal(!!stokes.incomplete, false);
+});
+
+test('McComb Nakos enter stays QB Call #2 as CONFIRMED ENTRY behind Stokes', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-26T05:00:00Z'));
+  const qb = prep.rooms.find((row) => row.room === 'QB');
+  const names = (qb.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Marcus Stokes');
+  assert.ok(names.includes('David McComb'), `QB hunt was ${names.join(', ')}`);
+  const stokes = (qb.scanTargets || []).find((row) => row.slug === 'marcus-stokes');
+  const mccomb = (qb.scanTargets || []).find((row) => row.slug === 'david-mccomb');
+  assert.equal(stokes.gvpsScore, 84.4);
+  assert.equal(mccomb.announcedPortal, true);
+  assert.equal(mccomb.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(mccomb.gvpsScore, 82.4);
+  assert.equal(names.indexOf('David McComb'), 1);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('McComb'), false);
 });
 
 test('CB GatorVault Call is formula order, not who entered', async () => {
