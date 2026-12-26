@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-26T05:07:00.000Z",
+  "updatedAt": "2026-12-26T23:05:00.000Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,23 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "tayvion-lawson-enter",
+      "kind": "enter",
+      "name": "Tay'vion Lawson",
+      "slug": "tayvion-lawson",
+      "position": "CB",
+      "listedPosition": "CB",
+      "room": "CB",
+      "school": "Kennesaw State",
+      "reporter": "247Sports",
+      "text": "Kennesaw State CB Tay'vion Lawson has entered the NCAA transfer portal",
+      "source": "247sports",
+      "handle": "247SportsPortal",
+      "sourceUrl": "https://247sports.com/player/tayvion-lawson-46155835/",
+      "announcedAt": "2026-12-26T23:00:00.000Z",
+      "note": "247Sports / RecruitSignal Dec 26. Already CB Call #3 (GVPS 87.7 Strong, leftover 3, 6-2 199). Stamp ENTERING, do not jump Kerr 92.1 or Gordon 89.9. 2026: 62 tackles (40 solo), 2 TFL, 2 INT, 8 PBU. Jacksonville FL native — not a Florida-out. No PFF overall on our overlay. Fan incoming stays empty."
+    },
     {
       "id": "david-mccomb-enter",
       "kind": "enter",

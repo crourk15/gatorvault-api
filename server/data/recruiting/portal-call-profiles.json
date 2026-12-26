@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T05:08:59.941Z",
+  "generatedAt": "2026-12-26T23:07:18.965Z",
   "playerCount": 125,
   "players": [
     {
@@ -3004,7 +3004,7 @@
       "position": "CB",
       "room": "CB",
       "category": "portal_scan",
-      "status": "portal_watch",
+      "status": "portal",
       "school": "Kennesaw State Owls",
       "previousSchool": "Kennesaw State Owls",
       "committedTo": null,
@@ -3015,15 +3015,18 @@
       "pffGrade": null,
       "snaps": null,
       "yearsLeft": 3,
-      "announcedPortal": false,
+      "announcedPortal": true,
       "announcedReturn": false,
-      "portalStatus": "WATCH",
+      "portalStatus": "ENTERING",
       "gvpsScore": 87.7,
       "gvpsBand": "Strong",
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "skinny": "C-USA corner. 6' 2 199. Three years left. Not in the portal yet.",
-      "profileNote": "C-USA corner. 6' 2 199. Three years left. Not in the portal yet."
+      "skinny": "C-USA corner. 6' 2 199. Three years left. Entering the portal.",
+      "profileNote": "C-USA corner. 6' 2 199. Three years left. Entering the portal.",
+      "beatTake": "247Sports / RecruitSignal Dec 26: Lawson has entered. 2026: 62 tackles (40 solo), 2 TFL, 2 INT, 8 PBU. Jacksonville FL native, leftover 3, 6-2 199. GVPS 87.7 Strong. Already CB Call #3 — ENTERING does not jump Kerr 92.1 or Gordon 89.9. No PFF overall on our overlay.",
+      "lastGame": "62 tackles · 2 INT · 8 PBU",
+      "beatTakeAt": "2026-12-26"
     },
     {
       "slug": "tayven-jackson",
