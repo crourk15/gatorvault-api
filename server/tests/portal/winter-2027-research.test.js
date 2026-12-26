@@ -2,6 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   loadWinter2027PortalResearch,
+  loadFloridaStays,
+  floridaStayNames,
   fanPortalCandidatesFromResearch,
   extraYearDecisionNames,
   departingNames,
@@ -33,7 +35,6 @@ test('extra-year seniors are decision year, not departing', () => {
   const departing = departingNames(research);
   const expected = [
     'Bryce Thornton',
-    'DJ Coleman',
     'Eric Singleton Jr.',
     'Knijeah Harris',
     'Kamran James',
@@ -45,11 +46,14 @@ test('extra-year seniors are decision year, not departing', () => {
   }
   const safety = research.needs.find((need) => need.room === 'S');
   assert.ok(safety);
-  assert.deepEqual(safety.decisionYear, ['Bryce Thornton', 'DJ Coleman']);
+  assert.deepEqual(safety.decisionYear, ['Bryce Thornton']);
   assert.equal(safety.tier, 'watch');
   assert.equal(safety.rank, 5);
   assert.match(safety.ifStay, /Watch/);
-  assert.match(safety.ifLeave, /Both starting safety spots open/);
+  assert.match(safety.ifLeave, /Coleman is back/);
+  assert.doesNotMatch(safety.ifLeave, /Both starting safety spots open/);
+  assert.doesNotMatch(safety.ifLeave, /Must add/);
+  assert.ok(safety.returning.includes('DJ Coleman'));
   assert.ok(safety.returning.includes('Cam Dooley'));
   assert.ok(safety.returning.includes('Kanye Clark'));
   assert.deepEqual(safety.departingLikely, ['Alfonzo Allen Jr.']);
@@ -63,6 +67,24 @@ test('extra-year seniors are decision year, not departing', () => {
   assert.equal(qb.tier, 'high');
   assert.equal(research.needs[0].room, 'OT');
   assert.equal(research.needs[0].tier, 'must-add');
+});
+
+test('Dec 17 Florida re-signs lock Coleman off the extra-year board', () => {
+  const stays = loadFloridaStays();
+  const names = floridaStayNames();
+  assert.equal(stays.length, 19);
+  assert.ok(names.includes('DJ Coleman'));
+  assert.ok(names.includes('Aaron Philo'));
+  assert.ok(names.includes('Jayden Woods'));
+  assert.ok(names.includes('Jamari Lyons'));
+  const extraYear = extraYearDecisionNames();
+  assert.equal(extraYear.includes('DJ Coleman'), false);
+  const research = loadWinter2027PortalResearch();
+  const edge = research.needs.find((need) => need.room === 'EDGE');
+  assert.ok(edge.returning.includes('Jayden Woods'));
+  const idl = research.needs.find((need) => need.room === 'IDL');
+  assert.ok(idl.returning.includes('Jamari Lyons'));
+  assert.ok(idl.returning.includes('Brendan Bett'));
 });
 
 test('fan incoming portal board is still empty', async () => {
