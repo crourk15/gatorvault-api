@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-24T17:43:00.000Z",
+  "updatedAt": "2026-12-26T05:07:00.000Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,23 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "david-mccomb-enter",
+      "kind": "enter",
+      "name": "David McComb",
+      "slug": "david-mccomb",
+      "position": "QB",
+      "listedPosition": "QB",
+      "room": "QB",
+      "school": "Miami (OH)",
+      "reporter": "PeteNakos",
+      "text": "Miami (Ohio) QB David McComb plans to enter the transfer portal, @PeteNakos reports. Threw for 1,121 yards with 10 total TDs in four games before an injury.",
+      "source": "on3",
+      "handle": "PeteNakos",
+      "sourceUrl": "https://heavy.com/sports/college-football/miami-ohio-qb-david-mccomb-makes-transfer-decision-drew-bellisari/",
+      "announcedAt": "2026-12-01T16:00:00.000Z",
+      "note": "Nakos / On3 / TransferPortal Dec 1. Already QB Call #2 (GVPS 82.4 Strong, leftover 3, 6-4 220). Stamp ENTERING, do not jump Stokes 84.4. ESPN 2026: 65/103, 63.1%, 1,121 yards, 7 TD, 1 INT, 3 rush TD in four games. Season-ending injury after UConn. No PFF overall on our overlay. Fan incoming stays empty."
+    },
     {
       "id": "nate-gabriel-enter",
       "kind": "enter",

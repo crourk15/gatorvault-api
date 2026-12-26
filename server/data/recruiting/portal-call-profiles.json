@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T17:49:40.044Z",
+  "generatedAt": "2026-12-26T05:08:59.941Z",
   "playerCount": 125,
   "players": [
     {
@@ -982,7 +982,7 @@
       "position": "QB",
       "room": "QB",
       "category": "portal_scan",
-      "status": "portal_watch",
+      "status": "portal",
       "school": "Miami (OH) RedHawks",
       "previousSchool": "Miami (OH) RedHawks",
       "committedTo": null,
@@ -993,14 +993,17 @@
       "pffGrade": null,
       "snaps": null,
       "yearsLeft": 3,
-      "skinny": "MAC quarterback. 6' 4 220. Three years left. Not in the portal yet.",
-      "profileNote": "MAC quarterback. 6' 4 220. Three years left. Not in the portal yet.",
-      "announcedPortal": false,
+      "skinny": "MAC quarterback. 6' 4 220. Three years left. Entering the portal.",
+      "profileNote": "MAC quarterback. 6' 4 220. Three years left. Entering the portal.",
+      "announcedPortal": true,
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "portalStatus": "WATCH",
+      "portalStatus": "ENTERING",
       "gvpsScore": 82.4,
       "gvpsBand": "Strong",
+      "beatTake": "Pete Nakos / On3 / TransferPortal Dec 1: McComb plans to enter. ESPN 2026: 65/103, 63.1%, 1,121 yards, 7 TD, 1 INT, 10.9 YPA, 175.1 rating, 3 rush TD in four games. Season-ending injury after UConn. No PFF overall on our overlay. GVPS 82.4 Strong. Already QB Call #2 — ENTERING does not jump Stokes 84.4.",
+      "lastGame": "1,121 yards · 7 TD · 1 INT · 4 games",
+      "beatTakeAt": "2026-12-01",
       "announcedReturn": false
     },
     {
