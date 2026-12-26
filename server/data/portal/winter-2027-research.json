@@ -1,6 +1,6 @@
 {
   "id": "winter-2027-portal-research",
-  "updatedAt": "2026-12-09T12:20:00.000Z",
+  "updatedAt": "2026-12-17T20:53:00.000Z",
   "fanShip": false,
   "status": "desk-only",
   "fanPrepLive": true,
@@ -113,7 +113,7 @@
       "rank": 3,
       "room": "QB",
       "tier": "high",
-      "why": "Returning depth is not empty: Tramell Jones Jr., Aaron Philo, Will Griffin, Aidan Warner, Aaron Williams — five scholarship QBs, zero confirmed outs. Davin Davidson is a 2027 freshman. A portal starter is live only if one of those 2026 QBs enters. That buy still taxes the tackle budget. Not a Must add off returning bodies.",
+      "why": "Aaron Philo re-signed Dec 8 (Florida Victorious). Returning depth is not empty: Tramell Jones Jr., Aaron Philo, Will Griffin, Aidan Warner, Aaron Williams — five scholarship QBs, zero confirmed outs. Davin Davidson is a 2027 freshman. A portal starter is live only if one of those 2026 QBs enters. That buy still taxes the tackle budget. Not a Must add off returning bodies.",
       "schemeMin": 3,
       "departingLikely": [],
       "hsIncoming": [
@@ -133,7 +133,7 @@
       "rank": 4,
       "room": "IDL",
       "tier": "high",
-      "why": "Kamran James has a 2027 year under 5-for-5 and has not announced. Stay or leave, interior still depends on whether the staff needs a Year-1 two-gap piece. Emmanuel Oyebadejo is a redshirt senior (last year). Bett / McCloud / McCray return. Two 2027 DL commits (Tookes, Kendrick). Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump.",
+      "why": "Brendan Bett re-signed Dec 17 (Florida Victorious). Jamari Lyons has a medical hardship extra year; Kalu, Mbatchou, and Wiggins are confirmed stays (Gators Online Dec 17). Kamran James has a 2027 year under 5-for-5 and has not announced. Stay or leave, interior still depends on whether the staff needs a Year-1 two-gap piece. Emmanuel Oyebadejo is a redshirt senior (last year). Bett / McCloud / McCray plus Lyons / Kalu / Mbatchou return. Two 2027 DL commits (Tookes, Kendrick). Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 5,
       "decisionYear": [
         "Kamran James"
@@ -143,7 +143,11 @@
       "returning": [
         "Brendan Bett",
         "Jeramiah McCloud",
-        "LJ McCray"
+        "LJ McCray",
+        "Jamari Lyons",
+        "DK Kalu",
+        "Joseph Mbatchou",
+        "Jalen Wiggins"
       ],
       "departingLikely": [
         "Emmanuel Oyebadejo",
@@ -160,19 +164,20 @@
       "rank": 5,
       "room": "S",
       "tier": "watch",
-      "why": "Bryce Thornton (32 tackles, 4 PD) and DJ Coleman (42 tackles, 2 PD) have a 2027 year under 5-for-5. Neither is on a Day 1–2 NFL board. Sumrall on Senior Day: the extra year is available. If they take it, Safety is not a Must add — returning two-deep is Thornton / Coleman plus STAR Kanye Clark (34, 3 PD), Lagonza Hayward (26, 3 PD), and Cam Dooley. That meets schemeMin 4. Alfonzo Allen Jr. is a redshirt senior (done). Kailib Dillard is a freshman. Depth still matters; it does not outrank OT or CB. If they enter, both starting spots open and the wire bumps this room to Must add.",
+      "why": "DJ Coleman re-signed Dec 12 (Florida Victorious) — leftover year taken. Dylan Purter (Fr. STAR) is a confirmed stay. Bryce Thornton (32 tackles, 4 PD) still has a 2027 year under 5-for-5 and has not announced. He is not on a Day 1–2 NFL board. If Thornton takes it, Safety is not a Must add — returning two-deep is Thornton / Coleman plus STAR Kanye Clark (34, 3 PD), Lagonza Hayward (26, 3 PD), and Cam Dooley. That meets schemeMin 4. Alfonzo Allen Jr. is a redshirt senior (done). Kailib Dillard is a freshman. Depth still matters; it does not outrank OT or CB. If Thornton enters, one starter hole opens — Coleman is back. Do not bump both spots to Must add.",
       "schemeMin": 4,
       "decisionYear": [
-        "Bryce Thornton",
-        "DJ Coleman"
+        "Bryce Thornton"
       ],
-      "ifStay": "Watch. Returning starters plus Clark / Hayward / Dooley cover the two-deep. Depth only — not the first January slot.",
-      "ifLeave": "Both starting safety spots open. Two-deep is Dooley and Hayward plus Dillard. Wire bumps to Must add.",
+      "ifStay": "Watch. Coleman is back. If Thornton takes the year, returning two-deep is Thornton / Coleman plus Clark / Hayward / Dooley. Depth only — not the first January slot.",
+      "ifLeave": "Thornton walks. Coleman is back. Two-deep is Coleman / Clark / Hayward / Dooley plus Dillard. One starter hole — not both spots. Stay Watch. Hunt a Year-1 range piece only if a difference-maker falls.",
       "returning": [
+        "DJ Coleman",
         "Cam Dooley",
         "Lagonza Hayward",
         "Kanye Clark",
-        "Brayden Slade"
+        "Brayden Slade",
+        "Dylan Purter"
       ],
       "departingLikely": [
         "Alfonzo Allen Jr."
@@ -187,7 +192,7 @@
       "rank": 6,
       "room": "LB",
       "tier": "watch",
-      "why": "Jaden Robinson has a 2027 year under 5-for-5 and has not announced. Stay or leave, linebacker is still only a difference-maker — not a backup. TJ Bullard is a redshirt senior (last year). Graham / Chiles / Ty Jackson / Myles Johnson return. Three 2027 LBs (Ja'Bios Smith, McGaskin, Geathers).",
+      "why": "Aaron Chiles and Ty Jackson re-signed (Florida Victorious). Myles Johnson is a confirmed stay (Gators Online Dec 17). Jaden Robinson has a 2027 year under 5-for-5 and has not announced. Stay or leave, linebacker is still only a difference-maker — not a backup. TJ Bullard is a redshirt senior (last year). Graham / Chiles / Ty Jackson / Myles Johnson return. Three 2027 LBs (Ja'Bios Smith, McGaskin, Geathers).",
       "schemeMin": 5,
       "decisionYear": [
         "Jaden Robinson"
@@ -215,8 +220,11 @@
       "rank": 7,
       "room": "EDGE",
       "tier": "watch",
-      "why": "Jayden Woods is the So. starter. Kofi Asare is R-Sr. One 2027 EDGE (Cahron Wheeler).",
+      "why": "Jayden Woods re-signed Dec 10 (Florida Victorious). He is the So. JACK starter. Kofi Asare is R-Sr. One 2027 EDGE (Cahron Wheeler).",
       "schemeMin": 5,
+      "returning": [
+        "Jayden Woods"
+      ],
       "departingLikely": [
         "Kofi Asare"
       ],
@@ -230,7 +238,7 @@
       "rank": 8,
       "room": "WR",
       "tier": "watch",
-      "why": "Eric Singleton Jr. has a 2027 year under 5-for-5 and has not announced. Kahleil Jackson is a graduate (done). Wilson, Vernell Brown III, Stockton return. Four 2027 WR commits including Royal. Headcount is fine either way. A true WR1 only if Singleton is not back — still a dude, not a body. Hayes Dec 1: true freshman WR Davian Groce (0 snaps, highest-ranked 2026 signee) plans to enter — roster depth, not a hole bump.",
+      "why": "Bailey Stockton re-signed Dec 8 (Florida Victorious). Marquez Daniel (Fr.) is a confirmed stay (Gators Online Dec 17). Eric Singleton Jr. has a 2027 year under 5-for-5 and has not announced. Kahleil Jackson is a graduate (done). Wilson, Vernell Brown III, Stockton return. Four 2027 WR commits including Royal. Headcount is fine either way. A true WR1 only if Singleton is not back — still a dude, not a body. Hayes Dec 1: true freshman WR Davian Groce (0 snaps, highest-ranked 2026 signee) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 7,
       "decisionYear": [
         "Eric Singleton Jr."
@@ -240,7 +248,8 @@
       "returning": [
         "Dallas Wilson",
         "Vernell Brown III",
-        "Bailey Stockton"
+        "Bailey Stockton",
+        "Marquez Daniel"
       ],
       "departingLikely": [
         "Kahleil Jackson",
@@ -275,8 +284,11 @@
       "rank": 10,
       "room": "TE",
       "tier": "stable",
-      "why": "Dippre is R-Jr. Harpring / Amir Jackson return. Douglas and Ballinger arrive. Not a 10-12 slot unless a difference-maker falls.",
+      "why": "Evan Chieca re-signed Dec 15. Dippre is R-Jr. Harpring / Amir Jackson return. Douglas and Ballinger arrive. Not a 10-12 slot unless a difference-maker falls.",
       "schemeMin": 3,
+      "returning": [
+        "Evan Chieca"
+      ],
       "departingLikely": [],
       "hsIncoming": [
         "Tommy Douglas",
@@ -289,8 +301,13 @@
       "rank": 11,
       "room": "IOL",
       "tier": "stable",
-      "why": "Hiller is the 5-star interior. Miller arrives with him. Not a 10-12 portal slot unless a Year-1 starter falls.",
+      "why": "Jason Zandamela, Jahari Medlock, and Daniel Pierre Louis re-signed (Gators Online Dec 17). Interior depth stays. Hiller is the 5-star interior. Miller arrives with him. Not a 10-12 portal slot unless a Year-1 starter falls. Does not close both tackle spots.",
       "schemeMin": 6,
+      "returning": [
+        "Jason Zandamela",
+        "Jahari Medlock",
+        "Daniel Pierre Louis"
+      ],
       "departingLikely": [],
       "hsIncoming": [
         "Maxwell Hiller",
@@ -418,15 +435,7 @@
       "class": "Sr.",
       "elig": 1,
       "tier": "starter",
-      "note": "5-for-5 leftover year. Not on a Day 1–2 NFL board. If he takes it, Safety is Watch. If he enters, wire bumps to Must add."
-    },
-    {
-      "name": "DJ Coleman",
-      "pos": "S",
-      "class": "Sr.",
-      "elig": 1,
-      "tier": "starter",
-      "note": "5-for-5 leftover year. Not on a Day 1–2 NFL board. If he takes it, Safety is Watch. If he enters, wire bumps to Must add."
+      "note": "5-for-5 leftover year. Coleman is back. If Thornton takes it, Safety stays Watch. If he enters, one starter hole — not both spots, not Must add."
     },
     {
       "name": "Eric Singleton Jr.",

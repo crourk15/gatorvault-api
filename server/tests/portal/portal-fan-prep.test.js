@@ -58,6 +58,7 @@ test('fan portal prep is the January 2027 war room without named candidates', ()
   const safety = prep.rooms.find((row) => row.room === 'S');
   assert.ok(safety);
   assert.equal(safety.tier, 'watch');
+  assert.match(safety.dek, /One starting safety is back/);
   assert.match(safety.dek, /leftover year/);
   assert.match(safety.dek, /not the first January slot/);
   assert.doesNotMatch(safety.dek, /One-year safeties leave a hole/);
