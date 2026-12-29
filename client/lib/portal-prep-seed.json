@@ -106,32 +106,10 @@
       },
       {
         "rank": 3,
-        "room": "QB",
-        "tier": "high",
-        "tierLabel": "High",
-        "dek": "Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.",
-        "hunt": "Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.",
-        "alreadySigned": [
-          {
-            "name": "Davin Davidson",
-            "slug": "davin-davidson",
-            "position": "QB",
-            "stars": 4,
-            "natlRank": 144,
-            "status": "commit",
-            "committedTo": "Florida"
-          }
-        ],
-        "stillRecruiting": [],
-        "gapFillers": [],
-        "scanTargets": []
-      },
-      {
-        "rank": 4,
         "room": "IDL",
-        "tier": "high",
-        "tierLabel": "High",
-        "dek": "Interior only if the staff needs a Year-1 two-gap piece.",
+        "tier": "must-add",
+        "tierLabel": "Must add",
+        "dek": "Interior starter snaps are walking. Year-1 two-gap piece, not a rotation body. Two 2027 DL are freshmen.",
         "hunt": "Year-1 interior who can two-gap.",
         "alreadySigned": [
           {
@@ -149,6 +127,28 @@
             "position": "DL",
             "stars": 3,
             "natlRank": 656,
+            "status": "commit",
+            "committedTo": "Florida"
+          }
+        ],
+        "stillRecruiting": [],
+        "gapFillers": [],
+        "scanTargets": []
+      },
+      {
+        "rank": 4,
+        "room": "QB",
+        "tier": "high",
+        "tierLabel": "High",
+        "dek": "Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.",
+        "hunt": "Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.",
+        "alreadySigned": [
+          {
+            "name": "Davin Davidson",
+            "slug": "davin-davidson",
+            "position": "QB",
+            "stars": 4,
+            "natlRank": 144,
             "status": "commit",
             "committedTo": "Florida"
           }
@@ -386,7 +386,8 @@
     ],
     "mustAdd": [
       "OT",
-      "CB"
+      "CB",
+      "IDL"
     ],
     "incomingCount": 0,
     "classYear": 2027

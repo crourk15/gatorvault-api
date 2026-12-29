@@ -31,7 +31,7 @@ const FAN_COPY = {
     hunt: 'Press-man corner with starter snaps. Not a backup.',
   },
   IDL: {
-    dek: 'Interior only if the staff needs a Year-1 two-gap piece.',
+    dek: 'Interior starter snaps are walking. Year-1 two-gap piece, not a rotation body. Two 2027 DL are freshmen.',
     hunt: 'Year-1 interior who can two-gap.',
   },
   QB: {

@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-29T11:49:13.019Z",
+  "updatedAt": "2026-12-29T15:05:00.000Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,25 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "lj-mccray-florida-out",
+      "kind": "florida_out",
+      "name": "LJ McCray",
+      "slug": "lj-mccray",
+      "position": "IDL",
+      "listedPosition": "DL",
+      "room": "IDL",
+      "school": "Florida",
+      "depth": "starter",
+      "ufRoster": true,
+      "reporter": "On3",
+      "text": "NEWS: Florida DL LJ McCray is entering the @TransferPortal, he tells @On3\n\nThe 6'7 275 DL totaled 27 tackles, 3 sacks, and 2 PDs in 18 games with the Gators",
+      "source": "transferportal",
+      "handle": "Hayesfawcett3",
+      "sourceUrl": "https://x.com/Hayesfawcett3",
+      "announcedAt": "2026-12-29T15:04:00.000Z",
+      "note": "Hayes/On3 Dec 29. Official two-deep END, first-team OR with James / Oyebadejo. 18 games, 27 tackles, 3 sacks, 2 PDs. Starter-group hole bump: IDL High → Must add. Fan incoming stays empty."
+    },
     {
       "id": "matt-hofer-return",
       "kind": "return",

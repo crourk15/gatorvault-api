@@ -140,17 +140,37 @@ test('Dijon Johnson leaving UF makes CB a Must add hole without painting his nam
   const prep = getFanPortalPrep(new Date('2026-12-01T21:30:00Z'));
   assert.ok(prep.mustAdd.includes('CB'));
   assert.equal(prep.mustAdd.includes('WR'), false);
-  assert.equal(prep.mustAdd.includes('IDL'), false);
   const wr = prep.rooms.find((row) => row.room === 'WR');
   const idl = prep.rooms.find((row) => row.room === 'IDL');
   assert.equal(wr.tier, 'watch');
-  assert.equal(idl.tier, 'high');
+  assert.equal(idl.tier, 'must-add');
   const blob = JSON.stringify(prep);
   assert.equal(blob.includes('Dijon Johnson'), false);
   assert.equal(blob.includes('JaReylan McCoy'), false);
   assert.equal(blob.includes('Javarii Luckas'), false);
   assert.equal(blob.includes('Davian Groce'), false);
   assert.equal(blob.includes('Caden Jones'), false);
+  assert.equal(blob.includes('LJ McCray'), false);
+});
+
+test('Hayes LJ McCray tweet stamps a starter IDL Florida-out', () => {
+  const row = parseTransferPortalText(
+    'NEWS: Florida DL LJ McCray is entering the @TransferPortal, he tells @On3\n\nThe 6\'7 275 DL totaled 27 tackles, 3 sacks, and 2 PDs in 18 games with the Gators'
+  );
+  assert.equal(row.kind, 'florida_out');
+  assert.equal(row.name, 'LJ McCray');
+  assert.equal(row.school, 'Florida');
+  assert.equal(row.room, 'IDL');
+  assert.equal(row.reporter, 'On3');
+  const enriched = enrichFloridaOut(row);
+  assert.equal(enriched.ufRoster, true);
+  assert.equal(enriched.depth, 'starter');
+  assert.equal(bumpTierForOut('high', 'starter'), 'must-add');
+  const rooms = applyFloridaOutsToRooms(
+    [{ room: 'IDL', tier: 'high', tierLabel: 'High' }],
+    [enriched]
+  );
+  assert.equal(rooms[0].tier, 'must-add');
 });
 
 test('On3 Nakos Memphis-star tweet stamps Marcus Stokes as a hunt entry', () => {

@@ -29,13 +29,13 @@
       "urn": 90
     },
     {
-      "room": "QB",
-      "tier": "high",
+      "room": "IDL",
+      "tier": "must-add",
       "rank": 3,
       "urn": 88
     },
     {
-      "room": "IDL",
+      "room": "QB",
       "tier": "high",
       "rank": 4,
       "urn": 88

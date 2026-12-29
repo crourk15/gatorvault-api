@@ -1,6 +1,6 @@
 {
   "id": "winter-2027-portal-research",
-  "updatedAt": "2026-12-29T12:00:00.000Z",
+  "updatedAt": "2026-12-29T15:05:00.000Z",
   "fanShip": false,
   "status": "desk-only",
   "fanPrepLive": true,
@@ -113,6 +113,34 @@
     },
     {
       "rank": 3,
+      "room": "IDL",
+      "tier": "must-add",
+      "why": "Hayes Dec 29: LJ McCray (official two-deep END, first-team OR with James / Oyebadejo, 18 games / 27-3-2) is entering — starter-group hole bump, IDL High → Must add. Kamran James has a 2027 year under 5-for-5 and has not announced. Emmanuel Oyebadejo is a redshirt senior (last year). Bett / McCloud return. Two 2027 DL commits (Tookes, Kendrick) are true freshmen — not Year-1 two-gap. Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump. WRUF: true freshman DL Kendall Guervil (1 game vs Campbell) plans to enter — roster depth, not a hole bump.",
+      "schemeMin": 5,
+      "decisionYear": [
+        "Kamran James"
+      ],
+      "ifStay": "Interior is still Must add. McCray walking is the hole; James staying is rotation, not a locked Year-1 two-gap.",
+      "ifLeave": "Starter interior snaps walk. Bett / McCloud plus Tookes / Kendrick is the live room.",
+      "returning": [
+        "Brendan Bett",
+        "Jeramiah McCloud"
+      ],
+      "departingLikely": [
+        "LJ McCray",
+        "Emmanuel Oyebadejo",
+        "JaReylan McCoy",
+        "Kendall Guervil"
+      ],
+      "hsIncoming": [
+        "Zahmar Tookes",
+        "De'Voun Kendrick"
+      ],
+      "hunt": "Year-1 interior who can two-gap.",
+      "namedCandidates": []
+    },
+    {
+      "rank": 4,
       "room": "QB",
       "tier": "high",
       "why": "Returning depth is not empty: Tramell Jones Jr., Aaron Philo, Will Griffin, Aidan Warner, Aaron Williams — five scholarship QBs, zero confirmed outs. Davin Davidson is a 2027 freshman. A portal starter is live only if one of those 2026 QBs enters. That buy still taxes the tackle budget. Not a Must add off returning bodies.",
@@ -129,34 +157,6 @@
         "Aaron Williams"
       ],
       "hunt": "Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.",
-      "namedCandidates": []
-    },
-    {
-      "rank": 4,
-      "room": "IDL",
-      "tier": "high",
-      "why": "Kamran James has a 2027 year under 5-for-5 and has not announced. Stay or leave, interior still depends on whether the staff needs a Year-1 two-gap piece. Emmanuel Oyebadejo is a redshirt senior (last year). Bett / McCloud / McCray return. Two 2027 DL commits (Tookes, Kendrick). Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump. WRUF: true freshman DL Kendall Guervil (1 game vs Campbell) plans to enter — roster depth, not a hole bump.",
-      "schemeMin": 5,
-      "decisionYear": [
-        "Kamran James"
-      ],
-      "ifStay": "Interior is not automatic Hold. Still a High-room Year-1 two-gap hunt if the staff wants one.",
-      "ifLeave": "Starter interior snaps walk. Bett / McCloud / McCray plus Tookes / Kendrick is the live room.",
-      "returning": [
-        "Brendan Bett",
-        "Jeramiah McCloud",
-        "LJ McCray"
-      ],
-      "departingLikely": [
-        "Emmanuel Oyebadejo",
-        "JaReylan McCoy",
-        "Kendall Guervil"
-      ],
-      "hsIncoming": [
-        "Zahmar Tookes",
-        "De'Voun Kendrick"
-      ],
-      "hunt": "Year-1 interior who can two-gap.",
       "namedCandidates": []
     },
     {
@@ -310,6 +310,15 @@
     }
   ],
   "outgoingLikely": [
+    {
+      "name": "LJ McCray",
+      "pos": "DL",
+      "class": "R-So.",
+      "elig": 3,
+      "tier": "starter",
+      "confirmed": true,
+      "note": "Hayes / On3 Dec 29. Official two-deep END, first-team OR. 18 games, 27 tackles, 3 sacks, 2 PDs. Hole bump: IDL High → Must add."
+    },
     {
       "name": "Caden Jones",
       "pos": "OT",
