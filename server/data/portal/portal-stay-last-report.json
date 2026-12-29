@@ -1,10 +1,20 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-29T11:49:13.109Z",
+  "updatedAt": "2026-12-29T17:19:34.620Z",
   "note": "Every GatorVault Call name is checked daily for stay-back / re-sign. A match drops them off the board the same day.",
   "checked": 46,
-  "droppedCount": 4,
+  "droppedCount": 5,
   "dropped": [
+    {
+      "slug": "michael-kilbane",
+      "name": "Michael Kilbane",
+      "room": "IDL",
+      "how": "persist",
+      "source": "dailynorthwestern",
+      "sourceUrl": "https://dailynorthwestern.com/2026/12/17/sports/live-aidan-chiles-luke-dehnicke-josh-fussell-re-sign-with-northwestern-for-2027-season/",
+      "note": "Daily Northwestern / Rittenberg Dec 17: Kilbane re-signed for 2027. True senior leftover 1 under 5-in-5, but announced return — off the IDL Call. Do not jump GVPS.",
+      "announcedAt": "2026-12-17"
+    },
     {
       "slug": "jelani-thurman",
       "name": "Jelani Thurman",

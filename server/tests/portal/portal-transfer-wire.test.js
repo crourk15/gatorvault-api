@@ -508,6 +508,9 @@ test('IDL Call names Year-1 5-techs and Year-1 3-tech / nose', async () => {
   assert.ok(three.length >= 2, `3-techs were ${three.map((row) => row.name).join(', ') || 'none'}; hunt ${names.join(', ')}`);
   assert.ok(names.includes('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Tunmise Adeleye'), false, `IDL hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Michael Kilbane'), false, `IDL hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Ibrahim Diawara'), false, `IDL hunt was ${names.join(', ')}`);
   assert.equal(names.includes('Kenyatta Hardge'), false, `IDL hunt was ${names.join(', ')}`);
   assert.equal(names.includes('Zion Grimes'), false, `IDL hunt was ${names.join(', ')}`);
 });

@@ -295,6 +295,18 @@
       "enrollYear": 2023,
       "classLabel": "Sr",
       "reason": "Wisconsin Senior (5-for-5 class labels). True leftover-1."
+    },
+    "tunmise-adeleye": {
+      "yearsLeft": 0,
+      "enrollYear": 2021,
+      "classLabel": "5th",
+      "reason": "Syracuse Fifth Year. HS 2021, enrolled Jan 2021 at Texas A&M (redshirt), A&M 2022, Michigan State 2023, Texas State 2024, UNLV 2025, Syracuse 2026. ESPN Senior leftover 1 is fat — 5-for-5 is not a sixth year."
+    },
+    "ibrahim-diawara": {
+      "yearsLeft": 0,
+      "enrollYear": 2022,
+      "classLabel": "R-Sr",
+      "reason": "Coastal Carolina Redshirt Senior. Shippensburg redshirt 2022, played 2023, Coastal 2024–26. Clock exhausted after 2026."
     }
   }
 }
