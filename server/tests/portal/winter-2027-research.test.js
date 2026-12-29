@@ -68,6 +68,16 @@ test('extra-year seniors are decision year, not departing', () => {
   assert.equal(idl.rank, 3);
   assert.ok(idl.departingLikely.includes('LJ McCray'));
   assert.equal(idl.returning.includes('LJ McCray'), false);
+  assert.match(idl.hunt, /5-tech/);
+  assert.match(idl.why, /JACK \(Woods\) is a different room/);
+  const edge = research.needs.find((need) => need.room === 'EDGE');
+  assert.equal(edge.tier, 'watch');
+  assert.equal(edge.rank, 7);
+  assert.match(edge.hunt, /JACK/);
+  assert.deepEqual(
+    research.needs.map((need) => need.room),
+    ['OT', 'CB', 'IDL', 'QB', 'S', 'LB', 'EDGE', 'WR', 'RB', 'TE', 'IOL']
+  );
   assert.equal(research.needs[0].room, 'OT');
   assert.equal(research.needs[0].tier, 'must-add');
 });

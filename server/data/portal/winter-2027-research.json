@@ -1,6 +1,6 @@
 {
   "id": "winter-2027-portal-research",
-  "updatedAt": "2026-12-29T15:05:00.000Z",
+  "updatedAt": "2026-12-29T16:05:00.000Z",
   "fanShip": false,
   "status": "desk-only",
   "fanPrepLive": true,
@@ -115,13 +115,13 @@
       "rank": 3,
       "room": "IDL",
       "tier": "must-add",
-      "why": "Hayes Dec 29: LJ McCray (official two-deep END, first-team OR with James / Oyebadejo, 18 games / 27-3-2) is entering — starter-group hole bump, IDL High → Must add. Kamran James has a 2027 year under 5-for-5 and has not announced. Emmanuel Oyebadejo is a redshirt senior (last year). Bett / McCloud return. Two 2027 DL commits (Tookes, Kendrick) are true freshmen — not Year-1 two-gap. Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump. WRUF: true freshman DL Kendall Guervil (1 game vs Campbell) plans to enter — roster depth, not a hole bump.",
+      "why": "Odd-front 3-down is Nose (Bett) / 3-tech (McCloud) / END (James, McCray, Oyebadejo). JACK (Woods) is a different room — he re-signed Dec 10. Do not bump EDGE. Hayes Dec 29: LJ McCray (official END, first-team OR, 18 games / 27-3-2) is entering — 5-tech hole, not a two-gap nose. IDL High → Must add. Oyebadejo is a redshirt senior (clock done). James has a leftover year and has not announced. Bett / McCloud return, so nose and 3-tech are not the first buy. Two 2027 DL commits (Tookes, Kendrick) are true freshmen. Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump. WRUF: true freshman DL Kendall Guervil (1 game vs Campbell) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 5,
       "decisionYear": [
         "Kamran James"
       ],
-      "ifStay": "Interior is still Must add. McCray walking is the hole; James staying is rotation, not a locked Year-1 two-gap.",
-      "ifLeave": "Starter interior snaps walk. Bett / McCloud plus Tookes / Kendrick is the live room.",
+      "ifStay": "3-down is still Must add. McCray walking is the 5-tech hole; James staying is not a locked Year-1 end.",
+      "ifLeave": "Two of three ENDs are gone. Nose and 3-tech still return. Hunt a 5-tech, not a nose.",
       "returning": [
         "Brendan Bett",
         "Jeramiah McCloud"
@@ -136,7 +136,7 @@
         "Zahmar Tookes",
         "De'Voun Kendrick"
       ],
-      "hunt": "Year-1 interior who can two-gap.",
+      "hunt": "Year-1 5-tech who can reduce inside. Not a two-gap nose.",
       "namedCandidates": []
     },
     {
@@ -220,7 +220,7 @@
       "rank": 7,
       "room": "EDGE",
       "tier": "watch",
-      "why": "Jayden Woods re-signed Dec 10 (FloridaGators.com). Kofi Asare is R-Sr. One 2027 EDGE (Cahron Wheeler). Nakos/Thamel Dec 28: USC EDGE Luke Wafle (true freshman, leftover 4) plans to enter — Watch, not the Call.",
+      "why": "JACK is not the 3-down. Jayden Woods re-signed Dec 10 (FloridaGators.com). McCray is official END — that hole sits on IDL, not here. Kofi Asare is R-Sr. One 2027 EDGE (Cahron Wheeler). Nakos/Thamel Dec 28: USC EDGE Luke Wafle (true freshman, leftover 4) plans to enter — Watch, not the Call.",
       "schemeMin": 5,
       "returning": [
         "Jayden Woods"
@@ -317,7 +317,7 @@
       "elig": 3,
       "tier": "starter",
       "confirmed": true,
-      "note": "Hayes / On3 Dec 29. Official two-deep END, first-team OR. 18 games, 27 tackles, 3 sacks, 2 PDs. Hole bump: IDL High → Must add."
+      "note": "Hayes / On3 Dec 29. Official two-deep END, first-team OR. 18 games, 27 tackles, 3 sacks, 2 PDs. 5-tech hole on the 3-down, not JACK, not a two-gap nose. IDL High → Must add."
     },
     {
       "name": "Caden Jones",
@@ -514,7 +514,7 @@
       "class": "Sr.",
       "elig": 1,
       "tier": "starter",
-      "note": "5-for-5 leftover year. Interior still a High-room two-gap hunt either way."
+      "note": "5-for-5 leftover year. Official END. 5-tech hunt still live if he stays."
     },
     {
       "name": "Jaden Robinson",
