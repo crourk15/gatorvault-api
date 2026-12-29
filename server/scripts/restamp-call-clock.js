@@ -14,6 +14,7 @@ const PROFILES = path.join(__dirname, '../data/recruiting/portal-call-profiles.j
 const YEAR_WORDS = ['zero', 'one', 'two', 'three', 'four'];
 
 function yearsPhrase(n, capitalized) {
+  if (n === 0) return capitalized ? 'No leftover years' : 'no leftover years';
   const word = YEAR_WORDS[n] || String(n);
   const body = n === 1 ? `${word} year left` : `${word} years left`;
   if (!capitalized) return body;
