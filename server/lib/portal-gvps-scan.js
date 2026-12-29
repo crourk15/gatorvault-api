@@ -579,7 +579,12 @@ function huntRowsForRoom(data, room) {
   const out = [];
   const tier = roomTierOf(data, room);
   const stacked = [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])];
-  const pool = stacked.length > 0 ? stacked : data.watch?.[room] || [];
+  const pool =
+    stacked.length > 0
+      ? room === 'IDL'
+        ? [...stacked, ...(data.watch?.[room] || [])]
+        : stacked
+      : data.watch?.[room] || [];
   const accept = (row) => {
     if (!row || row.incomplete || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) return false;
     if (row.roomLock === 'watch') return false;
