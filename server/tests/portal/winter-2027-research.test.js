@@ -33,7 +33,6 @@ test('extra-year seniors are decision year, not departing', () => {
   const departing = departingNames(research);
   const expected = [
     'Bryce Thornton',
-    'DJ Coleman',
     'Eric Singleton Jr.',
     'Knijeah Harris',
     'Kamran James',
@@ -45,15 +44,17 @@ test('extra-year seniors are decision year, not departing', () => {
   }
   const safety = research.needs.find((need) => need.room === 'S');
   assert.ok(safety);
-  assert.deepEqual(safety.decisionYear, ['Bryce Thornton', 'DJ Coleman']);
+  assert.deepEqual(safety.decisionYear, ['Bryce Thornton']);
   assert.equal(safety.tier, 'watch');
   assert.equal(safety.rank, 5);
   assert.match(safety.ifStay, /Watch/);
-  assert.match(safety.ifLeave, /Both starting safety spots open/);
+  assert.match(safety.ifLeave, /Coleman is back/);
+  assert.ok(safety.returning.includes('DJ Coleman'));
+  assert.equal(departing.has('DJ Coleman'), false, 'Coleman re-signed — not departing');
   assert.ok(safety.returning.includes('Cam Dooley'));
   assert.ok(safety.returning.includes('Kanye Clark'));
-  assert.deepEqual(safety.departingLikely, ['Alfonzo Allen Jr.']);
-  assert.match(safety.why, /not a Must add/);
+  assert.ok(safety.departingLikely.includes('Alfonzo Allen Jr.'));
+  assert.match(safety.why, /re-signed/);
   assert.doesNotMatch(safety.why, /either way/);
   assert.doesNotMatch(safety.why, /on one year/);
   const cb = research.needs.find((need) => need.room === 'CB');

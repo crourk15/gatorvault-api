@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T17:20:00.000Z",
+  "updatedAt": "2026-12-29T11:49:13.073Z",
   "note": "Official NFL draft declares. Off the GatorVault Call. Day 1–2 projections are a separate gate.",
   "players": [
     {
@@ -21,6 +21,16 @@
       "source": "Pete Thamel / LIFT Sports",
       "sourceUrl": "https://www.rotowire.com/cfootball/headlines/eli-finley-injury-declaring-for-nfl-draft-242843",
       "note": "Thamel, citing agents: declaring for the 2027 NFL Draft. Off the TE Call."
+    },
+    {
+      "slug": "jelani-thurman",
+      "name": "Jelani Thurman",
+      "school": "North Carolina",
+      "room": "TE",
+      "announcedAt": "2026-12-22",
+      "source": "on3",
+      "sourceUrl": "https://www.on3.com/teams/north-carolina-tar-heels/news/unc-tight-end-jelani-thurman-declares-for-2027-nfl-draft/",
+      "note": "On3 / Instagram Dec 22. Mackey finalist. 51-610-8. Off the TE five. Not a portal buy. Weighing the draft is not a declare — this one is official."
     }
   ]
 }

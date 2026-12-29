@@ -12,6 +12,7 @@ const {
   promoteEnteredChips,
   persistEnteredHuntChip,
   persistReturnedStay,
+  persistDraftDeclare,
   shouldPromoteEnteredHunt,
   shouldKeepEnteredWatch,
   runTransferWireSweep,
@@ -219,6 +220,63 @@ test('Hayes Safety tweet stamps Tae Harris enter and keeps him off the S hunt', 
   assert.equal(JSON.stringify(prep).includes('Tae Harris'), false);
 });
 
+test('Nakos Miami (Ohio) QB copy stamps McComb ENTERING without jumping Stokes', () => {
+  const event = parseTransferPortalText(
+    'Miami (Ohio) QB David McComb plans to enter the transfer portal, @PeteNakos reports. Threw for 1,121 yards with 10 total TDs in four games before an injury.'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'david-mccomb');
+  assert.equal(event.room, 'QB');
+  assert.equal(isFloridaSchoolName(event.school), false);
+  const chip = {
+    name: 'David McComb',
+    slug: 'david-mccomb',
+    room: 'QB',
+    roomTier: 'high',
+    fromSchool: 'Miami (OH) RedHawks',
+    conferenceTier: 'g5',
+    ht: '6\'4"',
+    heightInches: 76,
+    wt: 220,
+    yearsLeft: 3,
+    gvps: 82.4,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'high', rank: 3, urn: 88 }],
+    hunt: {
+      QB: [
+        {
+          name: 'Marcus Stokes',
+          slug: 'marcus-stokes',
+          gvps: 84.4,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+        },
+        { ...chip, gvps: 82.4 },
+        { name: 'Deshawn Purdie', slug: 'deshawn-purdie', gvps: 82.3, huntEligible: true, hasPpg: true, frameOk: true },
+      ],
+    },
+    next: { QB: [] },
+    watch: { QB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.QB[0].slug, 'marcus-stokes');
+  assert.equal(universe.hunt.QB[1].slug, 'david-mccomb');
+  const mccomb = universe.hunt.QB.find((row) => row.slug === 'david-mccomb');
+  assert.equal(mccomb.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(mccomb.announcedPortal, true);
+  assert.equal(mccomb.gvps, 82.4);
+});
+
 test('Nakos Underwood copy stamps ENTERING on QB Watch without taking the Call', async () => {
   const event = parseTransferPortalText(
     "Michigan quarterback Bryce Underwood plans to enter the NCAA transfer portal, his rep Brandon Grier of Equity Sports tells On3's Pete Nakos and Hayes Fawcett."
@@ -293,6 +351,22 @@ test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting inco
   assert.equal(!!stokes.incomplete, false);
 });
 
+test('McComb Nakos enter stays QB Call #2 as CONFIRMED ENTRY behind Stokes', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-26T05:00:00Z'));
+  const qb = prep.rooms.find((row) => row.room === 'QB');
+  const names = (qb.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Marcus Stokes');
+  assert.ok(names.includes('David McComb'), `QB hunt was ${names.join(', ')}`);
+  const stokes = (qb.scanTargets || []).find((row) => row.slug === 'marcus-stokes');
+  const mccomb = (qb.scanTargets || []).find((row) => row.slug === 'david-mccomb');
+  assert.equal(stokes.gvpsScore, 84.4);
+  assert.equal(mccomb.announcedPortal, true);
+  assert.equal(mccomb.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(mccomb.gvpsScore, 82.4);
+  assert.equal(names.indexOf('David McComb'), 1);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('McComb'), false);
+});
+
 test('CB GatorVault Call is formula order, not who entered', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-06T16:00:00Z'));
   const cb = prep.rooms.find((row) => row.room === 'CB');
@@ -303,7 +377,27 @@ test('CB GatorVault Call is formula order, not who entered', async () => {
   assert.equal(names.includes('Charlie Comella'), false);
   const kerr = (cb.scanTargets || []).find((row) => row.slug === 'davien-kerr');
   assert.equal(kerr.gvpsScore, 92.1);
-  assert.equal(!!kerr.announcedPortal, false);
+  assert.equal(!!kerr.announcedPortal, true);
+});
+
+test('Lawson 247Sports enter stays CB Call #3 as CONFIRMED ENTRY behind Kerr and Gordon', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-26T23:00:00Z'));
+  const cb = prep.rooms.find((row) => row.room === 'CB');
+  const names = (cb.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Davien Kerr');
+  assert.equal(names[1], 'Brent Gordon Jr.');
+  assert.ok(names.includes("Tay'vion Lawson"), `CB hunt was ${names.join(', ')}`);
+  const kerr = (cb.scanTargets || []).find((row) => row.slug === 'davien-kerr');
+  const gordon = (cb.scanTargets || []).find((row) => row.slug === 'brent-gordon-jr');
+  const lawson = (cb.scanTargets || []).find((row) => row.slug === 'tayvion-lawson');
+  assert.equal(kerr.gvpsScore, 92.1);
+  assert.equal(gordon.announcedPortal, true);
+  assert.equal(gordon.gvpsScore, 89.9);
+  assert.equal(lawson.announcedPortal, true);
+  assert.equal(lawson.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(lawson.gvpsScore, 87.7);
+  assert.equal(names.indexOf("Tay'vion Lawson"), 2);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Lawson'), false);
 });
 
 test('Beasley is Safety Watch, not Safety Call and not CB Call', async () => {
@@ -335,6 +429,23 @@ test('Ogbebor Thamel enter stays IDL Call #1 as CONFIRMED ENTRY', async () => {
   assert.equal(ogbebor.portalStatus, 'CONFIRMED ENTRY');
   assert.equal(ogbebor.gvpsScore, 86.3);
   assert.equal(JSON.stringify(prep.incoming || []).includes('Ogbebor'), false);
+});
+
+test('Gabriel Hummer enter stays IDL Call #2 as CONFIRMED ENTRY behind Ogbebor', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-24T18:00:00Z'));
+  const idl = prep.rooms.find((row) => row.room === 'IDL');
+  const names = (idl.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Nissi Ogbebor');
+  assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
+  const ogbebor = (idl.scanTargets || []).find((row) => row.slug === 'nissi-ogbebor');
+  const gabriel = (idl.scanTargets || []).find((row) => row.slug === 'nate-gabriel');
+  assert.equal(ogbebor.announcedPortal, true);
+  assert.equal(ogbebor.gvpsScore, 86.3);
+  assert.equal(gabriel.announcedPortal, true);
+  assert.equal(gabriel.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(gabriel.gvpsScore, 80.3);
+  assert.equal(gabriel.wt, 295);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Gabriel'), false);
 });
 
 test('Stevenson Hummer enter stays on the WR Call as CONFIRMED ENTRY behind Jones', async () => {
@@ -834,6 +945,64 @@ test('Hummer North Texas WR copy stamps Stevenson ENTERING without jumping Jones
   assert.equal(stevenson.announcedPortal, true);
 });
 
+test('Hummer WVU DT copy stamps Gabriel ENTERING without jumping Ogbebor', () => {
+  const event = parseTransferPortalText(
+    'West Virginia DT Nate Gabriel plans to enter the transfer portal, @austingwalton of @nxtsportsagency tells @247Sports.\n\nThe 6-3, 317-pound DT posted 31 tackles, 4.5 TFLs and 2 sacks this season along with 16 pressures in 647 snaps.\n\n2 seasons of eligibility remaining and has played over 1,000 career snaps.'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'nate-gabriel');
+  assert.equal(event.school, 'West Virginia');
+  assert.equal(event.room, 'IDL');
+  const chip = {
+    name: 'Nate Gabriel',
+    slug: 'nate-gabriel',
+    room: 'IDL',
+    roomTier: 'high',
+    fromSchool: 'West Virginia Mountaineers',
+    conferenceTier: 'p4',
+    ht: '6\'3"',
+    heightInches: 75,
+    wt: 295,
+    yearsLeft: 2,
+    gvps: 80.3,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'IDL', tier: 'high', rank: 4, urn: 88 }],
+    hunt: {
+      IDL: [
+        {
+          name: 'Nissi Ogbebor',
+          slug: 'nissi-ogbebor',
+          gvps: 86.3,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          ht: '6\'6"',
+          wt: 300,
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+        },
+        { ...chip, gvps: 80.3 },
+      ],
+    },
+    next: { IDL: [] },
+    watch: { IDL: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.IDL[0].slug, 'nissi-ogbebor');
+  const gabriel = universe.hunt.IDL.find((row) => row.slug === 'nate-gabriel');
+  assert.equal(universe.hunt.IDL[1].slug, 'nate-gabriel');
+  assert.equal(gabriel.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(gabriel.announcedPortal, true);
+  assert.equal(gabriel.gvps, 80.3);
+});
+
 test('Thamel Syracuse DT copy stamps Ogbebor ENTERING without leaving IDL #1', () => {
   const event = parseTransferPortalText(
     'Sources: Syracuse defensive tackle Nissi Ogbebor plans to enter the NCAA transfer portal. He started all 12 games at Syracuse this year, compiling 5.0 TFLs and 2.5 sacks. His 41 QB pressures, per PFF, ranked fourth among interior linemen this year. He\'s 6-foot-6, 300 pounds, has three seasons remaining and projects among top of DT market.'
@@ -923,6 +1092,57 @@ test('Louisiana CB Brent Gordon Jr. announced enter stamps ENTERING without jump
   const gordon = universe.hunt.CB.find((row) => row.slug === 'brent-gordon-jr');
   assert.equal(gordon.portalStatus, 'CONFIRMED ENTRY');
   assert.equal(gordon.announcedPortal, true);
+});
+
+test('Kennesaw State CB Lawson copy stamps ENTERING without jumping Kerr or Gordon', () => {
+  const event = parseTransferPortalText(
+    "Kennesaw State CB Tay'vion Lawson has entered the NCAA transfer portal"
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'tayvion-lawson');
+  assert.equal(event.room, 'CB');
+  assert.equal(isFloridaSchoolName(event.school), false);
+  const chip = {
+    name: "Tay'vion Lawson",
+    slug: 'tayvion-lawson',
+    room: 'CB',
+    roomTier: 'must-add',
+    fromSchool: 'Kennesaw State Owls',
+    conferenceTier: 'g5',
+    ht: '6\'2"',
+    heightInches: 74,
+    wt: 199,
+    yearsLeft: 3,
+    gvps: 87.7,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'CB', tier: 'must-add', rank: 2, urn: 90 }],
+    hunt: {
+      CB: [
+        { name: 'Davien Kerr', slug: 'davien-kerr', gvps: 92.1, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', wt: 190 },
+        { name: 'Brent Gordon Jr.', slug: 'brent-gordon-jr', gvps: 89.9, huntEligible: true, hasPpg: true, frameOk: true, announcedPortal: true, portalStatus: 'CONFIRMED ENTRY' },
+        { ...chip, gvps: 87.7 },
+        { name: 'Mike Lindsay', slug: 'mike-lindsay', gvps: 87.1, huntEligible: true, hasPpg: true, frameOk: true },
+        { name: 'LaDainian Fields', slug: 'ladainian-fields', gvps: 87, huntEligible: true, hasPpg: true, frameOk: true },
+      ],
+    },
+    next: { CB: [] },
+    watch: { CB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.CB[0].slug, 'davien-kerr');
+  assert.equal(universe.hunt.CB[1].slug, 'brent-gordon-jr');
+  assert.equal(universe.hunt.CB[2].slug, 'tayvion-lawson');
+  const lawson = universe.hunt.CB.find((row) => row.slug === 'tayvion-lawson');
+  assert.equal(lawson.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(lawson.announcedPortal, true);
+  assert.equal(lawson.gvps, 87.7);
 });
 
 test('announced return is off the Call and the next name takes the slot', () => {
@@ -1065,3 +1285,268 @@ test('returned name cannot take a Call slot until they actually enter', () => {
   const entered = { ...chip, announcedPortal: true };
   assert.equal(shouldPromoteEnteredHunt(entered, 'EDGE', 'high'), true);
 });
+
+test('Toledo OT Hofer 2027 return drops him and Giwa takes OT Call #1', () => {
+  const event = parseTransferPortalText(
+    'NEWS: Toledo OT Matt Hofer is set to return for the 2027 season'
+  );
+  assert.equal(event.kind, 'return');
+  assert.equal(event.slug, 'matt-hofer');
+  assert.equal(event.room, 'OT');
+  const universe = {
+    rooms: [{ room: 'OT', tier: 'must-add', rank: 1, urn: 97 }],
+    hunt: {
+      OT: [
+        { name: 'Matt Hofer', slug: 'matt-hofer', gvps: 88.9, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'5"', heightInches: 77, wt: 288, fromSchool: 'Toledo Rockets', conferenceTier: 'g5' },
+        { name: 'Moshood Giwa', slug: 'moshood-giwa', gvps: 80.1, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'6"', heightInches: 78, wt: 320, fromSchool: 'Rutgers Scarlet Knights', conferenceTier: 'p4' },
+        { name: 'Ethan Hubbard', slug: 'ethan-hubbard', gvps: 79.8, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'6"', heightInches: 78, wt: 295, fromSchool: 'South Alabama Jaguars', conferenceTier: 'g5' },
+      ],
+    },
+    next: { OT: [] },
+    watch: { OT: [] },
+  };
+  const result = persistReturnedStay(event, { universe, dryRun: true });
+  assert.equal(result.dropped, true);
+  const slugs = (universe.hunt.OT || []).map((row) => row.slug);
+  assert.equal(slugs.includes('matt-hofer'), false);
+  assert.equal(slugs[0], 'moshood-giwa');
+  assert.ok(slugs.includes('ethan-hubbard'));
+});
+
+test('UNC TE Thurman NFL declare drops him off the TE five', () => {
+  const event = parseTransferPortalText(
+    'NEWS: North Carolina TE Jelani Thurman has declared for the 2027 NFL Draft'
+  );
+  assert.equal(event.kind, 'draft');
+  assert.equal(event.slug, 'jelani-thurman');
+  assert.equal(event.room, 'TE');
+  const universe = {
+    rooms: [{ room: 'TE', tier: 'stable', rank: 10, urn: 45 }],
+    hunt: {
+      TE: [
+        { name: 'Jelani Thurman', slug: 'jelani-thurman', gvps: 77.2, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'6"', wt: 245, fromSchool: 'North Carolina Tar Heels', conferenceTier: 'p4' },
+        { name: 'Cade Keith', slug: 'cade-keith', gvps: 76.1, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'5"', wt: 245, fromSchool: 'New Mexico Lobos', conferenceTier: 'g5' },
+        { name: 'Willie Rodriguez', slug: 'willie-rodriguez', gvps: 72.8, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'4"', wt: 249, fromSchool: 'Kentucky Wildcats', conferenceTier: 'p4' },
+      ],
+    },
+    next: { TE: [] },
+    watch: { TE: [] },
+  };
+  const result = persistDraftDeclare(event, { universe, dryRun: true });
+  assert.equal(result.dropped, true);
+  const slugs = (universe.hunt.TE || []).map((row) => row.slug);
+  assert.equal(slugs.includes('jelani-thurman'), false);
+  assert.equal(slugs[0], 'cade-keith');
+});
+
+test('Syracuse DB Kerr copy stamps ENTERING without jumping GVPS', () => {
+  const event = parseTransferPortalText(
+    'NEWS: Syracuse DB Davien Kerr plans to enter the NCAA transfer portal'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'davien-kerr');
+  assert.equal(event.room, 'CB');
+  const chip = {
+    name: 'Davien Kerr',
+    slug: 'davien-kerr',
+    room: 'CB',
+    roomTier: 'must-add',
+    fromSchool: 'Syracuse Orange',
+    conferenceTier: 'p4',
+    ht: '6\'1"',
+    heightInches: 73,
+    wt: 190,
+    yearsLeft: 2,
+    gvps: 92.1,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'CB', tier: 'must-add', rank: 2, urn: 90 }],
+    hunt: {
+      CB: [
+        { ...chip },
+        { name: 'Brent Gordon Jr.', slug: 'brent-gordon-jr', gvps: 89.9, huntEligible: true, hasPpg: true, frameOk: true, announcedPortal: true, portalStatus: 'CONFIRMED ENTRY' },
+        { name: "Tay'vion Lawson", slug: 'tayvion-lawson', gvps: 87.7, huntEligible: true, hasPpg: true, frameOk: true, announcedPortal: true, portalStatus: 'CONFIRMED ENTRY' },
+      ],
+    },
+    next: { CB: [] },
+    watch: { CB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.CB[0].slug, 'davien-kerr');
+  const kerr = universe.hunt.CB.find((row) => row.slug === 'davien-kerr');
+  assert.equal(kerr.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(kerr.announcedPortal, true);
+  assert.equal(kerr.gvps, 92.1);
+});
+
+test('Utah State LB Cunningham copy stamps ENTERING without jumping Seelmann', () => {
+  const event = parseTransferPortalText(
+    'NEWS: Utah State LB Asher Cunningham plans to enter the NCAA transfer portal'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'asher-cunningham');
+  assert.equal(event.room, 'LB');
+  const chip = {
+    name: 'Asher Cunningham',
+    slug: 'asher-cunningham',
+    room: 'LB',
+    roomTier: 'watch',
+    fromSchool: 'Utah State Aggies',
+    conferenceTier: 'g5',
+    ht: '6\'2"',
+    heightInches: 74,
+    wt: 240,
+    yearsLeft: 1,
+    gvps: 81.2,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'LB', tier: 'watch', rank: 6, urn: 68 }],
+    hunt: {
+      LB: [
+        { name: 'Peyton Seelmann', slug: 'peyton-seelmann', gvps: 85.3, huntEligible: true, hasPpg: true, frameOk: true, ht: '6\'1"', wt: 230 },
+        { ...chip },
+        { name: 'Alonzo Jackson Jr.', slug: 'alonzo-jackson-jr', gvps: 80.4, huntEligible: true, hasPpg: true, frameOk: true },
+      ],
+    },
+    next: { LB: [] },
+    watch: { LB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.LB[0].slug, 'peyton-seelmann');
+  assert.equal(universe.hunt.LB[1].slug, 'asher-cunningham');
+  const asher = universe.hunt.LB.find((row) => row.slug === 'asher-cunningham');
+  assert.equal(asher.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(asher.announcedPortal, true);
+  assert.equal(asher.gvps, 81.2);
+});
+
+test('North Texas RB White copy stamps ENTERING on Watch — RB is Hold', () => {
+  const event = parseTransferPortalText(
+    'NEWS: North Texas RB Jahiem White plans to enter the NCAA transfer portal'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'jahiem-white');
+  assert.equal(event.room, 'RB');
+  const chip = {
+    name: 'Jahiem White',
+    slug: 'jahiem-white',
+    room: 'RB',
+    roomTier: 'stable',
+    fromSchool: 'North Texas Mean Green',
+    conferenceTier: 'g5',
+    ht: '5\'7"',
+    heightInches: 67,
+    wt: 190,
+    yearsLeft: 1,
+    gvps: 77.3,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'RB', tier: 'stable', rank: 9, urn: 45 }],
+    hunt: { RB: [] },
+    next: { RB: [] },
+    watch: { RB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'watch');
+  const white = (universe.watch.RB || []).find((row) => row.slug === 'jahiem-white');
+  assert.ok(white);
+  assert.equal(white.announcedPortal, true);
+  assert.equal(white.gvps, 77.3);
+});
+
+test('USC EDGE Wafle copy stamps ENTERING on Watch, not the Call', () => {
+  const event = parseTransferPortalText(
+    'BREAKING: USC EDGE Luke Wafle plans to enter the NCAA transfer portal'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'luke-wafle');
+  assert.equal(event.room, 'EDGE');
+  const chip = {
+    name: 'Luke Wafle',
+    slug: 'luke-wafle',
+    room: 'EDGE',
+    roomTier: 'watch',
+    fromSchool: 'USC Trojans',
+    conferenceTier: 'p4',
+    ht: '6\'6"',
+    heightInches: 78,
+    wt: 265,
+    yearsLeft: 4,
+    gvps: 82,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+    sacks: 6,
+    tacklesForLoss: 12.5,
+    totalTackles: 46,
+    fumblesForced: 2,
+  };
+  const universe = {
+    rooms: [{ room: 'EDGE', tier: 'watch', rank: 7, urn: 68 }],
+    hunt: {
+      EDGE: [
+        { name: 'Kyran Duhon', slug: 'kyran-duhon', gvps: 80.4, huntEligible: true, hasPpg: true, frameOk: true },
+      ],
+    },
+    next: { EDGE: [] },
+    watch: { EDGE: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'watch');
+  assert.equal(universe.hunt.EDGE[0].slug, 'kyran-duhon');
+  const wafle = (universe.watch.EDGE || []).find((row) => row.slug === 'luke-wafle');
+  assert.ok(wafle);
+  assert.equal(wafle.announcedPortal, true);
+});
+
+test('Florida freshman outs stay roster — WR Z backup Abrams does not manufacture a Must add', () => {
+  const westphal = parseTransferPortalText(
+    'NEWS: Florida OT Fletcher Westphal plans to enter the NCAA transfer portal'
+  );
+  assert.equal(westphal.kind, 'florida_out');
+  assert.equal(westphal.slug, 'fletcher-westphal');
+  assert.equal(westphal.room, 'OT');
+  const abrams = parseTransferPortalText(
+    'NEWS: Florida WR TJ Abrams plans to enter the NCAA transfer portal'
+  );
+  assert.equal(abrams.kind, 'florida_out');
+  assert.equal(abrams.slug, 'tj-abrams');
+  const rooms = applyFloridaOutsToRooms(
+    [
+      { room: 'OT', tier: 'must-add', tierLabel: 'Must add' },
+      { room: 'WR', tier: 'watch', tierLabel: 'Watch' },
+      { room: 'CB', tier: 'must-add', tierLabel: 'Must add' },
+      { room: 'S', tier: 'watch', tierLabel: 'Watch' },
+    ],
+    [
+      { room: 'OT', depth: 'roster', kind: 'florida_out' },
+      { room: 'WR', depth: 'roster', kind: 'florida_out' },
+      { room: 'CB', depth: 'roster', kind: 'florida_out' },
+      { room: 'S', depth: 'roster', kind: 'florida_out' },
+    ]
+  );
+  assert.equal(rooms.find((row) => row.room === 'OT').tier, 'must-add');
+  assert.equal(rooms.find((row) => row.room === 'WR').tier, 'watch');
+  assert.equal(rooms.find((row) => row.room === 'CB').tier, 'must-add');
+  assert.equal(rooms.find((row) => row.room === 'S').tier, 'watch');
+});
+
