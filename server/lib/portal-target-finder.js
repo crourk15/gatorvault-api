@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const { slugify } = require('./slug');
-const { computePortalBuyScore, fitsHuntFrame } = require('./portal-buy-score');
+const { computePortalBuyScore, fitsHuntFrame, isFiveTechBody } = require('./portal-buy-score');
 const { portalRoomForPos, isUfPortalCommit, isFloridaSchoolName } = require('./portal-fan-prep');
 const { isLockedStay } = require('./portal-school-stay');
 
@@ -345,9 +345,28 @@ function rankPortalTargets(candidates, rooms) {
   return byRoom;
 }
 
+function idlJobOf(row) {
+  if (row && row.idlJob) return row.idlJob;
+  const room = String((row && (row.room || row.position)) || '')
+    .toUpperCase()
+    .replace(/[^A-Z]/g, '');
+  if (room !== 'IDL') return null;
+  return isFiveTechBody(row) ? '5-tech' : '3-tech';
+}
+
+/** Current iOS Call cards paint conference, not idlJob — prefix so the job is visible without Codemagic. */
+function conferenceWithJob(row) {
+  const job = idlJobOf(row);
+  const conf = row && row.conference ? String(row.conference).trim() : '';
+  if (!job) return conf || null;
+  if (conf && conf.toLowerCase().startsWith(job.toLowerCase())) return conf;
+  return conf ? `${job} · ${conf}` : job;
+}
+
 function toScanChip(row) {
   if (!row || !row.name) return null;
   const school = row.fromSchool || row.school || null;
+  const idlJob = idlJobOf(row);
   return {
     name: row.name,
     slug: row.slug || '',
@@ -357,7 +376,7 @@ function toScanChip(row) {
     status: 'scan',
     committedTo: school,
     school,
-    conference: row.conference || null,
+    conference: conferenceWithJob(row),
     pffGrade: row.pffGrade ?? null,
     snaps: row.snaps ?? null,
     ht: row.ht || null,
@@ -374,7 +393,7 @@ function toScanChip(row) {
     productionPath: row.productionPath || null,
     source: row.source,
     sourceUrl: row.sourceUrl || null,
-    ...(row.idlJob ? { idlJob: row.idlJob } : {}),
+    ...(idlJob ? { idlJob } : {}),
   };
 }
 

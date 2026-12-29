@@ -72,6 +72,16 @@ function sizeLine(chip: FanPortalPrepChip): string | null {
   return bits.length ? bits.join(' ') : null;
 }
 
+function conferenceLine(chip: FanPortalPrepChip): string | null {
+  const conf = String(chip.conference || '').trim();
+  if (!conf) return null;
+  const job = String(chip.idlJob || '').trim();
+  if (job && conf.toLowerCase().startsWith(job.toLowerCase())) {
+    return conf.slice(job.length).replace(/^\s*[·•]\s*/, '').trim() || null;
+  }
+  return conf;
+}
+
 function CallCards({ rows }: { rows: FanPortalPrepChip[] }): React.ReactElement | null {
   if (!rows.length) return null;
   return (
@@ -83,7 +93,7 @@ function CallCards({ rows }: { rows: FanPortalPrepChip[] }): React.ReactElement 
           const size = sizeLine(chip);
           const meta = [
             school,
-            chip.conference,
+            conferenceLine(chip),
             size,
             chip.snaps != null ? `${chip.snaps} snaps` : null,
             chip.pffGrade != null ? `PFF ${Number(chip.pffGrade).toFixed(1)}` : null,
@@ -94,6 +104,9 @@ function CallCards({ rows }: { rows: FanPortalPrepChip[] }): React.ReactElement 
             <>
               <div className="gv-rh-portal-room__call-head">
                 <span className="gv-rh-portal-room__call-name">{chip.name}</span>
+                {chip.idlJob ? (
+                  <span className="gv-rh-portal-room__call-job">{chip.idlJob}</span>
+                ) : null}
                 {chip.announcedPortal ? (
                   <span className="gv-rh-portal-room__call-stamp">Entering portal</span>
                 ) : null}

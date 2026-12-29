@@ -274,7 +274,15 @@ async function runPortalTargetSweep(opts = {}) {
 function scanTargetsForRoom(room, report = readLastReport()) {
   const key = String(room || '').trim();
   const rows = report && report.rooms && report.rooms[key];
-  return Array.isArray(rows) ? rows : [];
+  const list = Array.isArray(rows) ? rows : [];
+  if (key !== 'IDL' || !list.length) return list;
+  try {
+    return require('./portal-gvps-scan').pickIdlHuntBoard(list, 5).map((row) =>
+      toScanChip({ ...row, room: 'IDL' })
+    );
+  } catch {
+    return list;
+  }
 }
 
 module.exports = {

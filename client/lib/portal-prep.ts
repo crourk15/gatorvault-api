@@ -21,6 +21,7 @@ export type FanPortalPrepChip = {
   note?: string | null;
   announcedPortal?: boolean;
   productionPath?: string | null;
+  idlJob?: string | null;
 };
 
 export type FanPortalPrepRoom = {
@@ -150,5 +151,6 @@ export function portalChip(row: string | FanPortalPrepChip | null | undefined): 
     note: row.note ?? null,
     announcedPortal: !!row.announcedPortal,
     productionPath: row.productionPath ?? null,
+    idlJob: row.idlJob ?? null,
   };
 }

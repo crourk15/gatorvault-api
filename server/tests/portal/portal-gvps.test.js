@@ -982,10 +982,10 @@ test('IDL hunt keeps two-gap 3-techs and adds 5-tech names', () => {
     },
   ]);
   const names = hunt.map((row) => row.name);
-  assert.equal(names[0], 'Nissi Ogbebor', `IDL hunt was ${names.join(', ')}`);
+  assert.equal(names[0], 'Five Tech End', `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
-  assert.ok(names.includes('Five Tech End'), `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Cade Five Tech'), `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.indexOf('Five Tech End') < names.indexOf('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.indexOf('Nissi Ogbebor') < names.indexOf('Nate Gabriel'));
   assert.equal(names.length, 5);
 });

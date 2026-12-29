@@ -1545,6 +1545,19 @@
   text-decoration: underline;
 }
 
+.gv-rh-portal-room__call-job {
+  font-size: 0.5625rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.14rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--fc-ink, #001a33);
+  color: var(--fc-ink, #001a33);
+  background: #fff;
+  flex: 0 0 auto;
+}
+
 .gv-rh-portal-room__call-stamp {
   margin-left: auto;
   font-size: 0.5625rem;
