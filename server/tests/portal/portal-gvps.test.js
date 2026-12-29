@@ -164,6 +164,41 @@ test('5-for-5 does not give a sixth year to a fifth-year already on the clock', 
   assert.equal((report.hunt.IDL || []).some((chip) => chip.slug === 'jaray-bledsoe'), false);
 });
 
+test('Syracuse Fifth Year Tunmise Adeleye is clock exhausted, off the IDL Call', () => {
+  const clock = require('../../data/portal/call-clock.json');
+  assert.equal(clock.players['tunmise-adeleye'].yearsLeft, 0);
+  assert.ok(EXHAUSTED_CLOCK.has('tunmise-adeleye'));
+  const player = {
+    name: 'Tunmise Adeleye',
+    slug: 'tunmise-adeleye',
+    yearsLeft: 1,
+    experience: { abbreviation: 'SR', displayValue: 'Senior' },
+    fromSchool: 'Syracuse Orange',
+    conferenceTier: 'p4',
+    ht: '6\'4"',
+    wt: 275,
+    stats: { totalTackles: 57, sacks: 6.5, gamesPlayed: 12 },
+  };
+  assert.equal(clockExhausted(player), true);
+  const row = computeGvps(player, { room: 'IDL', urn: 88, roomTier: 'must-add' });
+  assert.equal(row.yearsLeft, 0);
+  assert.equal(row.huntEligible, false);
+  const { restampStayLocksOnReport } = require('../../lib/portal-gvps-scan');
+  const stamped = restampStayLocksOnReport({
+    rooms: [{ room: 'IDL', tier: 'must-add' }],
+    hunt: {
+      IDL: [
+        { name: 'Tunmise Adeleye', slug: 'tunmise-adeleye', yearsLeft: 1, gvps: 88.7, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'4"', wt: 275 },
+        { name: 'Nissi Ogbebor', slug: 'nissi-ogbebor', yearsLeft: 3, gvps: 86.7, hasPpg: true, frameOk: true, huntEligible: true, ht: '6\'6"', wt: 300 },
+      ],
+    },
+    next: { IDL: [] },
+    watch: { IDL: [] },
+  });
+  assert.equal((stamped.hunt.IDL || []).some((chip) => chip.slug === 'tunmise-adeleye'), false);
+  assert.ok((stamped.hunt.IDL || []).some((chip) => chip.slug === 'nissi-ogbebor'));
+});
+
 test('desk room-lock moves Beasley off CB Call onto Safety Watch, not Safety hunt', () => {
   const { restampStayLocksOnReport, roomsForPlayer } = require('../../lib/portal-gvps-scan');
   assert.deepEqual(roomsForPlayer({ slug: 'kaleb-beasley', position: 'DB' }), ['S']);
