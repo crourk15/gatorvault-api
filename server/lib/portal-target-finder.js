@@ -374,6 +374,7 @@ function toScanChip(row) {
     productionPath: row.productionPath || null,
     source: row.source,
     sourceUrl: row.sourceUrl || null,
+    ...(row.idlJob ? { idlJob: row.idlJob } : {}),
   };
 }
 

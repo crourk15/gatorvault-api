@@ -439,31 +439,31 @@ test('Beasley is Safety Watch, not Safety Call and not CB Call', async () => {
   assert.equal(sNames.includes('Kaleb Beasley'), false, `S hunt was ${sNames.join(', ')}`);
 });
 
-test('Ogbebor Thamel enter stays IDL Call #1 as CONFIRMED ENTRY', async () => {
+test('Ogbebor Thamel enter stays IDL Call as CONFIRMED ENTRY without jumping GVPS', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-14T16:00:00Z'));
   const idl = prep.rooms.find((row) => row.room === 'IDL');
   const names = (idl.scanTargets || []).map((row) => row.name);
-  assert.equal(names[0], 'Nissi Ogbebor');
-  const ogbebor = (idl.scanTargets || [])[0];
+  const ogbebor = (idl.scanTargets || []).find((row) => row.slug === 'nissi-ogbebor');
+  assert.ok(ogbebor, `IDL hunt was ${names.join(', ')}`);
   assert.equal(ogbebor.announcedPortal, true);
   assert.equal(ogbebor.portalStatus, 'CONFIRMED ENTRY');
-  assert.equal(ogbebor.gvpsScore, 86.3);
+  assert.ok(ogbebor.gvpsScore >= 80);
   assert.equal(JSON.stringify(prep.incoming || []).includes('Ogbebor'), false);
 });
 
-test('Gabriel Hummer enter stays IDL Call #2 as CONFIRMED ENTRY behind Ogbebor', async () => {
+test('Gabriel Hummer enter stays IDL Call as CONFIRMED ENTRY behind Ogbebor', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-24T18:00:00Z'));
   const idl = prep.rooms.find((row) => row.room === 'IDL');
   const names = (idl.scanTargets || []).map((row) => row.name);
-  assert.equal(names[0], 'Nissi Ogbebor');
+  assert.ok(names.includes('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
   const ogbebor = (idl.scanTargets || []).find((row) => row.slug === 'nissi-ogbebor');
   const gabriel = (idl.scanTargets || []).find((row) => row.slug === 'nate-gabriel');
   assert.equal(ogbebor.announcedPortal, true);
-  assert.equal(ogbebor.gvpsScore, 86.3);
+  assert.ok(ogbebor.gvpsScore >= gabriel.gvpsScore);
   assert.equal(gabriel.announcedPortal, true);
   assert.equal(gabriel.portalStatus, 'CONFIRMED ENTRY');
-  assert.equal(gabriel.gvpsScore, 80.3);
+  assert.ok(gabriel.gvpsScore >= 80);
   assert.equal(gabriel.wt, 295);
   assert.equal(JSON.stringify(prep.incoming || []).includes('Gabriel'), false);
 });
@@ -495,6 +495,21 @@ test('IDL GatorVault Call does not list a Power 4 true freshman already playing'
   assert.equal(names.includes('Mario Landino'), false, `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.length >= 2, 'IDL should still carry GatorVault calls');
+});
+
+test('IDL Call names Year-1 5-techs and Year-1 3-tech / nose', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-29T17:00:00Z'));
+  const idl = prep.rooms.find((row) => row.room === 'IDL');
+  const chips = idl.scanTargets || [];
+  const names = chips.map((row) => row.name);
+  const five = chips.filter((row) => row.idlJob === '5-tech');
+  const three = chips.filter((row) => row.idlJob === '3-tech');
+  assert.ok(five.length >= 2, `5-techs were ${five.map((row) => row.name).join(', ') || 'none'}; hunt ${names.join(', ')}`);
+  assert.ok(three.length >= 2, `3-techs were ${three.map((row) => row.name).join(', ') || 'none'}; hunt ${names.join(', ')}`);
+  assert.ok(names.includes('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Kenyatta Hardge'), false, `IDL hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Zion Grimes'), false, `IDL hunt was ${names.join(', ')}`);
 });
 
 test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock', () => {

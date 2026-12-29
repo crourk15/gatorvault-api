@@ -9,9 +9,9 @@
  * Missing PFF on a non-P4 body is not a buy. Elite PFF without snaps is not a buy.
  * Stay tax: AP top-25 looking-good schools. Finder/hunt also gate AP 1–10
  * unannounced and AP 11–25 Power 4 featured starters. G5/FCS stay gettable.
- * Frame fit is the hunt: length at OT, press at CB, two-gap mass at IDL, range body at S.
- * IDL two-gap is SEC interior: 6'2"+ / 295+, 6'4"+ / 290+, or a 6'0–6'1 300+ squat
- * nose. 6'1 under 300 (Hardge) is a G5 3-tech, not a Year-1 two-gap Call.
+ * Frame fit is the hunt: length at OT, press at CB, IDL 5-tech or two-gap, range body at S.
+ * IDL 5-tech is 6'4"+ / 270–289 (McCray-type END). Two-gap 3-tech / nose is 6'2"+ / 295+,
+ * 6'4"+ / 290+, or a 6'0–6'1 300+ squat. 6'1 under 300 (Hardge) is not a Year-1 Call.
  */
 
 const { stayTax } = require('./portal-school-stay');
@@ -92,7 +92,14 @@ function weightLbs(player) {
   return num(player?.wt ?? player?.weight);
 }
 
-/** Hunt-copy frame: length at OT, press at CB, two-gap mass at IDL, range body at S, starter size at QB. */
+/** 6'4"+ / 270–289 — odd-front 5-tech, not JACK (under 270) and not two-gap (290+). */
+function isFiveTechBody(player) {
+  const inches = heightInches(player);
+  const wt = weightLbs(player);
+  return inches != null && wt != null && inches >= 76 && wt >= 270 && wt < 290;
+}
+
+/** Hunt-copy frame: length at OT, press at CB, IDL 5-tech or two-gap, range body at S, starter size at QB. */
 function frameFitPoints(player, room) {
   const pos = String(room || player?.position || player?.pos || '')
     .toUpperCase()
@@ -113,8 +120,10 @@ function frameFitPoints(player, room) {
     if (inches != null && inches >= 71 && wt != null && wt >= 195) return 4;
     return 0;
   }
-  if (pos === 'IDL' || pos === 'DT' || pos === 'NT' || pos === 'DL') {
+  if (pos === 'IDL' || pos === 'DT' || pos === 'NT' || pos === 'DL' || pos === 'END') {
     if (inches == null || wt == null) return 0;
+    // 5-tech: 6'4"+ / 270–289. JACK stays under 270 on EDGE.
+    if (inches >= 76 && wt >= 270 && wt < 290) return 8;
     // Length two-gap: 6'4"+ / 290+.
     if (inches >= 76 && wt >= 290) return 8;
     // Standard two-gap: 6'2"+ / 295+.
@@ -428,6 +437,7 @@ module.exports = {
   nonPowerProductionPoints,
   frameFitPoints,
   fitsHuntFrame,
+  isFiveTechBody,
   heightInches,
   weightLbs,
   snapCount,
