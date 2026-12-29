@@ -289,8 +289,8 @@ test('Call leftovers ESPN still labels Senior are clock-exhausted across rooms',
       ],
     },
   });
-  assert.deepEqual((stamped.hunt.OT || []).map((row) => row.slug), ['matt-hofer', 'moshood-giwa']);
-  assert.equal((stamped.hunt.OT || []).find((row) => row.slug === 'matt-hofer').yearsLeft, 2);
+  assert.deepEqual((stamped.hunt.OT || []).map((row) => row.slug), ['moshood-giwa']);
+  assert.equal((stamped.hunt.OT || []).some((row) => row.slug === 'matt-hofer'), false);
   assert.deepEqual((stamped.hunt.WR || []).map((row) => row.slug), ['rasean-jones']);
 });
 
@@ -689,7 +689,8 @@ test('live OT Call has no incomplete size fill and Cherry is off', () => {
   const ot = loadGvpsUniverseBoard().filter((row) => row.room === 'OT');
   assert.equal(ot.some((row) => row.incomplete), false);
   assert.equal(ot.some((row) => row.slug === 'blake-cherry'), false);
-  assert.ok(ot.some((row) => row.slug === 'matt-hofer'));
+  assert.ok(ot.some((row) => row.slug === 'moshood-giwa'), `OT Call was ${ot.map((row) => row.slug).join(', ')}`);
+  assert.equal(ot.some((row) => row.slug === 'matt-hofer'), false);
   assert.ok(ot.some((row) => row.slug === 'ethan-hubbard'), `OT Call was ${ot.map((row) => row.slug).join(', ')}`);
   assert.equal(ot.some((row) => row.slug === 'william-boone'), false);
   assert.equal(ot.some((row) => row.slug === 'devon-manuel'), false);

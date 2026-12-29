@@ -117,7 +117,7 @@ test('live prep returns GatorVault calls without waiting on HS overlay', async (
   assert.ok(Date.now() - started < 1500, 'call names should not wait on the 2027 HS overlay');
   const ot = prep.rooms.find((row) => row.room === 'OT');
   assert.ok(ot);
-  assert.ok((ot.scanTargets || []).length >= 3, 'OT should carry last-good GatorVault calls');
+  assert.ok((ot.scanTargets || []).length >= 2, 'OT should carry last-good GatorVault calls');
 });
 
 test('live portal rooms show HS signed context, not remaining HS targets', async () => {
@@ -136,7 +136,7 @@ test('live portal rooms show HS signed context, not remaining HS targets', async
   assert.equal(rbRecruiting.includes('Tranard Roberts'), false);
   assert.equal(rbGaps.includes('Tranard Roberts'), false);
   assert.equal((byRoom.OT.gapFillers || []).length, 0);
-  assert.ok((byRoom.OT.scanTargets || []).length >= 3, 'OT should carry last-good GatorVault calls');
+  assert.ok((byRoom.OT.scanTargets || []).length >= 2, 'OT should carry last-good GatorVault calls');
   assert.ok((byRoom.S.scanTargets || []).length >= 3, 'S should carry last-good GatorVault calls');
   assert.ok((byRoom.QB.scanTargets || []).length >= 3, 'QB should carry last-good GatorVault calls');
   assert.ok((byRoom.CB.scanTargets || []).length >= 3, 'CB should carry GatorVault calls');

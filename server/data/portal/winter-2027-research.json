@@ -1,6 +1,6 @@
 {
   "id": "winter-2027-portal-research",
-  "updatedAt": "2026-12-09T12:20:00.000Z",
+  "updatedAt": "2026-12-29T12:00:00.000Z",
   "fanShip": false,
   "status": "desk-only",
   "fanPrepLive": true,
@@ -68,7 +68,7 @@
       "rank": 1,
       "room": "OT",
       "tier": "must-add",
-      "why": "Sumrall / SI: both tackle spots are immediate needs and the most expensive portal buy. HS incoming Hutcheson and Fisher are 2027 true freshmen — not Year-1 SEC starters. Listed LT Lovett and RT Ugorji have not locked the room. Hayes Dec 4: Caden Jones (backup RT, 14 career starts, took starter snaps) is entering — hole bump, OT already Must add. Knijeah Harris has a 2027 year under 5-for-5 and has not announced — stay or leave does not close the tackle buy. Hayes Dec 1: true freshman OT Javarii Luckas (0 snaps) plans to enter — roster depth, not a hole bump.",
+      "why": "Sumrall / SI: both tackle spots are immediate needs and the most expensive portal buy. HS incoming Hutcheson and Fisher are 2027 true freshmen — not Year-1 SEC starters. Listed LT Lovett and RT Ugorji have not locked the room. Hayes Dec 4: Caden Jones (backup RT, 14 career starts, took starter snaps) is entering — hole bump, OT already Must add. Brockway Dec 28: Fletcher Westphal (4 games over 3 seasons, last 2024) plans to enter — roster depth, not a hole bump. Knijeah Harris has a 2027 year under 5-for-5 and has not announced — stay or leave does not close the tackle buy. Hayes Dec 1: true freshman OT Javarii Luckas (0 snaps) plans to enter — roster depth, not a hole bump. Toledo OT Hofer is returning 2027 — off the Call; Giwa takes #1.",
       "schemeMin": 9,
       "olOnRoster": 20,
       "decisionYear": [
@@ -78,7 +78,8 @@
       "ifLeave": "One more interior/tackle body walks. The hole was already both tackle spots.",
       "departingLikely": [
         "Caden Jones",
-        "Javarii Luckas"
+        "Javarii Luckas",
+        "Fletcher Westphal"
       ],
       "hsIncoming": [
         "Elijah Hutcheson (OT)",
@@ -91,12 +92,13 @@
       "rank": 2,
       "room": "CB",
       "tier": "must-add",
-      "why": "Worst returning-depth hole after OT. SchemeMin 5. Dijon Johnson (rotation) is a confirmed out. Jordy Lowery and Javion Toombs are redshirt seniors (done). Live experienced room is Ben Hanks III (41 tackles, 6 PD), Cormani McClain (36, 5 PD), and J'Vari Flowers (14). That is three bodies for a five-spot room. Four 2027 CB commits (Floyd, Fountain, Nugent, Whitfield) are true freshmen — not Year-1 press starters. Staff/beat named the secondary as a portal shop. Hayes/On3 Dec 5: UCF starting DB Antione Jackson is entering — stamped CONFIRMED ENTRY, not a formula jump. Call stays GVPS order (Kerr 92.1).",
+      "why": "Worst returning-depth hole after OT. SchemeMin 5. Dijon Johnson (rotation) is a confirmed out. Jordy Lowery and Javion Toombs are redshirt seniors (done). Brockway: true freshman CB CJ Bronaugh (1 snap) plans to enter — roster depth, not a hole bump. Live experienced room is Ben Hanks III (41 tackles, 6 PD), Cormani McClain (36, 5 PD), and J'Vari Flowers (14). That is three bodies for a five-spot room. Four 2027 CB commits (Floyd, Fountain, Nugent, Whitfield) are true freshmen — not Year-1 press starters. Staff/beat named the secondary as a portal shop. 247Sports Dec 24: Syracuse DB Davien Kerr plans to enter — stamp ENTERING, still Call #1, do not jump GVPS. Hayes/On3 Dec 5: UCF starting DB Antione Jackson is entering — stamped CONFIRMED ENTRY, not a formula jump. Call stays GVPS order (Kerr 92.1).",
       "schemeMin": 5,
       "departingLikely": [
         "Dijon Johnson",
         "Jordy Lowery",
-        "Javion Toombs"
+        "Javion Toombs",
+        "CJ Bronaugh"
       ],
       "hsIncoming": [
         "Raheem Floyd",
@@ -133,7 +135,7 @@
       "rank": 4,
       "room": "IDL",
       "tier": "high",
-      "why": "Kamran James has a 2027 year under 5-for-5 and has not announced. Stay or leave, interior still depends on whether the staff needs a Year-1 two-gap piece. Emmanuel Oyebadejo is a redshirt senior (last year). Bett / McCloud / McCray return. Two 2027 DL commits (Tookes, Kendrick). Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump.",
+      "why": "Kamran James has a 2027 year under 5-for-5 and has not announced. Stay or leave, interior still depends on whether the staff needs a Year-1 two-gap piece. Emmanuel Oyebadejo is a redshirt senior (last year). Bett / McCloud / McCray return. Two 2027 DL commits (Tookes, Kendrick). Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump. WRUF: true freshman DL Kendall Guervil (1 game vs Campbell) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 5,
       "decisionYear": [
         "Kamran James"
@@ -147,7 +149,8 @@
       ],
       "departingLikely": [
         "Emmanuel Oyebadejo",
-        "JaReylan McCoy"
+        "JaReylan McCoy",
+        "Kendall Guervil"
       ],
       "hsIncoming": [
         "Zahmar Tookes",
@@ -160,22 +163,24 @@
       "rank": 5,
       "room": "S",
       "tier": "watch",
-      "why": "Bryce Thornton (32 tackles, 4 PD) and DJ Coleman (42 tackles, 2 PD) have a 2027 year under 5-for-5. Neither is on a Day 1–2 NFL board. Sumrall on Senior Day: the extra year is available. If they take it, Safety is not a Must add — returning two-deep is Thornton / Coleman plus STAR Kanye Clark (34, 3 PD), Lagonza Hayward (26, 3 PD), and Cam Dooley. That meets schemeMin 4. Alfonzo Allen Jr. is a redshirt senior (done). Kailib Dillard is a freshman. Depth still matters; it does not outrank OT or CB. If they enter, both starting spots open and the wire bumps this room to Must add.",
+      "why": "DJ Coleman re-signed Dec 12 (FloridaGators.com). Bryce Thornton still has a 2027 leftover year and has not announced — not on a Day 1–2 NFL board. Safety stays Watch. Returning two-deep is Coleman plus STAR Kanye Clark (34, 3 PD), Lagonza Hayward (26, 3 PD), and Cam Dooley. That meets schemeMin 4 even if Thornton walks. Alfonzo Allen Jr. is a redshirt senior (done). Brockway: true freshman S CJ Hester (1 ST snap) and Kaiden Hall (DNP) plan to enter — roster depth, not a hole bump. Kailib Dillard is a freshman. Depth still matters; it does not outrank OT or CB. If Thornton enters, the wire does not auto-bump to Must add while Coleman is back.",
       "schemeMin": 4,
       "decisionYear": [
-        "Bryce Thornton",
-        "DJ Coleman"
+        "Bryce Thornton"
       ],
-      "ifStay": "Watch. Returning starters plus Clark / Hayward / Dooley cover the two-deep. Depth only — not the first January slot.",
-      "ifLeave": "Both starting safety spots open. Two-deep is Dooley and Hayward plus Dillard. Wire bumps to Must add.",
+      "ifStay": "Watch. Coleman is back. Thornton plus Clark / Hayward / Dooley cover the two-deep. Depth only — not the first January slot.",
+      "ifLeave": "Thornton starting snaps open. Coleman is back. Two-deep is still Clark / Hayward / Dooley. Stay Watch unless Coleman also walks.",
       "returning": [
+        "DJ Coleman",
         "Cam Dooley",
         "Lagonza Hayward",
         "Kanye Clark",
         "Brayden Slade"
       ],
       "departingLikely": [
-        "Alfonzo Allen Jr."
+        "Alfonzo Allen Jr.",
+        "CJ Hester",
+        "Kaiden Hall"
       ],
       "hsIncoming": [
         "Kailib Dillard"
@@ -215,8 +220,11 @@
       "rank": 7,
       "room": "EDGE",
       "tier": "watch",
-      "why": "Jayden Woods is the So. starter. Kofi Asare is R-Sr. One 2027 EDGE (Cahron Wheeler).",
+      "why": "Jayden Woods re-signed Dec 10 (FloridaGators.com). Kofi Asare is R-Sr. One 2027 EDGE (Cahron Wheeler). Nakos/Thamel Dec 28: USC EDGE Luke Wafle (true freshman, leftover 4) plans to enter — Watch, not the Call.",
       "schemeMin": 5,
+      "returning": [
+        "Jayden Woods"
+      ],
       "departingLikely": [
         "Kofi Asare"
       ],
@@ -230,7 +238,7 @@
       "rank": 8,
       "room": "WR",
       "tier": "watch",
-      "why": "Eric Singleton Jr. has a 2027 year under 5-for-5 and has not announced. Kahleil Jackson is a graduate (done). Wilson, Vernell Brown III, Stockton return. Four 2027 WR commits including Royal. Headcount is fine either way. A true WR1 only if Singleton is not back — still a dude, not a body. Hayes Dec 1: true freshman WR Davian Groce (0 snaps, highest-ranked 2026 signee) plans to enter — roster depth, not a hole bump.",
+      "why": "Eric Singleton Jr. has a 2027 year under 5-for-5 and has not announced. Kahleil Jackson is a graduate (done). Wilson, Vernell Brown III, Stockton return. Four 2027 WR commits including Royal. Headcount is fine either way. A true WR1 only if Singleton is not back — still a dude, not a body. Hayes Dec 1: true freshman WR Davian Groce (0 snaps, highest-ranked 2026 signee) plans to enter — roster depth, not a hole bump. Brockway: WR TJ Abrams (Z backup on the Week 10 two-deep) plans to enter — roster depth, not a hole bump. Do not manufacture a WR Must add.",
       "schemeMin": 7,
       "decisionYear": [
         "Eric Singleton Jr."
@@ -244,7 +252,8 @@
       ],
       "departingLikely": [
         "Kahleil Jackson",
-        "Davian Groce"
+        "Davian Groce",
+        "TJ Abrams"
       ],
       "hsIncoming": [
         "Easton Royal",
@@ -259,7 +268,7 @@
       "rank": 9,
       "room": "RB",
       "tier": "stable",
-      "why": "Baugh is Jr. with two years. Pryor is the only one-year back. Beard and Grant arrive. Do not spend a portal slot here unless Baugh's situation changes.",
+      "why": "Baugh is Jr. with two years. Pryor is the only one-year back. Beard and Grant arrive. Do not spend a portal slot here unless Baugh's situation changes. Nakos/ESPN Dec 28: North Texas RB Jahiem White plans to enter and is weighing the draft — ENTERING on Hold, not a declare, not a Call.",
       "schemeMin": 4,
       "departingLikely": [
         "Evan Pryor"
@@ -275,7 +284,7 @@
       "rank": 10,
       "room": "TE",
       "tier": "stable",
-      "why": "Dippre is R-Jr. Harpring / Amir Jackson return. Douglas and Ballinger arrive. Not a 10-12 slot unless a difference-maker falls.",
+      "why": "Dippre is R-Jr. Harpring / Amir Jackson return. Douglas and Ballinger arrive. Not a 10-12 slot unless a difference-maker falls. On3 Dec 22: UNC TE Jelani Thurman declared for the 2027 NFL Draft — off the TE five. Hayes Dec 26: New Mexico TE Cade Keith plans to enter — ENTERING on the five, not a Must add.",
       "schemeMin": 3,
       "departingLikely": [],
       "hsIncoming": [
@@ -345,6 +354,60 @@
       "tier": "roster",
       "confirmed": true,
       "note": "Hayes Dec 1. True freshman, 0 snaps. Highest-ranked 2026 signee. Stamp the out. Do not bump WR."
+    },
+    {
+      "name": "Fletcher Westphal",
+      "pos": "OT",
+      "class": "R-Jr.",
+      "elig": 2,
+      "tier": "roster",
+      "confirmed": true,
+      "note": "Brockway tracker Dec 28. Four games over three seasons, last 2024. Roster depth. Do not bump OT."
+    },
+    {
+      "name": "TJ Abrams",
+      "pos": "WR",
+      "class": "So.",
+      "elig": 3,
+      "tier": "roster",
+      "confirmed": true,
+      "note": "Brockway tracker. Z backup on the Week 10 two-deep. Roster depth. Do not manufacture a WR Must add."
+    },
+    {
+      "name": "CJ Hester",
+      "pos": "S",
+      "class": "Fr.",
+      "elig": 4,
+      "tier": "roster",
+      "confirmed": true,
+      "note": "True freshman. One special-teams snap. Roster depth. Do not bump Safety."
+    },
+    {
+      "name": "CJ Bronaugh",
+      "pos": "CB",
+      "class": "Fr.",
+      "elig": 4,
+      "tier": "roster",
+      "confirmed": true,
+      "note": "True freshman. One snap vs FAU. Roster depth. Do not bump CB."
+    },
+    {
+      "name": "Kaiden Hall",
+      "pos": "S",
+      "class": "Fr.",
+      "elig": 4,
+      "tier": "roster",
+      "confirmed": true,
+      "note": "True freshman, DNP. Roster depth. Do not bump Safety."
+    },
+    {
+      "name": "Kendall Guervil",
+      "pos": "DL",
+      "class": "Fr.",
+      "elig": 4,
+      "tier": "roster",
+      "confirmed": true,
+      "note": "True freshman. One game vs Campbell. Roster depth. Do not bump IDL."
     },
     {
       "name": "Kahleil Jackson",
@@ -418,15 +481,7 @@
       "class": "Sr.",
       "elig": 1,
       "tier": "starter",
-      "note": "5-for-5 leftover year. Not on a Day 1–2 NFL board. If he takes it, Safety is Watch. If he enters, wire bumps to Must add."
-    },
-    {
-      "name": "DJ Coleman",
-      "pos": "S",
-      "class": "Sr.",
-      "elig": 1,
-      "tier": "starter",
-      "note": "5-for-5 leftover year. Not on a Day 1–2 NFL board. If he takes it, Safety is Watch. If he enters, wire bumps to Must add."
+      "note": "5-for-5 leftover year. Not on a Day 1–2 NFL board. Coleman re-signed Dec 12. If Thornton takes the year, Safety stays Watch. If he enters, Coleman is still back — stay Watch unless Coleman also walks."
     },
     {
       "name": "Eric Singleton Jr.",
