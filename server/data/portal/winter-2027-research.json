@@ -1,6 +1,6 @@
 {
   "id": "winter-2027-portal-research",
-  "updatedAt": "2026-12-29T16:05:00.000Z",
+  "updatedAt": "2026-12-29T16:55:00.000Z",
   "fanShip": false,
   "status": "desk-only",
   "fanPrepLive": true,
@@ -115,13 +115,13 @@
       "rank": 3,
       "room": "IDL",
       "tier": "must-add",
-      "why": "Odd-front 3-down is Nose (Bett) / 3-tech (McCloud) / END (James, McCray, Oyebadejo). JACK (Woods) is a different room — he re-signed Dec 10. Do not bump EDGE. Hayes Dec 29: LJ McCray (official END, first-team OR, 18 games / 27-3-2) is entering — 5-tech hole, not a two-gap nose. IDL High → Must add. Oyebadejo is a redshirt senior (clock done). James has a leftover year and has not announced. Bett / McCloud return, so nose and 3-tech are not the first buy. Two 2027 DL commits (Tookes, Kendrick) are true freshmen. Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump. WRUF: true freshman DL Kendall Guervil (1 game vs Campbell) plans to enter — roster depth, not a hole bump.",
+      "why": "Odd-front 3-down is Nose (Bett) / 3-tech (McCloud) / END (James, McCray, Oyebadejo). JACK (Woods) is a different room — he re-signed Dec 10. Do not bump EDGE. Hayes Dec 29: LJ McCray (official END, first-team OR, 18 games / 27-3-2) is entering — 5-tech hole. IDL High → Must add. Shop both jobs on this card: a Year-1 5-tech and a Year-1 3-tech / nose. Oyebadejo is a redshirt senior (clock done). James has a leftover year and has not announced. Bett / McCloud return. Two 2027 DL commits (Tookes, Kendrick) are true freshmen. Hayes Dec 1: true freshman DL JaReylan McCoy (0 snaps) plans to enter — roster depth, not a hole bump. WRUF: true freshman DL Kendall Guervil (1 game vs Campbell) plans to enter — roster depth, not a hole bump.",
       "schemeMin": 5,
       "decisionYear": [
         "Kamran James"
       ],
-      "ifStay": "3-down is still Must add. McCray walking is the 5-tech hole; James staying is not a locked Year-1 end.",
-      "ifLeave": "Two of three ENDs are gone. Nose and 3-tech still return. Hunt a 5-tech, not a nose.",
+      "ifStay": "3-down is still Must add. McCray walking is the 5-tech hole; James staying is not a locked Year-1 end. 3-tech / nose stay on this card.",
+      "ifLeave": "Two of three ENDs are gone. Nose and 3-tech still return. Shop a 5-tech and a 3-tech / nose.",
       "returning": [
         "Brendan Bett",
         "Jeramiah McCloud"
@@ -136,7 +136,7 @@
         "Zahmar Tookes",
         "De'Voun Kendrick"
       ],
-      "hunt": "Year-1 5-tech who can reduce inside. Not a two-gap nose.",
+      "hunt": "Year-1 5-tech. Year-1 3-tech / nose. Not JACK.",
       "namedCandidates": []
     },
     {
@@ -317,7 +317,7 @@
       "elig": 3,
       "tier": "starter",
       "confirmed": true,
-      "note": "Hayes / On3 Dec 29. Official two-deep END, first-team OR. 18 games, 27 tackles, 3 sacks, 2 PDs. 5-tech hole on the 3-down, not JACK, not a two-gap nose. IDL High → Must add."
+      "note": "Hayes / On3 Dec 29. Official two-deep END, first-team OR. 18 games, 27 tackles, 3 sacks, 2 PDs. 5-tech hole on the 3-down, not JACK. Shop 5-tech and 3-tech / nose on IDL. IDL High → Must add."
     },
     {
       "name": "Caden Jones",

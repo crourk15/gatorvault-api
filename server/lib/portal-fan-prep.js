@@ -31,8 +31,8 @@ const FAN_COPY = {
     hunt: 'Press-man corner with starter snaps. Not a backup.',
   },
   IDL: {
-    dek: 'Odd-front end snaps are walking. Nose and 3-tech are back. JACK is a different buy. Two 2027 DL are freshmen.',
-    hunt: 'Year-1 5-tech who can reduce inside. Not a two-gap nose.',
+    dek: 'End snaps are walking. Nose and 3-tech are back. JACK is a different buy. Two 2027 DL are freshmen.',
+    hunt: 'Year-1 5-tech. Year-1 3-tech / nose. Not JACK.',
   },
   QB: {
     dek: 'Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.',

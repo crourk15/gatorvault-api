@@ -72,9 +72,10 @@ test('fan portal prep is the January 2027 war room without named candidates', ()
   assert.deepEqual(prep.mustAdd, ['OT', 'CB', 'IDL']);
   assert.equal(prep.rooms[2].room, 'IDL');
   assert.equal(prep.rooms[2].tier, 'must-add');
-  assert.match(prep.rooms[2].dek, /Odd-front end snaps are walking/);
+  assert.match(prep.rooms[2].dek, /End snaps are walking/);
   assert.match(prep.rooms[2].hunt, /5-tech/);
-  assert.match(prep.rooms[2].hunt, /Not a two-gap nose/);
+  assert.match(prep.rooms[2].hunt, /3-tech/);
+  assert.match(prep.rooms[2].hunt, /Not JACK/);
   assert.equal(portalRoomForPos('END'), 'IDL');
   assert.equal(portalRoomForPos('NOSE'), 'IDL');
   assert.equal(portalRoomForPos('JACK'), 'EDGE');

@@ -69,6 +69,7 @@ test('extra-year seniors are decision year, not departing', () => {
   assert.ok(idl.departingLikely.includes('LJ McCray'));
   assert.equal(idl.returning.includes('LJ McCray'), false);
   assert.match(idl.hunt, /5-tech/);
+  assert.match(idl.hunt, /3-tech/);
   assert.match(idl.why, /JACK \(Woods\) is a different room/);
   const edge = research.needs.find((need) => need.room === 'EDGE');
   assert.equal(edge.tier, 'watch');
