@@ -589,6 +589,15 @@ function rankHuntChips(rows) {
   );
 }
 
+/** IDL Call is 5-techs first, then 3-tech / nose. Do not GVPS-slice a 5-tech off. */
+function rankCallPool(room, rows, cap) {
+  const list = rows || [];
+  if (String(room || '').toUpperCase() === 'IDL') {
+    return require('./portal-gvps-scan').pickIdlHuntBoard(list, cap || HUNT_CAP);
+  }
+  return rankHuntChips(list).slice(0, cap || HUNT_CAP);
+}
+
 function stampChipEntry(row, compact) {
   return {
     ...row,
@@ -699,16 +708,16 @@ function persistReturnedStay(event, opts = {}) {
   return { dropped: true, restamped: true, slug: event.slug, room: event.room || null };
 }
 
-/** Bake the enter off the current five. Higher GVPS takes the slot now. */
+/** Bake the enter off the current five. Higher GVPS takes the slot now — except IDL, which keeps 5-techs first. */
 function competeForCall(universe, room, compact) {
   if (!universe.hunt) universe.hunt = {};
   if (!universe.next) universe.next = {};
   dropFromRoomBuckets(universe, room, compact);
-  const ranked = rankHuntChips([
-    ...((universe.hunt[room] || [])),
-    ...((universe.next[room] || [])),
-    compact,
-  ]);
+  const pool = [...(universe.hunt[room] || []), ...(universe.next[room] || []), compact];
+  const ranked =
+    String(room || '').toUpperCase() === 'IDL'
+      ? require('./portal-gvps-scan').pickIdlHuntBoard(pool, HUNT_CAP + WATCH_CAP)
+      : rankHuntChips(pool);
   universe.hunt[room] = ranked.slice(0, HUNT_CAP);
   universe.next[room] = ranked.slice(HUNT_CAP, HUNT_CAP + WATCH_CAP);
   const onHunt = (universe.hunt[room] || []).some((row) => sameWirePlayer(row, compact));
@@ -961,6 +970,16 @@ function promoteEnteredChips(rooms, universe, entries = portalEntries()) {
     const room = String(event.room || '').trim();
     if (!room) continue;
     const existing = (next[room] || []).map((row) => applyEntriesToChip(row, [event]));
+    if (room === 'IDL' && universe) {
+      for (const row of [
+        ...(universe.hunt?.IDL || []),
+        ...(universe.next?.IDL || []),
+        ...(universe.watch?.IDL || []),
+      ]) {
+        if (!row || existing.some((chip) => sameWirePlayer(chip, row))) continue;
+        existing.push(applyEntriesToChip(row, [event]));
+      }
+    }
     const extra = findUniversePlayer(universe, event);
     const meta = roomMetaOf(universe, room) || {};
     const roomTier = meta.tier || (extra && extra.roomTier);
@@ -972,10 +991,11 @@ function promoteEnteredChips(rooms, universe, entries = portalEntries()) {
     ) {
       existing.push(challenger);
     }
-    next[room] = rankHuntChips(existing).slice(0, HUNT_CAP);
+    next[room] = rankCallPool(room, existing, HUNT_CAP);
   }
   for (const room of Object.keys(next)) {
-    next[room] = rankHuntChips(next[room] || []).slice(0, HUNT_CAP);
+    const chips = (next[room] || []).map((chip) => applyEntriesToChip(chip, entries));
+    next[room] = rankCallPool(room, chips, HUNT_CAP);
   }
   return next;
 }
@@ -1008,5 +1028,6 @@ module.exports = {
   bumpTierForOut,
   normalizeSchool,
   rankHuntChips,
+  rankCallPool,
   TIER_RANK,
 };

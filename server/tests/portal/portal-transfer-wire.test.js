@@ -520,6 +520,119 @@ test('IDL Call names Year-1 5-techs and Year-1 3-tech / nose', async () => {
   assert.equal(names.includes('Zion Grimes'), false, `IDL hunt was ${names.join(', ')}`);
 });
 
+test('an ENTERING 3-tech does not GVPS-slice a 5-tech off the IDL Call', () => {
+  const event = {
+    kind: 'enter',
+    name: 'Jirah Leaupepetele',
+    slug: 'jirah-leaupepetele',
+    room: 'IDL',
+  };
+  const barna = {
+    name: 'Joe Barna',
+    slug: 'joe-barna',
+    room: 'IDL',
+    roomTier: 'must-add',
+    ht: '6\'4"',
+    heightInches: 76,
+    wt: 280,
+    gvps: 79.5,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+  };
+  const rhodes = {
+    name: 'Jabriel Rhodes-Nelson',
+    slug: 'jabriel-rhodes-nelson',
+    room: 'IDL',
+    roomTier: 'must-add',
+    ht: '6\'4"',
+    heightInches: 76,
+    wt: 270,
+    gvps: 78.8,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+  };
+  const ogbebor = {
+    name: 'Nissi Ogbebor',
+    slug: 'nissi-ogbebor',
+    room: 'IDL',
+    roomTier: 'must-add',
+    ht: '6\'6"',
+    heightInches: 78,
+    wt: 300,
+    gvps: 86.7,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    announcedPortal: true,
+  };
+  const gabriel = {
+    name: 'Nate Gabriel',
+    slug: 'nate-gabriel',
+    room: 'IDL',
+    roomTier: 'must-add',
+    ht: '6\'3"',
+    heightInches: 75,
+    wt: 295,
+    gvps: 80.7,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    announcedPortal: true,
+  };
+  const herold = {
+    name: 'Blake Herold',
+    slug: 'blake-herold',
+    room: 'IDL',
+    roomTier: 'must-add',
+    ht: '6\'3"',
+    heightInches: 75,
+    wt: 300,
+    gvps: 79.8,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+  };
+  const jirah = {
+    name: 'Jirah Leaupepetele',
+    slug: 'jirah-leaupepetele',
+    room: 'IDL',
+    roomTier: 'must-add',
+    ht: '6\'3"',
+    heightInches: 75,
+    wt: 349,
+    gvps: 79.5,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+  };
+  const universe = {
+    rooms: [{ room: 'IDL', tier: 'must-add', rank: 3 }],
+    hunt: { IDL: [barna, rhodes, ogbebor, gabriel, herold] },
+    next: { IDL: [jirah] },
+    watch: { IDL: [] },
+  };
+  const result = persistEnteredHuntChip(event, jirah, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  const afterEnter = (universe.hunt.IDL || []).map((row) => row.name);
+  assert.ok(afterEnter.includes('Joe Barna'), `IDL hunt after enter was ${afterEnter.join(', ')}`);
+  assert.ok(
+    afterEnter.includes('Jabriel Rhodes-Nelson'),
+    `IDL hunt after enter was ${afterEnter.join(', ')}`
+  );
+  assert.equal(afterEnter.includes('Jirah Leaupepetele'), false, `IDL hunt after enter was ${afterEnter.join(', ')}`);
+  const painted = promoteEnteredChips(
+    { IDL: [barna, rhodes, ogbebor, gabriel, herold] },
+    universe,
+    [event]
+  );
+  const names = (painted.IDL || []).map((row) => row.name);
+  assert.equal((painted.IDL || [])[0] && (painted.IDL || [])[0].slug, 'joe-barna', `painted ${names.join(', ')}`);
+  assert.ok(names.includes('Jabriel Rhodes-Nelson'), `painted ${names.join(', ')}`);
+  assert.equal(names.includes('Jirah Leaupepetele'), false, `painted ${names.join(', ')}`);
+});
+
 test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock', () => {
   const locked = isLockedStay({
     fromSchool: 'Ohio State Buckeyes',

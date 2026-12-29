@@ -77,8 +77,17 @@ function overlayEmptyRoomsFromGvps(report) {
       const chips = (nextRooms[room] || []).map((chip) =>
         wire.applyEntriesToChip(chip, wire.portalEntries())
       );
+      const idlPool =
+        room === 'IDL'
+          ? [
+              ...chips,
+              ...(universe?.hunt?.IDL || []),
+              ...(universe?.next?.IDL || []),
+              ...(universe?.watch?.IDL || []),
+            ].map((chip) => wire.applyEntriesToChip(chip, wire.portalEntries()))
+          : chips;
       nextRooms[room] =
-        room === 'IDL' ? scan.pickIdlHuntBoard(chips, 5) : wire.rankHuntChips(chips).slice(0, 5);
+        room === 'IDL' ? scan.pickIdlHuntBoard(idlPool, 5) : wire.rankHuntChips(chips).slice(0, 5);
     }
   } catch (err) {
     console.warn('[portal-target-sweep] transfer-wire overlay failed', err && err.message);
