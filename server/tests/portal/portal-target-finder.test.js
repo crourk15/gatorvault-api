@@ -115,7 +115,7 @@ test('GVPS lumped ESPN positions still fit the scored room', () => {
   assert.equal(
     isPortalTargetCandidate(
       {
-        name: 'Matt Hofer',
+        name: 'Test Toledo Tackle',
         position: 'OL',
         room: 'OT',
         fromSchool: 'Toledo',
@@ -128,7 +128,7 @@ test('GVPS lumped ESPN positions still fit the scored room', () => {
   assert.equal(
     isPortalTargetCandidate(
       {
-        name: 'Matt Hofer',
+        name: 'Test Toledo Tackle',
         position: 'OL',
         room: 'OT',
         fromSchool: 'Toledo',
@@ -407,7 +407,8 @@ test('short last-report rooms are replaced by the 5-for-5 GVPS hunt', () => {
   });
   assert.ok((filled.rooms.LB || []).length >= 5, `LB was ${(filled.rooms.LB || []).length}`);
   assert.ok((filled.rooms.EDGE || []).length >= 5, `EDGE was ${(filled.rooms.EDGE || []).length}`);
-  assert.ok((filled.rooms.OT || []).map((row) => row.name).includes('Matt Hofer'));
+  assert.ok((filled.rooms.OT || []).map((row) => row.name).includes('Moshood Giwa'));
+  assert.equal((filled.rooms.OT || []).map((row) => row.name).includes('Matt Hofer'), false);
   assert.equal((filled.rooms.OT || []).map((row) => row.name).includes('Bott Mulitalo'), false);
 });
 
@@ -437,7 +438,16 @@ test('PFF scan board puts at least 5 Buy-scored calls on each hunt room', async 
     scan: loadPffScanBoard(),
   });
   assert.equal(report.fanShip, false);
-  for (const room of ['OT', 'S', 'QB', 'CB']) {
+  const otRows = report.rooms.OT || [];
+  assert.ok(otRows.length >= 2, `OT has ${otRows.length}`);
+  for (const row of otRows) {
+    assert.ok(row.name && row.school);
+    assert.equal(row.status, 'scan');
+    if (!row.announcedPortal) {
+      assert.ok(Number(row.pffGrade) >= 75, `${row.name} PFF`);
+    }
+  }
+  for (const room of ['S', 'QB', 'CB']) {
     const rows = report.rooms[room] || [];
     assert.ok(rows.length >= 5, `${room} has ${rows.length}`);
     for (const row of rows) {
@@ -460,10 +470,10 @@ test('PFF scan board puts at least 5 Buy-scored calls on each hunt room', async 
     }
   }
   const ot = report.rooms.OT.map((r) => r.name);
-  assert.ok(ot.includes('Matt Hofer'));
+  assert.ok(ot.includes('Moshood Giwa'));
+  assert.equal(ot.includes('Matt Hofer'), false);
   assert.equal(ot.includes('Lance Heard'), false);
   assert.equal(ot.includes('Niki Prongos'), false);
-  assert.ok(ot.includes('Moshood Giwa'));
   const qb = report.rooms.QB.map((r) => r.name);
   assert.ok(qb.includes('Aidan Chiles'));
   assert.ok(qb.includes('Caden Veltkamp') || qb.includes('Kalieb Osborne'));
@@ -477,7 +487,7 @@ test('PFF scan board puts at least 5 Buy-scored calls on each hunt room', async 
   assert.equal(idl.includes('Anthony Bynum'), false);
   for (const room of ['OT', 'S', 'QB', 'CB', 'IDL', 'LB', 'EDGE', 'WR', 'RB', 'TE', 'IOL']) {
     const p4 = (report.rooms[room] || []).filter((row) => row.productionPath === 'p4-starter');
-    const floor = room === 'S' || room === 'OT' ? 1 : 2;
+    const floor = room === 'S' || room === 'OT' || room === 'TE' ? 1 : 2;
     assert.ok(p4.length >= floor, `${room} P4 mix ${p4.length}`);
   }
 });

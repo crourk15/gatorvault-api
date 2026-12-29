@@ -1,10 +1,30 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-18T16:43:27.057Z",
+  "updatedAt": "2026-12-29T11:49:13.109Z",
   "note": "Every GatorVault Call name is checked daily for stay-back / re-sign. A match drops them off the board the same day.",
   "checked": 46,
-  "droppedCount": 2,
+  "droppedCount": 4,
   "dropped": [
+    {
+      "slug": "jelani-thurman",
+      "name": "Jelani Thurman",
+      "room": "TE",
+      "how": "draft",
+      "source": "on3",
+      "sourceUrl": "https://www.on3.com/teams/north-carolina-tar-heels/news/unc-tight-end-jelani-thurman-declares-for-2027-nfl-draft/",
+      "note": "On3 / Instagram Dec 22. Mackey finalist. 51-610-8. Off the TE five. Not a portal buy. Weighing the draft is not a declare — this one is official.",
+      "announcedAt": "2026-12-22"
+    },
+    {
+      "slug": "matt-hofer",
+      "name": "Matt Hofer",
+      "room": "OT",
+      "how": "persist",
+      "source": "theblade",
+      "sourceUrl": "https://www.toledoblade.com/sports/ut/2026/12/23/toledo-offensive-lineman-matt-hofer/stories/20261223019",
+      "note": "The Blade Dec 17/23: Jacobs confirmed Hofer announced his return. Wuerffel Trophy. Off the OT Call. Giwa takes #1. Do not jump GVPS.",
+      "announcedAt": "2026-12-17"
+    },
     {
       "slug": "mason-heintschel",
       "name": "Mason Heintschel",

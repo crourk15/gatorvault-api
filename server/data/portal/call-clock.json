@@ -2,6 +2,12 @@
   "season": 2026,
   "note": "5-for-5 leftover after the 2026 season from first full-time enrollment. School So/Jr labels dropped R- prefixes in 2026-27. ESPN SO still maps a redshirt sophomore to leftover 3 — that is fat. Overlay wins at score time so a universe rescan cannot revert the Call.",
   "players": {
+    "luke-wafle": {
+      "yearsLeft": 4,
+      "enrollYear": 2026,
+      "classLabel": "Fr",
+      "reason": "True freshman starter at USC in 2026. True FR leftover 4."
+    },
     "matt-hofer": {
       "yearsLeft": 2,
       "enrollYear": 2024,
