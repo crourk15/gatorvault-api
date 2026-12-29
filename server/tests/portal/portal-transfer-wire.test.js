@@ -506,8 +506,13 @@ test('IDL Call names Year-1 5-techs and Year-1 3-tech / nose', async () => {
   const three = chips.filter((row) => row.idlJob === '3-tech');
   assert.ok(five.length >= 2, `5-techs were ${five.map((row) => row.name).join(', ') || 'none'}; hunt ${names.join(', ')}`);
   assert.ok(three.length >= 2, `3-techs were ${three.map((row) => row.name).join(', ') || 'none'}; hunt ${names.join(', ')}`);
+  assert.equal(chips[0] && chips[0].idlJob, '5-tech', `IDL hunt was ${names.join(', ')}`);
+  assert.ok(String(five[0].conference || '').toLowerCase().includes('5-tech'), five[0].conference);
+  assert.ok(names.includes('Joe Barna'), `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('Jabriel Rhodes-Nelson'), `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Jirah Leaupepetele'), false, `IDL hunt was ${names.join(', ')}`);
   assert.equal(names.includes('Tunmise Adeleye'), false, `IDL hunt was ${names.join(', ')}`);
   assert.equal(names.includes('Michael Kilbane'), false, `IDL hunt was ${names.join(', ')}`);
   assert.equal(names.includes('Ibrahim Diawara'), false, `IDL hunt was ${names.join(', ')}`);
