@@ -160,14 +160,13 @@ function pickIdlHuntBoard(fits, cap = ROOM_CAP) {
     taken.add(key);
     out.push(row);
   }
+  // 5-tech hole first (McCray END), then 3-tech / nose. Do not re-sort mixed
+  // by GVPS — that buries Barna / Rhodes-Nelson under 300-pound noses.
+  for (const row of five.slice(0, 3)) add(row);
   for (const row of three.slice(0, 2)) add(row);
   for (const row of five) add(row);
+  for (const row of three) add(row);
   for (const row of pickHuntBoard(fits, cap)) add(row);
-  out.sort(
-    (a, b) =>
-      (Number(b.gvpsScore ?? b.gvps) || 0) - (Number(a.gvpsScore ?? a.gvps) || 0) ||
-      String(a.name || '').localeCompare(String(b.name || ''))
-  );
   return out;
 }
 
