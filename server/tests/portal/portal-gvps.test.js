@@ -10,7 +10,7 @@ const {
   weightedScore,
   EXHAUSTED_CLOCK,
 } = require('../../lib/portal-gvps');
-const { scoreUniverse, roomsForListedPos } = require('../../lib/portal-gvps-scan');
+const { scoreUniverse, roomsForListedPos, pickIdlHuntBoard } = require('../../lib/portal-gvps-scan');
 const { statsFromTeamPage } = require('../../lib/portal-universe-espn');
 const { rankPortalTargets } = require('../../lib/portal-target-finder');
 const { hasHighProduction } = require('../../lib/portal-buy-score');
@@ -447,6 +447,10 @@ test('ESPN lumped OL/DB/DL map onto one hunt room', () => {
   );
   assert.deepEqual(roomsForListedPos('DL', { wt: 310 }), ['IDL']);
   assert.deepEqual(roomsForListedPos('DL', { wt: 250 }), ['EDGE']);
+  assert.deepEqual(roomsForListedPos('DL', { ht: '6\'6"', wt: 275 }), ['IDL']);
+  assert.deepEqual(roomsForListedPos('DE', { ht: '6\'6"', wt: 275 }), ['IDL']);
+  assert.deepEqual(roomsForListedPos('EDGE', { ht: '6\'6"', wt: 265 }), ['EDGE']);
+  assert.deepEqual(roomsForListedPos('JACK', { ht: '6\'6"', wt: 275 }), ['EDGE']);
   assert.deepEqual(roomsForListedPos('S'), ['S']);
 });
 
@@ -892,6 +896,108 @@ test('6-1 under 300 is not an IDL two-gap hunt chip even at G5', () => {
   const idl = (report.hunt.IDL || []).map((row) => row.name);
   assert.equal(idl.includes('Kenyatta Hardge'), false, `IDL hunt was ${idl.join(', ')}`);
   assert.ok(idl.includes('Two Gap DT'), `IDL hunt was ${idl.join(', ')}`);
+});
+
+test('IDL hunt keeps two-gap 3-techs and adds 5-tech names', () => {
+  const hunt = pickIdlHuntBoard([
+    {
+      name: 'Nissi Ogbebor',
+      slug: 'nissi-ogbebor',
+      conferenceTier: 'p4',
+      ht: '6\'6"',
+      wt: 300,
+      gvps: 86.3,
+      huntEligible: true,
+    },
+    {
+      name: 'Nate Gabriel',
+      slug: 'nate-gabriel',
+      conferenceTier: 'p4',
+      ht: '6\'3"',
+      wt: 295,
+      gvps: 80.3,
+      huntEligible: true,
+    },
+    {
+      name: 'Five Tech End',
+      slug: 'five-tech-end',
+      conferenceTier: 'p4',
+      ht: '6\'6"',
+      wt: 275,
+      gvps: 84.1,
+      huntEligible: true,
+    },
+    {
+      name: 'Cade Five Tech',
+      slug: 'cade-five-tech',
+      conferenceTier: 'p4',
+      ht: '6\'5"',
+      wt: 278,
+      gvps: 81.0,
+      huntEligible: true,
+    },
+    {
+      name: 'Third Five Tech',
+      slug: 'third-five-tech',
+      conferenceTier: 'p4',
+      ht: '6\'4"',
+      wt: 282,
+      gvps: 79.2,
+      huntEligible: true,
+    },
+  ]);
+  const names = hunt.map((row) => row.name);
+  assert.equal(names[0], 'Nissi Ogbebor', `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('Five Tech End'), `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('Cade Five Tech'), `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.indexOf('Nissi Ogbebor') < names.indexOf('Nate Gabriel'));
+  assert.equal(names.length, 5);
+});
+
+test('6-6 275 DE is an IDL 5-tech hunt chip, not EDGE', () => {
+  const report = scoreUniverse(
+    {
+      teamCount: 2,
+      fbs: 2,
+      fcs: 0,
+      d2d3: 0,
+      teamsWithStats: 2,
+      playerCount: 2,
+      players: [
+        {
+          name: 'Two Gap DT',
+          position: 'DT',
+          fromSchool: 'Mississippi State Bulldogs',
+          conference: 'Southeastern Conference',
+          conferenceTier: 'p4',
+          ht: '6\'4"',
+          heightInches: 76,
+          wt: 315,
+          yearsLeft: 1,
+          stats: { totalTackles: 30, sacks: 4, gamesPlayed: 12 },
+        },
+        {
+          name: 'Five Tech End',
+          position: 'DE',
+          fromSchool: 'Clemson Tigers',
+          conference: 'Atlantic Coast Conference',
+          conferenceTier: 'p4',
+          ht: '6\'6"',
+          heightInches: 78,
+          wt: 275,
+          yearsLeft: 2,
+          stats: { totalTackles: 45, sacks: 8, gamesPlayed: 12 },
+        },
+      ],
+    },
+    { skipPff: true }
+  );
+  const idl = (report.hunt.IDL || []).map((row) => row.name);
+  const edge = (report.hunt.EDGE || []).map((row) => row.name);
+  assert.ok(idl.includes('Five Tech End'), `IDL hunt was ${idl.join(', ')}`);
+  assert.equal(edge.includes('Five Tech End'), false, `EDGE hunt was ${edge.join(', ')}`);
+  assert.equal(report.hunt.IDL.find((row) => row.name === 'Five Tech End')?.idlJob, '5-tech');
 });
 
 test('compactChip keeps starts so AP 11-25 featured starters can lock after a rescan', () => {
