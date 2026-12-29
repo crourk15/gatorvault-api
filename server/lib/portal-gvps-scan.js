@@ -165,7 +165,7 @@ function pickIdlHuntBoard(fits, cap = ROOM_CAP) {
   for (const row of pickHuntBoard(fits, cap)) add(row);
   out.sort(
     (a, b) =>
-      (Number(b.gvps) || 0) - (Number(a.gvps) || 0) ||
+      (Number(b.gvpsScore ?? b.gvps) || 0) - (Number(a.gvpsScore ?? a.gvps) || 0) ||
       String(a.name || '').localeCompare(String(b.name || ''))
   );
   return out;
@@ -580,7 +580,21 @@ function huntRowsForRoom(data, room) {
   const out = [];
   const tier = roomTierOf(data, room);
   const stacked = [...(data.hunt?.[room] || []), ...(data.next?.[room] || [])];
-  const rows = (stacked.length > 0 ? stacked : data.watch?.[room] || []).slice().sort((a, b) => {
+  const pool = stacked.length > 0 ? stacked : data.watch?.[room] || [];
+  const accept = (row) => {
+    if (!row || row.incomplete || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) return false;
+    if (row.roomLock === 'watch') return false;
+    if (row.room && row.room !== room) return false;
+    if (!fitsHuntFrame(row, room, tier)) return false;
+    const key = chipKey(row);
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  };
+  if (room === 'IDL') {
+    return pickIdlHuntBoard(pool.filter(accept), ROOM_CAP).map(asHuntChip);
+  }
+  const rows = pool.slice().sort((a, b) => {
     const left = Number(a && (a.gvps ?? a.gvpsScore));
     const right = Number(b && (b.gvps ?? b.gvpsScore));
     const lv = Number.isFinite(left) ? left : -1;
@@ -590,13 +604,7 @@ function huntRowsForRoom(data, room) {
     return rv - lv || String(a && a.name ? a.name : '').localeCompare(String(b && b.name ? b.name : ''));
   });
   for (const row of rows) {
-    if (!row || row.incomplete || isNflBound(row) || isLockedStay(row) || clockExhausted(row)) continue;
-    if (row.roomLock === 'watch') continue;
-    if (row.room && row.room !== room) continue;
-    if (!fitsHuntFrame(row, room, tier)) continue;
-    const key = chipKey(row);
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
+    if (!accept(row)) continue;
     out.push(asHuntChip(row));
     if (out.length >= ROOM_CAP) break;
   }

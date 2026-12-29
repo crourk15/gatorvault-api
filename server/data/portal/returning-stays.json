@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T11:49:13.020Z",
+  "updatedAt": "2026-12-29T17:19:34.539Z",
   "note": "Announced return / re-sign. Off the GatorVault Call unless they later enter the portal.",
   "players": [
     {
@@ -161,6 +161,16 @@
       "source": "theblade",
       "sourceUrl": "https://www.toledoblade.com/sports/ut/2026/12/23/toledo-offensive-lineman-matt-hofer/stories/20261223019",
       "note": "The Blade Dec 17/23: Jacobs confirmed Hofer announced his return. Wuerffel Trophy. Off the OT Call. Giwa takes #1. Do not jump GVPS."
+    },
+    {
+      "slug": "michael-kilbane",
+      "name": "Michael Kilbane",
+      "school": "Northwestern",
+      "room": "IDL",
+      "announcedAt": "2026-12-17",
+      "source": "dailynorthwestern",
+      "sourceUrl": "https://dailynorthwestern.com/2026/12/17/sports/live-aidan-chiles-luke-dehnicke-josh-fussell-re-sign-with-northwestern-for-2027-season/",
+      "note": "Daily Northwestern / Rittenberg Dec 17: Kilbane re-signed for 2027. True senior leftover 1 under 5-in-5, but announced return — off the IDL Call. Do not jump GVPS."
     }
   ]
 }
