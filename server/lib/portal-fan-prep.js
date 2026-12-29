@@ -31,8 +31,8 @@ const FAN_COPY = {
     hunt: 'Press-man corner with starter snaps. Not a backup.',
   },
   IDL: {
-    dek: 'Interior only if the staff needs a Year-1 two-gap piece.',
-    hunt: 'Year-1 interior who can two-gap.',
+    dek: 'End snaps are walking. Nose and 3-tech are back. JACK is a different buy. Two 2027 DL are freshmen.',
+    hunt: 'Year-1 5-tech. Year-1 3-tech / nose. Not JACK.',
   },
   QB: {
     dek: 'Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.',
@@ -72,7 +72,7 @@ function portalRoomForPos(raw) {
   if (p === 'IOL' || p === 'OG' || p === 'G' || p === 'C' || p === 'OC') return 'IOL';
   if (p === 'S' || p === 'SS' || p === 'FS' || p === 'STAR') return 'S';
   if (p === 'CB') return 'CB';
-  if (p === 'DT' || p === 'NT' || p === 'DL' || p === 'IDL' || p === 'DEFENSIVETACKLE') return 'IDL';
+  if (p === 'DT' || p === 'NT' || p === 'NOSE' || p === 'DL' || p === 'IDL' || p === 'END' || p === 'DEFENSIVETACKLE') return 'IDL';
   if (p === 'QB') return 'QB';
   if (p === 'LB' || p === 'ILB' || p === 'OLB' || p === 'MIKE' || p === 'WILL') return 'LB';
   if (p === 'EDGE' || p === 'DE' || p === 'JACK') return 'EDGE';

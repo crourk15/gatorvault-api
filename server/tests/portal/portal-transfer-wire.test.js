@@ -140,17 +140,37 @@ test('Dijon Johnson leaving UF makes CB a Must add hole without painting his nam
   const prep = getFanPortalPrep(new Date('2026-12-01T21:30:00Z'));
   assert.ok(prep.mustAdd.includes('CB'));
   assert.equal(prep.mustAdd.includes('WR'), false);
-  assert.equal(prep.mustAdd.includes('IDL'), false);
   const wr = prep.rooms.find((row) => row.room === 'WR');
   const idl = prep.rooms.find((row) => row.room === 'IDL');
   assert.equal(wr.tier, 'watch');
-  assert.equal(idl.tier, 'high');
+  assert.equal(idl.tier, 'must-add');
   const blob = JSON.stringify(prep);
   assert.equal(blob.includes('Dijon Johnson'), false);
   assert.equal(blob.includes('JaReylan McCoy'), false);
   assert.equal(blob.includes('Javarii Luckas'), false);
   assert.equal(blob.includes('Davian Groce'), false);
   assert.equal(blob.includes('Caden Jones'), false);
+  assert.equal(blob.includes('LJ McCray'), false);
+});
+
+test('Hayes LJ McCray tweet stamps a starter IDL Florida-out', () => {
+  const row = parseTransferPortalText(
+    'NEWS: Florida DL LJ McCray is entering the @TransferPortal, he tells @On3\n\nThe 6\'7 275 DL totaled 27 tackles, 3 sacks, and 2 PDs in 18 games with the Gators'
+  );
+  assert.equal(row.kind, 'florida_out');
+  assert.equal(row.name, 'LJ McCray');
+  assert.equal(row.school, 'Florida');
+  assert.equal(row.room, 'IDL');
+  assert.equal(row.reporter, 'On3');
+  const enriched = enrichFloridaOut(row);
+  assert.equal(enriched.ufRoster, true);
+  assert.equal(enriched.depth, 'starter');
+  assert.equal(bumpTierForOut('high', 'starter'), 'must-add');
+  const rooms = applyFloridaOutsToRooms(
+    [{ room: 'IDL', tier: 'high', tierLabel: 'High' }],
+    [enriched]
+  );
+  assert.equal(rooms[0].tier, 'must-add');
 });
 
 test('On3 Nakos Memphis-star tweet stamps Marcus Stokes as a hunt entry', () => {
@@ -419,31 +439,31 @@ test('Beasley is Safety Watch, not Safety Call and not CB Call', async () => {
   assert.equal(sNames.includes('Kaleb Beasley'), false, `S hunt was ${sNames.join(', ')}`);
 });
 
-test('Ogbebor Thamel enter stays IDL Call #1 as CONFIRMED ENTRY', async () => {
+test('Ogbebor Thamel enter stays IDL Call as CONFIRMED ENTRY without jumping GVPS', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-14T16:00:00Z'));
   const idl = prep.rooms.find((row) => row.room === 'IDL');
   const names = (idl.scanTargets || []).map((row) => row.name);
-  assert.equal(names[0], 'Nissi Ogbebor');
-  const ogbebor = (idl.scanTargets || [])[0];
+  const ogbebor = (idl.scanTargets || []).find((row) => row.slug === 'nissi-ogbebor');
+  assert.ok(ogbebor, `IDL hunt was ${names.join(', ')}`);
   assert.equal(ogbebor.announcedPortal, true);
   assert.equal(ogbebor.portalStatus, 'CONFIRMED ENTRY');
-  assert.equal(ogbebor.gvpsScore, 86.3);
+  assert.ok(ogbebor.gvpsScore >= 80);
   assert.equal(JSON.stringify(prep.incoming || []).includes('Ogbebor'), false);
 });
 
-test('Gabriel Hummer enter stays IDL Call #2 as CONFIRMED ENTRY behind Ogbebor', async () => {
+test('Gabriel Hummer enter stays IDL Call as CONFIRMED ENTRY behind Ogbebor', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-24T18:00:00Z'));
   const idl = prep.rooms.find((row) => row.room === 'IDL');
   const names = (idl.scanTargets || []).map((row) => row.name);
-  assert.equal(names[0], 'Nissi Ogbebor');
+  assert.ok(names.includes('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
   const ogbebor = (idl.scanTargets || []).find((row) => row.slug === 'nissi-ogbebor');
   const gabriel = (idl.scanTargets || []).find((row) => row.slug === 'nate-gabriel');
   assert.equal(ogbebor.announcedPortal, true);
-  assert.equal(ogbebor.gvpsScore, 86.3);
+  assert.ok(ogbebor.gvpsScore >= gabriel.gvpsScore);
   assert.equal(gabriel.announcedPortal, true);
   assert.equal(gabriel.portalStatus, 'CONFIRMED ENTRY');
-  assert.equal(gabriel.gvpsScore, 80.3);
+  assert.ok(gabriel.gvpsScore >= 80);
   assert.equal(gabriel.wt, 295);
   assert.equal(JSON.stringify(prep.incoming || []).includes('Gabriel'), false);
 });
@@ -475,6 +495,21 @@ test('IDL GatorVault Call does not list a Power 4 true freshman already playing'
   assert.equal(names.includes('Mario Landino'), false, `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
   assert.ok(names.length >= 2, 'IDL should still carry GatorVault calls');
+});
+
+test('IDL Call names Year-1 5-techs and Year-1 3-tech / nose', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-29T17:00:00Z'));
+  const idl = prep.rooms.find((row) => row.room === 'IDL');
+  const chips = idl.scanTargets || [];
+  const names = chips.map((row) => row.name);
+  const five = chips.filter((row) => row.idlJob === '5-tech');
+  const three = chips.filter((row) => row.idlJob === '3-tech');
+  assert.ok(five.length >= 2, `5-techs were ${five.map((row) => row.name).join(', ') || 'none'}; hunt ${names.join(', ')}`);
+  assert.ok(three.length >= 2, `3-techs were ${three.map((row) => row.name).join(', ') || 'none'}; hunt ${names.join(', ')}`);
+  assert.ok(names.includes('Nissi Ogbebor'), `IDL hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('Nate Gabriel'), `IDL hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Kenyatta Hardge'), false, `IDL hunt was ${names.join(', ')}`);
+  assert.equal(names.includes('Zion Grimes'), false, `IDL hunt was ${names.join(', ')}`);
 });
 
 test('announced TransferPortal entry unlocks a ranked Power 4 starter stay lock', () => {

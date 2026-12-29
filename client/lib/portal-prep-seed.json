@@ -106,33 +106,11 @@
       },
       {
         "rank": 3,
-        "room": "QB",
-        "tier": "high",
-        "tierLabel": "High",
-        "dek": "Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.",
-        "hunt": "Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.",
-        "alreadySigned": [
-          {
-            "name": "Davin Davidson",
-            "slug": "davin-davidson",
-            "position": "QB",
-            "stars": 4,
-            "natlRank": 144,
-            "status": "commit",
-            "committedTo": "Florida"
-          }
-        ],
-        "stillRecruiting": [],
-        "gapFillers": [],
-        "scanTargets": []
-      },
-      {
-        "rank": 4,
         "room": "IDL",
-        "tier": "high",
-        "tierLabel": "High",
-        "dek": "Interior only if the staff needs a Year-1 two-gap piece.",
-        "hunt": "Year-1 interior who can two-gap.",
+        "tier": "must-add",
+        "tierLabel": "Must add",
+        "dek": "End snaps are walking. Nose and 3-tech are back. JACK is a different buy. Two 2027 DL are freshmen.",
+        "hunt": "Year-1 5-tech. Year-1 3-tech / nose. Not JACK.",
         "alreadySigned": [
           {
             "name": "Zahmar Tookes",
@@ -149,6 +127,28 @@
             "position": "DL",
             "stars": 3,
             "natlRank": 656,
+            "status": "commit",
+            "committedTo": "Florida"
+          }
+        ],
+        "stillRecruiting": [],
+        "gapFillers": [],
+        "scanTargets": []
+      },
+      {
+        "rank": 4,
+        "room": "QB",
+        "tier": "high",
+        "tierLabel": "High",
+        "dek": "Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.",
+        "hunt": "Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.",
+        "alreadySigned": [
+          {
+            "name": "Davin Davidson",
+            "slug": "davin-davidson",
+            "position": "QB",
+            "stars": 4,
+            "natlRank": 144,
             "status": "commit",
             "committedTo": "Florida"
           }
@@ -386,7 +386,8 @@
     ],
     "mustAdd": [
       "OT",
-      "CB"
+      "CB",
+      "IDL"
     ],
     "incomingCount": 0,
     "classYear": 2027

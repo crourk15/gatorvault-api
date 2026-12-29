@@ -2,7 +2,8 @@
  * Score the ESPN universe with GVPS and keep a desk hunt board per room.
  *
  * Hunt (Must add / High) requires: real PPG, hunt frame, not D2/D3, GVPS ≥ 60.
- * IDL hunt frame is two-gap SEC interior — 6'1 under 300 does not take a chip.
+ * IDL hunt frame is 5-tech (6'4"+ / 270–289) or two-gap 3-tech / nose —
+ * 6'1 under 300 does not take a chip. JACK stays EDGE.
  * Stay lock: announced return / re-sign, AP 1–10 unannounced, AP 11–25
  * Power 4 featured starters, and Power 4 true freshmen already playing
  * (peer snaps / peer NIL). Check a return announcement before adding.
@@ -25,7 +26,7 @@ const path = require('path');
 const { slugify } = require('./slug');
 const { portalRoomForPos, isFloridaSchoolName } = require('./portal-fan-prep');
 const { loadPffScanBoard, pickHuntBoard, looksLikePersonName, isNflBound } = require('./portal-target-finder');
-const { heightInches, weightLbs, fitsHuntFrame } = require('./portal-buy-score');
+const { heightInches, weightLbs, fitsHuntFrame, isFiveTechBody } = require('./portal-buy-score');
 const { isLockedStay } = require('./portal-school-stay');
 const { scoreRoom, yearsLeftFromClass, clockExhausted, callClockYearsLeft, restampYearsLeft } = require('./portal-gvps');
 
@@ -141,7 +142,33 @@ function splitDbRoom(player) {
 function splitDlRoom(player) {
   const wt = weightLbs(player);
   if (wt != null && wt >= 290) return ['IDL'];
+  if (isFiveTechBody(player)) return ['IDL'];
   return ['EDGE'];
+}
+
+const IDL_LISTED = new Set(['DE', 'DL', 'DT', 'NT', 'END', 'IDL', 'EDGE']);
+
+function pickIdlHuntBoard(fits, cap = ROOM_CAP) {
+  const five = pickHuntBoard(fits.filter(isFiveTechBody), cap);
+  const three = pickHuntBoard(fits.filter((row) => !isFiveTechBody(row)), cap);
+  const out = [];
+  const taken = new Set();
+  function add(row) {
+    if (!row) return;
+    const key = String(row.slug || slugify(row.name));
+    if (!key || taken.has(key) || out.length >= cap) return;
+    taken.add(key);
+    out.push(row);
+  }
+  for (const row of three.slice(0, 2)) add(row);
+  for (const row of five) add(row);
+  for (const row of pickHuntBoard(fits, cap)) add(row);
+  out.sort(
+    (a, b) =>
+      (Number(b.gvps) || 0) - (Number(a.gvps) || 0) ||
+      String(a.name || '').localeCompare(String(b.name || ''))
+  );
+  return out;
 }
 
 /**
@@ -184,9 +211,12 @@ function roomsForPlayer(player = {}) {
   const lock = roomLockOf(player);
   if (lock && lock.room) return [lock.room];
   const pffPos = listedPosOf(player.pffPosition || player.pffPos);
+  const listed = listedPosOf(player.position);
+  if (isFiveTechBody(player) && pffPos !== 'JACK' && listed !== 'JACK') {
+    if (IDL_LISTED.has(pffPos) || IDL_LISTED.has(listed)) return ['IDL'];
+  }
   const pffRoom = portalRoomForPos(pffPos);
   if (pffRoom) return [pffRoom];
-  const listed = listedPosOf(player.position);
   if (listed === 'OL') return splitOlRoom(player);
   if (listed === 'DB') return splitDbRoom(player);
   if (listed === 'DL') return splitDlRoom(player);
@@ -366,6 +396,7 @@ function compactChip(row) {
     source: row.pffOverlay || row.pffOnly ? 'espn+pff' : 'espn-universe',
     sourceUrl: row.sourceUrl || null,
     ...(row.roomLock ? { roomLock: row.roomLock } : {}),
+    ...(row.room === 'IDL' ? { idlJob: isFiveTechBody(row) ? '5-tech' : '3-tech' } : {}),
   };
 }
 
@@ -460,7 +491,9 @@ function scoreUniverse(universe, opts = {}) {
     const huntFits = scored.filter(
       (row) => row.huntEligible && row.roomLock !== 'watch' && !offPortalBoard(row, blocked)
     );
-    const huntRows = pickHuntBoard(huntFits, ROOM_CAP).map(compactChip);
+    const huntRows = (room.room === 'IDL' ? pickIdlHuntBoard(huntFits, ROOM_CAP) : pickHuntBoard(huntFits, ROOM_CAP)).map(
+      compactChip
+    );
     const huntKeys = new Set(huntRows.map((row) => String(row.slug || slugify(row.name))));
     const nextRows = huntFits
       .filter((row) => !huntKeys.has(String(row.slug || slugify(row.name))))
@@ -638,9 +671,7 @@ function restampStayLocksOnReport(data) {
       eligible.push(row);
     };
     stampedHunt.forEach(push);
-    if (eligible.length < ROOM_CAP) {
-      stampedNext.forEach(push);
-    }
+    stampedNext.forEach(push);
     if (eligible.length < ROOM_CAP) {
       for (const row of stampedWatch) {
         if (row.huntEligible === false || (row.gvps != null && row.gvps < 60) || row.yearsLeft === 0) continue;
@@ -659,8 +690,17 @@ function restampStayLocksOnReport(data) {
       const rv = Number.isFinite(right) ? right : -1;
       return rv - lv || String(a && a.name ? a.name : '').localeCompare(String(b && b.name ? b.name : ''));
     });
-    hunt[room] = eligible.slice(0, ROOM_CAP);
-    next[room] = eligible.slice(ROOM_CAP, ROOM_CAP * 2);
+    if (room === 'IDL') {
+      hunt[room] = pickIdlHuntBoard(eligible, ROOM_CAP).map((row) => ({
+        ...row,
+        idlJob: isFiveTechBody(row) ? '5-tech' : '3-tech',
+      }));
+      const huntKeys = new Set(hunt[room].map(chipKey));
+      next[room] = eligible.filter((row) => !huntKeys.has(chipKey(row))).slice(0, ROOM_CAP);
+    } else {
+      hunt[room] = eligible.slice(0, ROOM_CAP);
+      next[room] = eligible.slice(ROOM_CAP, ROOM_CAP * 2);
+    }
     const extraWatch = relocated.filter((row) => row.room === room);
     const watchSeen = new Set();
     const watchOut = [];
@@ -707,4 +747,5 @@ module.exports = {
   restampStayLocksOnReport,
   compactChip,
   schoolsLooselyMatch,
+  pickIdlHuntBoard,
 };
