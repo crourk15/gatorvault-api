@@ -27,44 +27,31 @@
   .box span { font-size: 22px; font-variant-numeric: tabular-nums; }
   .box.green { border-color: #86efac; background: rgba(34, 197, 94, 0.16); color: #86efac; }
   .box.red { border-color: #fca5a5; background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
-  #save, #saveBalance { width: 100%; margin-top: 16px; font: 700 18px/1 -apple-system, BlinkMacSystemFont, sans-serif; padding: 16px 8px; border-radius: 12px; border: 0; background: #f4f1ea; color: #111; }
-  #save:disabled, #saveBalance:disabled { opacity: 0.55; }
-  #saved, #balanceSaved { min-height: 24px; margin: 12px 0 0; font-size: 17px; }
+  #save { width: 100%; margin-top: 16px; font: 700 18px/1 -apple-system, BlinkMacSystemFont, sans-serif; padding: 16px 8px; border-radius: 12px; border: 0; background: #f4f1ea; color: #111; }
+  #save:disabled { opacity: 0.55; }
+  #saved { min-height: 24px; margin: 12px 0 0; font-size: 17px; }
   .help { margin: 14px 0 0; color: #8d877c; font-size: 14px; }
-  .balance { margin-top: 28px; padding-top: 8px; border-top: 1px solid #2b2b2b; }
-  body.balance-only .bet { display: none; }
-  body.balance-only .balance { margin-top: 18px; padding-top: 0; border-top: 0; }
 </style>
 </head>
 <body>
 <main>
-  <div class="bet">
-    <p class="eyebrow" id="meta"></p>
-    <h1 id="line"></h1>
-    <p class="game" id="game"></p>
-    <section class="sheet" id="sheet"></section>
-    <label for="odds">Hard Rock odds</label>
-    <input id="odds" inputmode="decimal" autocomplete="off" autocapitalize="off" placeholder="110" enterkeyhint="done">
-    <div class="signs">
-      <button type="button" id="minus">Minus</button>
-      <button type="button" id="plus">Plus</button>
-    </div>
-    <div class="box" id="box"><strong id="mark">—</strong><span id="pct"></span></div>
-    <label for="stake">Stake</label>
-    <input id="stake" inputmode="decimal" value="" autocomplete="off">
-    <button type="button" id="save">Log placed bet</button>
-    <p id="saved"></p>
-    <p class="help">Minus is a price like -110. Green means that price beats Pinnacle. The stake is the percent from the alert.</p>
+  <p class="eyebrow" id="meta"></p>
+  <h1 id="line"></h1>
+  <p class="game" id="game"></p>
+  <p class="game" id="bankrollLine"></p>
+  <section class="sheet" id="sheet"></section>
+  <label for="odds">Hard Rock odds</label>
+  <input id="odds" inputmode="decimal" autocomplete="off" autocapitalize="off" placeholder="110" enterkeyhint="done">
+  <div class="signs">
+    <button type="button" id="minus">Minus</button>
+    <button type="button" id="plus">Plus</button>
   </div>
-  <section class="balance">
-    <p class="eyebrow" id="balanceMeta">Bankroll</p>
-    <h1 id="balanceTitle">Hard Rock balance</h1>
-    <p class="game">Type the cash balance from the Hard Rock app. Stakes use 2% and 4% of that number.</p>
-    <label for="bankroll">Balance</label>
-    <input id="bankroll" inputmode="decimal" autocomplete="off" placeholder="117.00" enterkeyhint="done">
-    <button type="button" id="saveBalance">Save balance</button>
-    <p id="balanceSaved"></p>
-  </section>
+  <div class="box" id="box"><strong id="mark">—</strong><span id="pct"></span></div>
+  <label for="stake">Stake</label>
+  <input id="stake" inputmode="decimal" value="" autocomplete="off">
+  <button type="button" id="save">Log placed bet</button>
+  <p id="saved"></p>
+  <p class="help">Minus is a price like -110. Green means that price beats Pinnacle. The stake is the percent from the alert.</p>
 </main>
 <script>
 function param(name) {
@@ -103,15 +90,6 @@ function addRow(label, value) {
   row.appendChild(price);
   document.getElementById("sheet").appendChild(row);
 }
-function money(raw) {
-  var text = String(raw || "").trim().replace(/[$,\s]/g, "");
-  if (!text) return null;
-  var n = Number(text);
-  if (!isFinite(n) || n < 0) return null;
-  return Math.round(n * 100) / 100;
-}
-var balanceOnly = param("mode") === "balance" || !param("line");
-if (balanceOnly) document.body.className = "balance-only";
 var nvp = Number(param("nvp"));
 var pin = Number(param("pin"));
 var hr = Number(param("hr"));
@@ -121,6 +99,36 @@ var timing = param("timing") || "Pre-match";
 document.getElementById("meta").textContent = [param("period"), param("market"), timing].filter(Boolean).join(" · ");
 document.getElementById("line").textContent = param("line") || "Log bet";
 document.getElementById("game").textContent = (away && home) ? (away + " vs " + home) : "";
+function showBankroll(amount) {
+  var n = Number(amount);
+  document.getElementById("bankrollLine").textContent = isFinite(n) && n > 0 ? ("Bankroll $" + n.toFixed(2)) : "";
+}
+showBankroll(param("bankroll"));
+function bankrollFromText(text) {
+  var match = String(text || "").match(/Bankroll is \$([0-9]+(?:\.[0-9]{1,2})?)/) || String(text || "").match(/balance is \$([0-9]+(?:\.[0-9]{1,2})?)/i);
+  return match ? match[1] : "";
+}
+function refreshBankroll() {
+  var alerts = param("alerts");
+  if (!alerts) return;
+  var root = (param("ntfy") || "https://ntfy.sh").replace(/\/$/, "");
+  fetch(root + "/" + encodeURIComponent(alerts) + "/json?poll=1&since=12h").then(function (res) {
+    return res.text();
+  }).then(function (text) {
+    var lines = text.trim() ? text.trim().split("\n") : [];
+    for (var i = lines.length - 1; i >= 0; i -= 1) {
+      try {
+        var msg = JSON.parse(lines[i]);
+        var amount = bankrollFromText(msg.message);
+        if (amount) {
+          showBankroll(amount);
+          return;
+        }
+      } catch (err) { /* keep looking */ }
+    }
+  }).catch(function () { /* the alert amount stays on screen */ });
+}
+refreshBankroll();
 if (isFinite(nvp) && nvp > 1) addRow("Fair price", american(nvp) + " (" + nvp.toFixed(2) + ")");
 if (isFinite(pin) && pin > 1) addRow("Pinnacle", american(pin) + " (" + pin.toFixed(2) + ")");
 if (isFinite(hr) && hr > 1) addRow("Hard Rock at alert", american(hr) + " (" + hr.toFixed(2) + ")");
@@ -169,10 +177,6 @@ var save = document.getElementById("save");
 var saved = document.getElementById("saved");
 var stake = document.getElementById("stake");
 if (param("stake")) stake.value = param("stake");
-var bankroll = document.getElementById("bankroll");
-var saveBalance = document.getElementById("saveBalance");
-var balanceSaved = document.getElementById("balanceSaved");
-if (param("bankroll")) bankroll.value = param("bankroll");
 function placeId() {
   var alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
   var out = "";
@@ -183,22 +187,14 @@ function showResult(body) {
   if (body && body.ok) {
     var ev = Number(body.ev);
     saved.textContent = "Logged. It is in your Pinnacle bet log at " + (ev >= 0 ? "+" : "") + ev.toFixed(2) + "%.";
+    if (body.balance != null) showBankroll(body.balance);
     return;
   }
   save.disabled = false;
   saved.textContent = (body && body.error) || "The bet was not logged.";
 }
-function showBalance(body) {
-  saveBalance.disabled = false;
-  if (body && body.ok) {
-    bankroll.value = Number(body.balance).toFixed(2);
-    balanceSaved.textContent = "Bankroll is $" + Number(body.balance).toFixed(2) + ". Small bets are $" + Number(body.small).toFixed(2) + ". Big bets are $" + Number(body.big).toFixed(2) + ".";
-    return;
-  }
-  balanceSaved.textContent = (body && body.error) || "The balance was not saved.";
-}
 function payload() {
-  var body = {
+  return {
     event: param("event"),
     eventId: param("event"),
     home: param("home"),
@@ -216,9 +212,6 @@ function payload() {
     odds: input.value,
     stake: stake.value
   };
-  var typed = money(bankroll.value);
-  if (typed != null) body.balance = typed.toFixed(2);
-  return body;
 }
 function waitForResult(root, id, n, done) {
   return fetch(root + "/pod-done-" + id + "/json?poll=1&since=10m").then(function (res) {
@@ -251,7 +244,7 @@ function send(body, done, failText) {
   body.id = id;
   body.key = param("key");
   if (!inbox) {
-    fetch(body.action === "balance" ? "/api/balance" : "/api/place", {
+    fetch("/api/place", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)
@@ -275,18 +268,7 @@ save.addEventListener("click", function () {
   save.disabled = true;
   send(payload(), showResult, "The log did not save. Tap Log placed bet again.");
 });
-saveBalance.addEventListener("click", function () {
-  var typed = money(bankroll.value);
-  if (typed == null) {
-    balanceSaved.textContent = "Type the Hard Rock balance first.";
-    return;
-  }
-  balanceSaved.textContent = "Saving…";
-  saveBalance.disabled = true;
-  send({ action: "balance", balance: typed.toFixed(2) }, showBalance, "The balance did not save. Tap Save balance again.");
-});
-if (balanceOnly) bankroll.focus();
-else input.focus();
+input.focus();
 </script>
 </body>
 </html>
