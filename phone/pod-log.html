@@ -104,6 +104,31 @@ function showBankroll(amount) {
   document.getElementById("bankrollLine").textContent = isFinite(n) && n > 0 ? ("Bankroll $" + n.toFixed(2)) : "";
 }
 showBankroll(param("bankroll"));
+function bankrollFromText(text) {
+  var match = String(text || "").match(/Bankroll is \$([0-9]+(?:\.[0-9]{1,2})?)/) || String(text || "").match(/balance is \$([0-9]+(?:\.[0-9]{1,2})?)/i);
+  return match ? match[1] : "";
+}
+function refreshBankroll() {
+  var alerts = param("alerts");
+  if (!alerts) return;
+  var root = (param("ntfy") || "https://ntfy.sh").replace(/\/$/, "");
+  fetch(root + "/" + encodeURIComponent(alerts) + "/json?poll=1&since=12h").then(function (res) {
+    return res.text();
+  }).then(function (text) {
+    var lines = text.trim() ? text.trim().split("\n") : [];
+    for (var i = lines.length - 1; i >= 0; i -= 1) {
+      try {
+        var msg = JSON.parse(lines[i]);
+        var amount = bankrollFromText(msg.message);
+        if (amount) {
+          showBankroll(amount);
+          return;
+        }
+      } catch (err) { /* keep looking */ }
+    }
+  }).catch(function () { /* the alert amount stays on screen */ });
+}
+refreshBankroll();
 if (isFinite(nvp) && nvp > 1) addRow("Fair price", american(nvp) + " (" + nvp.toFixed(2) + ")");
 if (isFinite(pin) && pin > 1) addRow("Pinnacle", american(pin) + " (" + pin.toFixed(2) + ")");
 if (isFinite(hr) && hr > 1) addRow("Hard Rock at alert", american(hr) + " (" + hr.toFixed(2) + ")");
