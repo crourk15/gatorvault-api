@@ -38,6 +38,7 @@
   <p class="eyebrow" id="meta"></p>
   <h1 id="line"></h1>
   <p class="game" id="game"></p>
+  <p class="game" id="bankrollLine"></p>
   <section class="sheet" id="sheet"></section>
   <label for="odds">Hard Rock odds</label>
   <input id="odds" inputmode="decimal" autocomplete="off" autocapitalize="off" placeholder="110" enterkeyhint="done">
@@ -98,6 +99,11 @@ var timing = param("timing") || "Pre-match";
 document.getElementById("meta").textContent = [param("period"), param("market"), timing].filter(Boolean).join(" · ");
 document.getElementById("line").textContent = param("line") || "Log bet";
 document.getElementById("game").textContent = (away && home) ? (away + " vs " + home) : "";
+function showBankroll(amount) {
+  var n = Number(amount);
+  document.getElementById("bankrollLine").textContent = isFinite(n) && n > 0 ? ("Bankroll $" + n.toFixed(2)) : "";
+}
+showBankroll(param("bankroll"));
 if (isFinite(nvp) && nvp > 1) addRow("Fair price", american(nvp) + " (" + nvp.toFixed(2) + ")");
 if (isFinite(pin) && pin > 1) addRow("Pinnacle", american(pin) + " (" + pin.toFixed(2) + ")");
 if (isFinite(hr) && hr > 1) addRow("Hard Rock at alert", american(hr) + " (" + hr.toFixed(2) + ")");
@@ -156,6 +162,7 @@ function showResult(body) {
   if (body && body.ok) {
     var ev = Number(body.ev);
     saved.textContent = "Logged. It is in your Pinnacle bet log at " + (ev >= 0 ? "+" : "") + ev.toFixed(2) + "%.";
+    if (body.balance != null) showBankroll(body.balance);
     return;
   }
   save.disabled = false;
