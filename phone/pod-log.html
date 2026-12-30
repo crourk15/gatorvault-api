@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Log bet</title>
 <style>
@@ -260,14 +261,12 @@ function send(body, done, failText) {
     return;
   }
   var root = (param("ntfy") || "https://ntfy.sh").replace(/\/$/, "");
-  fetch(root + "/" + encodeURIComponent(inbox), {
-    method: "POST",
-    headers: { "Content-Type": "text/plain" },
-    body: JSON.stringify(body)
-  }).then(function (res) {
-    if (!res.ok) throw new Error("send");
-    return waitForResult(root, id, 0, done);
-  }).catch(function () {
+  var frame = document.createElement("iframe");
+  frame.referrerPolicy = "no-referrer";
+  frame.style.display = "none";
+  frame.src = root + "/" + encodeURIComponent(inbox) + "/publish?message=" + encodeURIComponent(JSON.stringify(body));
+  document.body.appendChild(frame);
+  waitForResult(root, id, 0, done).catch(function () {
     done({ ok: false, error: failText });
   });
 }
