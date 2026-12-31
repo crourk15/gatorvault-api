@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T19:52:01.175Z",
+  "generatedAt": "2026-12-31T15:53:47.934Z",
   "playerCount": 131,
   "players": [
     {
@@ -1095,7 +1095,7 @@
       "position": "QB",
       "room": "QB",
       "category": "portal_scan",
-      "status": "portal_watch",
+      "status": "portal",
       "school": "Liberty Flames",
       "previousSchool": "Liberty Flames",
       "committedTo": null,
@@ -1106,14 +1106,17 @@
       "pffGrade": null,
       "snaps": null,
       "yearsLeft": 2,
-      "announcedPortal": false,
-      "portalStatus": "WATCH",
+      "announcedPortal": true,
+      "portalStatus": "ENTERING",
       "gvpsScore": 82.3,
       "gvpsBand": "Strong",
       "classYear": 0,
       "lifecycle": "PORTAL",
-      "skinny": "C-USA quarterback. 6' 4 228. Two years left. Not in the portal yet.",
-      "profileNote": "C-USA quarterback. 6' 4 228. Two years left. Not in the portal yet.",
+      "skinny": "C-USA quarterback. 6' 4 228. Two years left. Entering the portal.",
+      "profileNote": "C-USA quarterback. 6' 4 228. Two years left. Entering the portal.",
+      "beatTake": "Charles desk Dec 31: Purdie has entered. ESPN 2026: 189/303, 62.4%, 2,735 yards, 18 TD, 2 INT, 9.0 YPA, 156.2 rating, 94-423-3 rush. Liberty 11-3. No PFF overall on our overlay. GVPS 82.3 Strong. Already QB Call #3 — ENTERING does not jump Stokes 84.4 or McComb 82.4.",
+      "lastGame": "2,735 yards · 18 TD · 2 INT · 423 rush",
+      "beatTakeAt": "2026-12-31",
       "announcedReturn": false
     },
     {

@@ -1,7 +1,7 @@
 {
   "ok": true,
   "fanShip": false,
-  "updatedAt": "2026-12-29T19:52:04.205Z",
+  "updatedAt": "2026-12-31T15:53:39.550Z",
   "sources": {
     "gvps": 46,
     "gvpsFill": 11
@@ -264,14 +264,14 @@
         "jersey": null,
         "yearsLeft": 2,
         "note": null,
-        "announcedPortal": false,
+        "announcedPortal": true,
         "gvpsScore": 82.3,
         "gvpsBand": "Strong",
         "incomplete": false,
-        "portalStatus": "NOT IN PORTAL",
+        "portalStatus": "CONFIRMED ENTRY",
         "productionPath": null,
         "source": "espn-universe",
-        "sourceUrl": null
+        "sourceUrl": "https://www.espn.com/college-football/player/_/id/5138131/deshawn-purdie"
       }
     ],
     "CB": [
@@ -1484,14 +1484,14 @@
       "jersey": null,
       "yearsLeft": 2,
       "note": null,
-      "announcedPortal": false,
+      "announcedPortal": true,
       "gvpsScore": 82.3,
       "gvpsBand": "Strong",
       "incomplete": false,
-      "portalStatus": "NOT IN PORTAL",
+      "portalStatus": "CONFIRMED ENTRY",
       "productionPath": null,
       "source": "espn-universe",
-      "sourceUrl": null
+      "sourceUrl": "https://www.espn.com/college-football/player/_/id/5138131/deshawn-purdie"
     },
     {
       "name": "Davien Kerr",
