@@ -371,6 +371,73 @@ test('Marcus Stokes lands on the QB hunt as CONFIRMED ENTRY without hitting inco
   assert.equal(!!stokes.incomplete, false);
 });
 
+test('Liberty QB Purdie copy stamps ENTERING without jumping Stokes or McComb', () => {
+  const event = parseTransferPortalText(
+    'Liberty QB Deshawn Purdie has entered the NCAA transfer portal'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'deshawn-purdie');
+  assert.equal(event.room, 'QB');
+  assert.equal(isFloridaSchoolName(event.school), false);
+  const chip = {
+    name: 'Deshawn Purdie',
+    slug: 'deshawn-purdie',
+    room: 'QB',
+    roomTier: 'high',
+    fromSchool: 'Liberty Flames',
+    conferenceTier: 'g5',
+    ht: '6\'4"',
+    heightInches: 76,
+    wt: 228,
+    yearsLeft: 2,
+    gvps: 82.3,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'high', rank: 4, urn: 88 }],
+    hunt: {
+      QB: [
+        {
+          name: 'Marcus Stokes',
+          slug: 'marcus-stokes',
+          gvps: 84.4,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+        },
+        {
+          name: 'David McComb',
+          slug: 'david-mccomb',
+          gvps: 82.4,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+        },
+        { ...chip, gvps: 82.3 },
+      ],
+    },
+    next: { QB: [] },
+    watch: { QB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.QB[0].slug, 'marcus-stokes');
+  assert.equal(universe.hunt.QB[1].slug, 'david-mccomb');
+  assert.equal(universe.hunt.QB[2].slug, 'deshawn-purdie');
+  const purdie = universe.hunt.QB.find((row) => row.slug === 'deshawn-purdie');
+  assert.equal(purdie.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(purdie.announcedPortal, true);
+  assert.equal(purdie.gvps, 82.3);
+});
+
 test('McComb Nakos enter stays QB Call #2 as CONFIRMED ENTRY behind Stokes', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-26T05:00:00Z'));
   const qb = prep.rooms.find((row) => row.room === 'QB');
@@ -385,6 +452,25 @@ test('McComb Nakos enter stays QB Call #2 as CONFIRMED ENTRY behind Stokes', asy
   assert.equal(mccomb.gvpsScore, 82.4);
   assert.equal(names.indexOf('David McComb'), 1);
   assert.equal(JSON.stringify(prep.incoming || []).includes('McComb'), false);
+});
+
+test('Purdie desk enter stays QB Call #3 as CONFIRMED ENTRY behind Stokes and McComb', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2026-12-31T16:00:00Z'));
+  const qb = prep.rooms.find((row) => row.room === 'QB');
+  const names = (qb.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Marcus Stokes');
+  assert.equal(names[1], 'David McComb');
+  assert.ok(names.includes('Deshawn Purdie'), `QB hunt was ${names.join(', ')}`);
+  const stokes = (qb.scanTargets || []).find((row) => row.slug === 'marcus-stokes');
+  const mccomb = (qb.scanTargets || []).find((row) => row.slug === 'david-mccomb');
+  const purdie = (qb.scanTargets || []).find((row) => row.slug === 'deshawn-purdie');
+  assert.equal(stokes.gvpsScore, 84.4);
+  assert.equal(mccomb.gvpsScore, 82.4);
+  assert.equal(purdie.announcedPortal, true);
+  assert.equal(purdie.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(purdie.gvpsScore, 82.3);
+  assert.equal(names.indexOf('Deshawn Purdie'), 2);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Purdie'), false);
 });
 
 test('CB GatorVault Call is formula order, not who entered', async () => {

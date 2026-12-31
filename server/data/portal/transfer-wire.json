@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-29T15:05:00.000Z",
+  "updatedAt": "2026-12-31T15:53:39.419Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,23 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "deshawn-purdie-enter",
+      "kind": "enter",
+      "name": "Deshawn Purdie",
+      "slug": "deshawn-purdie",
+      "position": "QB",
+      "listedPosition": "QB",
+      "room": "QB",
+      "school": "Liberty",
+      "reporter": "GatorVault desk",
+      "text": "Liberty QB Deshawn Purdie has entered the NCAA transfer portal",
+      "source": "desk",
+      "handle": "TransferPortal",
+      "sourceUrl": "https://www.espn.com/college-football/player/_/id/5138131/deshawn-purdie",
+      "announcedAt": "2026-12-31T15:52:00.000Z",
+      "note": "Charles desk Dec 31. Already QB Call #3 (GVPS 82.3 Strong, leftover 2, 6-4 228). Stamp ENTERING, do not jump Stokes 84.4 or McComb 82.4. ESPN 2026: 189/303, 62.4%, 2,735 yards, 18 TD, 2 INT, 94-423-3 rush. Liberty 11-3. No PFF overall on our overlay. Fan incoming stays empty."
+    },
     {
       "id": "lj-mccray-florida-out",
       "kind": "florida_out",
