@@ -24,6 +24,7 @@ const OUTGOING_DESK_NAMES = [
   'Jordy Lowery',
   'Javion Toombs',
   'Dijon Johnson',
+  'Cormani McClain',
   'Caden Jones',
   'LJ McCray',
 ];

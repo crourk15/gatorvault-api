@@ -1,7 +1,7 @@
 {
   "ok": true,
   "fanShip": false,
-  "updatedAt": "2026-12-31T15:53:39.550Z",
+  "updatedAt": "2027-01-01T15:24:00.821Z",
   "sources": {
     "gvps": 46,
     "gvpsFill": 11
@@ -26,11 +26,11 @@
         "jersey": null,
         "yearsLeft": 1,
         "note": null,
-        "announcedPortal": false,
+        "announcedPortal": true,
         "gvpsScore": 80.1,
         "gvpsBand": "Strong",
         "incomplete": false,
-        "portalStatus": "NOT IN PORTAL",
+        "portalStatus": "CONFIRMED ENTRY",
         "productionPath": null,
         "source": "espn+pff",
         "sourceUrl": "https://www.pff.com/grades/ncaa/t"
@@ -1250,11 +1250,11 @@
       "jersey": null,
       "yearsLeft": 1,
       "note": null,
-      "announcedPortal": false,
+      "announcedPortal": true,
       "gvpsScore": 80.1,
       "gvpsBand": "Strong",
       "incomplete": false,
-      "portalStatus": "NOT IN PORTAL",
+      "portalStatus": "CONFIRMED ENTRY",
       "productionPath": null,
       "source": "espn+pff",
       "sourceUrl": "https://www.pff.com/grades/ncaa/t"

@@ -151,6 +151,99 @@ test('Dijon Johnson leaving UF makes CB a Must add hole without painting his nam
   assert.equal(blob.includes('Davian Groce'), false);
   assert.equal(blob.includes('Caden Jones'), false);
   assert.equal(blob.includes('LJ McCray'), false);
+  assert.equal(blob.includes('Cormani McClain'), false);
+});
+
+test('Hayes Rutgers OT Giwa copy stamps ENTERING without jumping Hubbard', () => {
+  const event = parseTransferPortalText(
+    "NEWS: Rutgers starting OT Moshood Giwa is entering the NCAA Transfer Portal, a source tells @On3\n\nThe 6'6 316 OT earned All-Big 10 honors in 2026"
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'moshood-giwa');
+  assert.equal(event.room, 'OT');
+  assert.equal(isFloridaSchoolName(event.school), false);
+  const chip = {
+    name: 'Moshood Giwa',
+    slug: 'moshood-giwa',
+    room: 'OT',
+    roomTier: 'must-add',
+    fromSchool: 'Rutgers Scarlet Knights',
+    conferenceTier: 'p4',
+    ht: '6\'6"',
+    heightInches: 78,
+    wt: 320,
+    yearsLeft: 1,
+    pffGrade: 77.8,
+    snaps: 641,
+    gvps: 80.1,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'OT', tier: 'must-add', rank: 1, urn: 97 }],
+    hunt: {
+      OT: [
+        { ...chip, gvps: 80.1 },
+        { name: 'Ethan Hubbard', slug: 'ethan-hubbard', gvps: 79.8, huntEligible: true, hasPpg: true, frameOk: true },
+      ],
+    },
+    next: { OT: [] },
+    watch: { OT: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.OT[0].slug, 'moshood-giwa');
+  assert.equal(universe.hunt.OT[1].slug, 'ethan-hubbard');
+  const giwa = universe.hunt.OT.find((row) => row.slug === 'moshood-giwa');
+  assert.equal(giwa.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(giwa.announcedPortal, true);
+  assert.equal(giwa.gvps, 80.1);
+});
+
+test('Giwa Hayes enter stays OT Call #1 as CONFIRMED ENTRY ahead of Hubbard', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2027-01-01T16:00:00Z'));
+  const ot = prep.rooms.find((row) => row.room === 'OT');
+  const names = (ot.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Moshood Giwa');
+  assert.ok(names.includes('Ethan Hubbard'), `OT hunt was ${names.join(', ')}`);
+  const giwa = (ot.scanTargets || []).find((row) => row.slug === 'moshood-giwa');
+  const hubbard = (ot.scanTargets || []).find((row) => row.slug === 'ethan-hubbard');
+  assert.equal(giwa.announcedPortal, true);
+  assert.equal(giwa.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(giwa.gvpsScore, 80.1);
+  assert.equal(hubbard.gvpsScore, 79.8);
+  assert.equal(names.indexOf('Ethan Hubbard'), 1);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Giwa'), false);
+});
+
+test('Nakos Florida CB McClain expected-to-enter stamps a starter Florida-out', () => {
+  const row = parseTransferPortalText(
+    'NEW: Florida CB Cormani McClain is expected to enter the NCAA transfer portal, @PeteNakos and @Hayesfawcett3 report.'
+  );
+  assert.equal(row.kind, 'florida_out');
+  assert.equal(row.name, 'Cormani McClain');
+  assert.equal(row.school, 'Florida');
+  assert.equal(row.room, 'CB');
+  assert.equal(row.reporter, 'PeteNakos');
+  const enriched = enrichFloridaOut(row);
+  assert.equal(enriched.ufRoster, true);
+  assert.equal(enriched.depth, 'starter');
+  assert.equal(bumpTierForOut('must-add', 'starter'), 'must-add');
+});
+
+test('McClain leaving UF keeps CB Must add without painting his name', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2027-01-01T16:00:00Z'));
+  const cb = prep.rooms.find((row) => row.room === 'CB');
+  assert.equal(cb.tier, 'must-add');
+  assert.match(cb.dek, /starter is walking/i);
+  assert.match(cb.dek, /Rotation already walked/);
+  const blob = JSON.stringify(prep);
+  assert.equal(blob.includes('Cormani McClain'), false);
+  assert.equal((cb.scanTargets || []).some((row) => /mcclain/i.test(row.slug || row.name || '')), false);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('McClain'), false);
 });
 
 test('Hayes LJ McCray tweet stamps a starter IDL Florida-out', () => {
