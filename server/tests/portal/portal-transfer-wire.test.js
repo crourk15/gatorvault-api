@@ -152,6 +152,7 @@ test('Dijon Johnson leaving UF makes CB a Must add hole without painting his nam
   assert.equal(blob.includes('Caden Jones'), false);
   assert.equal(blob.includes('LJ McCray'), false);
   assert.equal(blob.includes('Cormani McClain'), false);
+  assert.equal(blob.includes('Tramell Jones Jr.'), false);
 });
 
 test('Hayes Rutgers OT Giwa copy stamps ENTERING without jumping Hubbard', () => {
@@ -232,6 +233,39 @@ test('Nakos Florida CB McClain expected-to-enter stamps a starter Florida-out', 
   assert.equal(enriched.ufRoster, true);
   assert.equal(enriched.depth, 'starter');
   assert.equal(bumpTierForOut('must-add', 'starter'), 'must-add');
+});
+
+test('Hayes Florida QB Jones Jr. tweet stamps a starter Florida-out', () => {
+  const row = parseTransferPortalText(
+    'NEWS: Florida QB Tramell Jones Jr. is entering the NCAA Transfer Portal, he tells @On3\n\nThe former Four-Star Recruit has totaled 912 passing yards and 6 TDs in his career'
+  );
+  assert.equal(row.kind, 'florida_out');
+  assert.equal(row.name, 'Tramell Jones Jr.');
+  assert.equal(row.school, 'Florida');
+  assert.equal(row.room, 'QB');
+  assert.equal(row.reporter, 'On3');
+  const enriched = enrichFloridaOut(row);
+  assert.equal(enriched.ufRoster, true);
+  assert.equal(enriched.depth, 'starter');
+  assert.equal(bumpTierForOut('high', 'starter'), 'must-add');
+});
+
+test('Jones Jr. leaving UF makes QB Must add without painting his name', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2027-01-01T20:00:00Z'));
+  const qb = prep.rooms.find((row) => row.room === 'QB');
+  assert.equal(qb.tier, 'must-add');
+  assert.match(qb.dek, /scholarship quarterback is walking/i);
+  assert.match(qb.dek, /Year-1 starter is the buy/);
+  assert.doesNotMatch(qb.dek, /Tramell/);
+  const names = (qb.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Marcus Stokes');
+  assert.equal(names[1], 'David McComb');
+  assert.equal(names[2], 'Deshawn Purdie');
+  assert.equal(names.includes('Tramell Jones Jr.'), false);
+  assert.equal((qb.scanTargets || []).some((row) => /tramell-jones/i.test(row.slug || row.name || '')), false);
+  const blob = JSON.stringify(prep);
+  assert.equal(blob.includes('Tramell Jones Jr.'), false);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Jones'), false);
 });
 
 test('McClain leaving UF keeps CB Must add without painting his name', async () => {

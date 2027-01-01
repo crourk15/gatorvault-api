@@ -138,9 +138,9 @@
       {
         "rank": 4,
         "room": "QB",
-        "tier": "high",
-        "tierLabel": "High",
-        "dek": "Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.",
+        "tier": "must-add",
+        "tierLabel": "Must add",
+        "dek": "A scholarship quarterback is walking. Year-1 starter is the buy. That still taxes the tackle budget.",
         "hunt": "Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.",
         "alreadySigned": [
           {

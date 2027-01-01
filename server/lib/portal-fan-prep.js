@@ -35,7 +35,7 @@ const FAN_COPY = {
     hunt: 'Year-1 5-tech. Year-1 3-tech / nose. Not JACK.',
   },
   QB: {
-    dek: 'Five scholarship quarterbacks are still on the roster. A portal starter only if one of them leaves. That buy still taxes the tackle budget.',
+    dek: 'A scholarship quarterback is walking. Year-1 starter is the buy. That still taxes the tackle budget.',
     hunt: 'Year-1 starter. Pocket plus enough legs for Sumrall. Two years preferred.',
   },
   LB: {

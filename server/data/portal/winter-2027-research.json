@@ -34,7 +34,7 @@
     "addCount": "10-12 difference makers",
     "not": "30 bodies to fill a Tuesday practice",
     "resourcing": "NIL market decides how many of those 10-12 Florida can actually buy. Sumrall said that out loud.",
-    "qbGate": "One 2026 QB leaving puts Florida in the portal market. Still taxes the tackle budget. Philo / Jones / Griffin stay on the roster picture; the hole is the next starter if one leaves.",
+    "qbGate": "Jones is walking (Hayes / On3 Jan 1). Year-1 starter is live. Still taxes the tackle budget. Philo / Griffin stay on the roster picture.",
     "sources": [
       {
         "name": "Kevin Brockway, Gainesville Sun / Naples Daily News, Nov 17, 2026",
@@ -143,16 +143,17 @@
     {
       "rank": 4,
       "room": "QB",
-      "tier": "high",
-      "why": "Returning depth is not empty: Tramell Jones Jr., Aaron Philo, Will Griffin, Aidan Warner, Aaron Williams — five scholarship QBs, zero confirmed outs. Davin Davidson is a 2027 freshman. A portal starter is live only if one of those 2026 QBs enters. That buy still taxes the tackle budget. Not a Must add off returning bodies.",
+      "tier": "must-add",
+      "why": "Tramell Jones Jr. is entering (Hayes / On3 Jan 1). Named Oklahoma-week starter; first career start was the Texas win. Four scholarship QBs remain — Philo, Griffin, Warner, Williams — plus 2027 freshman Davin Davidson. The qbGate is live. Year-1 starter is the buy. That still taxes the tackle budget.",
       "schemeMin": 3,
-      "departingLikely": [],
+      "departingLikely": [
+        "Tramell Jones Jr."
+      ],
       "hsIncoming": [
         "Davin Davidson"
       ],
       "returning": [
         "Aaron Philo",
-        "Tramell Jones Jr.",
         "Will Griffin",
         "Aidan Warner",
         "Aaron Williams"
