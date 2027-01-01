@@ -238,12 +238,16 @@ function waitForResult(root, id, n, done) {
     });
   });
 }
+function onComputerPage() {
+  var host = String(location.hostname || "");
+  return host === "127.0.0.1" || host === "localhost" || /\.trycloudflare\.com$/.test(host);
+}
 function send(body, done, failText) {
   var inbox = param("inbox");
   var id = placeId();
   body.id = id;
   body.key = param("key");
-  if (!inbox) {
+  if (onComputerPage() || !inbox) {
     fetch("/api/place", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -254,12 +258,14 @@ function send(body, done, failText) {
     return;
   }
   var root = (param("ntfy") || "https://ntfy.sh").replace(/\/$/, "");
-  var frame = document.createElement("iframe");
-  frame.referrerPolicy = "no-referrer";
-  frame.style.display = "none";
-  frame.src = root + "/" + encodeURIComponent(inbox) + "/publish?message=" + encodeURIComponent(JSON.stringify(body));
-  document.body.appendChild(frame);
-  waitForResult(root, id, 0, done).catch(function () {
+  fetch(root + "/" + encodeURIComponent(inbox), {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(body)
+  }).then(function (res) {
+    if (!res.ok) throw new Error("send failed");
+    return waitForResult(root, id, 0, done);
+  }).catch(function () {
     done({ ok: false, error: failText });
   });
 }
