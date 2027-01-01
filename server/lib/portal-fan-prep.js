@@ -27,7 +27,7 @@ const FAN_COPY = {
     hunt: 'A Year-1 range piece only if a starter leaves, or a difference-maker falls. Not a depth add.',
   },
   CB: {
-    dek: 'Press-man starter snaps are thin. Rotation is already walking. Four 2027 corners are freshmen.',
+    dek: 'A starter is walking. Rotation already walked. Four 2027 corners are freshmen.',
     hunt: 'Press-man corner with starter snaps. Not a backup.',
   },
   IDL: {

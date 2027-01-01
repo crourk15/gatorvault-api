@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-31T15:53:39.419Z",
+  "updatedAt": "2027-01-01T15:24:00.709Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,42 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "moshood-giwa-enter",
+      "kind": "enter",
+      "name": "Moshood Giwa",
+      "slug": "moshood-giwa",
+      "position": "OT",
+      "listedPosition": "OT",
+      "room": "OT",
+      "school": "Rutgers",
+      "reporter": "On3",
+      "text": "NEWS: Rutgers starting OT Moshood Giwa is entering the NCAA Transfer Portal, a source tells @On3\n\nThe 6'6 316 OT earned All-Big 10 honors in 2026\n\nHe'll be one of the top offensive tackles in the portal",
+      "source": "on3",
+      "handle": "Hayesfawcett3",
+      "sourceUrl": "https://www.on3.com/sites/the-knight-report/news/rutgers-football-ol-moshood-giwa-to-enter-transfer-portal/",
+      "announcedAt": "2027-01-01T15:21:00.000Z",
+      "note": "Hayes/On3 Jan 1. Already OT Call #1 (GVPS 80.1 Strong, leftover 1, 6-6 320, PFF 77.8 / 641). All-Big Ten HM (coaches + media). Started all 12 at RT. Stamp ENTERING, do not jump Hubbard 79.8. Tweet lists 316 — keep overlay 320. Fan incoming stays empty."
+    },
+    {
+      "id": "cormani-mcclain-florida-out",
+      "kind": "florida_out",
+      "name": "Cormani McClain",
+      "slug": "cormani-mcclain",
+      "position": "CB",
+      "listedPosition": "CB",
+      "room": "CB",
+      "school": "Florida",
+      "depth": "starter",
+      "ufRoster": true,
+      "reporter": "PeteNakos",
+      "text": "NEW: Florida CB Cormani McClain is expected to enter the NCAA transfer portal, @PeteNakos and @Hayesfawcett3 report.",
+      "source": "on3",
+      "handle": "On3",
+      "sourceUrl": "https://www.on3.com/news/florida-cb-cormani-mcclain-plans-to-enter-the-ncaa-transfer-portal/",
+      "announcedAt": "2027-01-01T14:55:00.000Z",
+      "note": "Nakos / Hayes Jan 1. Official OR / starter LCB. 12 starts. CFBD 2026: 36 tackles, 5 PD, 1 INT, 2 TFL. Hamstring sat ReliaQuest. Starter hole bump — CB stays Must add. Name stays off Portal Room. Fan incoming stays empty."
+    },
     {
       "id": "deshawn-purdie-enter",
       "kind": "enter",

@@ -234,13 +234,14 @@
         ],
         "hasPpg": true,
         "frameOk": true,
-        "portalStatus": "NOT IN PORTAL",
+        "portalStatus": "CONFIRMED ENTRY",
         "huntEligible": true,
         "incomplete": false,
         "note": null,
         "pffOverlay": true,
         "source": "espn+pff",
-        "sourceUrl": "https://www.pff.com/grades/ncaa/t"
+        "sourceUrl": "https://www.pff.com/grades/ncaa/t",
+        "announcedPortal": true
       },
       {
         "name": "Ethan Hubbard",
@@ -1729,40 +1730,6 @@
   },
   "watch": {
     "OT": [
-      {
-        "name": "Moshood Giwa",
-        "slug": "moshood-giwa",
-        "espnId": "5159306",
-        "position": "OL",
-        "listedPosition": "OL",
-        "pffPosition": "OT",
-        "room": "OT",
-        "roomTier": "must-add",
-        "fromSchool": "Rutgers Scarlet Knights",
-        "conference": "Big Ten Conference",
-        "conferenceTier": "p4",
-        "ht": "6' 6\"",
-        "heightInches": 78,
-        "wt": 320,
-        "yearsLeft": 1,
-        "pffGrade": 77.8,
-        "snaps": 641,
-        "gvps": 80.1,
-        "band": "Strong",
-        "confidence": 80,
-        "dropped": [
-          "sft"
-        ],
-        "hasPpg": true,
-        "frameOk": true,
-        "portalStatus": "NOT IN PORTAL",
-        "huntEligible": true,
-        "incomplete": false,
-        "note": null,
-        "pffOverlay": true,
-        "source": "espn+pff",
-        "sourceUrl": "https://www.pff.com/grades/ncaa/t"
-      },
       {
         "name": "Ethan Hubbard",
         "slug": "ethan-hubbard",

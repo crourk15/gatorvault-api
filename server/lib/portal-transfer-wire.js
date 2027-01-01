@@ -51,7 +51,7 @@ const POS_ALTS =
 const NAME_ALTS = "[A-Z][A-Za-z.'-]+(?:\\s+(?:[A-Z][A-Za-z.'-]+|Jr\\.?|Sr\\.?|II|III|IV|V))+";
 
 const ENTER_VERB =
-  '(?:plans to enter|has entered|intends to enter|is entering|will enter|is headed to|enters|to enter|is returning to)';
+  '(?:plans to enter|has entered|intends to enter|is expected to enter|expected to enter|is entering|will enter|is headed to|enters|to enter|is returning to)';
 
 const AT_HANDLE = '(?:\\s*\\(@[A-Za-z0-9_]+\\))?';
 
@@ -60,7 +60,7 @@ const SCHOOL_POS_NAME_RE = new RegExp(
 );
 
 const NAME_ONLY_RE = new RegExp(
-  `\\b(${NAME_ALTS})${AT_HANDLE}\\s+(?:is headed to|is entering|plans to enter|has entered|will enter|enters|is returning to)\\s+(?:the\\s+)?(?:NCAA\\s+)?(?:@TransferPortal\\s+|transfer\\s+)?portal`,
+  `\\b(${NAME_ALTS})${AT_HANDLE}\\s+(?:is headed to|is entering|is expected to enter|expected to enter|plans to enter|has entered|will enter|enters|is returning to)\\s+(?:the\\s+)?(?:NCAA\\s+)?(?:@TransferPortal\\s+|transfer\\s+)?portal`,
   ''
 );
 
@@ -180,7 +180,7 @@ function mapPos(raw) {
 
 function reporterOf(text) {
   const raw = String(text || '');
-  const reports = raw.match(/@([A-Za-z0-9_]+)\s+reports/i);
+  const reports = raw.match(/@([A-Za-z0-9_]+)(?:\s+and\s+@[A-Za-z0-9_]+)?\s+reports?\b/i);
   if (reports) return reports[1];
   const tells = raw.match(/\btells?\s+@([A-Za-z0-9_]+)/i);
   return tells ? tells[1] : null;
