@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2027-01-01T19:42:55.963Z",
+  "updatedAt": "2027-01-02T00:50:07.434Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,23 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "luke-wafle-return",
+      "kind": "return",
+      "name": "Luke Wafle",
+      "slug": "luke-wafle",
+      "position": "EDGE",
+      "listedPosition": "DE",
+      "room": "EDGE",
+      "school": "USC",
+      "reporter": "PeteThamel",
+      "text": "NEWS: USC EDGE Luke Wafle has re-signed with USC, @PeteThamel reports.",
+      "source": "espn",
+      "handle": "PeteThamel",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/50938113/sources-usc-wafle-agrees-new-2-year-deal-2028",
+      "announcedAt": "2027-01-01T14:52:00.000Z",
+      "note": "Thamel Jan 1: two-year deal through 2028. Reversed the Dec 28 portal plan. EDGE stays Watch (Woods re-signed). Off Watch ENTERING. Do not bump EDGE. Fan incoming stays empty."
+    },
     {
       "id": "tramell-jones-jr-florida-out",
       "kind": "florida_out",

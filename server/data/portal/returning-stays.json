@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:19:34.539Z",
+  "updatedAt": "2027-01-02T00:50:07.436Z",
   "note": "Announced return / re-sign. Off the GatorVault Call unless they later enter the portal.",
   "players": [
     {
@@ -171,6 +171,16 @@
       "source": "dailynorthwestern",
       "sourceUrl": "https://dailynorthwestern.com/2026/12/17/sports/live-aidan-chiles-luke-dehnicke-josh-fussell-re-sign-with-northwestern-for-2027-season/",
       "note": "Daily Northwestern / Rittenberg Dec 17: Kilbane re-signed for 2027. True senior leftover 1 under 5-in-5, but announced return — off the IDL Call. Do not jump GVPS."
+    },
+    {
+      "slug": "luke-wafle",
+      "name": "Luke Wafle",
+      "school": "USC",
+      "room": "EDGE",
+      "announcedAt": "2027-01-01T14:52:00.000Z",
+      "source": "espn",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/50938113/sources-usc-wafle-agrees-new-2-year-deal-2028",
+      "note": "Thamel Jan 1: two-year deal through 2028. Reversed the Dec 28 portal plan. EDGE stays Watch (Woods re-signed). Off Watch ENTERING. Do not bump EDGE. Fan incoming stays empty."
     }
   ]
 }

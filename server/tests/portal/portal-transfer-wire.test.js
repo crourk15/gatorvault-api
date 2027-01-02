@@ -1887,6 +1887,58 @@ test('USC EDGE Wafle copy stamps ENTERING on Watch, not the Call', () => {
   assert.equal(wafle.announcedPortal, true);
 });
 
+test('Thamel Wafle re-sign drops him off EDGE Watch ENTERING', () => {
+  const event = parseTransferPortalText(
+    'NEWS: USC EDGE Luke Wafle has re-signed with USC, @PeteThamel reports.'
+  );
+  assert.equal(event.kind, 'return');
+  assert.equal(event.slug, 'luke-wafle');
+  assert.equal(event.room, 'EDGE');
+  const universe = {
+    rooms: [{ room: 'EDGE', tier: 'watch', rank: 7, urn: 68 }],
+    hunt: {
+      EDGE: [
+        { name: 'Kyran Duhon', slug: 'kyran-duhon', gvps: 80.4, huntEligible: true, hasPpg: true, frameOk: true },
+      ],
+    },
+    next: { EDGE: [] },
+    watch: {
+      EDGE: [
+        {
+          name: 'Luke Wafle',
+          slug: 'luke-wafle',
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+          gvps: 82,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+        },
+      ],
+    },
+  };
+  const result = persistReturnedStay(event, { universe, dryRun: true });
+  assert.equal(result.dropped, true);
+  assert.equal((universe.watch.EDGE || []).some((row) => row.slug === 'luke-wafle'), false);
+  assert.equal((universe.hunt.EDGE || []).some((row) => row.slug === 'luke-wafle'), false);
+  assert.equal(universe.hunt.EDGE[0].slug, 'kyran-duhon');
+});
+
+test('Wafle Thamel re-sign is off live EDGE Watch ENTERING', async () => {
+  const universe = require('../../data/portal/gvps-universe.json');
+  assert.equal((universe.watch.EDGE || []).some((row) => row.slug === 'luke-wafle'), false);
+  assert.equal((universe.hunt.EDGE || []).some((row) => row.slug === 'luke-wafle'), false);
+  const stays = require('../../data/portal/returning-stays.json');
+  assert.ok((stays.players || []).some((row) => row.slug === 'luke-wafle'));
+  const prep = await getFanPortalPrepLive(new Date('2027-01-01T20:00:00Z'));
+  const edge = prep.rooms.find((row) => row.room === 'EDGE');
+  assert.ok(edge);
+  assert.equal(edge.tier, 'watch');
+  const names = (edge.scanTargets || []).map((row) => row.name);
+  assert.equal(names.some((name) => /wafle/i.test(name)), false);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Wafle'), false);
+});
+
 test('Florida freshman outs stay roster — WR Z backup Abrams does not manufacture a Must add', () => {
   const westphal = parseTransferPortalText(
     'NEWS: Florida OT Fletcher Westphal plans to enter the NCAA transfer portal'

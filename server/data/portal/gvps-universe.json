@@ -36,7 +36,7 @@
     },
     {
       "room": "QB",
-      "tier": "high",
+      "tier": "must-add",
       "rank": 4,
       "urn": 88
     },
@@ -2508,36 +2508,6 @@
       }
     ],
     "EDGE": [
-      {
-        "name": "Luke Wafle",
-        "slug": "luke-wafle",
-        "espnId": null,
-        "position": "DE",
-        "listedPosition": "DE",
-        "pffPosition": null,
-        "room": "EDGE",
-        "roomTier": "watch",
-        "fromSchool": "USC Trojans",
-        "conference": "Big Ten Conference",
-        "conferenceTier": "p4",
-        "ht": "6' 6\"",
-        "heightInches": 78,
-        "wt": 265,
-        "yearsLeft": 4,
-        "totalTackles": 46,
-        "pffGrade": null,
-        "snaps": null,
-        "hasPpg": true,
-        "frameOk": true,
-        "portalStatus": "CONFIRMED ENTRY",
-        "huntEligible": true,
-        "incomplete": false,
-        "note": null,
-        "pffOverlay": false,
-        "source": "espn-universe",
-        "sourceUrl": "https://www.on3.com/news/usc-edge-luke-wafle-plans-to-enter-ncaa-transfer-portal/",
-        "announcedPortal": true
-      },
       {
         "name": "Dylan Hampsten",
         "slug": "dylan-hampsten",

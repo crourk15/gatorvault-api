@@ -78,6 +78,7 @@ test('extra-year seniors are decision year, not departing', () => {
   assert.equal(edge.tier, 'watch');
   assert.equal(edge.rank, 7);
   assert.match(edge.hunt, /JACK/);
+  assert.match(edge.why, /Wafle re-signed/);
   assert.deepEqual(
     research.needs.map((need) => need.room),
     ['OT', 'CB', 'IDL', 'QB', 'S', 'LB', 'EDGE', 'WR', 'RB', 'TE', 'IOL']
