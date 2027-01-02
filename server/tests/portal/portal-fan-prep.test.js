@@ -27,6 +27,7 @@ const OUTGOING_DESK_NAMES = [
   'Cormani McClain',
   'Caden Jones',
   'LJ McCray',
+  'Tramell Jones Jr.',
 ];
 
 test('fan portal prep is the January 2027 war room without named candidates', () => {
@@ -70,7 +71,7 @@ test('fan portal prep is the January 2027 war room without named candidates', ()
   assert.equal('decisionYear' in prep, false);
   assert.equal('ifStay' in prep, false);
   assert.equal('ifLeave' in prep, false);
-  assert.deepEqual(prep.mustAdd, ['OT', 'CB', 'IDL']);
+  assert.deepEqual(prep.mustAdd, ['OT', 'CB', 'IDL', 'QB']);
   assert.equal(prep.rooms[2].room, 'IDL');
   assert.equal(prep.rooms[2].tier, 'must-add');
   assert.match(prep.rooms[2].dek, /End snaps are walking/);

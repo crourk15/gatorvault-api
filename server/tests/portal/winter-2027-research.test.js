@@ -61,8 +61,11 @@ test('extra-year seniors are decision year, not departing', () => {
   assert.equal(cb.tier, 'must-add');
   assert.equal(cb.rank, 2);
   const qb = research.needs.find((need) => need.room === 'QB');
-  assert.equal(qb.tier, 'high');
+  assert.equal(qb.tier, 'must-add');
   assert.equal(qb.rank, 4);
+  assert.ok(qb.departingLikely.includes('Tramell Jones Jr.'));
+  assert.equal(qb.returning.includes('Tramell Jones Jr.'), false);
+  assert.match(research.staffThesis.qbGate, /Jones is walking/);
   const idl = research.needs.find((need) => need.room === 'IDL');
   assert.equal(idl.tier, 'must-add');
   assert.equal(idl.rank, 3);
