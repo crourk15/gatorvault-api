@@ -28,6 +28,7 @@ const OUTGOING_DESK_NAMES = [
   'Caden Jones',
   'LJ McCray',
   'Tramell Jones Jr.',
+  'Luke Wafle',
 ];
 
 test('fan portal prep is the January 2027 war room without named candidates', () => {

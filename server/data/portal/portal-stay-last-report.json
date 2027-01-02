@@ -1,10 +1,20 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-29T17:19:34.620Z",
+  "updatedAt": "2027-01-02T00:50:07.476Z",
   "note": "Every GatorVault Call name is checked daily for stay-back / re-sign. A match drops them off the board the same day.",
   "checked": 46,
-  "droppedCount": 5,
+  "droppedCount": 6,
   "dropped": [
+    {
+      "slug": "luke-wafle",
+      "name": "Luke Wafle",
+      "room": "EDGE",
+      "how": "persist",
+      "source": "espn",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/50938113/sources-usc-wafle-agrees-new-2-year-deal-2028",
+      "note": "Thamel Jan 1: two-year deal through 2028. Reversed the Dec 28 portal plan. EDGE stays Watch (Woods re-signed). Off Watch ENTERING. Do not bump EDGE. Fan incoming stays empty.",
+      "announcedAt": "2027-01-01T14:52:00.000Z"
+    },
     {
       "slug": "michael-kilbane",
       "name": "Michael Kilbane",

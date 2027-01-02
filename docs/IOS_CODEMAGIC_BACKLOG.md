@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Thamel Jan 1: USC EDGE Luke Wafle re-signed through 2028. Off Watch ENTERING. Woods is back — EDGE stays Watch. Do not bump EDGE. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room EDGE once.
 - [x] Hayes/On3 Jan 1: Florida QB Tramell Jones Jr. is entering. Starter hole bump — QB High → Must add. Name stays off Portal Room. Fan dek: a scholarship quarterback is walking; Year-1 starter is the buy. Stokes / McComb / Purdie stay. Do not refill Call #4/#5. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room QB once. Installed first-paint High dek is the bake row.
 - [x] Hayes/On3 Jan 1: Rutgers starting OT Moshood Giwa is entering. Already OT Call #1 — GVPS 80.1 Strong, leftover 1, 6-6 320, PFF 77.8 / 641. All-Big Ten HM. Stamp ENTERING, do not jump Hubbard 79.8. Tweet lists 316. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room OT once.
 - [x] Nakos / Hayes Jan 1: Florida starter CB Cormani McClain is expected to enter. Starter hole bump — CB stays Must add. Name stays off Portal Room. Fan dek: a starter is walking, rotation already walked. CFBD 2026: 36 tackles, 5 PD, 1 INT. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room CB once. Installed first-paint dek is the bake row.
