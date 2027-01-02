@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2027-01-02T00:50:07.434Z",
+  "updatedAt": "2027-01-02T01:00:07.761Z",
   "handle": "TransferPortal",
   "handles": [
     "TransferPortal",
@@ -13,6 +13,23 @@
     "RivalsPortal"
   ],
   "events": [
+    {
+      "id": "dylan-raiola-enter",
+      "kind": "enter",
+      "name": "Dylan Raiola",
+      "slug": "dylan-raiola",
+      "position": "QB",
+      "listedPosition": "QB",
+      "room": "QB",
+      "school": "Oregon",
+      "reporter": "PeteNakos",
+      "text": "NEWS: Oregon QB Dylan Raiola plans to enter the NCAA transfer portal, @PeteNakos reports.",
+      "source": "on3",
+      "handle": "PeteNakos",
+      "sourceUrl": "https://www.on3.com/news/oregon-qb-dylan-raiola-enters-ncaa-transfer-portal/",
+      "announcedAt": "2026-12-30T16:51:00.000Z",
+      "note": "Nakos / On3 / ESPN Dec 30. Charles Jan 1: add to the QB Call, do not take Purdie off. GVPS 82.6 Strong leftover 2, 6-3 232, P4. ESPN 2026: 206/318, 64.8%, 2,435 yards, 18 TD, 2 INT, 10 sacks, 147.0. Mixed-pool 0.2 vs McComb 82.4 is not a jump off the board. Fan incoming stays empty. Do not refill #5."
+    },
     {
       "id": "luke-wafle-return",
       "kind": "return",

@@ -7,6 +7,7 @@ See also: `docs/APP_WEB_DRIFT.md`
 ---
 
 ## Already live on iOS (no build needed)
+- [x] Nakos / On3 / ESPN Dec 30: Oregon QB Dylan Raiola plans to enter. Add to the QB Call — do not take Purdie off. GVPS 82.6 Strong leftover 2, 6-3 232. ESPN 2026: 206/318, 64.8%, 2,435-18-2. Stokes / McComb / Purdie stay. Empty #5. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room QB once.
 - [x] Thamel Jan 1: USC EDGE Luke Wafle re-signed through 2028. Off Watch ENTERING. Woods is back — EDGE stays Watch. Do not bump EDGE. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room EDGE once.
 - [x] Hayes/On3 Jan 1: Florida QB Tramell Jones Jr. is entering. Starter hole bump — QB High → Must add. Name stays off Portal Room. Fan dek: a scholarship quarterback is walking; Year-1 starter is the buy. Stokes / McComb / Purdie stay. Do not refill Call #4/#5. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room QB once. Installed first-paint High dek is the bake row.
 - [x] Hayes/On3 Jan 1: Rutgers starting OT Moshood Giwa is entering. Already OT Call #1 — GVPS 80.1 Strong, leftover 1, 6-6 320, PFF 77.8 / 641. All-Big Ten HM. Stamp ENTERING, do not jump Hubbard 79.8. Tweet lists 316. Fan incoming stays empty. Live `/api/recruiting/portal` after Render — no Codemagic. Reopen Portal Room OT once.

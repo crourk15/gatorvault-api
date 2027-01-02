@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T15:24:19.995Z",
-  "playerCount": 131,
+  "generatedAt": "2027-01-02T01:00:14.094Z",
+  "playerCount": 132,
   "players": [
     {
       "slug": "aaron-clark",
@@ -1227,6 +1227,33 @@
       "skinny": "Pac-12 edge. 6' 4 250. One year left. Not in the portal yet.",
       "profileNote": "Pac-12 edge. 6' 4 250. One year left. Not in the portal yet.",
       "announcedReturn": false
+    },
+    {
+      "slug": "dylan-raiola",
+      "name": "Dylan Raiola",
+      "position": "QB",
+      "room": "QB",
+      "category": "portal_scan",
+      "status": "portal",
+      "school": "Oregon Ducks",
+      "previousSchool": "Oregon Ducks",
+      "committedTo": null,
+      "height": "6' 3\"",
+      "weight": 232,
+      "jersey": null,
+      "conference": "Big Ten Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "yearsLeft": 2,
+      "announcedPortal": true,
+      "announcedReturn": false,
+      "portalStatus": "ENTERING",
+      "gvpsScore": 82.6,
+      "gvpsBand": "Strong",
+      "classYear": 0,
+      "lifecycle": "PORTAL",
+      "skinny": "Big Ten quarterback. 6' 3 232. Two years left. Entering the portal.",
+      "profileNote": "Big Ten quarterback. 6' 3 232. Two years left. Entering the portal."
     },
     {
       "slug": "dylan-riley",
