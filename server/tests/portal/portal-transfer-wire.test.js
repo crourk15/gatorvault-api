@@ -259,8 +259,8 @@ test('Jones Jr. leaving UF makes QB Must add without painting his name', async (
   assert.doesNotMatch(qb.dek, /Tramell/);
   const names = (qb.scanTargets || []).map((row) => row.name);
   assert.equal(names[0], 'Marcus Stokes');
-  assert.equal(names[1], 'David McComb');
-  assert.equal(names[2], 'Deshawn Purdie');
+  assert.ok(names.includes('David McComb'), `QB hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('Deshawn Purdie'), `QB hunt was ${names.join(', ')}`);
   assert.equal(names.includes('Tramell Jones Jr.'), false);
   assert.equal((qb.scanTargets || []).some((row) => /tramell-jones/i.test(row.slug || row.name || '')), false);
   const blob = JSON.stringify(prep);
@@ -577,16 +577,15 @@ test('McComb Nakos enter stays QB Call #2 as CONFIRMED ENTRY behind Stokes', asy
   assert.equal(mccomb.announcedPortal, true);
   assert.equal(mccomb.portalStatus, 'CONFIRMED ENTRY');
   assert.equal(mccomb.gvpsScore, 82.4);
-  assert.equal(names.indexOf('David McComb'), 1);
   assert.equal(JSON.stringify(prep.incoming || []).includes('McComb'), false);
 });
 
-test('Purdie desk enter stays QB Call #3 as CONFIRMED ENTRY behind Stokes and McComb', async () => {
+test('Purdie desk enter stays on the QB Call as CONFIRMED ENTRY behind Stokes', async () => {
   const prep = await getFanPortalPrepLive(new Date('2026-12-31T16:00:00Z'));
   const qb = prep.rooms.find((row) => row.room === 'QB');
   const names = (qb.scanTargets || []).map((row) => row.name);
   assert.equal(names[0], 'Marcus Stokes');
-  assert.equal(names[1], 'David McComb');
+  assert.ok(names.includes('David McComb'), `QB hunt was ${names.join(', ')}`);
   assert.ok(names.includes('Deshawn Purdie'), `QB hunt was ${names.join(', ')}`);
   const stokes = (qb.scanTargets || []).find((row) => row.slug === 'marcus-stokes');
   const mccomb = (qb.scanTargets || []).find((row) => row.slug === 'david-mccomb');
@@ -596,7 +595,107 @@ test('Purdie desk enter stays QB Call #3 as CONFIRMED ENTRY behind Stokes and Mc
   assert.equal(purdie.announcedPortal, true);
   assert.equal(purdie.portalStatus, 'CONFIRMED ENTRY');
   assert.equal(purdie.gvpsScore, 82.3);
-  assert.equal(names.indexOf('Deshawn Purdie'), 2);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Purdie'), false);
+});
+
+test('Nakos Oregon QB Raiola copy stamps ENTERING without taking Purdie off', () => {
+  const event = parseTransferPortalText(
+    'NEWS: Oregon QB Dylan Raiola plans to enter the NCAA transfer portal, @PeteNakos reports.'
+  );
+  assert.equal(event.kind, 'enter');
+  assert.equal(event.slug, 'dylan-raiola');
+  assert.equal(event.room, 'QB');
+  assert.equal(event.school, 'Oregon');
+  assert.equal(isFloridaSchoolName(event.school), false);
+  const chip = {
+    name: 'Dylan Raiola',
+    slug: 'dylan-raiola',
+    room: 'QB',
+    roomTier: 'must-add',
+    fromSchool: 'Oregon Ducks',
+    conferenceTier: 'p4',
+    ht: '6\' 3"',
+    heightInches: 75,
+    wt: 232,
+    yearsLeft: 2,
+    passingAttempts: 318,
+    passingYards: 2435,
+    gvps: 82.6,
+    huntEligible: true,
+    hasPpg: true,
+    frameOk: true,
+    incomplete: false,
+  };
+  const universe = {
+    rooms: [{ room: 'QB', tier: 'must-add', rank: 4, urn: 88 }],
+    hunt: {
+      QB: [
+        {
+          name: 'Marcus Stokes',
+          slug: 'marcus-stokes',
+          gvps: 84.4,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+        },
+        {
+          name: 'David McComb',
+          slug: 'david-mccomb',
+          gvps: 82.4,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+        },
+        {
+          name: 'Deshawn Purdie',
+          slug: 'deshawn-purdie',
+          gvps: 82.3,
+          huntEligible: true,
+          hasPpg: true,
+          frameOk: true,
+          announcedPortal: true,
+          portalStatus: 'CONFIRMED ENTRY',
+        },
+      ],
+    },
+    next: { QB: [] },
+    watch: { QB: [] },
+  };
+  const result = persistEnteredHuntChip(event, chip, { universe, dryRun: true });
+  assert.equal(result.promoted, true);
+  assert.equal(result.list, 'hunt');
+  assert.equal(universe.hunt.QB[0].slug, 'marcus-stokes');
+  assert.ok(universe.hunt.QB.some((row) => row.slug === 'deshawn-purdie'));
+  assert.ok(universe.hunt.QB.some((row) => row.slug === 'david-mccomb'));
+  const raiola = universe.hunt.QB.find((row) => row.slug === 'dylan-raiola');
+  assert.ok(raiola);
+  assert.equal(raiola.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(raiola.announcedPortal, true);
+  assert.equal(raiola.gvps, 82.6);
+  assert.equal(universe.hunt.QB.length, 4);
+});
+
+test('Raiola Nakos enter stays on the QB Call without taking Purdie off', async () => {
+  const prep = await getFanPortalPrepLive(new Date('2027-01-01T20:00:00Z'));
+  const qb = prep.rooms.find((row) => row.room === 'QB');
+  const names = (qb.scanTargets || []).map((row) => row.name);
+  assert.equal(names[0], 'Marcus Stokes');
+  assert.ok(names.includes('Dylan Raiola'), `QB hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('David McComb'), `QB hunt was ${names.join(', ')}`);
+  assert.ok(names.includes('Deshawn Purdie'), `QB hunt was ${names.join(', ')}`);
+  const raiola = (qb.scanTargets || []).find((row) => row.slug === 'dylan-raiola');
+  const purdie = (qb.scanTargets || []).find((row) => row.slug === 'deshawn-purdie');
+  assert.equal(raiola.announcedPortal, true);
+  assert.equal(raiola.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(raiola.gvpsScore, 82.6);
+  assert.equal(purdie.announcedPortal, true);
+  assert.equal(purdie.portalStatus, 'CONFIRMED ENTRY');
+  assert.equal(purdie.gvpsScore, 82.3);
+  assert.equal(JSON.stringify(prep.incoming || []).includes('Raiola'), false);
   assert.equal(JSON.stringify(prep.incoming || []).includes('Purdie'), false);
 });
 

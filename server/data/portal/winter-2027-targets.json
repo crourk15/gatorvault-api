@@ -1,12 +1,12 @@
 {
   "ok": true,
   "fanShip": false,
-  "updatedAt": "2027-01-01T15:24:00.821Z",
+  "updatedAt": "2027-01-02T01:00:07.795Z",
   "sources": {
-    "gvps": 46,
+    "gvps": 47,
     "gvpsFill": 11
   },
-  "targetCount": 46,
+  "targetCount": 47,
   "rooms": {
     "OT": [
       {
@@ -220,6 +220,32 @@
         "productionPath": null,
         "source": "espn+pff",
         "sourceUrl": "https://www.pff.com/grades/ncaa/teams/memphis-tigers"
+      },
+      {
+        "name": "Dylan Raiola",
+        "slug": "dylan-raiola",
+        "position": "QB",
+        "stars": null,
+        "natlRank": null,
+        "status": "scan",
+        "committedTo": "Oregon Ducks",
+        "school": "Oregon Ducks",
+        "conference": "Big Ten Conference",
+        "pffGrade": null,
+        "snaps": null,
+        "ht": "6' 3\"",
+        "wt": 232,
+        "jersey": null,
+        "yearsLeft": 2,
+        "note": null,
+        "announcedPortal": true,
+        "gvpsScore": 82.6,
+        "gvpsBand": "Strong",
+        "incomplete": false,
+        "portalStatus": "CONFIRMED ENTRY",
+        "productionPath": null,
+        "source": "espn-universe",
+        "sourceUrl": "https://www.on3.com/news/oregon-qb-dylan-raiola-enters-ncaa-transfer-portal/"
       },
       {
         "name": "David McComb",
@@ -1440,6 +1466,32 @@
       "productionPath": null,
       "source": "espn+pff",
       "sourceUrl": "https://www.pff.com/grades/ncaa/teams/memphis-tigers"
+    },
+    {
+      "name": "Dylan Raiola",
+      "slug": "dylan-raiola",
+      "position": "QB",
+      "stars": null,
+      "natlRank": null,
+      "status": "scan",
+      "committedTo": "Oregon Ducks",
+      "school": "Oregon Ducks",
+      "conference": "Big Ten Conference",
+      "pffGrade": null,
+      "snaps": null,
+      "ht": "6' 3\"",
+      "wt": 232,
+      "jersey": null,
+      "yearsLeft": 2,
+      "note": null,
+      "announcedPortal": true,
+      "gvpsScore": 82.6,
+      "gvpsBand": "Strong",
+      "incomplete": false,
+      "portalStatus": "CONFIRMED ENTRY",
+      "productionPath": null,
+      "source": "espn-universe",
+      "sourceUrl": "https://www.on3.com/news/oregon-qb-dylan-raiola-enters-ncaa-transfer-portal/"
     },
     {
       "name": "David McComb",
